@@ -19,6 +19,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="icon-192.png">
 <title>Game Shape</title>
+<script>/* v3.1.8 Phone owner guard (main link only). The main link is Brett's app. If this phone belongs to someone else, send them to their own link
+   before anything loads, so their check-offs never post as Brett. ?me=brett claims the phone for Brett. */(function(){if(window.__GS_PID)return;try{var q=new URLSearchParams(location.search),ls=localStorage,ok=function(x){return /^[a-z0-9-]{2,20}$/.test(x||"")};
+if(q.get("me")==="brett"){ls.setItem("gs_owner","brett");return;}
+var own=ls.getItem("gs_owner");if(own&&own!=="brett"&&ok(own)){window.__GS_GONE=1;location.replace("/"+own+"/");return;}if(own)return;
+var r=null;try{r=JSON.parse(ls.getItem("gameShape_v1")||"null")}catch(e){}var days=r&&r.logs?Object.keys(r.logs).length:0;if(days>3)return;
+var o=[];for(var i=0;i<ls.length;i++){var m=/^gameShape_([a-z0-9-]+)_v1$/.exec(ls.key(i)||"");if(m)o.push(m[1]);}
+if(o.length===1){window.__GS_GONE=1;ls.setItem("gs_owner",o[0]);location.replace("/"+o[0]+"/");return;}
+window.__GS_ASK=1;}catch(e){}})();</script>
 <link rel="manifest" href="manifest.json" id="mfLink">
 <script>if(window.__GS_PID){document.getElementById("mfLink").href="manifest-"+window.__GS_PID+".json";}</script>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -190,6 +198,8 @@ summary:active,.check:active,.fcard:active,.pb-tile:active,.rt-btn:active,.sl-ba
 .wm-for{color:var(--muted)}
 .wm-tot em{display:block;font-style:normal;font-size:11px;color:var(--muted);font-weight:600}
 .cart-pill{position:fixed;left:50%;bottom:calc(var(--sb) + 78px);transform:translateX(-50%);z-index:29;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 8px 0 16px;border:0;border-radius:24px;background:linear-gradient(135deg,var(--epc-teal),var(--epc-purple));color:#fff;font-weight:800;font-size:14px;box-shadow:0 10px 26px rgba(var(--epc-purple-rgb),.35);white-space:nowrap;max-width:calc(100% - 24px)}
+.own-ask{position:fixed;inset:0;z-index:9999;background:rgba(10,20,15,.55);display:flex;align-items:center;justify-content:center;padding:24px}
+.own-card{background:#fff;border-radius:22px;padding:24px;max-width:340px;width:100%;text-align:center;display:flex;flex-direction:column;gap:10px}.own-card img{width:64px;height:64px;margin:0 auto;border-radius:16px}.own-card h2{margin:4px 0 0}.own-card p{margin:0 0 6px;color:var(--ink-2)}
 .cart-pill.hidden{display:none}.cart-pill .cp-ic{font-size:18px}.cart-pill .cp-go{background:rgba(255,255,255,.2);border-radius:16px;padding:6px 10px;font-size:13px}
 .cart-pill.bump{animation:cpBump .35s cubic-bezier(.2,1.5,.4,1)}@keyframes cpBump{50%{transform:translateX(-50%) scale(1.06)}}
 .wm-tot{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink-2);margin-bottom:10px}
@@ -883,8 +893,9 @@ const IDENTITY = [
 
 
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
-const APP_VERSION = "3.1.7";
+const APP_VERSION = "3.1.8";
 const CHANGELOG = {
+  "3.1.8": ["Fixed: opening the main link on someone else's phone could log points to Brett. Each phone now stays with its owner and goes to the right app", "If this phone isn't sure who it belongs to, it asks once before any points are sent"],
   "3.1.7": ["Mark: a brand new training plan built from your intake. Pull, Push, Legs + Jump, and a Saturday Builder, with an arm pump on practice days", "Mark: every workout has its own Home, Brett's Gym, and YMCA version. Tap where you are and the workout changes", "Mark: Week A and Week B swap the exercises every other week so it never gets stale", "Fewer pop-ups: closing the welcome tour counts as seen, and the health check and setup questions ask once a day at most if you skip them"],
   "3.1.6": ["Every breakfast, lunch, snack, and prep meal now has + Add to cart. One tap adds its Walmart items", "Shop by aisle: add any single item, like eggs or chicken, with + and minus", "The grocery list is gone. Your Cart holds everything, with a price total, and the cart button follows you down the Fuel page"],
   "3.1.5": ["The update screen now lists every change since you last opened the app, not just the newest one"],
@@ -2024,7 +2035,7 @@ function myWeekScore(ws) {
 const SB = { week: null, players: null, err: false, last: 0, season: null, standings: null, prize: DEFAULT_PRIZE, goldens: {} };
 let sbTimer = null;
 function syncScore(force) {
-  if (location.protocol === "file:") return;
+  if (location.protocol === "file:" || window.__GS_ASK || window.__GS_GONE) return;
   const ws = weekStart(todayStr()), me = myWeekScore(ws), sz = seasonOf(todayStr());
   if (!force && Date.now() - SB.last < 20000 && SB.week === ws) return;
   SB.last = Date.now();
@@ -2486,6 +2497,31 @@ function showWelcome(launch, then) {
 
 /* ---------------------------- UI helpers ---------------------------- */
 let S = load();
+/* v3.1.8 If this phone used the main link by mistake, move those check-offs into this person's app (once), and mark the phone as theirs. */
+(function () {
+  if (!PERSON) return;
+  try {
+    const own = localStorage.getItem("gs_owner"), raw = localStorage.getItem("gameShape_v1");
+    if (!raw || (own && own !== PID)) return;
+    const r = JSON.parse(raw), days = r && r.logs ? Object.keys(r.logs).length : 0;
+    if (!own && days > 3) return;   // a real Brett history on this phone: leave it alone
+    let n = 0;
+    Object.entries((r && r.logs) || {}).forEach(([d, rl]) => {
+      if (!rl || typeof rl !== "object") return;
+      const ml = S.logs[d] = S.logs[d] || {};
+      Object.entries(rl).forEach(([k, v]) => { const cur = ml[k]; const empty = cur == null || cur === false || cur === 0 || cur === "" || (typeof cur === "object" && !Array.isArray(cur) && !Object.keys(cur).length) || (Array.isArray(cur) && !cur.length); if (empty && v != null && v !== false && v !== 0 && v !== "") { ml[k] = JSON.parse(JSON.stringify(v)); n++; } });
+    });
+    localStorage.setItem("gameShape_v1_moved_" + PID, raw); localStorage.removeItem("gameShape_v1"); localStorage.setItem("gs_owner", PID);
+    if (n) { localStorage.setItem(KEY, JSON.stringify(S)); window.__gsMoved = n; }
+  } catch (e) {}
+})();
+function ownerAsk() {
+  if (!window.__GS_ASK || PERSON) return;
+  const el = document.createElement("div"); el.className = "own-ask";
+  el.innerHTML = `<div class="own-card"><img src="icon-192.png" alt=""><h2>Whose phone is this?</h2><p>Pick your name so your points go to you.</p>${[["brett", "Brett"], ["mark", "Mark"], ["will", "Will"]].map(([k, n]) => `<button class="btn ${k === "brett" ? "" : "primary"} block" data-own="${k}">${n}</button>`).join("")}</div>`;
+  el.addEventListener("click", e => { const b = e.target.closest("[data-own]"); if (!b) return; const k = b.dataset.own; localStorage.setItem("gs_owner", k); if (k !== "brett") { location.replace("/" + k + "/"); return; } window.__GS_ASK = 0; el.remove(); syncScore(true); });
+  document.body.appendChild(el);
+}
 /* v3.0.6: Brett has no bike. Cardio is run, walk, stairs. YMCA added as a place he can pick per day. */
 if (PID === "brett" && !S.meta.gym306) { const su = (S.custom || {}).setup; if (su) { su.locs = Array.from(new Set([...(su.locs && su.locs.length ? su.locs : ["brett"]), "ymca"])); if (!su.home) su.home = su.locs[0]; su.equip = (su.equip || []).filter(x => x !== "bike"); } S.meta.gym306 = 1; save(); }
 /* v3.0.5: Brett's calf is better. Clear any old calf/Achilles back-offs once so normal leg work comes back. */
@@ -4164,6 +4200,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) chec
   setTimeout(() => { sp.style.opacity = "0"; setTimeout(() => sp.classList.add("hidden"), 450); }, 950);
 })();
 render();
+ownerAsk(); if (window.__gsMoved) setTimeout(() => toast("Moved " + window.__gsMoved + " check-offs to your app"), 1200);
 setTimeout(() => syncScore(true), 1500);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) syncScore(false); });
 /* Tapped a store link? When they come back, ask if they bought it so the points and badge land. */
