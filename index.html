@@ -895,8 +895,9 @@ const IDENTITY = [
 
 
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
-const APP_VERSION = "3.5.0";
+const APP_VERSION = "3.5.1";
 const CHANGELOG = {
+  "3.5.1": ["Opening Day keeps the launch scoring. The new rules (affirmations +15 and out of All In, run or bike 25/35) start Tuesday, Dec 1"],
   "3.5.0": ["Sleep is now first on Today so last night gets logged first, then water", "Affirmations are worth 15 points a day and are no longer needed for All In. All In is now 5 boxes: sleep, water, workout, protein, reading"],
   "3.4.0": ["Today's scorecard in a new order: water, sleep, workout, protein, read, run or bike, affirmations", "Protein checks the box at 50 g. 100 g and 125 g still earn extra points", "Run or bike is optional and doesn't count toward All In. Outside your workout only: 1+ mile = 25 points, 5+ miles = 35", "Affirmations are required for the All In bonus"],
   "3.3.0": ["New Court Days: every practice and game day is now a light stretch, mobility, and walk day for everyone. Hamstrings, hips, calves, and low back, an easy walk or jog, and optional bodyweight core. No weights. Finishing it still counts as your 50-point workout"],
@@ -1695,6 +1696,10 @@ function seasonOf(d) {
 function SSN() { if (!S.season) S.season = { bought: {}, quiz: {}, seen: {} }; ["bought", "quiz", "seen"].forEach(k => { if (!S.season[k]) S.season[k] = {}; }); return S.season; }
 /* All In: workout + water goal + sleep (6 to 9 hrs) + 10+ min reading + affirmations checked, all on the same day. */
 const ALLIN = [["sleep", "Sleep 6 to 9 hrs"], ["water", "Water goal"], ["workout", "Workout"], ["protein", "Protein 50 g"], ["read", "Read 10+ min"]];   // v3.5.0: affirmations are +15 on their own, not part of All In
+/* New rules start Dec 1. Opening Day (Nov 30) keeps the launch rules: affirmations 0 points and part of a 6-box All In. */
+const NEW_RULES = "2026-12-01", ALLIN_OLD = ALLIN.concat([["affirm", "Affirmations"]]);
+const allinFor = s => s < NEW_RULES ? ALLIN_OLD : ALLIN;
+const affirmPts = s => s < NEW_RULES ? 0 : PTS.affirm;
 /* Court: showing up is the point. Practice 55. Game played 45. At the game but couldn't play 30. */
 function courtPts(s) {
   const l = S.logs[s]; if (!l || !(l.checks && l.checks.court) && !l.court) return 0;
@@ -1717,7 +1722,7 @@ function courtCardHTML(s) {
 function dayChecks(s) {
   const l = S.logs[s] || null, h = sleepOf(l);
   const c = { workout: !!(l && (l.done || l.mvdDone)), water: !!(l && l.water >= waterGoal(s)), sleep: h != null && h >= 6 && h < 9.01, read: !!(l && (l.reading || 0) >= 10), protein: proteinHit(l), affirm: !!(l && l.checks && l.checks.affirm) };
-  c.allIn = ALLIN.every(([k]) => c[k]); return c;
+  c.allIn = allinFor(s).every(([k]) => c[k]); return c;
 }
 function dayPoints(s) {
   const l = S.logs[s], b = { workout: 0, court: 0, run: 0, water: 0, protein: 0, sleep: 0, affirm: 0, read: 0, bonus: 0 };
@@ -1728,7 +1733,7 @@ function dayPoints(s) {
   b.water = waterPts(l, s);
   b.protein = proteinPts(l, s);
   b.sleep = sleepPts(sleepOf(l));
-  b.affirm = l.checks && l.checks.affirm ? PTS.affirm : 0;
+  b.affirm = l.checks && l.checks.affirm ? affirmPts(s) : 0;
   b.read = Math.min(PTS.readCap, Math.floor(l.reading || 0));
   b.bonus = dayChecks(s).allIn ? PTS.allIn : 0;
   return b;
@@ -1909,7 +1914,7 @@ function scorecardHTML(s) {
   const h = sleepOf(l), court = courtOn(s), mode = UI.cardio || "run", cdt = cardioCredit(s), ycd = cardioCredit(addDays(s, -1));
   const keyOf = t => /^Water/.test(t) ? ["water", "fuel"] : /^Workout/.test(t) ? ["workout", "train"] : /^Basketball/.test(t) ? ["court", "train"] : /^Run/.test(t) ? ["cardio", "train"] : /^Read/.test(t) ? ["read", "reads"] : /^Sleep/.test(t) ? ["sleep", "recover"] : /^Protein/.test(t) ? ["protein", "fuel"] : /^Affirm/.test(t) ? ["affirm", "recover"] : [null, null];
   const row = (ok, title, pts, sub, ctrl, cls) => { const [k, tab] = keyOf(title); return `<div class="scr ${ok ? "ok" : ""} ${cls || ""}"><div class="scr-top">${k ? `<button class="scr-ck" data-act="scTick" data-k="${k}" aria-label="${ok ? "Undo" : "Check"} ${esc(title)}">${ok ? "✓" : ""}</button>` : `<span class="scr-ck">${ok ? "✓" : ""}</span>`}<button class="scr-t" ${tab ? `data-tab="${tab}"` : ""}><b>${title}${tab ? ' <span class="scr-go">›</span>' : ""}</b>${sub ? `<small>${sub}</small>` : ""}</button><em>${pts}</em></div>${ctrl ? `<div class="scr-ctl">${ctrl}</div>` : ""}</div>`; };
-  const nAll = ALLIN.filter(([k]) => c[k]).length;
+  const AL = allinFor(s), nAll = AL.filter(([k]) => c[k]).length, oldDay = s < NEW_RULES;
   UI.scPrev = UI.scPrev == null ? tot : UI.scPrev;
   return `<div class="card scorecard"><div class="row between" style="align-items:flex-end"><div><h2 class="brand" style="margin:0">Today's scorecard</h2><div class="small muted">Tap as you go. Days are your main points.</div></div><div style="text-align:right"><div class="sc-total" id="scTotal" data-from="${UI.scPrev}" data-to="${tot}">${tot}</div><div class="small muted">points today</div></div></div>
   ${row(c.sleep, "Sleep last night" + (h != null ? ": " + (Math.round(h * 10) / 10) + " hrs" : ""), "+" + (p.sleep || PTS.sleepBest), "7 to 8 hrs = " + PTS.sleepBest + " pts", `<div class="row" style="gap:6px">${[[5, "5"], [6, "6"], [7, "7"], [8, "8"], [9, "9+"]].map(([v, n]) => `<button class="chip ${h != null && Math.floor(h) === v || (v === 9 && h >= 9) ? "on" : ""}" style="flex:1" data-act="scSleep" data-v="${v}">${n}</button>`).join("")}</div>`)}
@@ -1921,8 +1926,8 @@ function scorecardHTML(s) {
       `<div class="wbar pbar"><i style="width:${pc}%"></i>${PROT_TIERS.map(([t]) => `<b style="left:${Math.round(t / PTS.proteinTopG * 100)}%"></b>`).join("")}</div><div class="small muted" style="margin-top:4px">${protTiersTxt()}</div><div class="row" style="gap:6px;margin-top:8px"><button class="chip sc-minus" style="flex:1" data-act="addP" data-v="-10" aria-label="Take off 10 g" ${g ? "" : "disabled"}>−10</button><button class="chip" style="flex:1" data-act="addP" data-v="10">+10</button><button class="chip" style="flex:1" data-act="addP" data-v="20">+20</button><button class="chip" style="flex:1" data-act="addP" data-v="35">+35</button></div>`); })()}
   ${row(c.read, "Read: " + (l.reading || 0) + " min", "up to +" + PTS.readCap, "1 pt a minute. 10+ min counts for your medal", `<div class="row" style="gap:6px"><button class="chip" style="flex:1" data-act="read" data-v="10">+10 min</button><button class="chip" style="flex:1" data-act="read" data-v="20">+20 min</button><button class="chip" style="flex:1" data-act="read" data-v="35">+35 min</button></div>${l.reading > 0 ? `<div class="row" style="gap:6px;margin-top:6px"><button class="chip" style="flex:1" data-act="readUndo" data-v="10">Undo 10 min</button><button class="chip" style="flex:1" data-act="readUndo" data-v="all">Clear today</button></div>` : ""}`)}
   ${row(cdt, "Run or bike (optional)", cdt ? "+" + p.run : "+" + PTS.cardio + "/" + PTS.cardioLong, (cdt ? "Counted today. " : ycd ? "Counted yesterday, points back tomorrow. " : "") + "Optional. Not needed for All In. Run or bike outside your workout: 1+ mile = " + PTS.cardio + ", 5+ miles = " + PTS.cardioLong + ". Runs or rides in your workout don't count", `<div class="row" style="gap:6px"><div class="seg" style="width:auto"><button class="${mode === "run" ? "on" : ""}" data-act="cardioMode" data-v="run">Run</button><button class="${mode === "bike" ? "on" : ""}" data-act="cardioMode" data-v="bike">Bike</button></div><input id="runMi" type="number" inputmode="decimal" step="0.1" min="0" max="60" placeholder="Miles" style="flex:1;min-height:44px"><button class="chip" data-act="runAdd">Add</button></div>${l.miles || l.bike ? `<div class="small muted" style="margin-top:4px">${l.miles ? l.miles + " mi run " : ""}${l.bike ? l.bike + " mi bike" : ""} <button class="small" style="text-decoration:underline" data-act="runClear">undo</button></div>` : ""}`)}
-  ${row(c.affirm, "Affirmations", "+" + PTS.affirm, "Read them, then tap the circle. Not needed for All In", "")}
-  <div class="allin-bar ${c.allIn ? "on" : ""}"><b>${c.allIn ? "ALL IN today! +" + PTS.allIn : "All In: " + nAll + " of " + ALLIN.length}</b><span>${c.allIn ? "Every box checked." : "Sleep, water, workout, protein 50 g, read 10+ min = +" + PTS.allIn + ". Run or bike and affirmations are extra"}</span></div></div>`;
+  ${row(c.affirm, "Affirmations", oldDay ? "All In" : "+" + PTS.affirm, oldDay ? "Today: needed for All In. Starting tomorrow: +" + PTS.affirm + " points, not needed for All In" : "Read them, then tap the circle. Not needed for All In", "")}
+  <div class="allin-bar ${c.allIn ? "on" : ""}"><b>${c.allIn ? "ALL IN today! +" + PTS.allIn : "All In: " + nAll + " of " + AL.length}</b><span>${c.allIn ? "Every box checked." : oldDay ? "Today: sleep, water, workout, protein 50 g, read 10+ min, affirmations = +" + PTS.allIn + ". New rules start tomorrow" : "Sleep, water, workout, protein 50 g, read 10+ min = +" + PTS.allIn + ". Run or bike and affirmations are extra"}</span></div></div>`;
 }
 function medalLineHTML() {
   const t = todayStr(), sz = seasonOf(t);
@@ -1959,10 +1964,10 @@ function medalsCardHTML(list) {
     <div class="small" style="opacity:.75;margin-top:6px">Gold 3, Silver 2, Bronze 1, Poop 0. Ties go to the most points that month.</div></div></div>`;
 }
 function allInCardHTML(onScore) {
-  const t = todayStr(), c = dayChecks(t), n = ALLIN.filter(([k]) => c[k]).length;
-  return `<div class="card" style="${c.allIn ? "border:2px solid var(--green)" : ""}"><div class="row between"><h2 class="brand" style="margin:0">${c.allIn ? "ALL IN today ✓" : "Go All In today"}</h2><b class="brand">${c.allIn ? "+" + PTS.allIn : n + " of " + ALLIN.length}</b></div>
+  const t = todayStr(), c = dayChecks(t), AL = allinFor(t), n = AL.filter(([k]) => c[k]).length;
+  return `<div class="card" style="${c.allIn ? "border:2px solid var(--green)" : ""}"><div class="row between"><h2 class="brand" style="margin:0">${c.allIn ? "ALL IN today ✓" : "Go All In today"}</h2><b class="brand">${c.allIn ? "+" + PTS.allIn : n + " of " + AL.length}</b></div>
   <div class="small muted" style="margin:4px 0 8px">Hit all 5 in one day for +${PTS.allIn} bonus points. Affirmations are +${PTS.affirm} on their own.</div>
-  ${ALLIN.map(([k, nm]) => `<div class="row between small" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>${c[k] ? "✓" : "○"} ${nm}</span>${c[k] ? `<b class="brand">done</b>` : k === "affirm" ? `<button class="btn sm" data-act="affCheck">Check off</button>` : `<span class="muted">${k === "workout" ? "Start on Today" : k === "water" ? waterGoal(t) + " oz goal" : k === "sleep" ? "Log it on Recover" : "Log on Reads"}</span>`}</div>`).join("")}</div>`;
+  ${AL.map(([k, nm]) => `<div class="row between small" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>${c[k] ? "✓" : "○"} ${nm}</span>${c[k] ? `<b class="brand">done</b>` : k === "affirm" ? `<button class="btn sm" data-act="affCheck">Check off</button>` : `<span class="muted">${k === "workout" ? "Start on Today" : k === "water" ? waterGoal(t) + " oz goal" : k === "sleep" ? "Log it on Recover" : "Log on Reads"}</span>`}</div>`).join("")}</div>`;
 }
 function medalCounts(weeks) { const c = { gold: 0, silver: 0, bronze: 0, poop: 0 }; Object.values(weeks || {}).forEach(w => { if (w.tier && c[w.tier] != null) c[w.tier]++; }); return c; }
 function medalsInline(c, size) { return `<span class="medal-row">${["gold", "silver", "bronze", "poop"].map(t => `<span class="mc" title="${TIERS[t].name}">${medalSVG(t, size || 22)}${c[t] || 0}</span>`).join("")}</span>`; }
@@ -2030,7 +2035,7 @@ function seasonHTML(compact) {
   const medal = i => ["1st", "2nd", "3rd"][i] || (i + 1) + "th";
   const cards = list.map((p, i) => {
     const td = todayOf(p), open = UI.sbOpen === p.id, tot = p.tot || {}, max = Math.max(1, ...CAT_LABEL.map(([k]) => tot[k] || 0));
-    const checks = `<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:10px">${ALLIN.map(([k, n]) => { const ok = td && td.checks && td.checks[k]; return `<span class="tg ${ok ? "shelf" : ""}" style="${ok ? "" : "opacity:.55"}">${ok ? "✓" : "○"} ${n.split(" ")[0]}</span>`; }).join("")}${td && td.checks.allIn ? `<span class="tg" style="background:var(--green);color:#fff">ALL IN +${PTS.allIn}</span>` : ""}</div>`;
+    const checks = `<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:10px">${allinFor(todayStr()).map(([k, n]) => { const ok = td && td.checks && td.checks[k]; return `<span class="tg ${ok ? "shelf" : ""}" style="${ok ? "" : "opacity:.55"}">${ok ? "✓" : "○"} ${n.split(" ")[0]}</span>`; }).join("")}${td && td.checks.allIn ? `<span class="tg" style="background:var(--green);color:#fff">ALL IN +${PTS.allIn}</span>` : ""}</div>`;
     const mc = medalCounts(p.weeks), gc = p.id === PID ? myGoldens(seasonOf(t)).length : (p.goldenCount || 0), pace = tierOf(Math.round((p.weekHits || 0) / Math.max(1, (dow(t) + 6) % 7 + 1) * 7));
     const btHTML = `<div class="row between" style="margin-top:10px;align-items:center">${medalsInline(mc, 22)}${gc ? `<span class="mc" style="font-weight:900">${medalSVG("golden", 24)} x${gc}</span>` : ""}</div><div class="small muted" style="margin-top:4px">${(p.weekHits || 0) >= TIERS.gold.min ? "Gold locked this week" : "Chasing " + TIERS[["bronze", "silver", "gold"].find(k => (p.weekHits || 0) < TIERS[k].min)].name + " this week"}</div>`;
     const detail = open ? `<div style="margin-top:12px">${CAT_LABEL.map(([k, n]) => `<div class="small" style="display:flex;align-items:center;gap:8px;margin:5px 0"><span style="width:92px">${n}</span><span style="flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden"><span style="display:block;height:100%;width:${Math.round((tot[k] || 0) / max * 100)}%;background:${esc(p.accent || "#ff8200")}"></span></span><b style="width:42px;text-align:right">${tot[k] || 0}</b></div>`).join("")}
