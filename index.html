@@ -895,8 +895,10 @@ const IDENTITY = [
 
 
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
-const APP_VERSION = "3.2.0";
+const APP_VERSION = "3.3.0";
 const CHANGELOG = {
+  "3.3.0": ["New Court Days: every practice and game day is now a light stretch, mobility, and walk day for everyone. Hamstrings, hips, calves, and low back, an easy walk or jog, and optional bodyweight core. No weights. Finishing it still counts as your 50-point workout"],
+  "3.2.1": ["Golden Tropics Basketball is now called the Golden Tropics Badge everywhere in the app"],
   "3.2.0": ["Protein has 3 levels now: 50 g = 5 points, 100 g = 10, 125 g = 15", "Today tab: add or take off protein and water right on the scorecard with − and + buttons", "Tap the protein circle to jump to 125 g, tap again to go back. Same as water"],
   "3.1.9": ["Protein now scales: 50 g = 5 points, 100 g = the full 10", "Water now scales: halfway to your daily goal = 30 points, the full goal = 60", "Starts today, Nov 30. Earlier days keep the old scoring"],
   "3.1.8": ["Fixed: opening the main link on someone else's phone could log points to Brett. Each phone now stays with its owner and goes to the right app", "If this phone isn't sure who it belongs to, it asks once before any points are sent"],
@@ -1116,8 +1118,18 @@ const LIB = {
   kb_swing: X("KB Swing", "Hips, hamstrings, power", "15", "Snap the hips", 75, "25 to 35 lb KB", ["Hike the bell back like a football snap", "Snap the hips forward. Arms are just ropes", "Bell floats to chest height, stand tall and squeeze"], "kb_swing_lite", ["back", "hamstring"], ["calf-safe"]),
   squat_jump: X("Squat Jump (soft landing)", "Vertical jump, power", "4", "Max effort up, quiet landing", 75, "Bodyweight. Rest fully between sets", ["Quarter squat and swing the arms", "Jump straight up as high as you can", "Land soft, knees out, stick it 2 sec"], "snap_down", ["knee", "ankle"], [], false),
   bike_pickups: X("Bike Pickups", "Engine, legs", "6 x 30 sec", "30 sec strong, 90 sec easy", 0, "Strong = you can only say 2 or 3 words", ["5 min easy first", "6 rounds: 30 sec strong, 90 sec easy", "Finish with 5 min easy"], "bike_z2", [], ["back-safe"], false),
+  /* v3.3.0 Court Day stretches and bodyweight moves: no equipment, hold-based, no weights. */
+  wgs: X("World's Greatest Stretch", "Hips, hamstrings, upper back", "4/side", "3 sec in each position", 0, "Bodyweight. Slow and smooth", ["Big lunge step, back knee down if needed", "Same-side elbow drops toward the front foot, then rotate that arm up to the sky", "Shift back to straighten the front leg for a hamstring stretch"], null, [], ["back-safe", "calf-safe", "sciatica-safe"], false),
+  hip_9090: X("90/90 Hip Switches", "Hip rotation, groin", "8/side", "Slow", 0, "Bodyweight. Hands behind you for support", ["Sit with both knees bent at 90 degrees, one in front, one to the side", "Rotate both knees to the other side without using your hands if you can", "Sit tall, move slow, no forcing"], null, [], ["back-safe", "calf-safe", "sciatica-safe"], false),
+  ham_strap: X("Strap Hamstring Stretch", "Hamstrings", "45 sec/side", "Hold and breathe", 0, "Towel or strap. Gentle stretch, never pain", ["Lie on your back, strap around the ball of one foot", "Raise the straight leg until you feel a gentle stretch", "Other leg flat or bent. Breathe out and relax into it"], null, [], ["back-safe", "calf-safe", "sciatica-safe"], false),
+  couch_str: X("Couch Stretch", "Hip flexors, quads", "45 sec/side", "Hold and breathe", 0, "Pad under the knee. Start easy", ["Back knee on a pad, back foot up against a couch or wall", "Front foot flat, squeeze the glute of the back leg", "Tall chest. Only go as deep as feels good"], null, [], ["back-safe", "calf-safe"], false),
+  calf_wall: X("Wall Calf Stretch (straight + bent knee)", "Calves, Achilles", "30 sec each way/side", "Hold and breathe", 0, "Gentle. No bouncing", ["Hands on the wall, back heel down, toes forward", "Straight back knee for 30 sec (upper calf)", "Then bend the back knee for 30 sec (lower calf and Achilles)"], null, [], ["back-safe", "sciatica-safe"], false),
+  figure4: X("Figure-4 Stretch", "Glutes, piriformis, low back", "45 sec/side", "Hold and breathe", 0, "On your back. Gentle", ["Lie on your back, ankle crossed over the opposite knee", "Pull the bottom leg toward your chest", "Keep your head and shoulders relaxed on the floor"], null, [], ["back-safe", "calf-safe", "sciatica-safe"], false),
+  open_book: X("Open Book", "Upper back, low back relief", "8/side", "2 sec hold open", 0, "Bodyweight", ["Lie on your side, knees bent and stacked, arms out front", "Open the top arm across to the other side, eyes follow your hand", "Knees stay together. Breathe out as you open"], null, [], ["back-safe", "calf-safe", "sciatica-safe"], false),
+  bw_bridge: X("Bodyweight Glute Bridge", "Glutes, low back support", "12", "2 sec squeeze", 30, "Bodyweight only", ["Heels close to your butt", "Ribs down, squeeze the glutes to lift", "Pause 2 sec at the top, lower slow"], "clam", ["hip"], ["back-safe", "calf-safe", "sciatica-safe"], false),
   walk: X("Easy Walk", "Recovery", "20 to 30 min", "Easy", 0, "Conversational", ["Outside if you can", "Swing your arms", "Easy pace"], null, [], ["back-safe", "calf-safe", "sciatica-safe"], false)
 };
+["wgs", "hip_9090", "open_book"].forEach(k => { LIB[k].noHi = true; });   // stretch counts stay the same for everyone
 const CALF_IDS = ["calf_iso", "calf_ecc", "seated_calf"];
 const AREAS = [["calf", "Calves"], ["achilles", "Achilles"], ["ankle", "Ankle"], ["knee", "Knee"], ["hamstring", "Hamstring"], ["hip", "Hip"], ["back", "Low back"]];
 
@@ -1184,6 +1196,9 @@ const TPL = {
   M_GAME: { short: "Game Day", focus: "Game Day: 10-Min Loosen Up", min: 10, warm: ["Brisk walk 5 min", "Arm circles x10 each way", "Leg swings x10 each direction", "Ankle circles x10 each way"], main: [["sl_balance", 1], ["dead_bug", 1]], core: [], cool: ["Hip flexor stretch 30 sec/side", "Doorway chest stretch 30 sec"], tub: 0, note: "Game tonight. No lifting. Move, hydrate, eat a real meal 3 hours before tip.",
     tips: ["Game day water: 125 oz. Electrolytes 60 min before tip.", "Real meal 3 to 4 hours before: chicken, rice, veggies.", "After the game: 40 g protein and 20 oz water before bed."] },
   M_REST: { short: "Rest Day", focus: "Sunday Off: Rest + Optional Walk", min: 20, warm: [], main: [["walk", 1]], core: [], cool: ["Foam roll 5 min", "Child's pose 60 sec", "Couch stretch 45 sec/side"], tub: 0, note: "No training today. A walk and a stretch if you feel like it. Recharge." },
+  /* v3.3.0 Court Days: every practice and game day is a light stretch, mobility, and walk day for everyone. No weights, no jumping. Finishing it counts as the workout. */
+  COURT_PRACTICE: { short: "Court Day", focus: "Court Day: Stay Loose (Practice Tonight)", min: 30, warm: ["Easy walk 3 min", "Cat-cow x10", "Ankle circles x10 each way", "Leg swings x10 each direction"], main: [["wgs", 1], ["hip_9090", 1], ["ham_strap", 2], ["couch_str", 1], ["calf_wall", 1], ["figure4", 1], ["open_book", 1], ["walk_jog", 1]], core: ["bw_bridge", "bird_dog", "side_plank"], coreSets: 1, cool: ["Knees-to-chest 60 sec", "Child's pose 60 sec", "90/90 breathing 1 min"], tub: 10, note: "Practice tonight. Today is about staying loose and healthy: stretch first, then an easy walk or jog at talk pace. Core is optional, 1 round. No weights, no jumping." },
+  COURT_GAME: { short: "Court Day", focus: "Court Day: Stay Loose (Game Tonight)", min: 25, warm: ["Easy walk 3 min", "Cat-cow x10", "Ankle circles x10 each way", "Leg swings x10 each direction"], main: [["wgs", 1], ["hip_9090", 1], ["ham_strap", 1], ["couch_str", 1], ["calf_wall", 1], ["figure4", 1], ["walk_jog", 1]], core: ["bw_bridge", "sl_balance"], coreSets: 1, cool: ["Knees-to-chest 60 sec", "Child's pose 60 sec"], tub: 10, note: "Game tonight. Stretch, take an easy walk, and show up loose. Bridges and balance just wake up the glutes and ankles. No weights, no jumping, no hard running." },
   PRE_PRACTICE: { focus: "Pre-Court: Glutes, Hamstrings, Core", min: 40, warm: W_STD, main: ["glute_bridge", "leg_curl", "db_row", "pushup", "sl_balance"], core: ["dead_bug", "side_plank"], cool: C_STD, tub: 12, note: "Practice tomorrow. Keep the legs fresh: moderate weight, no grinding reps." },
   PRE_GAME: { focus: "Pre-Game: Core, Mobility, Landing", min: 35, warm: W_STD, main: [["bike_easy", 1], "glute_bridge", "box_stepdown", "sl_balance", "db_row", "pushup"], core: ["bird_dog", "side_plank"], cool: C_STD, tub: 12, note: "Game tomorrow. Stay fresh. Landing work is bodyweight only." },
   PRACTICE_DAY: { focus: "Upper Maintenance + Mobility", min: 35, warm: W_STD, main: ["floor_press", "db_row", "hk_press", "sl_balance"], core: ["dead_bug", "plank"], cool: C_STD, tub: 10, note: "Court tonight. Upper body only, legs stay fresh." },
@@ -1443,7 +1458,7 @@ function resolveWeek(ws) {
 }
 function dayInfo(s) { const i = resolveWeek(weekStart(s))[s]; return Object.assign({ court: courtOn(s) }, i); }
 function getDayType(s) { return dayInfo(s).type; }
-const TYPE_NAME = { GAME_DAY: "Game Day", PRE_COURT: "Pre-Court", PRACTICE_DAY: "Practice Day", LEG_DAY: "Leg Day", RECOVERY: "Recovery", FLEX: "Flex" };
+const TYPE_NAME = { GAME_DAY: "Court Day: Game", PRE_COURT: "Pre-Court", PRACTICE_DAY: "Court Day: Practice", LEG_DAY: "Leg Day", RECOVERY: "Recovery", FLEX: "Flex" };
 
 /* ---------------------------- PROGRAM: phases + session builder ---------------------------- */
 function weekNum(s) { const d = between(S.programStart, s); return d < 0 ? 0 : Math.floor(d / 7) + 1; }
@@ -1456,7 +1471,9 @@ function phase(wk) {
   if (b === 4) return { wk, label: "Block " + block + " Deload", sets: 2, rpe: "5", calf: "ecc", agil: 1, deload: true, note: "Deload week. Fewer sets, same habit. This is how you stay healthy." };
   return { wk, label: "Block " + block + ", Week " + b, sets: 3, rpe: b === 3 ? "7" : "6 to 7", calf: "ecc", agil: 2, note: "Add 5 percent when a lift feels easy twice in a row." };
 }
+const COURT_FROM = "2026-12-01";
 function tplKey(info) {
+  if (info.date >= COURT_FROM && (info.type === "GAME_DAY" || info.type === "PRACTICE_DAY")) return info.type === "GAME_DAY" ? "COURT_GAME" : "COURT_PRACTICE";
   if (PERSON && PERSON.weekPlan) {
     if (info.type === "GAME_DAY") return PERSON.gameTpl || "GAME_DAY";
     if (info.type === "PRACTICE_DAY") return PERSON.practiceTpl || "M_PRACTICE";
@@ -1482,7 +1499,7 @@ function resolveEx(id, wk) {
 }
 // Light-duty people: swap strength reps for high reps (10 -> 15, 8/side -> 12/side).
 function hiReps(ex) {
-  if (!PERSON || !PERSON.highReps || !ex) return ex;
+  if (!PERSON || !PERSON.highReps || !ex || ex.noHi) return ex;
   if (/^\d+$/.test(ex.reps)) return Object.assign({}, ex, { reps: "15" });
   if (/^\d+\/side$/.test(ex.reps)) return Object.assign({}, ex, { reps: "12/side" });
   return ex;
@@ -1526,7 +1543,7 @@ const YMCA_UP = { floor_press: "db_incline_press", db_row: "cable_row", hk_press
 function ymcaUp(main, info) {
   const used = new Set(main.map(m => m.id)), out = main.map(m => { const u = YMCA_UP[m.id]; if (!u || used.has(u) || !LIB[u]) return m; used.add(u); return Object.assign({}, m, { id: u, ex: LIB[u], from: m.id, gym: true }); });
   const add = id => { if (!used.has(id) && LIB[id]) { used.add(id); out.push({ id, ex: LIB[id], sets: (out[0] || {}).sets || 3, gym: true }); } };
-  const light = info && (info.type === "PRE_COURT" || info.type === "GAME_DAY");
+  const light = info && (info.type === "PRE_COURT" || info.type === "GAME_DAY" || info.type === "PRACTICE_DAY");
   if (light) return out;
   if (["smith_squat", "rdl", "split_squat", "hip_thrust", "goblet_box"].some(x => used.has(x))) add("leg_press");
   else if (["cable_row", "db_incline_press", "db_shoulder_press"].some(x => used.has(x))) { add("lat_pulldown"); add("face_pull"); }
@@ -1555,7 +1572,7 @@ function buildSession(s, mvd) {
   });
   const loc = todayLoc(s); if (loc) main = locSwap(main, loc); if (loc === "ymca" && !PERSON) main = ymcaUp(main, info);
   const su9 = C().setup || {}, lightNote = loc === "home" && (su9.equip || []).includes("db") && +su9.maxDB > 0 && +su9.maxDB < 30 && !(PERSON && PERSON.highReps) ? " Light dumbbells at home: 3 sec lowering, pause at the bottom, and take sets to 1 or 2 reps from failure." : "";
-  let warm = T.warm.slice(), core = T.core.map(id => ({ id, ex: LIB[id], sets: Math.min(2, ph.sets) })), cool = T.cool.slice();
+  let warm = T.warm.slice(), core = T.core.map(id => ({ id, ex: LIB[id], sets: T.coreSets || Math.min(2, ph.sets) })), cool = T.cool.slice();
   if (mvd) { warm = warm.slice(0, 3); main = main.slice(0, 3).map(m => Object.assign({}, m, { sets: Math.min(2, m.sets) })); core = core.slice(0, 1); cool = cool.slice(0, 3); }
   const tips = T.tips || TIPS[info.type] || TIPS.FLEX, tip = tips[pd(s).getDate() % tips.length];
   const wins = myWindows(), lg = S.logs[s];
@@ -1712,7 +1729,7 @@ function dayPoints(s) {
 }
 const REST_KEYS = ["RECOVERY", "M_REST", "W_REST", "GAME_DAY", "M_GAME"];
 Object.values(TPL).forEach(t => { if (t.byLoc && !t.main) t.main = t.byLoc.home.A; });
-const SEASON_BADGES = [];   // v2.8: replaced by weekly Gold / Silver / Bronze / Poop + the monthly Golden Tropics badge
+const SEASON_BADGES = [];   // v2.8: replaced by weekly Gold / Silver / Bronze / Poop + the monthly Golden Tropics Badge
 const ALLIN_BADGE = ["allin", "shield", "All In (daily)", 50];
 const BADGE_HOW = {
   run1: ["Log your first run or ride", st => [st.miles > 0 ? 1 : 0, 1]], mi10: ["Log 10 cardio miles this season", st => [st.miles, 10]], mi25: ["25 cardio miles", st => [st.miles, 25]], mi50: ["50 cardio miles", st => [st.miles, 50]], mi100: ["100 cardio miles", st => [st.miles, 100]],
@@ -1778,7 +1795,7 @@ function checkSeasonBadges() {
 /* ---------------------------- WEEKLY MEDALS + GOLDEN TROPICS ----------------------------
    Each Mon to Sun week scores 5 goals a day (workout or court, water goal, sleep 6 to 9 hrs, read 10+ min, protein 50 g) = 35 possible.
    Gold 30+, Silver 23+, Bronze 14+, Poop under 14. Planned rest days count the workout goal as done.
-   Golden Tropics Basketball badge: each month (Dec, Jan, Feb) the best medal average wins +900 points. Ties share it. */
+   Golden Tropics Badge: each month (Dec, Jan, Feb) the best medal average wins +900 points. Ties share it. */
 const WK_MAX = 35, DAY_GOALS = 5;
 const TIERS = { gold: { name: "Gold", v: 3, min: 30, c: "#f6c445" }, silver: { name: "Silver", v: 2, min: 23, c: "#c7ced6" }, bronze: { name: "Bronze", v: 1, min: 14, c: "#c27a3c" }, poop: { name: "Poop", v: 0, min: 0, c: "#7a4a22" } };
 const tierOf = h => h >= TIERS.gold.min ? "gold" : h >= TIERS.silver.min ? "silver" : h >= TIERS.bronze.min ? "bronze" : "poop";
@@ -1808,13 +1825,13 @@ function checkWeekly() {
 function medalSVG(t, size) {
   size = size || 44;
   if (t === "poop") return `<svg width="${size}" height="${size}" viewBox="0 0 100 100"><path d="M50 8c6 8 2 14-4 16 12 0 20 8 16 18 12 2 18 12 14 22 10 4 14 14 8 22-4 6-12 8-20 8H30c-10 0-18-4-20-12-2-8 4-16 12-18-4-10 2-20 14-22-4-10 4-18 14-18-2-6 0-12 0-16z" fill="#7a4a22" stroke="#4a2a10" stroke-width="3"/><circle cx="38" cy="62" r="6" fill="#fff"/><circle cx="62" cy="62" r="6" fill="#fff"/><circle cx="38" cy="64" r="3" fill="#222"/><circle cx="62" cy="64" r="3" fill="#222"/><path d="M38 84q12-10 24 0" stroke="#222" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M29 57l14-6M71 57l-14-6" stroke="#222" stroke-width="3" stroke-linecap="round"/><path d="M33 72q-3 6 0 9q3-3 0-9z" fill="#6ec6ff"/></svg>`;
-  if (t === "golden") return `<span class="gtb3" style="--s:${size}px" title="Golden Tropics Basketball"><img src="golden-badge.webp?v=302" alt="Golden Tropics badge"></span>`;
+  if (t === "golden") return `<span class="gtb3" style="--s:${size}px" title="Golden Tropics Badge"><img src="golden-badge.webp?v=302" alt="Golden Tropics Badge"></span>`;
   const c = TIERS[t].c, d = t === "gold" ? "#a87a12" : t === "silver" ? "#7d8792" : "#7a4518";
   return `<svg width="${size}" height="${size}" viewBox="0 0 100 100"><path d="M30 4h14l8 26H38zM70 4H56l-8 26h14z" fill="${t === "gold" ? "#0e5a2e" : t === "silver" ? "#4a2d76" : "#555"}"/><circle cx="50" cy="60" r="34" fill="${c}" stroke="${d}" stroke-width="5"/><circle cx="50" cy="60" r="24" fill="none" stroke="${d}" stroke-width="2" opacity=".6"/><text x="50" y="70" text-anchor="middle" font-size="28" font-weight="900" fill="${d}" font-family="Arial">${t === "gold" ? "1" : t === "silver" ? "2" : "3"}</text></svg>`;
 }
-/* Medal animations: Gold = bright and cool. Silver = okay, a little sad. Bronze = blah. Poop = huge and sad. Golden Tropics = the biggest. */
+/* Medal animations: Gold = bright and cool. Silver = okay, a little sad. Bronze = blah. Poop = huge and sad. Golden Tropics Badge = the biggest. */
 function medalBurst(t, hits, month) {
-  const MSG = { golden: ["Golden Tropics Basketball", "Best of " + (month ? MONTH_NAME(month) : "the month") + ". +" + PTS.golden + " points. The jersey earned it."],
+  const MSG = { golden: ["Golden Tropics Badge", "Best of " + (month ? MONTH_NAME(month) : "the month") + ". +" + PTS.golden + " points. The jersey earned it."],
     gold: ["Gold week!", hits + " of " + WK_MAX + ". Streak locked in. Keep it rolling."], silver: ["Silver week", hits + " of " + WK_MAX + ". So close. Gold was right there."],
     bronze: ["Bronze week", hits + " of " + WK_MAX + ". It counts... barely. Let's go."], poop: ["Poop week", hits + " of " + WK_MAX + ". Oof. Fresh week, fresh start."] };
   BURST.q.push({ medal: t, title: MSG[t][0], sub: MSG[t][1] }); if (!BURST.on) nextBurst();
@@ -1859,7 +1876,7 @@ function rulebookHTML() {
   const sz = seasonOf(todayStr()), st = todayStr() >= sz.start ? seasonStats(sz) : seasonStats({ id: "PRE", n: 0, start: todayStr(), end: todayStr() });
   const row = (a, b, c) => `<div class="row between small" style="padding:7px 0;border-bottom:1px solid var(--line)"><span>${a}${c ? `<div class="muted" style="font-size:12px">${c}</div>` : ""}</span><b class="brand">${b}</b></div>`;
   const perfect = PTS.workout + PTS.practice + PTS.water + PTS.readCap + PTS.sleepBest + PTS.proteinTop + PTS.allIn;
-  const q = UI.rq || {}, qs = [["What's worth the most on a normal day?", ["Reading", "Hitting your water goal", "Affirmations"], 1], ["What wins the monthly Golden Tropics badge (+900)?", ["Most points that month", "Best weekly medal record that month", "Most miles run"], 1], ["You ran yesterday and got cardio points. You run again today. Points?", ["Yes, 40 more", "No, cardio counts every other day", "Only if it's 5+ miles"], 1]];
+  const q = UI.rq || {}, qs = [["What's worth the most on a normal day?", ["Reading", "Hitting your water goal", "Affirmations"], 1], ["What wins the monthly Golden Tropics Badge (+300)?", ["Most points that month", "Best weekly medal record that month", "Most miles run"], 1], ["You ran yesterday and got cardio points. You run again today. Points?", ["Yes, 40 more", "No, cardio counts every other day", "Only if it's 5+ miles"], 1]];
   return `${sheetTitle("How to win Season " + sz.n)}<div class="rb">
   <div class="card" style="text-align:center;background:var(--card2)"><div class="eyebrow">The prize</div><h2 style="margin:6px 0">The first-ever Game Shape merch</h2><div>Matching Game Shape T-shirt and beanie. One winner.</div><div class="small muted" style="margin-top:6px">Season ${sz.n}: ${fmtD(sz.start)} to ${fmtD(sz.end)}. Most points wins.</div></div>
   <details open><summary>1. How the game works</summary><ul class="list small"><li>Every day you log your plan, you stack points.</li><li>Points are measured against YOUR plan and YOUR targets. Mark's beginner day, Will's light day, and Brett's leg day all score the same.</li><li>Points + badges = your season total on the Score tab. Everyone can see everyone.</li><li>Log it the day it happens. The app counts the day you log it.</li></ul></details>
@@ -1870,11 +1887,11 @@ function rulebookHTML() {
     ${row("Bought a book", "2 per $1", "Enter what you paid. A $20 book = 40 points. Brett checks the affiliate report.")}${row("Book Test (season-end)", PTS.quiz + " per book", "In the last week of the season, pass a 3-question test on each book you read. Get 2 of 3 right.")}
     <div class="banner info" style="margin-top:10px"><b>A perfect practice day = ${perfect} points</b>Workout, practice, water, 35 min reading, 7 to 8 hrs sleep, protein, plus the All In bonus.</div></details>
   <details><summary>3. All In: the daily bonus</summary><div class="small">Hit all 6 in one day: <b>workout, water goal, 6 to 9 hrs sleep, 10+ min reading, 50 g protein, affirmations</b>. You get <b>+${PTS.allIn}</b> bonus points. This is where accountability turns into points.</div></details>
-  <details open><summary>4. Weekly medals + the Golden Tropics badge</summary>
+  <details open><summary>4. Weekly medals + the Golden Tropics Badge</summary>
     <div class="small" style="margin-bottom:10px">Every Mon to Sun week ends in a medal. <b>Days are your main points. Weeks are your momentum.</b> Each day has <b>5 goals</b>: a workout (or practice, game, or a planned rest day), your water goal, 6 to 9 hours of sleep, 10+ minutes of reading, and 50 g of protein. That's <b>${WK_MAX} hits</b> a week. Everyone can earn Gold the same week: it's you against the checklist.</div>
     <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">${["gold", "silver", "bronze", "poop"].map(k => `<div class="tile" style="text-align:center">${medalSVG(k, 50)}<div style="font-weight:900">${TIERS[k].name}</div><div class="small muted">${k === "poop" ? "under " + TIERS.bronze.min + " hits" : TIERS[k].min + "+ hits"}</div></div>`).join("")}</div>
-    <div class="card" style="margin:12px 0 0;background:linear-gradient(135deg,#2f1b50,#4a2d76);color:#fff;border:0"><div class="row" style="gap:12px;align-items:center">${medalSVG("golden", 60)}<div><b>Golden Tropics Basketball badge</b><div class="small" style="opacity:.85">Each month (December, January, February) the best medal record wins <b>+${PTS.golden} points</b>. Gold 3, Silver 2, Bronze 1, Poop 0. Ties go to the most points that month, then share it.</div></div></div></div>
-    <div class="small muted" style="margin-top:8px">Medals don't add points by themselves. They decide who takes the Golden Tropics +${PTS.golden} each month, and that can swing the season.</div>
+    <div class="card" style="margin:12px 0 0;background:linear-gradient(135deg,#2f1b50,#4a2d76);color:#fff;border:0"><div class="row" style="gap:12px;align-items:center">${medalSVG("golden", 60)}<div><b>Golden Tropics Badge</b><div class="small" style="opacity:.85">Each month (December, January, February) the best medal record wins <b>+${PTS.golden} points</b>. Gold 3, Silver 2, Bronze 1, Poop 0. Ties go to the most points that month, then share it.</div></div></div></div>
+    <div class="small muted" style="margin-top:8px">Medals don't add points by themselves. They decide who takes the Golden Tropics Badge +${PTS.golden} each month, and that can swing the season.</div>
     <button class="btn block" style="margin-top:10px" data-act="burstDemo">Preview the medal animations</button></details>
   <details><summary>5. Fair play</summary><ul class="list small"><li>Daily caps so nobody wins by farming one thing.</li><li>Cardio counts every other day. Rest matters.</li><li>Book buys are honor system: 2 points for every $1 you paid. Brett can see affiliate sales.</li><li>Book Tests open the last week of the season (+${PTS.quiz} per book). Retake in 24 hours with new questions.</li><li>Sleep scores best at 7 to 8 hours, not 10. Recovery, not hibernation.</li></ul></details>
   <details><summary>6. Quick check: do you know the rules?</summary>${qs.map(([qq, opts, ans], i) => `<div style="margin:8px 0"><b class="small">${qq}</b>${opts.map((o, j) => { const picked = q[i] === j, right = j === ans; return `<button class="chip ${picked ? "on" : ""}" style="display:block;width:100%;text-align:left;margin:5px 0;${picked ? (right ? "background:var(--green);color:#fff" : "background:var(--danger-tint)") : ""}" data-act="rq" data-i="${i}" data-v="${j}">${picked ? (right ? "✓ " : "✗ ") : ""}${esc(o)}</button>`; }).join("")}</div>`).join("")}${qs.every((x, i) => q[i] === x[2]) ? `<div class="banner info"><b>3 for 3. You're ready.</b>Now go stack points.</div>` : ""}</details>
@@ -1931,7 +1948,7 @@ function medalsCardHTML(list) {
   const race = list.map(p => { let v = 0, h = 0; Object.entries(p.weeks || {}).forEach(([ws, w]) => { if (monthOfWeek(ws) === m) { if (w.tier) v += TIERS[w.tier].v; h += +w.pts || 0; } }); return { p, v, h }; }).sort((a, b) => b.v - a.v || b.h - a.h);
   return `<div class="card"><h2 class="brand" style="margin:0">Medals</h2><div class="small muted" style="margin:4px 0 10px">Every Mon to Sun week ends in Gold, Silver, Bronze, or Poop. Streaks win weeks.</div>
     <div style="display:flex;justify-content:space-around;text-align:center">${["gold", "silver", "bronze", "poop"].map(k => `<div>${medalSVG(k, 46)}<div style="font-weight:900;font-size:20px">${mc[k]}</div><div class="small muted">${TIERS[k].name}</div></div>`).join("")}</div>
-    <div class="card" style="margin:14px 0 0;background:linear-gradient(135deg,#2f1b50,#4a2d76);color:#fff;border:0"><div class="row" style="gap:12px;align-items:center">${medalSVG("golden", 64)}<div><b style="font-size:17px">Golden Tropics Basketball</b><div class="small" style="opacity:.85">${MONTH_NAME(m)}'s best medal record wins +${PTS.golden} points. Up for grabs in December, January, and February.</div></div></div>
+    <div class="card" style="margin:14px 0 0;background:linear-gradient(135deg,#2f1b50,#4a2d76);color:#fff;border:0"><div class="row" style="gap:12px;align-items:center">${medalSVG("golden", 64)}<div><b style="font-size:17px">Golden Tropics Badge</b><div class="small" style="opacity:.85">${MONTH_NAME(m)}'s best medal record wins +${PTS.golden} points. Up for grabs in December, January, and February.</div></div></div>
     <div style="margin-top:10px">${race.map((r, i) => `<div class="row between small" style="padding:5px 0;border-top:1px solid rgba(255,255,255,.15)"><span>${i + 1}. ${esc(r.p.name)}</span><span>${r.v} medal pts • ${r.h} pts</span></div>`).join("")}</div>
     <div class="small" style="opacity:.75;margin-top:6px">Gold 3, Silver 2, Bronze 1, Poop 0. Ties go to the most points that month.</div></div></div>`;
 }
@@ -2026,7 +2043,7 @@ function seasonHTML(compact) {
   const guide = `<details style="margin-top:12px"><summary class="small"><b>How points work</b></summary><ul class="list small">
     <li>Full workout ${PTS.workout} (the biggest daily points), quick 15-min ${PTS.quick}. On a run day, a 1+ mile run is the workout</li><li>Water goal ${PTS.water} (${PTS.waterPart} at halfway)</li><li>Run or bike ${PTS.cardio}, once every other day (run 1+ mile or bike 3+ miles)</li>
     <li>Reading 1 per minute (${PTS.readCap} max a day)</li><li>Practice ${PTS.practice}, game played ${PTS.gamePlay}, at the game but couldn't play ${PTS.gameWatch}</li><li>Protein: ${protTiersTxt()}</li><li>Sleep: 7 to 8 hrs ${PTS.sleepBest}, 6 to 7 or 8 to 9 hrs ${PTS.sleepMid}, 9+ hrs ${PTS.sleepLong}, under 6 hrs 0</li><li>Affirmations are for you. No points alone, but they count toward All In</li><li><b>All In:</b> workout + water goal + sleep 6 to 9 hrs + 10 min reading + affirmations in one day = All In badge and +${PTS.allIn}</li>
-    <li>Buy a book: 2 points for every $1 you paid, the day you buy it. Season-end Book Test: +${PTS.quiz} per book read and passed</li><li>Weekly medals: Gold ${TIERS.gold.min}+ hits, Silver ${TIERS.silver.min}+, Bronze ${TIERS.bronze.min}+, Poop under ${TIERS.bronze.min} (5 goals a day, ${WK_MAX} a week)</li><li>Golden Tropics: best medal record each month (then most points) wins +${PTS.golden}</li><li>Every goal is YOUR target, so a beginner day and a hard day count the same</li></ul></details>`;
+    <li>Buy a book: 2 points for every $1 you paid, the day you buy it. Season-end Book Test: +${PTS.quiz} per book read and passed</li><li>Weekly medals: Gold ${TIERS.gold.min}+ hits, Silver ${TIERS.silver.min}+, Bronze ${TIERS.bronze.min}+, Poop under ${TIERS.bronze.min} (5 goals a day, ${WK_MAX} a week)</li><li>Golden Tropics Badge: best medal record each month (then most points) wins +${PTS.golden}</li><li>Every goal is YOUR target, so a beginner day and a hard day count the same</li></ul></details>`;
   return `<div class="card"><h2 class="brand" style="margin:0">Season ${sz.n} Standings</h2><div class="row between" style="margin:6px 0 0;gap:8px;align-items:center"><div class="small muted">${head}</div>${livePill()}</div>${LIVE.feed.length ? `<div class="rv-feed">${LIVE.feed.slice(0, 4).map(f => `<div><b style="color:${esc(f.accent || "#ff8200")}">${esc(f.name)}</b> ${esc(f.msg)}${f.pts ? ` <b>+${f.pts}</b>` : ""}<span class="ago" data-at="${f.at}">${agoTxt(f.at)}</span></div>`).join("")}</div>` : ""}<button class="btn primary block" style="margin-top:12px" data-act="sheet" data-k="rules">How to win: points, medals, and streaks</button>${pre ? `<div class="small muted" style="margin-top:6px">Points start counting ${fmtD(sz.start)}. Everyone shows 0 until then. Practice taps before then do not count.</div>` : ""}${prize}</div>`
     + cards + allInCardHTML(true) + mine + `<div class="card">${guide.replace(/^<details[^>]*>/, "<details open>")}</div>`;
 }
@@ -2183,7 +2200,7 @@ function tourPages() {
   return [
     p("What's new in Game Shape", PID === "will" ? "Welcome in, Coach. Here's everything built since your intake." : PID === "mark" ? "A lot landed since your last look. Here's all of it." : "Everything new for Opening Day.", `<div class="wn-grid">
       ${[["Scoring", "Every box you check earns points. A real season with a prize, plus +" + PTS.allIn + " when you go All In."],
-         ["Medals", "Every week ends Gold, Silver, Bronze, or Poop. Best medals each month win the Golden Tropics badge, +" + PTS.golden + "."],
+         ["Medals", "Every week ends Gold, Silver, Bronze, or Poop. Best medals each month win the Golden Tropics Badge, +" + PTS.golden + "."],
          ["Live scoreboard", "See Brett, Mark, and Will's points and checks update about every 30 seconds, plus Day, Week, Month, and Season graphs."],
          ["Workouts", "Pick where and when you train. Cleaner workout mode with a progress bar, a splash and click on every set, and a 15-min option."],
          ["Fuel", "16 five-minute breakfasts, no-cook lunches, smart snacks, 18 prep meals, a grocery list, and a fueling playbook."],
@@ -2197,8 +2214,8 @@ function tourPages() {
       <div class="small muted" style="margin-top:8px">Daily caps keep it fair, so nobody wins by farming one thing. Log it the day it happens.</div>`),
     p("Weekly medals", "Streaks win weeks. Every week ends in Gold, Silver, Bronze, or Poop.", `<div class="small" style="margin-bottom:10px">Every Mon to Sun week ends in a medal. <b>Days are your main points. Weeks are your momentum.</b> Each day has <b>5 goals</b>: a workout (or practice, game, or a planned rest day), your water goal, 6 to 9 hours of sleep, 10+ minutes of reading, and 50 g of protein. That's <b>${WK_MAX} hits</b> a week. Everyone can earn Gold the same week: it's you against the checklist.</div>
     <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">${["gold", "silver", "bronze", "poop"].map(k => `<div class="tile" style="text-align:center">${medalSVG(k, 50)}<div style="font-weight:900">${TIERS[k].name}</div><div class="small muted">${k === "poop" ? "under " + TIERS.bronze.min + " hits" : TIERS[k].min + "+ hits"}</div></div>`).join("")}</div>
-    <div class="card" style="margin:12px 0 0;background:linear-gradient(135deg,#2f1b50,#4a2d76);color:#fff;border:0"><div class="row" style="gap:12px;align-items:center">${medalSVG("golden", 60)}<div><b>Golden Tropics Basketball badge</b><div class="small" style="opacity:.85">Each month (December, January, February) the best medal record wins <b>+${PTS.golden} points</b>. Gold 3, Silver 2, Bronze 1, Poop 0. Ties go to the most points that month, then share it.</div></div></div></div>
-    <div class="small muted" style="margin-top:8px">Medals don't add points by themselves. They decide who takes the Golden Tropics +${PTS.golden} each month, and that can swing the season.</div>`),
+    <div class="card" style="margin:12px 0 0;background:linear-gradient(135deg,#2f1b50,#4a2d76);color:#fff;border:0"><div class="row" style="gap:12px;align-items:center">${medalSVG("golden", 60)}<div><b>Golden Tropics Badge</b><div class="small" style="opacity:.85">Each month (December, January, February) the best medal record wins <b>+${PTS.golden} points</b>. Gold 3, Silver 2, Bronze 1, Poop 0. Ties go to the most points that month, then share it.</div></div></div></div>
+    <div class="small muted" style="margin-top:8px">Medals don't add points by themselves. They decide who takes the Golden Tropics Badge +${PTS.golden} each month, and that can swing the season.</div>`),
     p("Season " + sz.n + ": " + fmtD(sz.start) + " to " + fmtD(sz.end), "Most points at the end of the season wins.", `<div class="card" style="text-align:center;background:var(--card2)"><div class="eyebrow">The prize</div><h2 style="margin:6px 0">The first-ever Game Shape T-shirt and matching beanie</h2><div class="small muted">One winner. One set. First ever made.</div></div>
       <p style="text-align:center;font-size:18px;font-weight:800;color:var(--green);margin:14px 0 4px">It's going to be a grind, but it's all for the mind.</p>
       <p style="text-align:center;margin:0 0 6px">Log every day. Stack the small wins. Check the Score tab and watch the race.</p>
@@ -2219,7 +2236,7 @@ function appTourPages() {
     p("How it all adds up", "Every small box feeds the big prize.", `<div class="climb">
       <div class="climb-step"><b>Every day</b><span>Check your boxes. Points stack up.</span></div><div class="climb-arrow">▼</div>
       <div class="climb-step"><b>Every week</b><span>5 goals a day, ${WK_MAX} hits a week. ${TIERS.gold.min}+ = Gold, ${TIERS.silver.min}+ = Silver, ${TIERS.bronze.min}+ = Bronze.</span><div style="display:flex;gap:6px;justify-content:center;margin-top:6px">${["gold", "silver", "bronze"].map(k => medalSVG(k, 34)).join("")}</div></div><div class="climb-arrow">▼</div>
-      <div class="climb-step gold"><b>Every month</b><span>Best medal record wins the Golden Tropics badge.</span><div style="margin:18px 0 6px">${medalSVG("golden", 56)}</div><b style="font-size:22px">+${PTS.golden} points</b></div><div class="climb-arrow">▼</div>
+      <div class="climb-step gold"><b>Every month</b><span>Best medal record wins the Golden Tropics Badge.</span><div style="margin:18px 0 6px">${medalSVG("golden", 56)}</div><b style="font-size:22px">+${PTS.golden} points</b></div><div class="climb-arrow">▼</div>
       <div class="climb-step"><b>Sun, Feb 28</b><span>Most points wins the first-ever Game Shape T-shirt and beanie.</span></div></div>`)
   ];
 }
@@ -2245,13 +2262,13 @@ function showPages() {
       <div class="row between" style="margin:10px 0 6px"><b>${wh} of ${WK_MAX} hits</b><button class="btn sm" data-act="demoAuto">Auto-fill a great week</button></div>
       <div class="ladder">${ladder}</div>
       <div class="small muted" style="margin-top:8px">${wh >= TIERS.gold.min ? "Gold locked. That's a streak week." : wh >= TIERS.silver.min ? (TIERS.gold.min - wh) + " more hits to reach Gold." : wh >= TIERS.bronze.min ? (TIERS.silver.min - wh) + " more for Silver, " + (TIERS.gold.min - wh) + " for Gold." : (TIERS.bronze.min - wh) + " more hits to lock Bronze. Under " + TIERS.bronze.min + " at the end of the week is the dreaded Poop."}</div>`),
-    p("3. Every month: the Golden Tropics badge", "Medals are your momentum. The best medal record in the month (then the most points) wins the badge and +" + PTS.golden + " points.", `<div class="month-demo">${[["You", ["gold", "gold", "silver", "gold"]], ["Mark", ["silver", "gold", "bronze", "silver"]], ["Will", ["bronze", "silver", "silver", "poop"]]].map(([n, ms], r) => `<div class="md-row" style="animation-delay:${r * .15}s"><b>${n}</b>${ms.map((m, j) => `<span class="md-m" style="animation-delay:${.3 + r * .15 + j * .12}s">${medalSVG(m, 30)}</span>`).join("")}<em>${ms.reduce((a, m) => a + TIERS[m].v, 0)} pts</em></div>`).join("")}</div>
-      <div class="golden-win">${medalSVG("golden", 92)}<div><b>Golden Tropics Basketball</b><div class="small">Goes to the best month. <b>+${PTS.golden} points.</b> Gold 3, Silver 2, Bronze 1, Poop 0.</div></div></div>`),
-    p("4. The season: Nov 30 to Feb 28", "3 Golden Tropics badges are up for grabs. Each one is +" + PTS.golden + ". Grab one to have the best shot at the end.", `<div class="season-line">${[["Dec", "Golden #1"], ["Jan", "Golden #2"], ["Feb", "Golden #3"]].map(([m, g], i) => `<div class="sl-step" style="animation-delay:${i * .2}s">${medalSVG("golden", 54)}<b>${m}</b><small>${g}<br>+${PTS.golden}</small></div>`).join("")}</div>
+    p("3. Every month: the Golden Tropics Badge", "Medals are your momentum. The best medal record in the month (then the most points) wins the badge and +" + PTS.golden + " points.", `<div class="month-demo">${[["You", ["gold", "gold", "silver", "gold"]], ["Mark", ["silver", "gold", "bronze", "silver"]], ["Will", ["bronze", "silver", "silver", "poop"]]].map(([n, ms], r) => `<div class="md-row" style="animation-delay:${r * .15}s"><b>${n}</b>${ms.map((m, j) => `<span class="md-m" style="animation-delay:${.3 + r * .15 + j * .12}s">${medalSVG(m, 30)}</span>`).join("")}<em>${ms.reduce((a, m) => a + TIERS[m].v, 0)} pts</em></div>`).join("")}</div>
+      <div class="golden-win">${medalSVG("golden", 92)}<div><b>Golden Tropics Badge</b><div class="small">Goes to the best month. <b>+${PTS.golden} points.</b> Gold 3, Silver 2, Bronze 1, Poop 0.</div></div></div>`),
+    p("4. The season: Nov 30 to Feb 28", "3 Golden Tropics Badges are up for grabs. Each one is +" + PTS.golden + ". Grab one to have the best shot at the end.", `<div class="season-line">${[["Dec", "Golden #1"], ["Jan", "Golden #2"], ["Feb", "Golden #3"]].map(([m, g], i) => `<div class="sl-step" style="animation-delay:${i * .2}s">${medalSVG("golden", 54)}<b>${m}</b><small>${g}<br>+${PTS.golden}</small></div>`).join("")}</div>
       <div class="season-flow"><span>Daily points</span><i>+</i><span>Golden badges</span><i>+</i><span>Books</span><i>=</i><span class="win">Season total</span></div>
       <div class="card" style="text-align:center;background:var(--card2);margin-top:12px"><div class="eyebrow">Opening Day: Monday, Nov 30</div><h3 style="margin:6px 0">Most points on Feb 28 wins the first-ever Game Shape merch</h3><div class="small muted">Daily wins build streaks. Streaks win medals. Medals win Golden badges. Golden badges win seasons.</div></div>`),
     p("5. The final score", "Here's how a season total adds up on Feb 28. Example numbers.", (() => {
-      const ex = [["Daily points", "91 days of checking the boxes", 16380, "scorecard"], ["Golden Tropics badges", "2 months won x " + PTS.golden, 2 * PTS.golden, "golden"], ["Books bought", "$90 spent, 2 points per $1", 180, "buy"], ["Book Test Week", "4 books read and passed x " + PTS.quiz, 4 * PTS.quiz, "test"]];
+      const ex = [["Daily points", "91 days of checking the boxes", 16380, "scorecard"], ["Golden Tropics Badges", "2 months won x " + PTS.golden, 2 * PTS.golden, "golden"], ["Books bought", "$90 spent, 2 points per $1", 180, "buy"], ["Book Test Week", "4 books read and passed x " + PTS.quiz, 4 * PTS.quiz, "test"]];
       const tot = ex.reduce((a, r) => a + r[2], 0);
       return `<div class="final-stack">${ex.map((r, i) => `<div class="fs-row" style="animation-delay:${.15 + i * .35}s"><span class="fs-ic">${r[3] === "golden" ? medalSVG("golden", 22) : r[3] === "scorecard" ? "✓" : r[3] === "buy" ? "$" : "📖"}</span><div class="fs-t"><b>${r[0]}</b><small>${r[1]}</small></div><em>+${r[2].toLocaleString()}</em></div>`).join("")}
       <div class="fs-total" style="animation-delay:${.2 + ex.length * .35}s"><span>Season total</span><b id="finalTotal" data-fmt="1" data-to="${tot}">0</b></div></div>
@@ -2322,7 +2339,7 @@ function seasonPitch(isNew) {
   return `<ul class="list">
     <li><b>${who}</b></li>
     <li>Earn points for everything you log: workouts, runs, water, sleep, affirmations, reading, and books you buy and finish.</li>
-    <li>Every week ends in a Gold, Silver, Bronze, or Poop medal. The best medal record each month wins the Golden Tropics badge and +${PTS.golden} points.</li>
+    <li>Every week ends in a Gold, Silver, Bronze, or Poop medal. The best medal record each month wins the Golden Tropics Badge and +${PTS.golden} points.</li>
     <li>Points are based on YOUR plan and YOUR targets, so everyone has a fair shot.</li>
     <li>Season ${sz.n} runs ${fmtD(sz.start)} to ${fmtD(sz.end)}. Most points wins the first Game Shape shirt and beanie.</li>
     <li>See where you stand any time on the new <b>Score</b> tab.</li></ul>
