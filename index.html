@@ -895,8 +895,9 @@ const IDENTITY = [
 
 
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
-const APP_VERSION = "3.5.1";
+const APP_VERSION = "3.5.2";
 const CHANGELOG = {
+  "3.5.2": ["Simpler Today: the daily checklist and the \"When did you train today?\" card are gone"],
   "3.5.1": ["Opening Day keeps the launch scoring. The new rules (affirmations +15 and out of All In, run or bike 25/35) start Tuesday, Dec 1"],
   "3.5.0": ["Sleep is now first on Today so last night gets logged first, then water", "Affirmations are worth 15 points a day and are no longer needed for All In. All In is now 5 boxes: sleep, water, workout, protein, reading"],
   "3.4.0": ["Today's scorecard in a new order: water, sleep, workout, protein, read, run or bike, affirmations", "Protein checks the box at 50 g. 100 g and 125 g still earn extra points", "Run or bike is optional and doesn't count toward All In. Outside your workout only: 1+ mile = 25 points, 5+ miles = 35", "Affirmations are required for the All In bonus"],
@@ -2638,13 +2639,13 @@ function renderToday() {
   // everything else lives in one folded section
   const wins = myWindows(), su0 = C().setup;
   if (myLocs().length > 1) more += `<div class="card"><h3 style="margin:0 0 8px">Where are you training today?</h3><div class="row">${myLocs().map(k => `<button class="chip ${tl === k ? "on" : ""}" style="flex:1" data-act="loc" data-v="${k}">${LOCS[k]}</button>`).join("")}</div><div class="small muted" style="margin-top:6px">Your workout changes to fit the equipment there.</div></div>`;
-  if (wins.length) more += `<div class="card"><h3 style="margin:0 0 8px">When did you train today?</h3><div class="row">${wins.map(w => `<button class="chip ${l.slot === w ? "on" : ""}" style="flex:1" data-act="slot" data-v="${esc(w)}">${l.slot === w ? "✓ " : ""}${esc(w)}</button>`).join("")}</div><div class="small muted" style="margin-top:6px">Tap the window you used. Change your windows in More, then Workout setup.</div></div>`;
+  // v3.5.2: "When did you train today?" removed to keep Today simple
   if (!upcomingEvents().length) more += `<div class="banner warn"><b>Add your schedule</b>Import your games and practices from a file, a calendar link, or a photo. Your plan builds around them.<div style="margin-top:10px"><button class="btn sm primary" data-act="sheet" data-k="import">Import schedule</button></div></div>`;
   if (!S.meta.lastBackup || between(S.meta.lastBackup, s) >= 7) more += `<div class="banner info"><b>Back up your data</b>iPhone can clear app storage. Takes 5 seconds. <div style="margin-top:10px"><button class="btn sm" data-act="export">Export backup</button></div></div>`;
   if (!PERSON && R().adminPin) { if (!CREW.people && !CREW.err) loadCrew(() => { if (UI.tab === "today" && crewNew().length) render(); }); const nw = crewNew(); if (nw.length) more += `<div class="banner info"><b>New crew check-in</b>${esc(nw.map(p => p.name).join(" and "))} sent their workout setup.<div style="margin-top:8px"><button class="btn sm" data-act="sheet" data-k="crew">View</button></div></div>`; }
   more += `<div class="grid3"><div class="tile"><div class="k">Next court</div><div class="v">${nc ? countdown(nc.at) : "None"}</div><div class="small muted">${nc ? (nc.type === "game" ? "Game " : "Practice ") + fmtShort(nc.date) : ""}</div></div><div class="tile"><div class="k">Streak</div><div class="v">${st} ${I.flame}</div><div class="small muted">days</div></div><div class="tile"><div class="k">This week</div><div class="v">${weekHits(weekStart(s)).hits}<span class="small muted">/${WK_MAX}</span></div><div class="small muted">medal hits</div></div></div>`;
   if (dow(s) === 0) more += weeklyReview(s);
-  more += `<div class="card"><h2 class="brand">Today's checklist</h2>${dayChecklist(s).map(i => checkRow(s, i[0], fmtT(i[1]), i[2])).join("")}</div>`;
+  // v3.5.2: Today's checklist removed to keep Today simple
   out += `<details class="card more-today" id="moreToday"><summary>More for today</summary>${more}</details>`;
   return out;
 }
@@ -3665,10 +3666,6 @@ function customizeHTML() {
   return back + `${sheetTitle("Customize")}<div class="small muted">Make the app fit your day. Changes save instantly.</div>
   <h3 class="sh3">Daily times</h3><div class="grid2">${TIME_LABELS.map(([k, l]) => `<div><label class="f">${l}</label><input type="time" value="${c.times[k]}" data-in="ctime" data-k="${k}"></div>`).join("")}</div>
   <div class="small muted" style="margin-top:6px">Sleep-in days and court nights still adjust these automatically.</div>
-  <h3 class="sh3">Today's checklist</h3><div class="small muted">Turn off anything you don't want to see each day.</div>
-  ${CHECK_ITEMS.map(([k, l]) => tog("cHide", !c.hide[k], l, `data-k="${k}"`)).join("")}
-  <h3 class="sh3">My daily habits</h3><div class="small muted">Add anything you want to check off every day: vitamins, a walk, a call home, journaling.</div>
-  ${timedEditor("habits", c.habits, "New habit")}
   <h3 class="sh3">Wind-down routine</h3>${timedEditor("wind", c.wind, "New step")}
   <h3 class="sh3">Affirmations</h3>${listEditor("aff", S.affirmations, "New affirmation")}
   <h3 class="sh3">Today screen quotes</h3><div class="small muted">One shows each day under your greeting.</div>${listEditor("idn", c.identity, "New quote")}
