@@ -895,8 +895,9 @@ const IDENTITY = [
 
 
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
-const APP_VERSION = "3.6.0";
+const APP_VERSION = "3.6.1";
 const CHANGELOG = {
+  "3.6.1": ["New phone or new home screen icon? Tap \"Already playing? Restore your backup\" on the welcome screen to load your exact app and skip the check-in"],
   "3.6.0": ["Starting Dec 2: one water goal for everyone, 125 oz. 125 oz = 60 points, 100 oz = 40, 85 oz = 20. The goal can't be changed", "Starting Dec 2: run or bike is 10 points per mile, up to 5 miles = 50"],
   "3.5.2": ["Simpler Today: the daily checklist and the \"When did you train today?\" card are gone"],
   "3.5.1": ["Opening Day keeps the launch scoring. The new rules (affirmations +15 and out of All In, run or bike 25/35) start Tuesday, Dec 1"],
@@ -2538,9 +2539,10 @@ function maybeWelcome() {
 }
 function showWelcome(launch, then) {
   const w = document.createElement("div"); w.className = "welcome";
-  w.innerHTML = `${badgeHTML(true)}<h2>Welcome to the Game Shape Community, ${esc(ME.fullName || myName())}</h2><p>${launch ? "Season 1 starts " + fmtD(seasonOf(todayStr()).start) + ". Let's show you how to play and how to win." : "You're all set up. Your plan, your badge, your season."}</p><p style="font-weight:800;color:var(--orange)">It's a grind, but it's all for the mind.</p><button class="btn primary" id="wGo">Let's go</button><div style="margin-top:10px;font-size:12px;opacity:.7">Your badge lives on your profile in More.</div>`;
+  w.innerHTML = `${badgeHTML(true)}<h2>Welcome to the Game Shape Community, ${esc(ME.fullName || myName())}</h2><p>${launch ? "Season 1 starts " + fmtD(seasonOf(todayStr()).start) + ". Let's show you how to play and how to win." : "You're all set up. Your plan, your badge, your season."}</p><p style="font-weight:800;color:var(--orange)">It's a grind, but it's all for the mind.</p><button class="btn primary" id="wGo">Let's go</button>${launch ? `<button class="btn block" id="wRestore" style="margin-top:12px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)">Already playing? Restore your backup</button>` : ""}<div style="margin-top:10px;font-size:12px;opacity:.7">Your badge lives on your profile in More.</div>`;
   document.body.appendChild(w);
   for (let i = 0; i < 70; i++) { const c = document.createElement("i"); c.className = "confetti"; c.style.cssText = `left:${Math.random() * 100}vw;background:${[ACCENT, "#ff8200", "#ffffff", "#0e5a2e"][i % 4]};animation-duration:${2.2 + Math.random() * 2.2}s;animation-delay:${Math.random() * .8}s`; document.body.appendChild(c); setTimeout(() => c.remove(), 5500); }
+  const wr = w.querySelector("#wRestore"); if (wr) wr.onclick = () => { window.__tapGuard = Date.now(); w.remove(); document.querySelectorAll("i.confetti").forEach(c => c.remove()); $("importFile").click(); };   // v3.6.1: new phone or new home screen icon, skip the check-in
   w.querySelector("#wGo").onclick = () => { window.__tapGuard = Date.now(); S.meta.welcomed = new Date().toISOString(); save(); w.style.transition = "opacity .35s"; w.style.opacity = "0"; setTimeout(() => { w.remove(); if (then) then(); }, 360); };
   return true;
 }
