@@ -86,6 +86,15 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-o
 .menu .mi img{width:26px;height:26px;border-radius:7px;display:block}
 .fla{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(10,20,14,.55);opacity:0;transition:opacity .3s;padding:20px}
 .fla.on{opacity:1}
+.eco{position:fixed;inset:0;z-index:10000;background:#03110d;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));opacity:0;transition:opacity .35s ease}
+.eco.on{opacity:1}
+.eco-img{width:100%;max-width:760px;border-radius:18px;display:block;box-shadow:0 0 0 1px rgba(45,212,191,.25),0 20px 60px rgba(0,0,0,.6),0 0 60px rgba(163,230,53,.12);transform:scale(.94);transition:transform .6s cubic-bezier(.2,1.1,.3,1)}
+.eco.on .eco-img{transform:none}
+.eco-cap{color:#9fe8d6;font:600 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:3px;text-transform:uppercase;margin:22px 0 14px;text-align:center;opacity:.85}
+.eco-btn{width:100%;max-width:420px;background:#ffcf3f;color:#111;border:none;border-radius:16px;padding:16px;font:800 17px/1 Inter,system-ui,sans-serif;cursor:pointer;opacity:0;transform:translateY(12px);transition:opacity .4s ease .35s,transform .4s ease .35s}
+.eco.on .eco-btn{opacity:1;transform:none}
+.eco-btn.gs{background:#ff8200;color:#fff}
+@media (prefers-reduced-motion: reduce){.eco,.eco-img,.eco-btn{transition:none!important;transform:none!important}}
 .fla-card{position:relative;width:100%;max-width:380px;background:#fff;border-radius:28px;padding:30px 24px 22px;text-align:center;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35);transform:translateY(30px) scale(.96);transition:transform .45s cubic-bezier(.2,1.2,.3,1)}
 .fla.on .fla-card{transform:none}
 .fla-new{display:inline-block;background:#111;color:#ffcf3f;font-weight:800;font-size:12px;letter-spacing:2px;padding:6px 12px;border-radius:99px;margin-bottom:16px}
@@ -927,8 +936,9 @@ const IDENTITY = [
 
 
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
-const APP_VERSION = "3.7.0";
+const APP_VERSION = "3.7.1";
 const CHANGELOG = {
+  "3.7.1": ["A quick Copy Paste Empire screen now shows when you switch between Game Shape and Finish Line"],
   "3.7.0": ["New: Finish Line, your everyday to-do list. Tap the yellow check at the top of any screen or in More", "Finish Line XP is private and just for you. All scoring stays in Game Shape"],
   "3.6.4": ["New Protein advice: tap the link under Protein on Today for the easy way to hit 125 g (bottom of Fuel)"],
   "3.6.3": ["The 85 oz water check starts Sunday, Dec 6. Through Dec 5, the box needed 125 oz"],
@@ -3574,7 +3584,7 @@ const ACT = {
   protTips: () => { UI.tab = "fuel"; closeSheet(); render(); setTimeout(() => { const t = document.getElementById("fc-protein"), nav = document.getElementById("fuelCats"); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - (nav ? nav.offsetHeight : 0) - 12, behavior: "smooth" }); }, 80); },
   tab: el => { if (el.dataset.tab === "reads") syncCommunity(); UI.tab = el.dataset.tab; closeSheet(); window.scrollTo(0, 0); render(); },
   more: () => openSheet("menu"),
-  openFL: () => { try { localStorage.setItem("gs_fl_announced_" + PID, "1"); } catch (e) {} location.href = "finish-line.html?p=" + PID; },
+  openFL: () => { try { localStorage.setItem("gs_fl_announced_" + PID, "1"); } catch (e) {} closeSheet(); showEco("Open Finish Line &rarr;", "finish-line.html?p=" + PID); },
   sheet: el => { if (el.dataset.k === "tour") UI.tourPage = 0; openSheet(el.dataset.k, el.dataset.a); },
   closeSheet: el => { if (el && el.classList && el.classList.contains("sheet-bg") && UI.sheet && (UI.wnPending || UI.sheet.kind === "tour" || (UI.sheet.kind === "setup" && UI.sheet.arg === "first"))) return; closeSheet(); },
   toggle: el => { if (el.dataset.id === "bed" && el.dataset.date === todayStr()) return lightsOut(); if (el.dataset.id === "wd_read") return readToggle(el.dataset.date); const l = L(el.dataset.date), id = el.dataset.id; l.checks[id] = !l.checks[id]; if (l.checks[id]) { buzz(); el.querySelector(".box").classList.add("pop"); } if (id === "hottub" || id === "wd_tub") l.hottub = l.checks[id] ? Math.max(l.hottub, 12) : l.hottub; checkBadges(); save(); setTimeout(rerenderAll, 120); },
@@ -4304,6 +4314,16 @@ function askBought() {
 document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(askBought, 600); });
 paintSportsArt();
 if (S.meta.tourSeen !== TOUR_V) startLaunch(); else if (!maybeWelcome() && !showWhatsNew()) maybeSetup();
+/* v3.7.1: Copy Paste Empire splash between Game Shape and Finish Line (every time). */
+function showEco(label, href, cls) {
+  try { const l = document.createElement("link"); l.rel = "prefetch"; l.href = href; document.head.appendChild(l); } catch (e) {}
+  const old = document.querySelector(".eco"); if (old) old.remove();
+  const o = document.createElement("div"); o.className = "eco"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
+  o.innerHTML = '<img class="eco-img" src="app-ecosystem.jpg" alt="Copy Paste Empire: Finish Line, Game Shape, Dialed and Rackzilla"><div class="eco-cap">Powered by Copy Paste Empire</div><button class="eco-btn ' + (cls || "") + '">' + label + '</button>';
+  document.body.appendChild(o);
+  o.querySelector(".eco-btn").addEventListener("click", function () { this.textContent = "Loading..."; location.href = href; });
+  requestAnimationFrame(function () { requestAnimationFrame(function () { o.classList.add("on"); }); });
+}
 /* v3.7.0: one-time animated "New: Finish Line" announcement. Its own flag (not S.meta), shown only when nothing else is open. */
 (function flAnnounce() {
   const FLK = "gs_fl_announced_" + PID;
@@ -4312,7 +4332,7 @@ if (S.meta.tourSeen !== TOUR_V) startLaunch(); else if (!maybeWelcome() && !show
   const busy = () => UI.sheet || UI.wnPending || UI.wo || document.querySelector(".welcome,.mburst,.bburst,.fla") || !document.getElementById("workout").classList.contains("hidden");
   const tick = () => { if (++tries > 900) return; if (busy()) return setTimeout(tick, 1000); show(); };
   setTimeout(tick, 1800);
-  function done(go) { try { localStorage.setItem(FLK, "1"); } catch (e) {} if (go) { location.href = "finish-line.html?p=" + PID; return; } const o = document.querySelector(".fla"); if (o) { o.classList.remove("on"); setTimeout(() => o.remove(), 320); } }
+  function done(go) { try { localStorage.setItem(FLK, "1"); } catch (e) {} if (go) { const f = document.querySelector(".fla"); if (f) f.remove(); showEco("Open Finish Line &rarr;", "finish-line.html?p=" + PID); return; } const o = document.querySelector(".fla"); if (o) { o.classList.remove("on"); setTimeout(() => o.remove(), 320); } }
   function show() {
     const o = document.createElement("div"); o.className = "fla"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
     o.innerHTML = `<div class="fla-card"><canvas></canvas><div class="fla-new">NEW IN GAME SHAPE</div><div class="fla-ic"><img src="finish-line-icon.png" alt="Finish Line"></div><img class="fla-wm" src="finish-line-wordmark.png" alt="Finish Line"><div class="fla-txt"><h3>A to-do list for everyday life</h3><p>Your workouts stay in Game Shape. Your life to-dos go in Finish Line: drag your #1 to the top, check the box, earn XP.</p><p class="small muted">Finish Line XP is just for you. Nobody else sees it, and it never counts toward your Game Shape score.</p></div><button class="fla-go" data-fl="go">Open Finish Line</button><button class="fla-later" data-fl="later">Later</button></div>`;
