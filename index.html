@@ -79,6 +79,34 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-o
 .cpe-logo{height:30px;width:auto;display:block;margin-left:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .cpe-date{font-size:11px;font-weight:700;color:var(--ink-2);margin-top:3px;white-space:nowrap}
 .titlerow{display:flex;align-items:flex-end;justify-content:space-between;width:100%}
+/* v3.7.0 Finish Line launcher (separate page, separate data) */
+.tr-btns{display:flex;gap:8px;align-items:center}
+.iconbtn.fl-launch{padding:0;overflow:hidden;background:transparent;border:none;box-shadow:0 4px 14px rgba(240,170,0,.28)}
+.iconbtn.fl-launch img{width:100%;height:100%;display:block}
+.menu .mi img{width:26px;height:26px;border-radius:7px;display:block}
+.fla{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(10,20,14,.55);opacity:0;transition:opacity .3s;padding:20px}
+.fla.on{opacity:1}
+.fla-card{position:relative;width:100%;max-width:380px;background:#fff;border-radius:28px;padding:30px 24px 22px;text-align:center;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35);transform:translateY(30px) scale(.96);transition:transform .45s cubic-bezier(.2,1.2,.3,1)}
+.fla.on .fla-card{transform:none}
+.fla-new{display:inline-block;background:#111;color:#ffcf3f;font-weight:800;font-size:12px;letter-spacing:2px;padding:6px 12px;border-radius:99px;margin-bottom:16px}
+.fla-ic{position:relative;width:132px;height:132px;margin:0 auto 14px}
+.fla-ic img{width:100%;height:100%;display:block;transform:scale(0) rotate(-14deg);filter:drop-shadow(0 12px 26px rgba(240,170,0,.45))}
+.fla.on .fla-ic img{animation:flaPop .7s cubic-bezier(.2,1.6,.4,1) .15s forwards}
+.fla-ic:after{content:"";position:absolute;inset:-14px;border-radius:40px;border:3px solid #ffcf3f;opacity:0}
+.fla.on .fla-ic:after{animation:flaRing 1.2s ease-out .7s 2}
+.fla-wm{width:220px;max-width:80%;display:block;margin:0 auto 10px;opacity:0;transform:translateY(16px)}
+.fla-txt{opacity:0;transform:translateY(16px)}
+.fla.on .fla-wm{animation:flaUp .5s ease-out .75s forwards}
+.fla.on .fla-txt{animation:flaUp .5s ease-out .95s forwards}
+.fla-txt h3{margin:0 0 8px;font-size:21px;line-height:1.2;color:#14231a}
+.fla-txt p{margin:0 0 6px;color:#4a5a50;font-size:15px;line-height:1.5}
+.fla-go{display:block;width:100%;margin-top:16px;background:#ffcf3f;color:#111;border:none;border-radius:16px;padding:15px;font-weight:800;font-size:17px}
+.fla-later{display:block;width:100%;margin-top:6px;background:none;border:none;color:#6b7a70;font-weight:700;font-size:15px;padding:10px}
+.fla canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@keyframes flaPop{0%{transform:scale(0) rotate(-14deg)}70%{transform:scale(1.12) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes flaRing{0%{opacity:.9;transform:scale(.85)}100%{opacity:0;transform:scale(1.25)}}
+@keyframes flaUp{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.fla-ic img,.fla-wm,.fla-txt{animation:none!important;opacity:1!important;transform:none!important}.fla-ic:after{display:none}}
 .top h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-.6px;color:var(--ink)}
 .eyebrow{color:var(--ink-2);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
 .iconbtn{width:48px;height:48px;border-radius:14px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;color:var(--green)}
@@ -817,9 +845,9 @@ button.scr-t{background:none;border:0;padding:4px 0;text-align:left;color:inheri
   <header class="top">
     <div class="brandrow"><img src="wordmark-on-light.png?v=282" alt="Game Shape"><div class="cpe"><div class="hdr-badges"><span class="cpe-chip" title="Copy Paste Empire"><img class="cpe-logo" src="cpe-main.png?v=282" alt="Copy Paste Empire"></span></div><div class="cpe-date" id="hdrDate"></div></div></div>
     <div class="titlerow"><div><div class="eyebrow" id="hdrSub"></div><h1 id="hdrTitle">Today</h1></div>
-    <button class="iconbtn" data-act="more" aria-label="More"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="5" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/></svg></button></div>
+    <div class="tr-btns"><button class="iconbtn fl-launch" data-act="openFL" aria-label="Finish Line, your to-do list"><img src="finish-line-icon.png" alt=""></button><button class="iconbtn" data-act="more" aria-label="More"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="5" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/></svg></button></div></div>
   </header>
-  <div id="slimBar" class="slimbar" aria-hidden="true"><img src="wordmark-on-light.png?v=282" alt=""><b id="slimTitle">Today</b><button class="iconbtn sm" data-act="more" aria-label="More"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="5" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/></svg></button></div>
+  <div id="slimBar" class="slimbar" aria-hidden="true"><img src="wordmark-on-light.png?v=282" alt=""><b id="slimTitle">Today</b><button class="iconbtn sm fl-launch" data-act="openFL" aria-label="Finish Line"><img src="finish-line-icon.png" alt=""></button><button class="iconbtn sm" data-act="more" aria-label="More"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="5" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/></svg></button></div>
   <div id="sportsArt" aria-hidden="true"></div>
   <main id="view"></main>
   <nav class="tabbar" id="tabbar">
@@ -899,8 +927,9 @@ const IDENTITY = [
 
 
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
-const APP_VERSION = "3.6.4";
+const APP_VERSION = "3.7.0";
 const CHANGELOG = {
+  "3.7.0": ["New: Finish Line, your everyday to-do list. Tap the yellow check at the top of any screen or in More", "Finish Line XP is private and just for you. All scoring stays in Game Shape"],
   "3.6.4": ["New Protein advice: tap the link under Protein on Today for the easy way to hit 125 g (bottom of Fuel)"],
   "3.6.3": ["The 85 oz water check starts Sunday, Dec 6. Through Dec 5, the box needed 125 oz"],
   "3.6.2": ["Water: 85 oz now checks the box and counts toward All In and your medal. 85 oz = 20 points, 100 oz = 40, 125 oz = 60"],
@@ -3346,7 +3375,7 @@ function closeSheet() { window.__tapGuard = Date.now(); if (UI.sheet && UI.sheet
 const back = `<button class="btn sm" data-act="sheet" data-k="menu" style="margin-bottom:10px">‹ Back</button>`;
 function renderSheet() {
   if (!UI.sheet) return; const { kind, arg } = UI.sheet; let o = "";
-  if (kind === "menu") o = sheetTitle("More") + (ME && ME.badgeImg ? `<div style="text-align:center;margin:2px 0 12px">${badgeHTML(false)}<b>${esc(ME.fullName || myName())}</b><div class="small muted">Game Shape Community</div></div>` : "") + `<div class="menu">${[["hoops", "ball", "Schedule"], ["supps", "pill", "Supplements"], ["appts", "cross", "Health appointments"], ["custom", "gear", "Customize"], ["settings", "gear", "Settings"], ["backup", "save", "Backup + restore"], ["whatsnew", "flag", "What's new"], ["tour", "flag", "How Season 1 works"], ...(ME && ME.onboard ? [["setup", "gear", "Workout setup"]] : []), ...(!ME ? [["crew", "flag", "Crew check-ins"]] : [])].map(m => `<button data-act="sheet" data-k="${m[0]}"><span class="mi">${I[m[1]]}</span>${m[2]}<span class="chev">\u203A</span></button>`).join("")}</div><div class="ver"><img src="wordmark-on-light.png" alt="">v${APP_VERSION}</div>`;
+  if (kind === "menu") o = sheetTitle("More") + (ME && ME.badgeImg ? `<div style="text-align:center;margin:2px 0 12px">${badgeHTML(false)}<b>${esc(ME.fullName || myName())}</b><div class="small muted">Game Shape Community</div></div>` : "") + `<div class="menu"><button data-act="openFL"><span class="mi"><img src="finish-line-icon.png" alt=""></span>Finish Line<span class="small muted" style="font-weight:600;margin-left:6px">to-do list</span><span class="chev">\u203A</span></button>${[["hoops", "ball", "Schedule"], ["supps", "pill", "Supplements"], ["appts", "cross", "Health appointments"], ["custom", "gear", "Customize"], ["settings", "gear", "Settings"], ["backup", "save", "Backup + restore"], ["whatsnew", "flag", "What's new"], ["tour", "flag", "How Season 1 works"], ...(ME && ME.onboard ? [["setup", "gear", "Workout setup"]] : []), ...(!ME ? [["crew", "flag", "Crew check-ins"]] : [])].map(m => `<button data-act="sheet" data-k="${m[0]}"><span class="mi">${I[m[1]]}</span>${m[2]}<span class="chev">\u203A</span></button>`).join("")}</div><div class="ver"><img src="wordmark-on-light.png" alt="">v${APP_VERSION}</div>`;
   else if (kind === "whatsnew") o = back + whatsNewHTML();
   else if (kind === "hoops") { o = scheduleHTML();
   } else if (kind === "game") { o = eventFormHTML(arg);
@@ -3545,6 +3574,7 @@ const ACT = {
   protTips: () => { UI.tab = "fuel"; closeSheet(); render(); setTimeout(() => { const t = document.getElementById("fc-protein"), nav = document.getElementById("fuelCats"); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - (nav ? nav.offsetHeight : 0) - 12, behavior: "smooth" }); }, 80); },
   tab: el => { if (el.dataset.tab === "reads") syncCommunity(); UI.tab = el.dataset.tab; closeSheet(); window.scrollTo(0, 0); render(); },
   more: () => openSheet("menu"),
+  openFL: () => { try { localStorage.setItem("gs_fl_announced_" + PID, "1"); } catch (e) {} location.href = "finish-line.html?p=" + PID; },
   sheet: el => { if (el.dataset.k === "tour") UI.tourPage = 0; openSheet(el.dataset.k, el.dataset.a); },
   closeSheet: el => { if (el && el.classList && el.classList.contains("sheet-bg") && UI.sheet && (UI.wnPending || UI.sheet.kind === "tour" || (UI.sheet.kind === "setup" && UI.sheet.arg === "first"))) return; closeSheet(); },
   toggle: el => { if (el.dataset.id === "bed" && el.dataset.date === todayStr()) return lightsOut(); if (el.dataset.id === "wd_read") return readToggle(el.dataset.date); const l = L(el.dataset.date), id = el.dataset.id; l.checks[id] = !l.checks[id]; if (l.checks[id]) { buzz(); el.querySelector(".box").classList.add("pop"); } if (id === "hottub" || id === "wd_tub") l.hottub = l.checks[id] ? Math.max(l.hottub, 12) : l.hottub; checkBadges(); save(); setTimeout(rerenderAll, 120); },
@@ -4274,6 +4304,31 @@ function askBought() {
 document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(askBought, 600); });
 paintSportsArt();
 if (S.meta.tourSeen !== TOUR_V) startLaunch(); else if (!maybeWelcome() && !showWhatsNew()) maybeSetup();
+/* v3.7.0: one-time animated "New: Finish Line" announcement. Its own flag (not S.meta), shown only when nothing else is open. */
+(function flAnnounce() {
+  const FLK = "gs_fl_announced_" + PID;
+  try { if (localStorage.getItem(FLK)) return; } catch (e) { return; }
+  let tries = 0;
+  const busy = () => UI.sheet || UI.wnPending || UI.wo || document.querySelector(".welcome,.mburst,.bburst,.fla") || !document.getElementById("workout").classList.contains("hidden");
+  const tick = () => { if (++tries > 900) return; if (busy()) return setTimeout(tick, 1000); show(); };
+  setTimeout(tick, 1800);
+  function done(go) { try { localStorage.setItem(FLK, "1"); } catch (e) {} if (go) { location.href = "finish-line.html?p=" + PID; return; } const o = document.querySelector(".fla"); if (o) { o.classList.remove("on"); setTimeout(() => o.remove(), 320); } }
+  function show() {
+    const o = document.createElement("div"); o.className = "fla"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
+    o.innerHTML = `<div class="fla-card"><canvas></canvas><div class="fla-new">NEW IN GAME SHAPE</div><div class="fla-ic"><img src="finish-line-icon.png" alt="Finish Line"></div><img class="fla-wm" src="finish-line-wordmark.png" alt="Finish Line"><div class="fla-txt"><h3>A to-do list for everyday life</h3><p>Your workouts stay in Game Shape. Your life to-dos go in Finish Line: drag your #1 to the top, check the box, earn XP.</p><p class="small muted">Finish Line XP is just for you. Nobody else sees it, and it never counts toward your Game Shape score.</p></div><button class="fla-go" data-fl="go">Open Finish Line</button><button class="fla-later" data-fl="later">Later</button></div>`;
+    document.body.appendChild(o);
+    o.addEventListener("click", e => { const b = e.target.closest("[data-fl]"); if (b) done(b.dataset.fl === "go"); });
+    requestAnimationFrame(() => requestAnimationFrame(() => o.classList.add("on")));
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setTimeout(() => {
+      const cv = o.querySelector("canvas"), r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; cv.width = r.width * dpr; cv.height = r.height * dpr;
+      const c = cv.getContext("2d"); c.scale(dpr, dpr); const cols = ["#ffcf3f", "#ffb800", "#0f7a3f", "#ff8200", "#14231a"];
+      const ic = o.querySelector(".fla-ic").getBoundingClientRect(), x = ic.left - r.left + ic.width / 2, y = ic.top - r.top + ic.height / 2;
+      let ps = Array.from({ length: 70 }, (_, i) => { const a = Math.random() * Math.PI * 2, v = 3 + Math.random() * 6; return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 3, r: Math.random() * 6, vr: (Math.random() - .5) * .4, w: 4 + Math.random() * 5, h: 7 + Math.random() * 6, c: cols[i % cols.length], t: 0 }; });
+      (function f() { c.clearRect(0, 0, r.width, r.height); ps = ps.filter(p => p.t < 90); ps.forEach(p => { p.t++; p.vy += .2; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; c.save(); c.globalAlpha = Math.max(0, 1 - p.t / 90); c.translate(p.x, p.y); c.rotate(p.r); c.fillStyle = p.c; c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); c.restore(); }); if (ps.length) requestAnimationFrame(f); })();
+    }, 650);
+  }
+})();
 if (!UI.sheet && S.meta.tourSeen && !S.meta.health && S.meta.healthAsk !== todayStr() && !document.querySelector(".welcome")) { S.meta.healthAsk = todayStr(); save(); openSheet("health"); }
 checkUpdate(true);
 loadBooks();
