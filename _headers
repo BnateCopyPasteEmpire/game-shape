@@ -22,3 +22,7 @@
   Cache-Control: no-cache
 /finish-line.html
   Cache-Control: no-cache
+/money.html
+  Cache-Control: no-cache
+/bankroll/*
+  Cache-Control: no-cache

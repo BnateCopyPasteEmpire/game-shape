@@ -1,0 +1,212 @@
+[
+ {
+  "id": "stock",
+  "title": "What a stock is",
+  "body": "A stock is a tiny slice of ownership in a company. If the company grows and earns more, that slice can be worth more. If the company struggles, it can be worth less, or even nothing.",
+  "tryThis": "Pick a company you buy from every week and look up its stock ticker. Just look. Don't buy.",
+  "link": "https://www.investor.gov/introduction-investing"
+ },
+ {
+  "id": "index",
+  "title": "Index funds and ETFs",
+  "body": "An index fund owns every company in a list, like the S&P 500, so you own a little of hundreds of companies at once. An ETF (exchange-traded fund) is a fund that trades like a stock during the day. Many index funds come in ETF form.",
+  "tryThis": "Open your 401k fund list and find any fund with 'Index' in the name.",
+  "link": "https://www.investor.gov/introduction-investing"
+ },
+ {
+  "id": "sp-vs-total",
+  "title": "S&P 500 vs total market",
+  "body": "The S&P 500 is about 500 of the biggest U.S. companies. A total market fund adds thousands of smaller ones too. They move a lot alike, because the big companies make up most of the value either way.",
+  "tryThis": "Search the name of one S&P 500 fund and one total market fund and compare how many companies each holds.",
+  "link": "https://www.finra.org/investors/investing/investing-basics"
+ },
+ {
+  "id": "expense",
+  "title": "Expense ratios",
+  "body": "The expense ratio is the yearly fee a fund charges, shown as a percent. 0.05% means 50 cents a year per $1,000. 1% means $10 per $1,000, every year, win or lose. Small fees add up over decades.",
+  "tryThis": "Look up the expense ratio of every fund in your 401k. Write down the highest one.",
+  "link": "https://www.investor.gov/introduction-investing"
+ },
+ {
+  "id": "dca",
+  "title": "Dollar-cost averaging",
+  "body": "Dollar-cost averaging means putting in the same amount on a schedule, like every payday, no matter what the market is doing. You buy more shares when prices are low and fewer when they are high, and you stop trying to guess.",
+  "tryThis": "Check that your 401k contribution comes out every paycheck automatically.",
+  "link": "https://www.finra.org/investors/investing/investing-basics"
+ },
+ {
+  "id": "compound",
+  "title": "Compound growth",
+  "body": "Compound growth is growth on top of growth. $100 a month earning 7% a year turns into about $52,000 in 20 years, even though you only put in $24,000. Time does most of the work, so starting early matters more than starting big.",
+  "tryThis": "Use the free compound interest calculator on investor.gov with your own monthly number.",
+  "link": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator"
+ },
+ {
+  "id": "match",
+  "title": "The 401k match is free money",
+  "body": "Many employers add money when you put money in, like 50 cents for every dollar up to 6% of pay. If you put in less than the match, you leave part of your pay on the table.",
+  "tryThis": "Ask HR or check your benefits site: what is the match and are you getting all of it?",
+  "link": "https://www.irs.gov/retirement-plans"
+ },
+ {
+  "id": "roth",
+  "title": "Roth vs traditional IRA",
+  "body": "Traditional: you may get a tax break now and pay tax when you take the money out. Roth: you pay tax now and the money can come out tax free in retirement if you follow the rules. Which is better depends on your tax rate now vs later.",
+  "tryThis": "Look at last year's tax return and find your tax bracket. That number is the starting point for this choice.",
+  "link": "https://www.irs.gov/retirement-plans/roth-iras"
+ },
+ {
+  "id": "hsa",
+  "title": "The HSA as a retirement account",
+  "body": "A Health Savings Account goes with a high-deductible health plan. Money goes in before tax, can be invested, and comes out tax free for medical costs. Some people pay doctor bills out of pocket and let the HSA grow for later.",
+  "tryThis": "If you have an HSA, check whether the money is sitting in cash or invested.",
+  "link": "https://www.irs.gov/publications/p969"
+ },
+ {
+  "id": "efund",
+  "title": "Emergency fund first",
+  "body": "An emergency fund is cash for surprises: a car repair, a job gap, a medical bill. A common starting goal is $1,000, then 3 to 6 months of must-pay bills. Without it, a surprise turns into credit card debt.",
+  "tryThis": "Add up one month of must-pay bills: housing, food, utilities, insurance, car. That is your monthly target number.",
+  "link": "https://www.consumerfinance.gov"
+ },
+ {
+  "id": "debt",
+  "title": "High-interest debt vs investing",
+  "body": "Paying off a credit card charging 24% is like earning a sure 24% return. Very few investments reliably beat that. Many people get the 401k match first, then attack high-interest debt, then invest more.",
+  "tryThis": "List every debt with its interest rate, highest to lowest.",
+  "link": "https://www.consumerfinance.gov"
+ },
+ {
+  "id": "brokerage",
+  "title": "How to open a brokerage account",
+  "body": "A brokerage account is an account for buying funds and stocks. Big firms like Fidelity, Schwab and Vanguard let you open one online with no minimum. These are examples, not endorsements. You will need your Social Security number and a bank account to link.",
+  "tryThis": "Compare the account fees page of two brokerages. Look for account fees, trading fees and fund minimums.",
+  "link": "https://www.finra.org/investors/investing/investment-accounts/brokerage-accounts"
+ },
+ {
+  "id": "bond",
+  "title": "What a bond is",
+  "body": "A bond is a loan you make to a government or a company. They pay you interest and give the money back on a set date. Bonds usually move less than stocks, which is why many people hold some as a cushion.",
+  "tryThis": "Find one bond fund in your 401k and read its one-line description.",
+  "link": "https://www.investor.gov/introduction-investing"
+ },
+ {
+  "id": "rates",
+  "title": "Why interest rates move markets",
+  "body": "When rates go up, borrowing costs more for families and companies, and safe savings pay more, so some money leaves stocks. Existing bonds also lose value when new bonds pay more. When rates fall, the reverse tends to happen.",
+  "tryThis": "Look up the rate on your savings account and your car loan. Rates touch both sides of your money.",
+  "link": "https://www.finra.org/investors/investing/investing-basics"
+ },
+ {
+  "id": "diversify",
+  "title": "Diversification",
+  "body": "Diversification means not betting everything on one thing. Owning many companies, in many industries, plus some bonds, means one bad company can't sink you. It does not prevent losses, it spreads them out.",
+  "tryThis": "Count how many funds you own and whether any one company is more than 10% of your money.",
+  "link": "https://www.investor.gov/introduction-investing"
+ },
+ {
+  "id": "risk",
+  "title": "Risk tolerance and time horizon",
+  "body": "Time horizon is when you need the money. Money for next year should not ride the stock market. Money for 20 years from now can handle more ups and downs, because it has time to recover.",
+  "tryThis": "Split your goals into three buckets: under 3 years, 3 to 10 years, over 10 years.",
+  "link": "https://www.investor.gov/introduction-investing"
+ },
+ {
+  "id": "timing",
+  "title": "Why timing the market fails",
+  "body": "Some of the market's best days come right after its worst days. People who jump out after a scary drop often miss the rebound. Staying invested on a plan has beaten guessing for most people.",
+  "tryThis": "Write down what you will do the next time the market drops 10%. Decide now, not in the moment.",
+  "link": "https://www.finra.org/investors/investing/investing-basics"
+ },
+ {
+  "id": "targetdate",
+  "title": "Target-date funds",
+  "body": "A target-date fund (like 2050) is an all-in-one mix of stocks and bonds that slowly gets safer as that year gets closer. It is a simple choice if you don't want to manage the mix yourself. Check the fee.",
+  "tryThis": "Find the target-date fund in your 401k closest to the year you turn 65.",
+  "link": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-1"
+ },
+ {
+  "id": "quote",
+  "title": "Reading a stock quote",
+  "body": "A quote shows the ticker (short code), the last price, the change today in dollars and percent, and often the 52-week high and low. The price alone tells you nothing about whether a company is cheap or expensive.",
+  "tryThis": "Look up any ticker and find its 52-week high and low.",
+  "link": "https://www.finra.org/investors/investing/investing-basics"
+ },
+ {
+  "id": "dividends",
+  "title": "Dividends",
+  "body": "A dividend is cash some companies pay owners out of profits, often every quarter. Funds collect them for you. You can take the cash or set it to buy more shares automatically (reinvest).",
+  "tryThis": "Check whether your account reinvests dividends. Look for a setting called DRIP or reinvest.",
+  "link": "https://www.investor.gov/introduction-investing"
+ },
+ {
+  "id": "capgains",
+  "title": "Taxes on investments",
+  "body": "In a regular brokerage account, you owe tax when you sell for a gain. Held more than a year, gains are usually taxed at a lower long-term rate. Inside a 401k or IRA, trading does not trigger tax each year.",
+  "tryThis": "Find out which of your accounts are taxable and which are retirement accounts.",
+  "link": "https://www.irs.gov/taxtopics/tc409"
+ },
+ {
+  "id": "crypto",
+  "title": "Crypto risks",
+  "body": "Crypto prices can swing 10% or more in a day and can fall a lot more. There is no FDIC insurance, and scams are common. If you try it, many people limit it to money they could lose completely.",
+  "tryThis": "If you own any crypto, write down what percent of your total savings it is.",
+  "link": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/investor-alert-be-cautious"
+ },
+ {
+  "id": "scams",
+  "title": "Avoiding scams and hot tips",
+  "body": "Red flags: promised high returns with no risk, pressure to act fast, tips from strangers online, and requests to pay in crypto or gift cards. Real investments come with paperwork and patience.",
+  "tryThis": "Look up any adviser on FINRA BrokerCheck before you hand them money.",
+  "link": "https://brokercheck.finra.org"
+ },
+ {
+  "id": "budget",
+  "title": "The 50/30/20 budget",
+  "body": "A simple starting split for take-home pay: 50% needs (housing, food, bills), 30% wants, 20% savings and debt payoff. It is a starting point, not a rule. Adjust it to your life.",
+  "tryThis": "Sort last month's spending into needs, wants and savings. See how close you are.",
+  "link": "https://www.consumerfinance.gov"
+ },
+ {
+  "id": "sinking",
+  "title": "Sinking funds",
+  "body": "A sinking fund is money you set aside for a known future bill: Christmas, car tires, ballgame fees, insurance. $50 a month becomes $600 by December, so the bill doesn't hit the credit card.",
+  "tryThis": "Pick one bill that surprises you every year and start a small monthly transfer for it.",
+  "link": "https://www.consumerfinance.gov"
+ },
+ {
+  "id": "credit",
+  "title": "Credit scores",
+  "body": "Your credit score mostly comes from paying on time and how much of your credit limit you use. Lower use helps. A better score can mean lower rates on a house or car. You can check your reports for free.",
+  "tryThis": "Pull your free credit reports at AnnualCreditReport.com and look for errors.",
+  "link": "https://www.annualcreditreport.com"
+ },
+ {
+  "id": "lifeins",
+  "title": "Life insurance basics",
+  "body": "Term life covers a set number of years for a low price and is built to replace income if you die while kids are young. Whole life lasts forever and costs much more because it adds a savings piece. Many families start with term.",
+  "tryThis": "Write down how many years of income your family would need if you were gone.",
+  "link": "https://content.naic.org/consumer/life-insurance.htm"
+ },
+ {
+  "id": "will",
+  "title": "Wills and guardianship for parents",
+  "body": "A will says who gets your things and, most important for parents, who would raise your kids. Without one, a court decides. Update beneficiaries on your 401k and life insurance too, because those pass outside the will.",
+  "tryThis": "Check the beneficiary on your 401k and life insurance today.",
+  "link": "https://www.consumerfinance.gov"
+ },
+ {
+  "id": "sidebiz",
+  "title": "Side business basics",
+  "body": "Keep side business money in its own bank account. Track income and expenses from day one. Set aside part of each payment for taxes, since nobody withholds it for you. An LLC can separate business and personal risk.",
+  "tryThis": "Open a separate free checking account just for side income.",
+  "link": "https://www.sba.gov/business-guide"
+ },
+ {
+  "id": "networth",
+  "title": "Tracking net worth",
+  "body": "Net worth is everything you own minus everything you owe. Checking it once a month or once a quarter shows whether you are moving forward, even when one month's budget looked messy.",
+  "tryThis": "Make a simple list: accounts and home value on one side, loans and cards on the other. Subtract.",
+  "link": "https://www.consumerfinance.gov"
+ }
+]

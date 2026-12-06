@@ -84,6 +84,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-o
 .iconbtn.fl-launch{padding:0;overflow:hidden;background:transparent;border:none;box-shadow:0 4px 14px rgba(240,170,0,.28)}
 .iconbtn.fl-launch img{width:100%;height:100%;display:block}
 .menu .mi img{width:26px;height:26px;border-radius:7px;display:block}
+.br-mini{display:flex;gap:12px;align-items:flex-start}
+.br-mini img{width:44px;height:44px;border-radius:12px;flex:none}
+.br-mini .br-t{flex:1;min-width:0}
+.br-mini .small{margin:3px 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.br-mini .br-go{background:#22c55e;color:#06200f;border-color:#22c55e}
 .fla{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(10,20,14,.55);opacity:0;transition:opacity .3s;padding:20px}
 .fla.on{opacity:1}
 .eco{position:fixed;inset:0;z-index:10000;background:#03110d;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));opacity:0;transition:opacity .35s ease}
@@ -936,8 +941,9 @@ const IDENTITY = [
 
 
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
-const APP_VERSION = "3.7.1";
+const APP_VERSION = "3.8.0";
 const CHANGELOG = {
+  "3.8.0": ["New: Bankroll, a daily money brief. Education, not advice"],
   "3.7.1": ["New: Finish Line, your everyday to-do list. Tap the yellow check at the top of any screen or in More", "Finish Line XP is private and just for you. All scoring stays in Game Shape"],
   "3.6.4": ["New Protein advice: tap the link under Protein on Today for the easy way to hit 125 g (bottom of Fuel)"],
   "3.6.3": ["The 85 oz water check starts Sunday, Dec 6. Through Dec 5, the box needed 125 oz"],
@@ -2702,7 +2708,14 @@ function renderToday() {
   if (dow(s) === 0) more += weeklyReview(s);
   // v3.5.2: Today's checklist removed to keep Today simple
   out += `<details class="card more-today" id="moreToday"><summary>More for today</summary>${more}</details>`;
+  out += bankrollMiniHTML();
   return out;
+}
+/* v3.8.0 Bankroll card: reads only Bankroll's own cached brief (gs_bankroll_<pid>_v1). Never touches scoring or logs. */
+function bankrollMiniHTML() {
+  let line = "Markets, money basics and kids' savings in plain English.";
+  try { const c = JSON.parse(localStorage.getItem("gs_bankroll_" + PID + "_v1") || "{}"); const b = c && c.cache && c.cache.brief; if (b && Array.isArray(b.brief) && b.brief[0]) line = b.brief[0]; } catch (e) {}
+  return `<div class="card br-mini"><img src="bankroll-icon.png" alt=""><div class="br-t"><b>Morning Money Brief</b><div class="small muted">${esc(line)}</div><button class="btn sm br-go" data-act="openBR">Read today's brief</button></div></div>`;
 }
 function weeklyReview(s) {
   const ws = weekStart(s), r = weekReport(ws), nws = addDays(ws, 7), nw = resolveWeek(nws);
@@ -3384,7 +3397,7 @@ function closeSheet() { window.__tapGuard = Date.now(); if (UI.sheet && UI.sheet
 const back = `<button class="btn sm" data-act="sheet" data-k="menu" style="margin-bottom:10px">‹ Back</button>`;
 function renderSheet() {
   if (!UI.sheet) return; const { kind, arg } = UI.sheet; let o = "";
-  if (kind === "menu") o = sheetTitle("More") + (ME && ME.badgeImg ? `<div style="text-align:center;margin:2px 0 12px">${badgeHTML(false)}<b>${esc(ME.fullName || myName())}</b><div class="small muted">Game Shape Community</div></div>` : "") + `<div class="menu"><button data-act="openFL"><span class="mi"><img src="finish-line-icon.png" alt=""></span>Finish Line<span class="small muted" style="font-weight:600;margin-left:6px">to-do list</span><span class="chev">\u203A</span></button>${[["hoops", "ball", "Schedule"], ["supps", "pill", "Supplements"], ["appts", "cross", "Health appointments"], ["custom", "gear", "Customize"], ["settings", "gear", "Settings"], ["backup", "save", "Backup + restore"], ["whatsnew", "flag", "What's new"], ["tour", "flag", "How Season 1 works"], ...(ME && ME.onboard ? [["setup", "gear", "Workout setup"]] : []), ...(!ME ? [["crew", "flag", "Crew check-ins"]] : [])].map(m => `<button data-act="sheet" data-k="${m[0]}"><span class="mi">${I[m[1]]}</span>${m[2]}<span class="chev">\u203A</span></button>`).join("")}</div><div class="ver"><img src="wordmark-on-light.png" alt="">v${APP_VERSION}</div>`;
+  if (kind === "menu") o = sheetTitle("More") + (ME && ME.badgeImg ? `<div style="text-align:center;margin:2px 0 12px">${badgeHTML(false)}<b>${esc(ME.fullName || myName())}</b><div class="small muted">Game Shape Community</div></div>` : "") + `<div class="menu"><button data-act="openFL"><span class="mi"><img src="finish-line-icon.png" alt=""></span>Finish Line<span class="small muted" style="font-weight:600;margin-left:6px">to-do list</span><span class="chev">\u203A</span></button><button data-act="openBR"><span class="mi"><img src="bankroll-icon.png" alt=""></span>Bankroll<span class="small muted" style="font-weight:600;margin-left:6px">money brief</span><span class="chev">\u203A</span></button>${[["hoops", "ball", "Schedule"], ["supps", "pill", "Supplements"], ["appts", "cross", "Health appointments"], ["custom", "gear", "Customize"], ["settings", "gear", "Settings"], ["backup", "save", "Backup + restore"], ["whatsnew", "flag", "What's new"], ["tour", "flag", "How Season 1 works"], ...(ME && ME.onboard ? [["setup", "gear", "Workout setup"]] : []), ...(!ME ? [["crew", "flag", "Crew check-ins"]] : [])].map(m => `<button data-act="sheet" data-k="${m[0]}"><span class="mi">${I[m[1]]}</span>${m[2]}<span class="chev">\u203A</span></button>`).join("")}</div><div class="ver"><img src="wordmark-on-light.png" alt="">v${APP_VERSION}</div>`;
   else if (kind === "whatsnew") o = back + whatsNewHTML();
   else if (kind === "hoops") { o = scheduleHTML();
   } else if (kind === "game") { o = eventFormHTML(arg);
@@ -3583,6 +3596,7 @@ const ACT = {
   protTips: () => { UI.tab = "fuel"; closeSheet(); render(); setTimeout(() => { const t = document.getElementById("fc-protein"), nav = document.getElementById("fuelCats"); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - (nav ? nav.offsetHeight : 0) - 12, behavior: "smooth" }); }, 80); },
   tab: el => { if (el.dataset.tab === "reads") syncCommunity(); UI.tab = el.dataset.tab; closeSheet(); window.scrollTo(0, 0); render(); },
   more: () => openSheet("menu"),
+  openBR: () => { closeSheet(); showEco("Open Bankroll &rarr;", "money.html?p=" + PID); },
   openFL: () => { try { localStorage.setItem("gs_fl_announced_" + PID, "1"); } catch (e) {} closeSheet(); showEco("Open Finish Line &rarr;", "finish-line.html?p=" + PID); },
   sheet: el => { if (el.dataset.k === "tour") UI.tourPage = 0; openSheet(el.dataset.k, el.dataset.a); },
   closeSheet: el => { if (el && el.classList && el.classList.contains("sheet-bg") && UI.sheet && (UI.wnPending || UI.sheet.kind === "tour" || (UI.sheet.kind === "setup" && UI.sheet.arg === "first"))) return; closeSheet(); },
