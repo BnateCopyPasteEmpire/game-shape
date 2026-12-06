@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07100c">
+<title>Bankroll | Copy Paste Empire</title>
+<link rel="icon" href="bankroll-icon.png">
+<link rel="apple-touch-icon" href="bankroll-icon.png">
+<script src="profiles.js"></script>
+<style>
+/* Bankroll: daily money brief. Sibling of Finish Line. Own storage key only (gs_bankroll_<pid>_v1).
+   Never reads or writes Game Shape scoring or logs.
+   HARD CONTENT RULES (data is written by the daily task, this page only displays it):
+   no buy/sell calls, no price targets, our own words + source links, quotes under 15 words,
+   verified numbers with "as of", credible sources, politically neutral, plain English. */
+:root{--bg:#07100c;--panel:#0f1a15;--panel2:#16241d;--line:#22352b;--ink:#ecfdf3;--muted:#8fa89a;--green:#22c55e;--gold:#fbbf24;--red:#f87171}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;-webkit-text-size-adjust:100%}
+a{color:var(--green)}
+.wrap{max-width:640px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.backgs{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
+.cpe{height:26px;opacity:.75}
+.iconb{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;padding:0;cursor:pointer}
+h1{font:900 40px/1 Inter,system-ui,sans-serif;letter-spacing:-1.5px;margin:16px 0 4px;display:flex;align-items:center;gap:10px}
+h1 img{width:40px;height:40px;border-radius:10px}
+h1 b{color:var(--green)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.pill{display:inline-block;border-radius:99px;padding:3px 9px;font-size:12px;font-weight:700;background:var(--panel2);border:1px solid var(--line);color:var(--ink)}
+.pill.gold{background:#2a210b;border-color:#5b4612;color:var(--gold)}
+.pill.warn{background:#2b1a0d;border-color:#6b3b12;color:#fdba74}
+.disc{margin:12px 0;padding:10px 12px;border-radius:12px;background:#151a10;border:1px solid #3f3a17;color:#fde68a;font-size:13px;line-height:1.4}
+details.sec{background:var(--panel);border:1px solid var(--line);border-radius:18px;margin:12px 0;overflow:hidden;transition:opacity .25s}
+details.sec.read{opacity:.5}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px;font:800 17px/1.2 Inter,system-ui,sans-serif}
+details.sec>summary::-webkit-details-marker{display:none}
+summary .n{width:26px;height:26px;border-radius:8px;background:var(--panel2);color:var(--gold);display:grid;place-items:center;font-size:13px;flex:0 0 auto}
+summary .chev{margin-left:auto;color:var(--muted);transition:transform .2s}
+details[open]>summary .chev{transform:rotate(90deg)}
+summary .done{font-size:11px;color:var(--green);font-weight:700}
+.body{padding:0 14px 14px}
+ul.bul{margin:0;padding-left:18px}
+ul.bul li{margin:0 0 8px;line-height:1.45}
+.snap{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.snap::-webkit-scrollbar{display:none}
+.tile{flex:0 0 auto;min-width:118px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:9px 10px;text-decoration:none;color:var(--ink)}
+.tile .k{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.tile .v{font:800 18px/1.2 Inter,system-ui,sans-serif;margin:3px 0}
+.tile .c{font-size:13px;font-weight:700}
+.up{color:var(--green)}.dn{color:var(--red)}
+.tile .a{font-size:10px;color:var(--muted);margin-top:2px}
+.item{border-top:1px solid var(--line);padding:11px 0}
+.item:first-child{border-top:none}
+.item h4{margin:0 0 4px;font-size:15px;line-height:1.3}
+.item p{margin:0 0 6px;color:#cfe3d7;font-size:14px;line-height:1.45}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.src{font-size:12px;color:var(--muted)}
+.mini{border:1px solid var(--line);background:none;color:var(--muted);border-radius:99px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.mini.on{color:var(--gold);border-color:#5b4612;background:#2a210b}
+.mini.go{color:var(--green)}
+.lbl{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--gold);margin:8px 0 2px}
+.card2{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.card2 h4{margin:0 0 6px;font-size:15px}
+.card2 p,.card2 li{font-size:14px;line-height:1.45;color:#cfe3d7}
+.card2 ul{margin:6px 0;padding-left:18px}
+.try{margin-top:8px;padding:10px;border-radius:12px;background:#0d2216;border:1px solid #1f5135;font-size:14px}
+.try b{color:var(--green)}
+.sechead{display:flex;justify-content:flex-end;margin:4px 0 0}
+.readbtn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px;cursor:pointer}
+.empty{padding:16px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:14px;text-align:center}
+dl.gl dt{font-weight:800;margin-top:10px;font-size:14px}
+dl.gl dd{margin:2px 0 0;color:#cfe3d7;font-size:14px;line-height:1.45}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:22px;line-height:1.5}
+.foot img{height:22px;opacity:.7;display:block;margin:0 auto 6px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink);color:#07100c;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.eco{position:fixed;inset:0;z-index:10000;background:#03110d;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));opacity:0;transition:opacity .35s ease}
+.eco.on{opacity:1}
+.eco-img{width:100%;max-width:760px;border-radius:18px;display:block;box-shadow:0 0 0 1px rgba(45,212,191,.25),0 20px 60px rgba(0,0,0,.6),0 0 60px rgba(163,230,53,.12);transform:scale(.94);transition:transform .6s cubic-bezier(.2,1.1,.3,1)}
+.eco.on .eco-img{transform:none}
+.eco-cap{color:#9fe8d6;font:600 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:3px;text-transform:uppercase;margin:22px 0 14px;text-align:center;opacity:.85}
+.eco-btn{width:100%;max-width:420px;background:#ffcf3f;color:#111;border:none;border-radius:16px;padding:16px;font:800 17px/1 Inter,system-ui,sans-serif;cursor:pointer;opacity:0;transform:translateY(12px);transition:opacity .4s ease .35s,transform .4s ease .35s}
+.eco.on .eco-btn{opacity:1;transform:none}
+.eco-btn.gs{background:#ff8200;color:#fff}
+@media (prefers-reduced-motion: reduce){.eco,.eco-img,.eco-btn{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="backgs" id="backGs" href="/">&larr; Game Shape</a>
+    <div class="row" style="gap:8px"><img class="cpe" src="cpe-logo.png" alt="Copy Paste Empire"><button class="iconb" id="shareBtn" aria-label="Share Bankroll"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8h16v-8"/><path d="M12 3v13"/><path d="M7 8l5-5 5 5"/></svg></button></div>
+  </div>
+  <h1><img src="bankroll-icon.png" alt=""><span id="appName">Bankroll</span></h1>
+  <div class="meta" id="meta"><span>Loading today's brief...</span></div>
+  <div class="disc" id="discTop">Education, not financial advice. Talk to a licensed professional before you invest.</div>
+  <div id="main"></div>
+  <div class="foot"><img src="cpe-logo.png" alt="">Education, not financial advice. Talk to a licensed professional before you invest.<br>Made by Copy Paste Empire. No login. No tracking.</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function showEco(label, href, cls) {
+  try { const l = document.createElement("link"); l.rel = "prefetch"; l.href = href; document.head.appendChild(l); } catch (e) {}
+  const old = document.querySelector(".eco"); if (old) old.remove();
+  const o = document.createElement("div"); o.className = "eco"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
+  o.innerHTML = '<img class="eco-img" src="app-ecosystem.jpg" alt="Copy Paste Empire: Finish Line, Game Shape, Dialed and Rackzilla"><div class="eco-cap">Powered by Copy Paste Empire</div><button class="eco-btn ' + (cls || "") + '">' + label + '</button>';
+  document.body.appendChild(o);
+  o.querySelector(".eco-btn").addEventListener("click", function () { this.textContent = "Loading..."; location.href = href; });
+  requestAnimationFrame(function () { requestAnimationFrame(function () { o.classList.add("on"); }); });
+}
+</script>
+<script>
+(function(){
+"use strict";
+/* ===== settings: rename the app in ONE place ===== */
+var APP_NAME = "Bankroll";
+var DATA_BASE = "https://raw.githubusercontent.com/BnateCopyPasteEmpire/game-shape/main/bankroll/";
+var LOCAL_BASE = "bankroll/"; /* copy shipped with the site, used if GitHub is unreachable */
+var DISC = "Education, not financial advice. Talk to a licensed professional before you invest.";
+
+/* ===== profile (same pattern as Finish Line) ===== */
+var PID = "brett";
+try {
+  var profs = window.GS_PROFILES || {}, seg = (location.pathname.split("/").filter(Boolean)[0] || "").toLowerCase(), qs = new URLSearchParams(location.search), q = (qs.get("p") || qs.get("u") || "").toLowerCase();
+  PID = profs[seg] ? seg : (profs[q] ? q : "brett");
+} catch (e) {}
+var KEY = "gs_bankroll_" + PID + "_v1";
+var GSHOME = PID === "brett" ? "/" : "/" + PID + "/";
+var bk = document.getElementById("backGs");
+bk.href = GSHOME;
+bk.addEventListener("click", function (e) { if (typeof showEco === "function") { e.preventDefault(); showEco("&larr; Back to Game Shape", GSHOME, "gs"); } });
+document.getElementById("appName").textContent = APP_NAME;
+document.title = APP_NAME + " | Copy Paste Empire";
+
+/* ===== storage ===== */
+function load() { try { var s = JSON.parse(localStorage.getItem(KEY) || "{}"); return s && typeof s === "object" ? s : {}; } catch (e) { return {}; } }
+var ST = load();
+ST.saved = ST.saved || []; ST.read = ST.read || {}; ST.closed = ST.closed || {};
+function save() { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} }
+
+/* ===== helpers ===== */
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function safeUrl(u) { u = String(u || ""); return /^https:\/\//i.test(u) ? u : ""; }
+function link(u, t) { var s = safeUrl(u); return s ? '<a href="' + esc(s) + '" target="_blank" rel="noopener">' + esc(t) + '</a>' : esc(t); }
+function toast(t) { var el = document.getElementById("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove("on"); }, 1800); }
+function etToday() { try { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date()); } catch (e) { return new Date().toISOString().slice(0, 10); } }
+function fmtDate(iso) { var d = new Date(iso + "T12:00:00"); return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }); }
+function asOfStamp(b) {
+  var t = "6:30 AM";
+  try { if (b.asOf) { var d = new Date(b.asOf); t = d.toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" }); } } catch (e) {}
+  return "As of " + t + " ET, " + fmtDate(b.date);
+}
+function sid(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 60); }
+function isSaved(id) { return ST.saved.some(function (x) { return x.id === id; }); }
+
+/* ===== data ===== */
+function getJSON(url) { return fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+function getData(file, bust) {
+  return getJSON(DATA_BASE + file + "?d=" + bust).catch(function () { return getJSON(LOCAL_BASE + file + "?d=" + bust); });
+}
+var BRIEF = null, LESSONS = null, OFFLINE = false;
+
+function boot() {
+  var today = etToday();
+  Promise.all([
+    getData("latest.json", today).then(function (b) { if (!b || !b.date) throw new Error("bad"); return b; }).catch(function () { return null; }),
+    getData("lessons.json", today).catch(function () { return null; })
+  ]).then(function (r) {
+    if (r[0]) { BRIEF = r[0]; ST.cache = ST.cache || {}; ST.cache.brief = r[0]; }
+    else if (ST.cache && ST.cache.brief) { BRIEF = ST.cache.brief; OFFLINE = true; }
+    if (Array.isArray(r[1]) && r[1].length) { LESSONS = r[1]; ST.cache = ST.cache || {}; ST.cache.lessons = r[1]; }
+    else if (ST.cache && ST.cache.lessons) LESSONS = ST.cache.lessons;
+    save(); render();
+  });
+}
+
+/* ===== render ===== */
+function sec(id, n, title, inner) {
+  var date = BRIEF ? BRIEF.date : "none", rd = !!(ST.read[date] && ST.read[date][id]), open = !ST.closed[id];
+  return '<details class="sec' + (rd ? " read" : "") + '" data-sec="' + id + '"' + (open ? " open" : "") + '><summary><span class="n">' + n + '</span>' + esc(title) + (rd ? ' <span class="done">READ</span>' : "") + '<span class="chev">&rsaquo;</span></summary><div class="body">' + inner +
+    (BRIEF ? '<div class="sechead"><button class="readbtn" data-read="' + id + '">' + (rd ? "Mark as unread" : "Mark as read") + '</button></div>' : "") + '</div></details>';
+}
+function actions(o) {
+  var on = isSaved(o.id);
+  return '<div class="row" style="margin-top:4px">' + (safeUrl(o.url) ? '<a class="mini go" href="' + esc(safeUrl(o.url)) + '" target="_blank" rel="noopener">Read at ' + esc(o.source || "source") + ' &rsaquo;</a>' : "") +
+    '<button class="mini' + (on ? " on" : "") + '" data-save="' + esc(o.id) + '">' + (on ? "&#9733; Saved" : "&#9734; Save") + '</button>' +
+    '<button class="mini" data-share="' + esc(o.id) + '">Share</button></div>';
+}
+var ITEMS = {};
+function reg(o) { ITEMS[o.id] = o; return o; }
+
+function render() {
+  ITEMS = {};
+  var m = document.getElementById("meta"), out = "", b = BRIEF;
+  if (b) {
+    var stale = b.date !== etToday();
+    m.innerHTML = '<span class="pill' + (b.edition === "weekend" ? " gold" : "") + '">' + (b.edition === "weekend" ? "Weekend read" : "Morning brief") + '</span><span>' + esc(asOfStamp(b)) + '</span>' +
+      (OFFLINE ? '<span class="pill warn">Offline, showing ' + esc(fmtDate(b.date)) + '</span>' : (stale ? '<span class="pill warn">Latest brief: ' + esc(fmtDate(b.date)) + '</span>' : ""));
+  } else {
+    m.innerHTML = '<span class="pill warn">No brief yet</span><span>Updates daily at 6:30 AM ET</span>';
+  }
+
+  /* 1. Morning brief */
+  var s1 = "";
+  if (b) {
+    var snap = (b.snapshot || []).map(function (x) {
+      var c = typeof x.changePct === "number" ? '<div class="c ' + (x.changePct >= 0 ? "up" : "dn") + '">' + (x.changePct >= 0 ? "+" : "") + x.changePct.toFixed(2) + '%</div>' : "";
+      var tag = safeUrl(x.url) ? "a" : "div";
+      return '<' + tag + ' class="tile"' + (tag === "a" ? ' href="' + esc(safeUrl(x.url)) + '" target="_blank" rel="noopener"' : "") + '><div class="k">' + esc(x.name) + '</div><div class="v">' + esc(x.value) + '</div>' + c + '<div class="a">' + esc(x.asOf) + ' &middot; ' + esc(x.source) + '</div></' + tag + '>';
+    }).join("");
+    if (snap) s1 += '<div class="snap" aria-label="Market snapshot">' + snap + '</div>';
+    s1 += '<ul class="bul">' + (b.brief || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul>';
+    if ((b.topStories || []).length) {
+      s1 += '<div class="lbl">Top stories</div>' + b.topStories.map(function (t) {
+        var o = reg({ id: "st-" + b.date + "-" + sid(t.headline), headline: t.headline, line: t.line, source: t.source, url: t.url, date: b.date });
+        return '<div class="item"><h4>' + esc(t.headline) + '</h4><p>' + esc(t.line) + '</p>' + actions(o) + '</div>';
+      }).join("");
+    }
+  } else {
+    s1 = '<div class="empty">Today\'s brief isn\'t ready yet. It lands every morning at 6:30 AM ET. The lessons and family money cards below still work.</div>';
+  }
+  out += sec("brief", "1", b && b.edition === "weekend" ? "Weekend read" : "Morning brief", s1);
+
+  /* 2. What people are investing in */
+  var s2 = b && (b.trends || []).length ? b.trends.map(function (t) {
+    var l0 = (t.links || [])[0] || {};
+    var o = reg({ id: "tr-" + b.date + "-" + sid(t.title), headline: t.title, line: t.why, source: l0.source, url: l0.url, date: b.date });
+    return '<div class="item"><h4>' + esc(t.title) + '</h4><div class="lbl">What it is</div><p>' + esc(t.what) + '</p><div class="lbl">Why it\'s in the news</div><p>' + esc(t.why) + '</p><div class="lbl">Main risk</div><p>' + esc(t.risk) + '</p>' +
+      '<div class="src">Sources: ' + (t.links || []).map(function (l) { return link(l.url, l.source); }).join(" &middot; ") + '</div>' + actions(o) + '</div>';
+  }).join("") + '<p class="src" style="margin-top:8px">These are trends in the news, not recommendations. Nothing here says to buy or sell anything.</p>' : '<div class="empty">Trends show up with the daily brief.</div>';
+  out += sec("trends", "2", "What people are investing in", s2);
+
+  /* 3. Rookie corner */
+  var s3 = "";
+  if (LESSONS && LESSONS.length) {
+    var doy = Math.floor((Date.parse(etToday()) - Date.parse(etToday().slice(0, 4) + "-01-01")) / 864e5) + 1;
+    var L = (b && LESSONS.filter(function (x) { return x.id === b.lessonId; })[0]) || LESSONS[doy % LESSONS.length];
+    var idx = LESSONS.indexOf(L) + 1;
+    s3 = '<div class="src">Lesson ' + idx + ' of ' + LESSONS.length + '</div><h4 style="margin:4px 0 6px;font-size:18px">' + esc(L.title) + '</h4><p style="line-height:1.5;margin:0">' + esc(L.body) + '</p><div class="try"><b>Try this:</b> ' + esc(L.tryThis) + '</div>' +
+      (safeUrl(L.link) ? '<div class="src" style="margin-top:8px">Learn more: ' + link(L.link, L.link.replace(/^https:\/\/(www\.)?/, "").split("/")[0]) + '</div>' : "");
+  } else s3 = '<div class="empty">Lessons load with the brief. Check your connection and pull to refresh.</div>';
+  out += sec("rookie", "3", "Rookie corner", s3);
+
+  /* 4. Kids + family money */
+  var s4 = "";
+  if (b && b.kidsTip) s4 += '<div class="card2" style="border-color:#5b4612"><div class="lbl" style="margin-top:0">Today\'s tip</div><h4>' + esc(b.kidsTip.title) + '</h4><p>' + esc(b.kidsTip.line) + '</p><div class="src">' + (b.kidsTip.links || []).map(function (l) { return link(l.url, l.source); }).join(" &middot; ") + '</div></div>';
+  var ta = b && b.trumpAccounts;
+  s4 += '<div class="card2"><h4>Trump Accounts</h4>' + (ta ? '<ul>' + (ta.facts || []).map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + '</ul><div class="src">Last checked ' + esc(fmtDate(ta.lastChecked)) + ' &middot; ' + (ta.links || []).map(function (l) { return link(l.url, l.source); }).join(" &middot; ") + '</div>' : '<p>Facts load with the brief. Official info: ' + link("https://irs.gov/TrumpAccounts", "irs.gov/TrumpAccounts") + '</p>') + '</div>';
+  s4 += '<div class="card2"><h4>529 college savings</h4><p>A 529 plan is an investment account for school costs. Money grows tax free when used for qualified education costs like tuition. South Carolina\'s plan is <b>Future Scholar</b>, and SC residents can deduct what they put in on their state tax return. Grandparents and family can chip in too.</p><div class="src">' + link("https://treasurer.sc.gov/about-us/newsroom/ready-for-it-end-of-the-year-tax-tips", "SC Treasurer") + ' &middot; ' + link("https://www.investor.gov/additional-resources/specialized-resources/529-plans", "Investor.gov") + '</div></div>';
+  s4 += '<div class="card2"><h4>Custodial accounts and custodial Roth IRA</h4><p>A <b>UTMA/UGMA</b> account is a regular investment account a parent runs for a child. The money belongs to the child and becomes theirs as an adult (age 18 to 21, depending on the state). A <b>custodial Roth IRA</b> works like a Roth for a kid, but the child must have earned income, like a summer job or reffing games, and can only put in up to what they earned.</p><div class="src">' + link("https://www.irs.gov/retirement-plans/roth-iras", "IRS: Roth IRAs") + ' &middot; ' + link("https://www.finra.org/investors/insights/saving-for-education", "FINRA") + '</div></div>';
+  s4 += '<div class="card2"><h4>Emergency fund and high-yield savings</h4><p>Before investing, park 3 to 6 months of must-pay bills in savings. A high-yield savings account at an FDIC-insured bank pays more interest than most big-bank savings and can be moved fast. Compare the APY (annual percentage yield) and check for fees.</p><div class="src">' + link("https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/", "CFPB") + ' &middot; ' + link("https://www.fdic.gov/resources/deposit-insurance", "FDIC") + '</div></div>';
+  out += sec("kids", "4", "Kids + family money", s4);
+
+  /* 5. Business corner */
+  var s5 = "";
+  if (b && b.business) {
+    var bo = reg({ id: "bz-" + b.date + "-" + sid(b.business.headline), headline: b.business.headline, line: b.business.line, source: b.business.source, url: b.business.url, date: b.date });
+    s5 = '<div class="item"><h4>' + esc(b.business.headline) + '</h4><p>' + esc(b.business.line) + '</p>' + actions(bo) + '</div>';
+  } else s5 = '<div class="empty">A small-business pick shows up with each brief.</div>';
+  out += sec("biz", "5", "Business corner", s5);
+
+  /* Saved */
+  var sv = ST.saved.length ? ST.saved.map(function (x) {
+    return '<div class="item"><h4>' + esc(x.headline) + '</h4><div class="src">' + esc(x.source || "") + ' &middot; ' + esc(fmtDate(x.date)) + '</div><div class="row" style="margin-top:4px">' + (safeUrl(x.url) ? '<a class="mini go" href="' + esc(safeUrl(x.url)) + '" target="_blank" rel="noopener">Open &rsaquo;</a>' : "") + '<button class="mini" data-unsave="' + esc(x.id) + '">Remove</button></div></div>';
+  }).join("") : '<div class="empty">Tap &#9734; Save on any story to keep it here.</div>';
+  out += '<details class="sec" data-sec="saved"' + (ST.closed.saved ? "" : " open") + '><summary><span class="n">&#9733;</span>Saved (' + ST.saved.length + ')<span class="chev">&rsaquo;</span></summary><div class="body">' + sv + '</div></details>';
+
+  /* 6. Glossary + how this works */
+  var G = [["Stock", "A small piece of ownership in a company."], ["Bond", "A loan to a government or company that pays you interest."], ["Index", "A list of companies used to measure a slice of the market, like the S&P 500."], ["Index fund", "A fund that owns every company in an index, so you get all of them in one buy."], ["ETF", "Exchange-traded fund. A fund that trades during the day like a stock."], ["Expense ratio", "The yearly fee a fund charges, as a percent of your money."], ["Yield", "The income an investment pays, shown as a percent of its price."], ["10-year Treasury yield", "The interest rate the U.S. government pays to borrow for 10 years. Mortgage rates tend to follow it."], ["The Fed", "The Federal Reserve, the U.S. central bank. It raises or lowers a key interest rate to fight inflation or support jobs."], ["Inflation", "Prices rising over time, so each dollar buys less."], ["Dividend", "Cash some companies pay to owners out of profits."], ["Small caps", "Stocks of smaller companies. The Russell 2000 tracks them."], ["APY", "Annual percentage yield. What a savings account pays in a year, counting interest on interest."], ["Diversification", "Spreading money across many investments so one bad pick can't sink you."]];
+  var s6 = '<dl class="gl">' + G.map(function (g) { return "<dt>" + esc(g[0]) + "</dt><dd>" + esc(g[1]) + "</dd>"; }).join("") + '</dl>' +
+    '<div class="lbl" style="margin-top:16px">How this works</div><p style="font-size:14px;line-height:1.5;color:#cfe3d7">Every morning at 6:30 AM ET a new brief lands. Weekends are a lighter "Weekend read" with more learning. Every number comes from a named source with a link and an "as of" time. If a number can\'t be checked, it\'s left out. Stories are summed up in our own words, so tap through to read the full piece. Saved stories and what you\'ve read stay on this phone only. No login, no tracking.</p>' +
+    '<div class="disc" style="margin-bottom:0">' + DISC + ' ' + APP_NAME + ' never tells you to buy or sell anything. It explains what happened and why, so you can ask better questions.</div>';
+  out += sec("glossary", "6", "Glossary + how this works", s6);
+
+  document.getElementById("main").innerHTML = out;
+}
+
+/* ===== events ===== */
+document.getElementById("main").addEventListener("toggle", function (e) {
+  var d = e.target; if (!d.dataset || !d.dataset.sec) return;
+  ST.closed[d.dataset.sec] = !d.open; save();
+}, true);
+document.getElementById("main").addEventListener("click", function (e) {
+  var t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.read) {
+    var date = BRIEF ? BRIEF.date : "none", id = t.dataset.read;
+    ST.read[date] = ST.read[date] || {};
+    if (ST.read[date][id]) delete ST.read[date][id]; else { ST.read[date][id] = true; ST.closed[id] = true; }
+    var keys = Object.keys(ST.read).sort(); while (keys.length > 14) delete ST.read[keys.shift()];
+    save(); render(); return;
+  }
+  if (t.dataset.save) {
+    var o = ITEMS[t.dataset.save]; if (!o) return;
+    if (isSaved(o.id)) ST.saved = ST.saved.filter(function (x) { return x.id !== o.id; });
+    else { ST.saved.unshift({ id: o.id, headline: o.headline, source: o.source, url: o.url, date: o.date }); ST.saved = ST.saved.slice(0, 100); toast("Saved"); }
+    save(); render(); return;
+  }
+  if (t.dataset.unsave) { ST.saved = ST.saved.filter(function (x) { return x.id !== t.dataset.unsave; }); save(); render(); return; }
+  if (t.dataset.share) { var s = ITEMS[t.dataset.share]; if (s) share(s.headline, s.line || "", safeUrl(s.url)); }
+});
+function share(title, text, url) {
+  var data = { title: title, text: text, url: url || location.href };
+  if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+  var str = title + (url ? "\n" + url : "\n" + location.href);
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(str).then(function () { toast("Link copied"); }, function () { toast("Couldn't copy"); });
+  else toast("Couldn't copy");
+}
+document.getElementById("shareBtn").addEventListener("click", function () {
+  share(APP_NAME + ": daily money brief", "Markets, money basics and family savings in plain English. " + DISC, location.origin + location.pathname);
+});
+window.BANKROLL = { render: render, state: function () { return ST; } };
+boot();
+})();
+</script>
+</body>
+</html>

@@ -2,6 +2,9 @@
 [build]
   publish = "."
   command = ""
+  # Bankroll data commits (only files under bankroll/) skip the Netlify build.
+  # money.html reads that data straight from GitHub, so the site never rebuilds for it.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)bankroll'"
 
 [build.environment]
   NODE_VERSION = "22"
