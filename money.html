@@ -7,6 +7,7 @@
 <title>Bankroll | Copy Paste Empire</title>
 <link rel="icon" href="bankroll-icon.png">
 <link rel="apple-touch-icon" href="bankroll-icon.png">
+<link rel="preload" href="fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script src="profiles.js"></script>
 <style>
 /* Bankroll: daily money brief. Sibling of Finish Line. Own storage key only (gs_bankroll_<pid>_v1).
@@ -16,16 +17,19 @@
    verified numbers with "as of", credible sources, politically neutral, plain English. */
 :root{--bg:#07100c;--panel:#0f1a15;--panel2:#16241d;--line:#22352b;--ink:#ecfdf3;--muted:#8fa89a;--green:#22c55e;--gold:#fbbf24;--red:#f87171}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;-webkit-text-size-adjust:100%}
+@font-face{font-family:"Montserrat";src:url(fonts/montserrat-latin-600-normal.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(fonts/montserrat-latin-800-normal.woff2) format("woff2");font-weight:700 800;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(fonts/montserrat-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;-webkit-text-size-adjust:100%}
 a{color:var(--green)}
 .wrap{max-width:640px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .backgs{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
 .cpe{height:26px;opacity:.75}
 .iconb{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;padding:0;cursor:pointer}
-h1{font:900 40px/1 Inter,system-ui,sans-serif;letter-spacing:-1.5px;margin:16px 0 4px;display:flex;align-items:center;gap:10px}
-h1 img{width:40px;height:40px;border-radius:10px}
-h1 b{color:var(--green)}
+h1{font:800 40px/1 Montserrat,system-ui,sans-serif;letter-spacing:-1px;margin:16px 0 6px;display:flex;align-items:center;gap:12px}
+h1 img{width:52px;height:52px;border-radius:13px;box-shadow:0 0 22px rgba(251,191,36,.25)}
+h1 b{color:var(--gold);font-weight:800}
 .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
 .pill{display:inline-block;border-radius:99px;padding:3px 9px;font-size:12px;font-weight:700;background:var(--panel2);border:1px solid var(--line);color:var(--ink)}
 .pill.gold{background:#2a210b;border-color:#5b4612;color:var(--gold)}
@@ -33,7 +37,7 @@ h1 b{color:var(--green)}
 .disc{margin:12px 0;padding:10px 12px;border-radius:12px;background:#151a10;border:1px solid #3f3a17;color:#fde68a;font-size:13px;line-height:1.4}
 details.sec{background:var(--panel);border:1px solid var(--line);border-radius:18px;margin:12px 0;overflow:hidden;transition:opacity .25s}
 details.sec.read{opacity:.5}
-details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px;font:800 17px/1.2 Inter,system-ui,sans-serif}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px;font:800 17px/1.2 Montserrat,system-ui,sans-serif}
 details.sec>summary::-webkit-details-marker{display:none}
 summary .n{width:26px;height:26px;border-radius:8px;background:var(--panel2);color:var(--gold);display:grid;place-items:center;font-size:13px;flex:0 0 auto}
 summary .chev{margin-left:auto;color:var(--muted);transition:transform .2s}
@@ -46,7 +50,7 @@ ul.bul li{margin:0 0 8px;line-height:1.45}
 .snap::-webkit-scrollbar{display:none}
 .tile{flex:0 0 auto;min-width:118px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:9px 10px;text-decoration:none;color:var(--ink)}
 .tile .k{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
-.tile .v{font:800 18px/1.2 Inter,system-ui,sans-serif;margin:3px 0}
+.tile .v{font:800 18px/1.2 Montserrat,system-ui,sans-serif;margin:3px 0}
 .tile .c{font-size:13px;font-weight:700}
 .up{color:var(--green)}.dn{color:var(--red)}
 .tile .a{font-size:10px;color:var(--muted);margin-top:2px}
@@ -75,15 +79,15 @@ dl.gl dd{margin:2px 0 0;color:#cfe3d7;font-size:14px;line-height:1.45}
 .foot img{height:22px;opacity:.7;display:block;margin:0 auto 6px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink);color:#07100c;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
 .toast.on{opacity:1;transform:translateX(-50%)}
-.eco{position:fixed;inset:0;z-index:10000;background:#03110d;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));opacity:0;transition:opacity .35s ease}
-.eco.on{opacity:1}
-.eco-img{width:100%;max-width:760px;border-radius:18px;display:block;box-shadow:0 0 0 1px rgba(45,212,191,.25),0 20px 60px rgba(0,0,0,.6),0 0 60px rgba(163,230,53,.12);transform:scale(.94);transition:transform .6s cubic-bezier(.2,1.1,.3,1)}
-.eco.on .eco-img{transform:none}
-.eco-cap{color:#9fe8d6;font:600 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:3px;text-transform:uppercase;margin:22px 0 14px;text-align:center;opacity:.85}
-.eco-btn{width:100%;max-width:420px;background:#ffcf3f;color:#111;border:none;border-radius:16px;padding:16px;font:800 17px/1 Inter,system-ui,sans-serif;cursor:pointer;opacity:0;transform:translateY(12px);transition:opacity .4s ease .35s,transform .4s ease .35s}
-.eco.on .eco-btn{opacity:1;transform:none}
-.eco-btn.gs{background:#ff8200;color:#fff}
-@media (prefers-reduced-motion: reduce){.eco,.eco-img,.eco-btn{transition:none!important;transform:none!important}}
+@font-face{font-family:"BRFont";src:url(fonts/montserrat-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+.brf{position:fixed;inset:0;z-index:10001;overflow:hidden;background:radial-gradient(circle at 50% 42%,#0f3a1d 0,#06140b 55%,#030a06 100%);display:grid;place-items:center;opacity:0;transition:opacity .18s ease}
+.brf.on{opacity:1}
+.brf-logo{width:min(46vw,210px);height:auto;border-radius:22%;transform:scale(.55) rotate(-8deg);opacity:0;filter:drop-shadow(0 0 30px rgba(251,191,36,.45));transition:transform .5s cubic-bezier(.2,1.5,.35,1),opacity .25s ease;position:relative;z-index:2}
+.brf.on .brf-logo{transform:none;opacity:1}
+.brf-bill{position:absolute;top:-70px;width:54px;height:26px;border-radius:4px;background:linear-gradient(135deg,#2f9e55,#1d6b39);border:2px solid #9be7b4;box-shadow:inset 0 0 0 3px #1d6b39,0 3px 8px rgba(0,0,0,.35);color:#d9ffe6;font:800 15px/22px "BRFont",Montserrat,system-ui,sans-serif;text-align:center;z-index:1;animation:brfall linear forwards}
+.brf-bill.c{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe58a,#e0a91b 60%,#9a6a07);border:2px solid #fff2b8;box-shadow:0 2px 6px rgba(0,0,0,.35);color:#5b3d00;font-size:14px;line-height:22px}
+@keyframes brfall{0%{transform:translate3d(0,0,0) rotate(var(--r0))}100%{transform:translate3d(var(--dx),115vh,0) rotate(var(--r1))}}
+@media (prefers-reduced-motion: reduce){.brf-bill{display:none}.brf-logo{transition:none;transform:none}}
 </style>
 </head>
 <body>
@@ -92,23 +96,31 @@ dl.gl dd{margin:2px 0 0;color:#cfe3d7;font-size:14px;line-height:1.45}
     <a class="backgs" id="backGs" href="/">&larr; Game Shape</a>
     <div class="row" style="gap:8px"><img class="cpe" src="cpe-logo.png" alt="Copy Paste Empire"><button class="iconb" id="shareBtn" aria-label="Share Bankroll"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8h16v-8"/><path d="M12 3v13"/><path d="M7 8l5-5 5 5"/></svg></button></div>
   </div>
-  <h1><img src="bankroll-icon.png" alt=""><span id="appName">Bankroll</span></h1>
+  <h1><img src="bankroll-icon.png" alt=""><span id="appName">Bank<b>roll</b></span></h1>
   <div class="meta" id="meta"><span>Loading today's brief...</span></div>
   <div class="disc" id="discTop">Education, not financial advice. Talk to a licensed professional before you invest.</div>
   <div id="main"></div>
-  <div class="foot"><img src="cpe-logo.png" alt="">Education, not financial advice. Talk to a licensed professional before you invest.<br>Made by Copy Paste Empire. No login. No tracking.</div>
+  <div class="foot"><img src="bankroll-logo.png" alt="Bankroll" style="height:72px;border-radius:16px;opacity:1;margin-bottom:10px"><img src="cpe-logo.png" alt="">Education, not financial advice. Talk to a licensed professional before you invest.<br>Made by Copy Paste Empire. No login. No tracking.</div>
 </div>
 <div class="toast" id="toast"></div>
 <script>
-function showEco(label, href, cls) {
-  try { const l = document.createElement("link"); l.rel = "prefetch"; l.href = href; document.head.appendChild(l); } catch (e) {}
-  const old = document.querySelector(".eco"); if (old) old.remove();
-  const o = document.createElement("div"); o.className = "eco"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
-  o.innerHTML = '<img class="eco-img" src="app-ecosystem.jpg" alt="Copy Paste Empire: Finish Line, Game Shape, Dialed and Rackzilla"><div class="eco-cap">Powered by Copy Paste Empire</div><button class="eco-btn ' + (cls || "") + '">' + label + '</button>';
-  document.body.appendChild(o);
-  o.querySelector(".eco-btn").addEventListener("click", function () { this.textContent = "Loading..."; location.href = href; });
+/* Bankroll flash: quick logo + falling cash, then go. Used both ways between Game Shape and Bankroll. */
+function brFlash(href) {
+  try { var l = document.createElement("link"); l.rel = "prefetch"; l.href = href; document.head.appendChild(l); } catch (e) {}
+  var old = document.querySelector(".brf"); if (old) old.remove();
+  var o = document.createElement("div"); o.className = "brf"; o.setAttribute("role", "status"); o.setAttribute("aria-label", "Opening");
+  var h = '<img class="brf-logo" src="bankroll-logo.png" alt="Bankroll">';
+  for (var i = 0; i < 26; i++) {
+    var coin = i % 4 === 0, dur = (0.75 + Math.random() * 0.6).toFixed(2), del = (Math.random() * 0.45).toFixed(2);
+    h += '<div class="brf-bill' + (coin ? " c" : "") + '" style="left:' + (Math.random() * 96 - 3).toFixed(1) + '%;--r0:' + Math.round(Math.random() * 80 - 40) + 'deg;--r1:' + Math.round(Math.random() * 540 - 270) + 'deg;--dx:' + Math.round(Math.random() * 80 - 40) + 'px;animation-duration:' + dur + 's;animation-delay:' + del + 's">$</div>';
+  }
+  o.innerHTML = h; document.body.appendChild(o);
   requestAnimationFrame(function () { requestAnimationFrame(function () { o.classList.add("on"); }); });
+  var fast = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setTimeout(function () { location.href = href; }, fast ? 350 : 1150);
 }
+window.addEventListener("pageshow", function () { var f = document.querySelector(".brf"); if (f) f.remove(); });
+
 </script>
 <script>
 (function(){
@@ -129,8 +141,8 @@ var KEY = "gs_bankroll_" + PID + "_v1";
 var GSHOME = PID === "brett" ? "/" : "/" + PID + "/";
 var bk = document.getElementById("backGs");
 bk.href = GSHOME;
-bk.addEventListener("click", function (e) { if (typeof showEco === "function") { e.preventDefault(); showEco("&larr; Back to Game Shape", GSHOME, "gs"); } });
-document.getElementById("appName").textContent = APP_NAME;
+bk.addEventListener("click", function (e) { e.preventDefault(); brFlash(GSHOME); });
+document.getElementById("appName").innerHTML = /^bank/i.test(APP_NAME) ? esc(APP_NAME.slice(0, 4)) + "<b>" + esc(APP_NAME.slice(4)) + "</b>" : "<b>" + esc(APP_NAME) + "</b>";
 document.title = APP_NAME + " | Copy Paste Empire";
 
 /* ===== storage ===== */
