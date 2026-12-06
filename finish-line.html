@@ -226,6 +226,7 @@ canvas#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-
     <div class="row"><span>Level <b id="lvlNum">1</b> · <span class="name" id="lvlName">Rookie</span></span><span id="lvlNext"></span></div>
     <div class="bar"><i id="barFill"></i></div>
     <div class="row"><span id="pctText">0% of total XP</span><span id="xpTotal"></span></div>
+    <div class="small" id="privNote" hidden style="margin-top:6px">Private XP. Only you see this. Game Shape scoring is separate.</div>
   </div>
 
   <details class="plan">
@@ -310,7 +311,7 @@ canvas#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-
 
 <script>
 /* ===== CONFIG (set per build) ===== */
-var CONFIG = {"gsMode": true, "intro": true, "askSetup": false, "storageKey": "gs_finishline_brett_v1", "settings": {"name": "", "title": "2026 Finish Line", "finish": "2026-12-31", "setupDone": true, "lastBackup": 0, "introSeen": false}, "cats": [{"id": "home", "label": "Home", "color": "#60a5fa"}, {"id": "work", "label": "Work", "color": "#a78bfa"}, {"id": "errands", "label": "Errands", "color": "#2dd4bf"}, {"id": "health", "label": "Health", "color": "#4ade80"}, {"id": "other", "label": "Other", "color": "#9ca3af"}], "tasks": [], "plan": ["<b>Order is priority.</b> #1 is the next thing you do. Drag the dots or use the arrows to reorder.", "<b>Sunday Top 3.</b> Every Sunday, pick 3 tasks for the week and move them to the top. Ignore the rest until those are done.", "<b>Size = XP.</b> Quick 10, Medium 25, Big 50. Every 100 XP is a new level. Finish Line XP is its own and never changes your Game Shape score.", "<b>Capture fast.</b> New thing pops in your head? Tap + and get it out of your head.", "<b>Tap a task to edit</b> the name, category, size, date or notes, or to delete it.", "<b>Make it yours.</b> Tap the settings button (top right) to change your title, finish date and categories.", "<b>Back it up.</b> Finish Line saves on this phone, separate from Game Shape. Tap Copy backup each Sunday and paste it in a note or a text to yourself.", "<b>Need a refresher?</b> <button class=\"replay\" data-intro>Show the intro again</button>"]};
+var CONFIG = {"gsMode": true, "intro": true, "askSetup": false, "storageKey": "gs_finishline_brett_v1", "settings": {"name": "", "title": "2026 Finish Line", "finish": "2026-12-31", "setupDone": true, "lastBackup": 0, "introSeen": false}, "cats": [{"id": "home", "label": "Home", "color": "#60a5fa"}, {"id": "work", "label": "Work", "color": "#a78bfa"}, {"id": "errands", "label": "Errands", "color": "#2dd4bf"}, {"id": "health", "label": "Health", "color": "#4ade80"}, {"id": "other", "label": "Other", "color": "#9ca3af"}], "tasks": [], "plan": ["<b>Order is priority.</b> #1 is the next thing you do. Drag the dots or use the arrows to reorder.", "<b>Sunday Top 3.</b> Every Sunday, pick 3 tasks for the week and move them to the top. Ignore the rest until those are done.", "<b>Size = XP.</b> Quick 10, Medium 25, Big 50. Every 100 XP is a new level.", "<b>Your XP is private.</b> Finish Line points are just for you, to see your progress. Nobody else sees them, and they never count toward the Game Shape score. All scoring lives in Game Shape.", "<b>Capture fast.</b> New thing pops in your head? Tap + and get it out of your head.", "<b>Tap a task to edit</b> the name, category, size, date or notes, or to delete it.", "<b>Make it yours.</b> Tap the settings button (top right) to change your title, finish date and categories.", "<b>Back it up.</b> Finish Line saves on this phone, separate from Game Shape. Tap Copy backup each Sunday and paste it in a note or a text to yourself.", "<b>Need a refresher?</b> <button class=\"replay\" data-intro>Show the intro again</button>"]};
 </script>
 <script>
 (function(){
@@ -329,6 +330,7 @@ if(CONFIG.gsMode){
     CONFIG.settings.name=gsName;
   }catch(e){}
   CONFIG.storageKey="gs_finishline_"+GS_PID+"_v1";
+  var pn=document.getElementById("privNote"); if(pn)pn.hidden=false;
   CONFIG.settings.finish=new Date().getFullYear()+"-12-31";
   CONFIG.settings.title=new Date().getFullYear()+" Finish Line";
   var bk=document.getElementById("backGs"); if(bk)bk.href=GS_PID==="brett"?"/":"/"+GS_PID+"/";
@@ -746,7 +748,7 @@ list.addEventListener("lostpointercapture",endDrag);
 var INTRO=[
  ["01","Tap + to add anything","Groceries, a phone call, a garage that needs cleaning. If it's on your mind, tap the yellow + and get it out of your head.",'<path d="M12 5v14M5 12h14"/>'],
  ["02","Order is priority","#1 is what you do next. Drag the dots on the right, or use the arrows, to put your most important task on top.",'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'],
- ["03","Check that box","Done? Tap the box. Confetti, XP and a new level every 100 XP. Quick tasks 10, Medium 25, Big 50.",'<path d="M5 12.5l4.5 4.5L19 7.5"/>'],
+ ["03","Check that box","Done? Tap the box for confetti and XP. Your XP is just for you: nobody else sees it, and it never counts toward your Game Shape score.",'<path d="M5 12.5l4.5 4.5L19 7.5"/>'],
  ["04","Sunday Top 3","Every Sunday, pick 3 tasks for the week and drag them to the top. Ignore the rest until those are done.",'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>']
 ];
 function introIdx(){var t=$("itrack");return Math.round(t.scrollLeft/Math.max(1,t.clientWidth));}

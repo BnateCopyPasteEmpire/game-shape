@@ -929,7 +929,7 @@ const IDENTITY = [
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
 const APP_VERSION = "3.7.0";
 const CHANGELOG = {
-  "3.7.0": ["New: Finish Line, your everyday to-do list. Tap the yellow check at the top of any screen or in More", "Finish Line has its own list, XP and backup. Nothing in Game Shape changes"],
+  "3.7.0": ["New: Finish Line, your everyday to-do list. Tap the yellow check at the top of any screen or in More", "Finish Line XP is private and just for you. All scoring stays in Game Shape"],
   "3.6.4": ["New Protein advice: tap the link under Protein on Today for the easy way to hit 125 g (bottom of Fuel)"],
   "3.6.3": ["The 85 oz water check starts Sunday, Dec 6. Through Dec 5, the box needed 125 oz"],
   "3.6.2": ["Water: 85 oz now checks the box and counts toward All In and your medal. 85 oz = 20 points, 100 oz = 40, 125 oz = 60"],
@@ -4315,7 +4315,7 @@ if (S.meta.tourSeen !== TOUR_V) startLaunch(); else if (!maybeWelcome() && !show
   function done(go) { try { localStorage.setItem(FLK, "1"); } catch (e) {} if (go) { location.href = "finish-line.html?p=" + PID; return; } const o = document.querySelector(".fla"); if (o) { o.classList.remove("on"); setTimeout(() => o.remove(), 320); } }
   function show() {
     const o = document.createElement("div"); o.className = "fla"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
-    o.innerHTML = `<div class="fla-card"><canvas></canvas><div class="fla-new">NEW IN GAME SHAPE</div><div class="fla-ic"><img src="finish-line-icon.png" alt="Finish Line"></div><img class="fla-wm" src="finish-line-wordmark.png" alt="Finish Line"><div class="fla-txt"><h3>A to-do list for everyday life</h3><p>Your workouts stay in Game Shape. Your life to-dos go in Finish Line: drag your #1 to the top, check the box, earn XP.</p><p class="small muted">Its own list and XP. Your Game Shape score doesn't change.</p></div><button class="fla-go" data-fl="go">Open Finish Line</button><button class="fla-later" data-fl="later">Later</button></div>`;
+    o.innerHTML = `<div class="fla-card"><canvas></canvas><div class="fla-new">NEW IN GAME SHAPE</div><div class="fla-ic"><img src="finish-line-icon.png" alt="Finish Line"></div><img class="fla-wm" src="finish-line-wordmark.png" alt="Finish Line"><div class="fla-txt"><h3>A to-do list for everyday life</h3><p>Your workouts stay in Game Shape. Your life to-dos go in Finish Line: drag your #1 to the top, check the box, earn XP.</p><p class="small muted">Finish Line XP is just for you. Nobody else sees it, and it never counts toward your Game Shape score.</p></div><button class="fla-go" data-fl="go">Open Finish Line</button><button class="fla-later" data-fl="later">Later</button></div>`;
     document.body.appendChild(o);
     o.addEventListener("click", e => { const b = e.target.closest("[data-fl]"); if (b) done(b.dataset.fl === "go"); });
     requestAnimationFrame(() => requestAnimationFrame(() => o.classList.add("on")));
