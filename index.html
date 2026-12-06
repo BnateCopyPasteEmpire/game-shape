@@ -100,6 +100,40 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-o
 .br-mini .br-wm b{color:#e0a91b;font-weight:800}
 .br-mini .br-sub{font-size:13px;color:var(--dim);font-weight:600}
 .br-mini .br-chev{color:var(--dim);font-size:20px}
+/* v3.9.0 "New in Game Shape" intro: Protein advice, Finish Line, Bankroll. Shows once, right after the update briefing. */
+.nwi{position:fixed;inset:0;z-index:9998;background:#050b08;color:#fff;display:flex;flex-direction:column;opacity:0;transition:opacity .35s;overflow:hidden;font-family:inherit;touch-action:pan-y}
+.nwi.on{opacity:1}
+.nwi-glow{position:absolute;inset:-20%;background:radial-gradient(circle at 50% 34%,var(--g,#ff8200) 0,transparent 46%);opacity:.32;transition:background .5s;pointer-events:none}
+.nwi-top{position:relative;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 18px 0;z-index:3}
+.nwi-tag{font:800 11px/1 "BRFont",Montserrat,system-ui,sans-serif;letter-spacing:3px;color:rgba(255,255,255,.7)}
+.nwi-skip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:99px;padding:7px 13px;font-weight:700;font-size:13px}
+.nwi-track{position:relative;flex:1;display:flex;transition:transform .45s cubic-bezier(.2,.9,.25,1);z-index:2}
+.nwi-s{flex:0 0 100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 26px;text-align:center}
+.nwi-logo{width:132px;height:132px;border-radius:30px;object-fit:cover;box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);transform:scale(.5) rotate(-12deg);opacity:0;transition:transform .6s cubic-bezier(.2,1.6,.35,1),opacity .3s}
+.nwi-s.act .nwi-logo{transform:none;opacity:1;animation:nwiFloat 3.2s ease-in-out .7s infinite}
+@keyframes nwiFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.nwi-k{margin-top:22px;font:800 12px/1 "BRFont",Montserrat,system-ui,sans-serif;letter-spacing:2.5px;color:var(--g)}
+.nwi-s h2{margin:8px 0 6px;font:800 30px/1.08 "BRFont",Montserrat,system-ui,sans-serif;letter-spacing:-.6px}
+.nwi-s h2 b{color:var(--g)}
+.nwi-sub{color:rgba(255,255,255,.75);font-size:15px;line-height:1.4;max-width:330px}
+.nwi-pts{list-style:none;margin:18px 0 0;padding:0;width:100%;max-width:360px;text-align:left}
+.nwi-pts li{display:flex;gap:11px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:11px 12px;margin:0 0 8px;font-size:14px;line-height:1.35;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .45s cubic-bezier(.2,1.2,.3,1)}
+.nwi-pts li i{flex:none;width:26px;height:26px;border-radius:8px;background:var(--g);color:#111;font-style:normal;font-weight:900;display:grid;place-items:center;font-size:13px}
+.nwi-pts li b{color:#fff}
+.nwi-s.act .nwi-pts li{opacity:1;transform:none}
+.nwi-s.act .nwi-pts li:nth-child(1){transition-delay:.35s}.nwi-s.act .nwi-pts li:nth-child(2){transition-delay:.5s}.nwi-s.act .nwi-pts li:nth-child(3){transition-delay:.65s}
+.nwi-try{margin-top:6px;background:none;border:1.5px solid var(--g);color:var(--g);border-radius:12px;padding:10px 16px;font-weight:800;font-size:14px}
+.nwi-row{display:flex;gap:14px;justify-content:center;margin-bottom:6px}
+.nwi-row img{width:78px;height:78px;border-radius:20px;box-shadow:0 12px 30px rgba(0,0,0,.5);transform:translateY(30px) scale(.6);opacity:0;transition:transform .6s cubic-bezier(.2,1.6,.35,1),opacity .3s}
+.nwi-s.act .nwi-row img{transform:none;opacity:1}
+.nwi-s.act .nwi-row img:nth-child(2){transition-delay:.15s}.nwi-s.act .nwi-row img:nth-child(3){transition-delay:.3s}
+.nwi-bot{position:relative;z-index:3;padding:0 22px calc(20px + env(safe-area-inset-bottom))}
+.nwi-dots{display:flex;justify-content:center;gap:7px;margin-bottom:14px}
+.nwi-dots i{width:8px;height:8px;border-radius:9px;background:rgba(255,255,255,.25);transition:.3s}
+.nwi-dots i.on{width:26px;background:var(--g)}
+.nwi-next{width:100%;border:none;border-radius:16px;padding:16px;font:800 17px/1 "BRFont",Montserrat,system-ui,sans-serif;background:var(--g);color:#111;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.nwi canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+@media (prefers-reduced-motion: reduce){.nwi-logo,.nwi-pts li,.nwi-row img,.nwi-track{transition:none!important;animation:none!important;transform:none!important;opacity:1!important}}
 .fla{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(10,20,14,.55);opacity:0;transition:opacity .3s;padding:20px}
 .fla.on{opacity:1}
 .eco{position:fixed;inset:0;z-index:10000;background:#03110d;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));opacity:0;transition:opacity .35s ease}
@@ -952,8 +986,9 @@ const IDENTITY = [
 
 
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
-const APP_VERSION = "3.8.1";
+const APP_VERSION = "3.9.0";
 const CHANGELOG = {
+  "3.9.0": ["Protein advice: tap the \ud83d\udca1 link under Protein on Today for the easy way to hit 125 g", "Finish Line: your everyday to-do list. Tap the yellow check at the top of any screen", "Bankroll: a daily money brief, right under the verse on Today. Education, not advice"],
   "3.8.1": ["Bankroll has its new logo and now sits at the top of Today, right under the verse"],
   "3.8.0": ["New: Bankroll, a daily money brief. Education, not advice"],
   "3.7.1": ["New: Finish Line, your everyday to-do list. Tap the yellow check at the top of any screen or in More", "Finish Line XP is private and just for you. All scoring stays in Game Shape"],
@@ -4272,7 +4307,10 @@ function whatsNewHTML() {
   return sheetTitle("What's new") + Object.keys(CHANGELOG).sort((a, b) => cmpVer(b, a)).map(v => `<div class="card"><div class="eyebrow">Version ${v}</div><ul class="list">${CHANGELOG[v].map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("") + `<div class="small muted">Updates install on their own. Your workouts, logs, and settings stay saved on your phone.</div>`;
 }
 /* v3.1.5: show every update since the version this phone last saw, newest first (not just the latest). */
+/* v3.9.0: some releases show only their own notes, no matter how far back the phone was. */
+const WN_SOLO = { "3.9.0": 1 };
 function wnSinceHTML(seen) {
+  if (WN_SOLO[APP_VERSION]) return `<ul class="list">${(CHANGELOG[APP_VERSION] || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul><div class="small muted" style="margin-top:6px">Close this for a quick tour of all three.</div>`;
   const vs = Object.keys(CHANGELOG).filter(v => !seen || cmpVer(v, seen) > 0).sort((a, b) => cmpVer(b, a));
   if (vs.length <= 1) return `<ul class="list">${(CHANGELOG[APP_VERSION] || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
   const blk = v => `<div class="wn-v"><div class="eyebrow">Version ${v}</div><ul class="list">${CHANGELOG[v].map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
@@ -4363,6 +4401,77 @@ function showEco(label, href, cls) {
   o.querySelector(".eco-btn").addEventListener("click", function () { this.textContent = "Loading..."; location.href = href; });
   requestAnimationFrame(function () { requestAnimationFrame(function () { o.classList.add("on"); }); });
 }
+/* v3.9.0: one-time "New in Game Shape" intro (Protein advice, Finish Line, Bankroll). Own flag, not S.meta.
+   Waits until the update briefing (What's new) is closed and nothing else is open. Never touches scoring or logs. */
+(function nwIntro() {
+  const K = "gs_intro390_" + PID;
+  try { if (localStorage.getItem(K)) return; localStorage.setItem("gs_fl_announced_" + PID, "1"); } catch (e) { return; }
+  let tries = 0;
+  const busy = () => UI.sheet || UI.wnPending || UI.wo || document.querySelector(".welcome,.mburst,.bburst,.fla,.eco,.brf") || !document.getElementById("workout").classList.contains("hidden");
+  const tick = () => { if (++tries > 900) return; if (busy()) return setTimeout(tick, 1000); setTimeout(() => { if (!busy()) show(); else tick(); }, 600); };
+  setTimeout(tick, 1500);
+  const SL = [
+    { g: "#ff8200", fx: "pop", img: "icon-512.png", k: "PROTEIN ADVICE", h: "Hit <b>125 g</b> the easy way", sub: "Four stops a day and protein takes care of itself.", pts: [["4x", "<b>4 stops x 30 g.</b> Breakfast, lunch, an afternoon snack, dinner."], ["→", "<b>Find it:</b> tap the 💡 Protein advice link under Protein on Today."], ["+", "<b>Why it helps:</b> keeps you full, protects muscle, speeds recovery."]], tryTxt: "See the protein plan", act: "protTips" },
+    { g: "#ffcf3f", fx: "confetti", img: "finish-line-icon.png", k: "FINISH LINE", h: "Your <b>everyday</b> to-do list", sub: "Get the stuff in your head onto one list and knock it out.", pts: [["#1", "<b>Order is priority.</b> Your next thing sits at #1. Drag to reorder."], ["✓", "<b>Check it off</b> for confetti and XP. Your XP is private, just for you."], ["→", "<b>Find it:</b> the yellow check at the top of any screen, or in More."]], tryTxt: "Open Finish Line", act: "openFL" },
+    { g: "#fbbf24", fx: "cash", img: "bankroll-logo.png", k: "BANKROLL", h: "Your <b>money brief</b>, every morning", sub: "Plain-English money news by 6:30 AM. Education, not advice.", pts: [["5", "<b>5 bullets</b> on markets and the economy, with sources."], ["🎓", "<b>Rookie corner:</b> one 2-minute money lesson a day, plus kids' savings tips."], ["→", "<b>Find it:</b> the Bankroll row right under the verse on Today."]], tryTxt: "Open Bankroll", act: "openBR" },
+    { g: "#22c55e", fx: "confetti", end: true, k: "YOU'RE ALL SET", h: "Three new tools. <b>One app.</b>", sub: "Train in Game Shape. Clear your list in Finish Line. Grow your money know-how in Bankroll." }
+  ];
+  function show() {
+    let i = 0;
+    const o = document.createElement("div"); o.className = "nwi"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "New in Game Shape");
+    o.innerHTML = `<div class="nwi-glow"></div><canvas></canvas><div class="nwi-top"><span class="nwi-tag">NEW IN GAME SHAPE</span><button class="nwi-skip" data-nw="skip">Skip</button></div><div class="nwi-track">${SL.map((s, n) => `<section class="nwi-s" style="--g:${s.g}">${s.end ? `<div class="nwi-row"><img src="icon-512.png" alt="Game Shape"><img src="finish-line-icon.png" alt="Finish Line"><img src="bankroll-logo.png" alt="Bankroll"></div>` : `<img class="nwi-logo" src="${s.img}" alt="">`}<div class="nwi-k">${s.k}</div><h2>${s.h}</h2><div class="nwi-sub">${s.sub}</div>${s.pts ? `<ul class="nwi-pts">${s.pts.map(p => `<li><i>${p[0]}</i><span>${p[1]}</span></li>`).join("")}</ul><button class="nwi-try" data-nw="try" data-a="${s.act}">${s.tryTxt} &rsaquo;</button>` : ""}</section>`).join("")}</div><div class="nwi-bot"><div class="nwi-dots">${SL.map(() => "<i></i>").join("")}</div><button class="nwi-next" data-nw="next">Next</button></div>`;
+    document.body.appendChild(o);
+    const tr = o.querySelector(".nwi-track"), ss = [...o.querySelectorAll(".nwi-s")], dots = [...o.querySelectorAll(".nwi-dots i")], nx = o.querySelector(".nwi-next"), cv = o.querySelector("canvas");
+    const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function go(n) {
+      i = Math.max(0, Math.min(SL.length - 1, n)); const s = SL[i];
+      tr.style.transform = `translateX(${-i * 100}%)`; o.style.setProperty("--g", s.g);
+      ss.forEach((x, k) => x.classList.toggle("act", k === i)); dots.forEach((d, k) => d.classList.toggle("on", k === i));
+      nx.textContent = i === SL.length - 1 ? "Let's go" : "Next"; o.querySelector(".nwi-skip").style.visibility = i === SL.length - 1 ? "hidden" : "visible";
+      if (!reduce) setTimeout(() => burst(s.fx, s.g), 250);
+    }
+    function close(then) {
+      try { localStorage.setItem(K, "1"); } catch (e) {}
+      o.classList.remove("on"); setTimeout(() => { o.remove(); if (then) then(); }, 300);
+    }
+    o.addEventListener("click", e => {
+      const b = e.target.closest("[data-nw]"); if (!b) return;
+      const t = b.dataset.nw;
+      if (t === "skip") close();
+      else if (t === "next") { if (i === SL.length - 1) close(); else go(i + 1); }
+      else if (t === "try") { const a = b.dataset.a; close(() => { if (ACT[a]) ACT[a](b); }); }
+    });
+    let sx = null, sy = 0;
+    o.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    o.addEventListener("touchend", e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(i + (dx < 0 ? 1 : -1)); }, { passive: true });
+    let parts = [], raf = 0;
+    function burst(kind, col) {
+      const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; cv.width = r.width * dpr; cv.height = r.height * dpr;
+      const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const W = r.width, cx = W / 2, cy = r.height * 0.3;
+      const cols = kind === "cash" ? ["#2f9e55", "#e0a91b", "#9be7b4"] : kind === "pop" ? ["#ff8200", "#ffb15c", "#ffffff"] : ["#ffcf3f", "#22c55e", "#ff8200", "#ffffff", "#2dd4bf"];
+      parts = Array.from({ length: kind === "cash" ? 34 : 70 }, (_, n) => {
+        if (kind === "cash") return { x: Math.random() * W, y: -30 - Math.random() * 200, vx: (Math.random() - .5) * 1.2, vy: 3 + Math.random() * 3, r: Math.random() * 6, vr: (Math.random() - .5) * .12, w: n % 4 ? 30 : 16, h: 16, coin: !(n % 4), c: cols[n % 3], t: 0, life: 150 };
+        const a = Math.random() * Math.PI * 2, v = 3 + Math.random() * 6;
+        return { x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 3, r: Math.random() * 6, vr: (Math.random() - .5) * .4, w: 4 + Math.random() * 5, h: 7 + Math.random() * 6, c: cols[n % cols.length], t: 0, life: 85 };
+      });
+      cancelAnimationFrame(raf);
+      (function f() {
+        c.clearRect(0, 0, W, r.height); parts = parts.filter(p => p.t < p.life);
+        parts.forEach(p => {
+          p.t++; if (!p.coin && p.w !== 30) { p.vy += .2; p.vx *= .985; } p.x += p.vx; p.y += p.vy; p.r += p.vr;
+          c.save(); c.globalAlpha = Math.max(0, 1 - p.t / p.life); c.translate(p.x, p.y); c.rotate(p.r);
+          if (p.coin) { c.fillStyle = "#e0a91b"; c.beginPath(); c.arc(0, 0, 8, 0, Math.PI * 2); c.fill(); c.strokeStyle = "#fff2b8"; c.lineWidth = 1.5; c.stroke(); }
+          else if (p.w === 30) { c.fillStyle = "#2f9e55"; c.fillRect(-15, -8, 30, 16); c.strokeStyle = "#9be7b4"; c.lineWidth = 1.5; c.strokeRect(-15, -8, 30, 16); c.fillStyle = "#d9ffe6"; c.font = "800 10px sans-serif"; c.textAlign = "center"; c.fillText("$", 0, 4); }
+          else { c.fillStyle = p.c; c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); }
+          c.restore();
+        });
+        if (parts.length && document.body.contains(o)) raf = requestAnimationFrame(f);
+      })();
+    }
+    requestAnimationFrame(() => requestAnimationFrame(() => { o.classList.add("on"); go(0); }));
+  }
+})();
 /* v3.7.0: one-time animated "New: Finish Line" announcement. Its own flag (not S.meta), shown only when nothing else is open. */
 (function flAnnounce() {
   const FLK = "gs_fl_announced_" + PID;
