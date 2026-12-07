@@ -986,8 +986,9 @@ const IDENTITY = [
 
 
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
-const APP_VERSION = "3.9.2";
+const APP_VERSION = "3.9.3";
 const CHANGELOG = {
+  "3.9.3": ["Reads: pick how you took in a book, 📖 Read it or 🎧 Listened. Both count the same. The old \"Audio\" tag just meant an audiobook exists"],
   "3.9.2": ["Water and protein on Today now show the points you've earned so far and how much more you need for the next points, not the max"],
   "3.9.1": ["Run or bike now pays every day: 10 points per mile, up to 50. Any miles you logged this season that the old every-other-day rule skipped now count", "Fixed: logging miles on Today works with any keyboard, and your miles stay put when you tap Run or Bike"],
   "3.9.0": ["Protein advice: tap the \ud83d\udca1 link under Protein on Today for the easy way to hit 125 g", "Finish Line: your everyday to-do list. Tap the yellow check at the top of any screen", "Bankroll: a daily money brief, right under the verse on Today. Education, not advice"],
@@ -3879,7 +3880,7 @@ function filterBooks() {
 function bookRow(b) {
   const sh = shelfOf(b.id), rate = (R().rating || {})[b.id];
   return `<button class="bk" data-act="book" data-id="${b.id}">${coverHTML(b, 58)}<div class="bi"><div class="bt">${esc(b.title)}</div><div class="ba">${esc(b.author)}${b.year ? " • " + esc(b.year) : ""}</div>
-  <div class="bp"><span class="cat">${esc(catName(b.category))}</span>${b.audiobook ? '<span class="tg">Audio</span>' : ""}${b.series ? `<span class="tg">${esc(b.series)} #${b.seriesOrder}</span>` : ""}${b.category === "romance" ? `<span class="tg spice">${"\u{1F336}".repeat(Math.max(1, b.spice))}</span>` : ""}${b.source === "community" ? `<span class="tg comm">Community${b.by ? ": " + esc(b.by) : ""}${b.pending ? " (pending)" : ""}</span>` : ""}${sh ? `<span class="tg shelf">${{ want: "Want", reading: "Reading", done: "Finished" }[sh]}</span>` : ""}${rate ? `<span class="tg">${"★".repeat(rate)}</span>` : ""}${b.hidden ? '<span class="tg spice">Hidden</span>' : ""}</div>
+  <div class="bp"><span class="cat">${esc(catName(b.category))}</span>${sh ? `<span class="tg">${((R().how || {})[b.id] === "audio") ? "🎧 Listened" : "📖 Read"}</span>` : b.audiobook ? '<span class="tg">🎧 Audiobook out</span>' : ""}${b.series ? `<span class="tg">${esc(b.series)} #${b.seriesOrder}</span>` : ""}${b.category === "romance" ? `<span class="tg spice">${"\u{1F336}".repeat(Math.max(1, b.spice))}</span>` : ""}${b.source === "community" ? `<span class="tg comm">Community${b.by ? ": " + esc(b.by) : ""}${b.pending ? " (pending)" : ""}</span>` : ""}${sh ? `<span class="tg shelf">${{ want: "Want", reading: "Reading", done: "Finished" }[sh]}</span>` : ""}${rate ? `<span class="tg">${"★".repeat(rate)}</span>` : ""}${b.hidden ? '<span class="tg spice">Hidden</span>' : ""}</div>
   <div class="bw">${esc(b.why)}</div></div></button>`;
 }
 function renderReadList() {
@@ -3971,7 +3972,9 @@ function bookSeasonHTML(id, sh) {
   const ss = SSN(), bo = ss.bought[id], q = ss.quiz[id];
   const buy = bo ? `<span class="tg shelf">☑ Bought ${fmtD(bo.date)}${bo.price ? " for $" + bo.price : ""}${bo.price ? " (+" + Math.floor(bo.price * PTS.perDollar) + ")" : bo.pts ? " (+" + bo.pts + ")" : ""}</span>` : `<button class="btn sm" data-act="buyBook" data-id="${id}">☐ I bought it (2 pts per $1)</button>`;
   const quiz = q && q.pass ? `<span class="tg shelf">✓ Book Verified (+${PTS.quiz})</span>` : sh === "done" && !testOpen() ? `<span class="tg">Ready for Book Test Week (${fmtD(testWindow().open)}): +${PTS.quiz}</span>` : sh === "done" ? `<button class="btn primary sm" data-act="quizOpen" data-id="${id}">${q && q.failDate ? "Retake the quiz" : "Take the quiz"} (+${PTS.quiz})</button>` : `<span class="small muted">Read it this season, then pass its test in the last week for +${PTS.quiz}.</span>`;
-  return `<div class="row wrap" style="gap:8px;margin-top:12px;align-items:center">${buy}${quiz}</div>`;
+  const how = (R().how || {})[id] === "audio" ? "audio" : "read";   // v3.9.3: you pick how you took it in. Both count the same
+  const howRow = sh ? `<div style="margin-top:12px"><div class="small muted" style="margin-bottom:6px">How did you take it in? Both count the same.</div><div class="row" style="gap:8px"><button class="chip ${how === "read" ? "on" : ""}" style="flex:1;white-space:nowrap" data-act="bookHow" data-id="${id}" data-v="read">📖 Read</button><button class="chip ${how === "audio" ? "on" : ""}" style="flex:1;white-space:nowrap" data-act="bookHow" data-id="${id}" data-v="audio">🎧 Audio</button></div></div>` : "";
+  return `${howRow}<div class="row wrap" style="gap:8px;margin-top:12px;align-items:center">${buy}${quiz}</div>`;
 }
 function bookSheet(id) {
   const b = bookById(id); if (!b) return "Book not found.";
@@ -4025,6 +4028,7 @@ Object.assign(ACT, {
   rchip: el => { RUI.chip = el.dataset.v; RUI.limit = 30; document.querySelectorAll('[data-act="rchip"]').forEach(b => b.classList.toggle("on", b === el)); renderReadList(); },
   rshelf: el => { RUI.shelf = el.dataset.v; RUI.limit = 30; document.querySelectorAll('[data-act="rshelf"]').forEach(b => b.classList.toggle("on", b === el)); renderReadList(); },
   moreBooks: () => { RUI.limit += 30; renderReadList(); },
+  bookHow: el => { const rd = R(); rd.how = rd.how || {}; rd.how[el.dataset.id] = el.dataset.v; save(); buzz(); openSheet("book", el.dataset.id); render(); },
   setShelf: el => { const rd = R(), id = el.dataset.id, v = el.dataset.v; rd.shelf = rd.shelf || {}; if (v === "reading" && rd.shelf[id] !== "reading" && readingIds().length >= READ_MAX) return toast("You're reading " + READ_MAX + " already. Finish one or move it to Want first."); rd.shelf[id] = rd.shelf[id] === v ? "" : v; if (rd.shelf[id] === "reading") rd.current = id; if (rd.current === id && rd.shelf[id] !== "reading") rd.current = readingIds()[0] || null; if (rd.shelf[id] === "done") { rd.progress = rd.progress || {}; rd.progress[id] = 100; if (rd.current === id) rd.current = readingIds()[0] || null; save(); checkBadges(); render(); return openQuiz(id); } save(); checkBadges(); renderSheet(); render(); },
   rateBook: el => { const rd = R(); rd.rating = rd.rating || {}; rd.rating[el.dataset.id] = +el.dataset.v; save(); renderSheet(); },
   hideBook: el => { const rd = R(); rd.hidden = (rd.hidden || []).concat([el.dataset.id]); save(); closeSheet(); render(); toast("Hidden. Undo in Settings."); },
