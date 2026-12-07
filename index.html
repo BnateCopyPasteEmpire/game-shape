@@ -476,6 +476,7 @@ table.t td{padding:9px 4px;border-bottom:1px solid var(--line)}
 .carousel .cv{scroll-snap-align:start;flex:none}
 .chiprow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
 .chiprow .chip{flex:none;white-space:nowrap;min-height:40px}
+.bkb{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}.bkb-h,.bkb-r{display:grid;grid-template-columns:26px 1fr 62px 62px 52px;gap:4px;align-items:center;padding:9px 10px;text-align:center}.bkb-h{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2);border-bottom:1px solid var(--line)}.bkb-r+.bkb-r{border-top:1px solid var(--line)}.bkb-r>b,.bkb-h>span:nth-child(2){text-align:left}.bkb-n{font-weight:800;color:var(--ink-2)}.cv-s{font-size:12px;color:var(--orange-ink);margin-top:4px;text-align:center}.rec-by{margin:-6px 0 6px 70px;color:var(--ink-2)}
 .bk{display:flex;gap:12px;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);align-items:flex-start}
 .bk:last-child{border-bottom:0}
 .bi{flex:1;min-width:0}
@@ -986,8 +987,9 @@ const IDENTITY = [
 
 
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
-const APP_VERSION = "3.9.3";
+const APP_VERSION = "3.10.0";
 const CHANGELOG = {
+  "3.10.0": ["Reads has 3 tabs now: My Books, Crew Board, and Recommended. Crew Board shows what everyone is reading right now and what they finished, ranked like a scoreboard. Tap any book to check it out. Recommended is every book the crew added, with who added it.", "Each book card shows where the crew is on it, like Mark reading 40% or Will finished ★★★★."],
   "3.9.3": ["Reads: pick how you took in a book, 📖 Read it or 🎧 Listened. Both count the same. The old \"Audio\" tag just meant an audiobook exists"],
   "3.9.2": ["Water and protein on Today now show the points you've earned so far and how much more you need for the next points, not the max"],
   "3.9.1": ["Run or bike now pays every day: 10 points per mile, up to 50. Any miles you logged this season that the old every-other-day rule skipped now count", "Fixed: logging miles on Today works with any keyboard, and your miles stay put when you tap Run or Bike"],
@@ -2200,6 +2202,7 @@ function syncScore(force) {
   SB.last = Date.now();
   const st = todayStr() >= sz.start ? seasonStats(sz) : null;
   const season = Object.assign(st ? { id: sz.id, points: st.points - (st.tot.badges || 0), tot: st.tot, badges: st.badges, miles: st.miles, books: st.booksPassed, allInDays: st.allInDays } : { id: sz.id, points: 0, tot: {}, badges: [], miles: 0, books: 0, allInDays: 0 }, myExtras());
+  season.shelf = myShelfSnap();
   fetch("/.netlify/functions/scoreboard", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: PID, name: myName(), accent: ACCENT, week: ws, score: me.score, stats: me.stats, season }) })
     .then(r => r.ok ? r.json() : Promise.reject()).then(d => applyBoard(d, ws, sz.id))
     .catch(() => { SB.err = true; liveAge(); });
@@ -2228,7 +2231,7 @@ function applyBoard(d, ws, szId) {
   SB.err = false; LIVE.at = Date.now();
   const sig = JSON.stringify((d.standings || []).map(p => [p.id, p.points, p.weekPts, p.weekHits, p.today && p.today.pts, p.today && p.today.checks]));
   const busy = UI.sheet || UI.wo || (document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
-  if (sig !== LIVE.sig && !busy && (UI.tab === "today" || UI.tab === "progress")) { const y = window.scrollY; render(); window.scrollTo(0, y); }
+  if (sig !== LIVE.sig && !busy && (UI.tab === "today" || UI.tab === "progress" || (UI.tab === "reads" && RUI.view !== "mine"))) { const y = window.scrollY; render(); window.scrollTo(0, y); }
   LIVE.sig = sig; liveAge();
 }
 function pollBoard() {
@@ -3835,7 +3838,7 @@ const READS_API = "/.netlify/functions/books", READS_ADMIN = "/.netlify/function
 const CAT_COLOR = { mindset: ["#ff8200", "#1a0d00"], discipline: ["#013919", "#fff"], masculinity: ["#0e5a2e", "#fff"], sales: ["#1d3b5c", "#fff"], money: ["#2f7a4f", "#fff"], training: ["#b85c00", "#fff"], body: ["#6ba37e", "#0d1210"], nutrition: ["#d9a21b", "#1a0d00"], sleep: ["#2f3e5c", "#fff"], biography: ["#5b3a29", "#fff"], history: ["#4a5240", "#fff"], strategy: ["#1f2326", "#fff"], romance: ["#7a1f3d", "#fff"], community: ["#e8f1eb", "#013919"] };
 let BOOKDATA = { categories: {}, books: [] };
 try { const c = localStorage.getItem("gs_books_cache"); if (c) BOOKDATA = JSON.parse(c); } catch (e) {}
-const RUI = { q: "", chip: "all", shelf: "all", limit: 30 };
+const RUI = { q: "", chip: "all", shelf: "all", limit: 30, view: "mine" };
 function readLabel() { const b = S.reads && S.reads.current && bookById(S.reads.current); return "Read 10+ min" + (b ? ": " + b.title : ""); }
 function R() { if (!S.reads) S.reads = clone(fresh().reads); return S.reads; }
 async function loadBooks() {
@@ -3858,7 +3861,58 @@ function allBooks() {
   const rd = R(), list = [...(BOOKDATA.books || []), ...communityBooks()];
   return list.filter(b => !(rd.hidden || []).includes(b.id) && (rd.spicy || b.category !== "romance") && (!b.hidden || rd.adminPin));
 }
-const bookById = id => [...(BOOKDATA.books || []), ...communityBooks()].find(b => b.id === id);
+const bookById = id => [...(BOOKDATA.books || []), ...communityBooks()].find(b => b.id === id) || crewStub(id);
+/* Crew Board (v3.10.0): each player's reading + finished books ride along with the scoreboard sync (season.shelf). */
+function crewStub(id) {
+  const hit = (SB.standings || []).map(p => (p.shelf || []).find(x => x.id === id)).find(Boolean); if (!hit) return null;
+  return { id, title: hit.t, author: hit.a, year: "", category: "mindset", tags: [], why: "On the crew's shelf.", readIf: "", audiobook: false, spice: 0, series: null, links: qlink(hit.t, hit.a), source: "crew", pick: false };
+}
+function myShelfSnap() {
+  const rd = R(), sh = rd.shelf || {}, all = [...(BOOKDATA.books || []), ...communityBooks()], out = [];
+  Object.keys(sh).forEach(id => { const s = sh[id]; if (s !== "reading" && s !== "done") return; const b = all.find(x => x.id === id); if (!b) return;
+    out.push({ id, t: b.title, a: b.author, s, p: (rd.progress || {})[id] || 0, m: (rd.minutes || {})[id] || 0, h: (rd.how || {})[id] === "audio" ? "a" : "r", r: (rd.rating || {})[id] || 0, d: (rd.doneAt || {})[id] || "" }); });
+  return out.slice(-60);
+}
+function crewPeople() {
+  const list = (SB.standings || []).map(p => p.id === PID ? Object.assign({}, p, { shelf: myShelfSnap() }) : p);
+  if (!list.some(p => p.id === PID)) list.push({ id: PID, name: myName(), accent: ACCENT, books: 0, shelf: myShelfSnap() });
+  return list.map(p => { const sh = Array.isArray(p.shelf) ? p.shelf : null, rd = (sh || []).filter(x => x.s === "reading"), dn = (sh || []).filter(x => x.s === "done").sort((a, b) => (b.d || "").localeCompare(a.d || "")); return { p, sh, rd, dn, mins: (sh || []).reduce((a, x) => a + (x.m || 0), 0) }; })
+    .sort((a, b) => b.dn.length - a.dn.length || b.rd.length - a.rd.length || b.mins - a.mins);
+}
+const howTxt = x => x.h === "a" ? "🎧" : "📖";
+function crewOnBook(id) {
+  const who = crewPeople().filter(c => c.p.id !== PID).map(c => ({ c, x: (c.sh || []).find(x => x.id === id) })).filter(o => o.x);
+  if (!who.length) return "";
+  return `<h3 class="sh3">The crew on this book</h3><div class="bp">${who.map(({ c, x }) => `<span class="tg" style="border-color:${esc(c.p.accent || "#ff8200")}"><b style="color:${esc(c.p.accent || "#ff8200")}">${esc(c.p.name)}</b> ${howTxt(x)} ${x.s === "done" ? "finished" + (x.r ? " " + "★".repeat(x.r) : "") : "reading " + x.p + "%"}</span>`).join("")}</div>`;
+}
+function readsSeg() {
+  return `<div class="seg rv-seg" style="margin-bottom:14px">${[["mine", "My Books"], ["crew", "Crew Board"], ["recs", "Recommended"]].map(v => `<button class="${RUI.view === v[0] ? "on" : ""}" data-act="rview" data-v="${v[0]}">${v[1]}</button>`).join("")}</div>`;
+}
+function crewBoardHTML() {
+  const ppl = crewPeople(), sz = seasonOf(todayStr());
+  let o = `<div class="card hero"><div class="swoosh">${ART.swoosh}</div><div class="eyebrow">${esc(sz.id)} Book Board</div><h2 style="margin:6px 0 4px">Who's reading what</h2><div class="small muted">Live from everyone's app. Tap any book to check it out.</div>
+  <div class="bkb"><div class="bkb-h"><span></span><span>Name</span><span>Reading</span><span>Finished</span><span>Min</span></div>${ppl.map((c, i) => `<div class="bkb-r"><span class="bkb-n">${i + 1}</span><b style="color:${esc(c.p.accent || "#ff8200")}">${esc(c.p.name)}</b><span>${c.sh ? c.rd.length : "-"}</span><span><b>${c.sh ? c.dn.length : "-"}</b></span><span>${c.sh ? c.mins : "-"}</span></div>`).join("")}</div>
+  <div class="small muted" style="margin-top:8px">Ranked by books finished, then books going, then minutes logged.${SB.standings ? "" : " Connecting to the crew..."}</div></div>`;
+  ppl.forEach(c => {
+    const ac = esc(c.p.accent || "#ff8200");
+    o += `<div class="card"><div class="row between"><h2 class="brand" style="margin:0;color:${ac}">${esc(c.p.name)}${c.p.id === PID ? " (you)" : ""}</h2><span class="small muted">${c.sh ? c.dn.length + " finished • " + c.mins + " min" : ""}</span></div>`;
+    if (!c.sh) { o += `<div class="small muted" style="margin-top:8px">${esc(c.p.name)}'s shelf shows up once he opens the latest version of the app.</div></div>`; return; }
+    o += `<h3 class="sh3">Reading now</h3>` + (c.rd.length ? c.rd.map(x => { const b = bookById(x.id); return `<button class="bk" data-act="book" data-id="${esc(x.id)}">${b ? coverHTML(b, 46) : ""}<div class="bi"><div class="bt">${esc(x.t)}</div><div class="ba">${esc(x.a)}</div><div class="pbar"><i style="width:${x.p}%;background:${ac}"></i></div><div class="small muted">${howTxt(x)} ${x.h === "a" ? "Listening" : "Reading"} • ${x.p}% • ${x.m} min</div></div></button>`; }).join("") : `<div class="small muted">Nothing going right now.</div>`);
+    o += `<h3 class="sh3">Finished</h3>` + (c.dn.length ? `<div class="carousel">${c.dn.map(x => { const b = bookById(x.id); return `<button class="cv" data-act="book" data-id="${esc(x.id)}">${b ? coverHTML(b, 76) : `<div class="small">${esc(x.t)}</div>`}<div class="cv-s">${howTxt(x)} ${x.r ? "★".repeat(x.r) : ""}</div></button>`; }).join("")}</div>` : `<div class="small muted">No finished books yet.</div>`);
+    o += `</div>`;
+  });
+  const shared = {}; ppl.forEach(c => (c.sh || []).forEach(x => { (shared[x.id] = shared[x.id] || { x, who: [] }).who.push({ c, x }); }));
+  const multi = Object.values(shared).filter(v => v.who.length > 1);
+  if (multi.length) o += `<div class="card"><h2 class="brand" style="margin:0 0 6px">Crew favorites</h2><div class="small muted">Books more than one of you picked up.</div>${multi.map(v => { const b = bookById(v.x.id); return `<button class="bk" data-act="book" data-id="${esc(v.x.id)}">${b ? coverHTML(b, 46) : ""}<div class="bi"><div class="bt">${esc(v.x.t)}</div><div class="ba">${esc(v.x.a)}</div><div class="bp">${v.who.map(({ c, x }) => `<span class="tg"><b style="color:${esc(c.p.accent || "#ff8200")}">${esc(c.p.name)}</b> ${x.s === "done" ? "done" : x.p + "%"}</span>`).join("")}</div></div></button>`; }).join("")}</div>`;
+  return o;
+}
+function recsHTML() {
+  const rd = R(), list = communityBooks().filter(b => (!b.hidden || rd.adminPin) && (rd.spicy || b.realCat !== "romance")).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  let o = `<div class="card hero"><div class="swoosh">${ART.swoosh}</div><div class="eyebrow">Recommended by the crew</div><h2 style="margin:6px 0 4px">Books we added</h2><div class="small muted">Anyone can add a book. It shows up here for everyone.</div><button class="btn primary block" style="margin-top:12px" data-act="sheet" data-k="recommend">+ Recommend a book</button></div>`;
+  o += `<div class="card"><div class="row between"><h2 class="brand" style="margin:0">Crew list</h2><span class="small muted">${list.length} book${list.length === 1 ? "" : "s"}</span></div>${list.length ? list.map(b => `${bookRow(b)}<div class="small rec-by">👍 Added by <b>${esc(b.by || "the crew")}</b>${b.date ? " • " + fmtD(b.date) : ""}${b.pick ? " • Brett's Pick" : ""}</div>`).join("") : emptyState("No recommendations yet. Be the first.")}</div>`;
+  o += `<div class="small muted" style="text-align:center;margin-top:8px">${rd.backend ? "Live. Last synced " + new Date(rd.lastSync).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) + "." : "Connecting..."}</div>`;
+  return o;
+}
 function coverHTML(b, w) {
   const [bg, fg] = CAT_COLOR[b.category] || CAT_COLOR.mindset, h = Math.round(w * 1.45);
   return `<div class="cover ${b.pick && (b.source === "gameshape" || b.source === "brett") ? "pk" : ""}" style="width:${w}px;height:${h}px;background:${bg};color:${fg}"><div class="ct" style="font-size:${w > 90 ? 14 : 11}px">${esc(b.title)}</div><div class="ca">${esc(b.author.split(" and ")[0])}</div><img src="gs-mark.png" alt="">${b.pick && (b.source === "gameshape" || b.source === "brett") ? '<span class="rib">PICK</span>' : ""}</div>`;
@@ -3910,9 +3964,11 @@ function rdCarSync() {
   const d = $("rdDots"); if (d) [...d.children].forEach((x, i) => x.classList.toggle("on", i === k));
 }
 function renderReads() {
+  if (RUI.view === "crew") return readsSeg() + crewBoardHTML();
+  if (RUI.view === "recs") return readsSeg() + recsHTML();
   const rd = R(), ids = readingIds(); if (ids.length && !ids.includes(rd.current)) rd.current = ids[0];
   const counts = { want: 0, reading: 0, done: 0 }; Object.entries(rd.shelf || {}).forEach(([id, v]) => { if (counts[v] != null && bookById(id)) counts[v]++; });
-  let o = "";
+  let o = readsSeg();
   if (ids.length) {
     o += `<div class="rd-car ${ids.length > 1 ? "" : "solo"}" id="rdCar">` + ids.map((id, k) => { const cur = bookById(id), pct = (rd.progress || {})[cur.id] || 0, mins = (rd.minutes || {})[cur.id] || 0;
       return `<div class="card hero" data-rid="${cur.id}"><div class="swoosh">${ART.swoosh}</div><div class="eyebrow">Currently reading${ids.length > 1 ? `<span class="rd-n">${k + 1} of ${ids.length} · swipe</span>` : ""}</div><div class="row" style="align-items:flex-start;margin-top:10px;gap:14px">${coverHTML(cur, 74)}<div style="flex:1"><div style="font-weight:800;font-size:18px;line-height:1.2">${esc(cur.title)}</div><div class="small muted">${esc(cur.author)}</div><div class="pbar"><i style="width:${pct}%"></i></div><div class="small muted">${pct}% • ${mins} min logged</div></div></div>
@@ -3985,7 +4041,7 @@ function bookSheet(id) {
   <p style="margin:14px 0 6px">${esc(b.why)}</p>${b.readIf ? `<p class="small muted" style="margin:0 0 10px">${esc(b.readIf)}</p>` : ""}
   <div class="bp" style="margin-bottom:12px">${(b.tags || []).map(t => `<span class="tg">${esc(t)}</span>`).join("")}${b.category === "romance" ? `<span class="tg spice">Spice ${b.spice}/3</span>` : ""}${b.similarTo ? `<span class="tg shelf">Like ${esc(b.similarTo)}</span>` : ""}</div>
   <div class="grid2">${lk(L.amazon, "Buy on Amazon")}${lk(L.kindle || (L.amazon || "").replace("i=stripbooks", "i=digital-text"), "Kindle")}${lk(L.audible && /amazon\.com/.test(L.audible) ? L.audible : (L.amazon || "").replace("i=stripbooks", "i=audible"), "Audible")}${lk(L.link, "Their link")}</div>
-  ${bookSeasonHTML(id, sh)}
+  ${bookSeasonHTML(id, sh)}${crewOnBook(id)}
   <h3 class="sh3">My shelf</h3><div class="seg">${[["want", "Want to read"], ["reading", "Reading"], ["done", "Finished"]].map(s => `<button class="${sh === s[0] ? "on" : ""}" data-act="setShelf" data-id="${id}" data-v="${s[0]}">${s[1]}</button>`).join("")}</div>
   <h3 class="sh3">My rating</h3><div class="stars">${[1, 2, 3, 4, 5].map(n => `<button class="${n <= rate ? "on" : ""}" data-act="rateBook" data-id="${id}" data-v="${n}">★</button>`).join("")}</div>
   <h3 class="sh3">Private notes</h3><textarea data-in="bookNote" data-id="${id}" placeholder="Takeaways, quotes in your own words, what to apply">${esc((rd.notes || {})[id] || "")}</textarea>
@@ -4028,13 +4084,14 @@ Object.assign(ACT, {
   rchip: el => { RUI.chip = el.dataset.v; RUI.limit = 30; document.querySelectorAll('[data-act="rchip"]').forEach(b => b.classList.toggle("on", b === el)); renderReadList(); },
   rshelf: el => { RUI.shelf = el.dataset.v; RUI.limit = 30; document.querySelectorAll('[data-act="rshelf"]').forEach(b => b.classList.toggle("on", b === el)); renderReadList(); },
   moreBooks: () => { RUI.limit += 30; renderReadList(); },
+  rview: el => { RUI.view = el.dataset.v; if (RUI.view === "recs") syncCommunity().then(() => { if (UI.tab === "reads" && RUI.view === "recs") render(); }); if (RUI.view === "crew") pollBoard(); render(); window.scrollTo(0, 0); },
   bookHow: el => { const rd = R(); rd.how = rd.how || {}; rd.how[el.dataset.id] = el.dataset.v; save(); buzz(); openSheet("book", el.dataset.id); render(); },
-  setShelf: el => { const rd = R(), id = el.dataset.id, v = el.dataset.v; rd.shelf = rd.shelf || {}; if (v === "reading" && rd.shelf[id] !== "reading" && readingIds().length >= READ_MAX) return toast("You're reading " + READ_MAX + " already. Finish one or move it to Want first."); rd.shelf[id] = rd.shelf[id] === v ? "" : v; if (rd.shelf[id] === "reading") rd.current = id; if (rd.current === id && rd.shelf[id] !== "reading") rd.current = readingIds()[0] || null; if (rd.shelf[id] === "done") { rd.progress = rd.progress || {}; rd.progress[id] = 100; if (rd.current === id) rd.current = readingIds()[0] || null; save(); checkBadges(); render(); return openQuiz(id); } save(); checkBadges(); renderSheet(); render(); },
+  setShelf: el => { const rd = R(), id = el.dataset.id, v = el.dataset.v; rd.shelf = rd.shelf || {}; if (v === "reading" && rd.shelf[id] !== "reading" && readingIds().length >= READ_MAX) return toast("You're reading " + READ_MAX + " already. Finish one or move it to Want first."); rd.shelf[id] = rd.shelf[id] === v ? "" : v; if (rd.shelf[id] === "reading") rd.current = id; if (rd.current === id && rd.shelf[id] !== "reading") rd.current = readingIds()[0] || null; if (rd.shelf[id] === "done") { rd.progress = rd.progress || {}; rd.progress[id] = 100; (rd.doneAt = rd.doneAt || {})[id] = rd.doneAt[id] || todayStr(); if (rd.current === id) rd.current = readingIds()[0] || null; save(); checkBadges(); render(); return openQuiz(id); } save(); checkBadges(); renderSheet(); render(); },
   rateBook: el => { const rd = R(); rd.rating = rd.rating || {}; rd.rating[el.dataset.id] = +el.dataset.v; save(); renderSheet(); },
   hideBook: el => { const rd = R(); rd.hidden = (rd.hidden || []).concat([el.dataset.id]); save(); closeSheet(); render(); toast("Hidden. Undo in Settings."); },
   readMin: el => { if (el.dataset.id) R().current = el.dataset.id; logReading(+el.dataset.v); toast("+" + el.dataset.v + " min logged"); render(); },
   readPct: el => { const rd = R(); if (el.dataset.id) rd.current = el.dataset.id; rd.progress = rd.progress || {}; rd.progress[rd.current] = Math.min(100, (rd.progress[rd.current] || 0) + +el.dataset.v); save(); render(); },
-  finishBook: el => { const rd = R(), id = (el && el.dataset.id) || rd.current; if (!id) return; rd.shelf[id] = "done"; rd.progress = rd.progress || {}; rd.progress[id] = 100; rd.current = readingIds()[0] || null; save(); checkBadges(); render(); openQuiz(id); },
+  finishBook: el => { const rd = R(), id = (el && el.dataset.id) || rd.current; if (!id) return; rd.shelf[id] = "done"; rd.progress = rd.progress || {}; rd.progress[id] = 100; (rd.doneAt = rd.doneAt || {})[id] = rd.doneAt[id] || todayStr(); rd.current = readingIds()[0] || null; save(); checkBadges(); render(); openQuiz(id); },
   sendRec: () => sendRec(),
   spicy: () => { R().spicy = !R().spicy; save(); renderSheet(); render(); },
   unhideAll: () => { R().hidden = []; save(); toast("All books visible again"); render(); },

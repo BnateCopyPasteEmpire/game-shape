@@ -1,6 +1,6 @@
 // Game Shape scoreboard: weekly points and 3-month season standings.
 // GET  /.netlify/functions/scoreboard?week=YYYY-MM-DD&season=S1   -> { week, players, season, standings, prize }
-// POST /.netlify/functions/scoreboard  {id, name, accent, week, score, stats, season: {id, points, tot, badges, miles, books}}
+// POST /.netlify/functions/scoreboard  {id, name, accent, week, score, stats, season: {id, points, tot, badges, miles, books, shelf}}
 // POST /.netlify/functions/scoreboard  {action: "prize", pin, season, text}   (Brett only, ADMIN_PIN)
 // Storage: Netlify Blobs store "scoreboard": "week-YYYY-MM-DD", "season-S1", "prize-S1".
 import { getStore } from "@netlify/blobs";
@@ -9,6 +9,9 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), { status
 const okWeek = w => /^\d{4}-\d{2}-\d{2}$/.test(String(w || ""));
 const okSeason = s => /^S\d{1,3}$/.test(String(s || ""));
 const num = (v, max) => Math.max(0, Math.min(max, Math.round(+v || 0)));
+const clean = (v, max) => String(v == null ? "" : v).replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, max);
+// Book shelf for the Crew Board: what each player is reading and has finished.
+function shelf(a) { return (Array.isArray(a) ? a : []).slice(0, 60).map(x => x && typeof x === "object" ? { id: String(x.id || "").replace(/[^a-z0-9-]/gi, "").slice(0, 80), t: clean(x.t, 120), a: clean(x.a, 80), s: x.s === "done" ? "done" : "reading", p: num(x.p, 100), m: num(x.m, 100000), h: x.h === "a" ? "a" : "r", r: num(x.r, 5), d: okWeek(x.d) ? x.d : "" } : null).filter(x => x && x.id && x.t); }
 const DEFAULT_PRIZE = "The first-ever Game Shape T-shirt and matching beanie";
 const byScore = (a, b) => b.score - a.score;
 const CATS = ["workout", "court", "run", "water", "protein", "sleep", "affirm", "read", "bonus"], CHECKS = ["workout", "water", "sleep", "read", "protein", "affirm", "allIn"];
@@ -92,7 +95,7 @@ export default async (req) => {
     sdata[id] = { id, name, accent, points: num(se.points, 60000), tot, badges: (Array.isArray(se.badges) ? se.badges : []).slice(0, 40).map(x => String(x).slice(0, 12)),
       miles: Math.max(0, Math.min(3000, Math.round((+se.miles || 0) * 10) / 10)), books: num(se.books, 100), allInDays: num(se.allInDays, 400),
       days: days(se.days), today: today(se.today), weekPts: num(se.weekPts, 5000), weekHits: num(se.weekHits, 35), weeks: weeks(se.weeks), badgesToday: (Array.isArray(se.badgesToday) ? se.badgesToday : []).slice(0, 20).map(x => String(x).slice(0, 12)),
-      lifetime: num(se.lifetime, 5000), allInEver: num(se.allInEver, 5000), updated: rec.updated };
+      lifetime: num(se.lifetime, 5000), allInEver: num(se.allInEver, 5000), shelf: Array.isArray(se.shelf) ? shelf(se.shelf) : ((sdata[id] || {}).shelf || []), updated: rec.updated };
     await store.setJSON(sk, sdata);
   }
   return json({ ok: true, ...(await read(store, b.week, se && se.id)) });
