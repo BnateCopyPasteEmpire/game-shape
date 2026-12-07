@@ -1,13 +1,13 @@
 {
- "date": "2026-12-06",
- "edition": "weekend",
- "asOf": "2026-12-06T06:30:00-05:00",
+ "date": "2026-12-07",
+ "edition": "weekday",
+ "asOf": "2026-12-07T06:30:00-05:00",
  "snapshot": [
   {
    "name": "S&P 500",
    "value": "7,297.07",
    "changePct": -1.5,
-   "asOf": "Fri Dec 4 close (week: about flat)",
+   "asOf": "Fri Dec 4 close",
    "source": "AP via La Nacion",
    "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-1242026-nid04122026/"
   },
@@ -15,7 +15,7 @@
    "name": "Nasdaq",
    "value": "24,186.78",
    "changePct": -2.4,
-   "asOf": "Fri Dec 4 close (week: +0.2%)",
+   "asOf": "Fri Dec 4 close",
    "source": "AP via La Nacion",
    "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-1242026-nid04122026/"
   },
@@ -23,7 +23,7 @@
    "name": "Dow",
    "value": "50,760.79",
    "changePct": -0.8,
-   "asOf": "Fri Dec 4 close (week: about flat)",
+   "asOf": "Fri Dec 4 close",
    "source": "AP via La Nacion",
    "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-1242026-nid04122026/"
   },
@@ -31,25 +31,25 @@
    "name": "Russell 2000",
    "value": "2,772.90",
    "changePct": -0.2,
-   "asOf": "Fri Dec 4 close (week: +0.8%)",
+   "asOf": "Fri Dec 4 close",
    "source": "AP via La Nacion",
    "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-1242026-nid04122026/"
   },
   {
    "name": "10-yr Treasury yield",
-   "value": "5.03%",
+   "value": "About 5.00%",
    "changePct": null,
-   "asOf": "Fri Dec 4 afternoon, down 0.05 pt",
-   "source": "WSJ via Yahoo Finance (Tradeweb data)",
-   "url": "https://finance.yahoo.com/economy/policy/articles/global-bond-yields-fall-crypto-100200237.html"
+   "asOf": "Fri Dec 4 afternoon",
+   "source": "Kitco",
+   "url": "https://www.kitco.com/news/article/2026-12-04/gold-climbs-toward-3800-silver-gains-weak-us-jobs-data-lifts-metals-kitco"
   },
   {
    "name": "Oil (WTI)",
    "value": "$83.15",
-   "changePct": -1.43,
+   "changePct": -1.4,
    "asOf": "Fri Dec 4 settle",
-   "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/energy/articles/current-price-oil-december-4-111500470.html"
+   "source": "Kitco",
+   "url": "https://www.kitco.com/news/article/2026-12-04/gold-climbs-toward-3800-silver-gains-weak-us-jobs-data-lifts-metals-kitco"
   },
   {
    "name": "Gold",
@@ -58,109 +58,85 @@
    "asOf": "Fri Dec 4, 5:08 PM ET",
    "source": "Kitco",
    "url": "https://www.kitco.com/news/article/2026-12-04/gold-climbs-toward-3800-silver-gains-weak-us-jobs-data-lifts-metals-kitco"
-  },
-  {
-   "name": "Bitcoin",
-   "value": "Under $41,000",
-   "changePct": null,
-   "asOf": "Early Sat Dec 5",
-   "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/technology/article/bitcoin-crashes-below-42000-as-quantum-stocks-big-week-runs-into-an-openai-rumor-014623435.html"
   }
  ],
  "brief": [
-  "Week in review: stocks ended about flat. A Friday slide in AI stocks erased gains, while small companies rose 0.8% for the week.",
-  "Bitcoin fell below $41,000 early Saturday, its lowest since January 2024, after an unverified quantum computing rumor. OpenAI researchers denied it.",
-  "The Fed announces its rate decision Wednesday. Markets expect a quarter-point hike, which would raise card and loan rates and lift savings yields.",
-  "The November inflation report (CPI, the Consumer Price Index) comes out Thursday morning, the day after the Fed decision.",
-  "Federal funding runs out after Friday, Dec 11. Another short-term extension is seen as most likely. A shutdown could slow some IRS work."
+  "Big week: the Fed announces its rate decision Wednesday at 2 PM. Markets expect a quarter-point hike to a 4.00% to 4.25% range.",
+  "November inflation (CPI, the Consumer Price Index) comes out Thursday at 8:30 AM, the morning after the Fed.",
+  "Friday's jobs report was weak: employers cut 6,000 jobs in November, though unemployment dipped to 4.0%.",
+  "Stocks fell Friday as AI chip stocks slid. The Nasdaq dropped 2.4% but still ended the week slightly up.",
+  "Federal funding runs out at the end of Friday, Dec 11. Watch for a stopgap bill from Congress."
  ],
  "topStories": [
   {
-   "headline": "Fed expected to raise rates again Wednesday",
-   "line": "Investors expect a quarter-point hike to fight inflation still well above the Fed's 2% goal. The Fed's forecast for 2027 may matter even more.",
-   "source": "Reuters via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/fed-interest-rate-outlook-set-100149694.html"
+   "headline": "Fed decision Wednesday, inflation Thursday",
+   "line": "Back to back, these two events will set the tone for rates on cards, loans and savings heading into 2027. The Fed's forecast for next year is the big focus.",
+   "source": "Regards of Wall Street",
+   "url": "https://www.regardsofwallstreet.com/news/stock-market-week-ahead-december-7-2026"
   },
   {
-   "headline": "Bitcoin sinks to its lowest level since early 2024",
-   "line": "A viral, unconfirmed claim about quantum computing sped up a crypto selloff that was already underway. It kept falling after OpenAI denied it.",
-   "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/technology/article/bitcoin-crashes-below-42000-as-quantum-stocks-big-week-runs-into-an-openai-rumor-014623435.html"
+   "headline": "November jobs report surprises to the downside",
+   "line": "Payrolls slipped by 6,000 when a gain was expected, and earlier months were revised lower. Gold rose on the news.",
+   "source": "Kitco",
+   "url": "https://www.kitco.com/news/article/2026-12-04/gold-climbs-toward-3800-silver-gains-weak-us-jobs-data-lifts-metals-kitco"
   },
   {
-   "headline": "Congress faces a Dec 11 funding deadline",
-   "line": "Lawmakers have about a week to pass funding or a stopgap. Social Security and Medicare keep running either way, but refunds and loan checks could slow.",
-   "source": "NerdWallet",
-   "url": "https://www.nerdwallet.com/finance/news/government-shutdown-news"
+   "headline": "AI stocks drag Friday's market lower",
+   "line": "The Nasdaq had its worst day in a while, but small company stocks held up and finished the week 0.8% higher.",
+   "source": "AP via La Nacion",
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-1242026-nid04122026/"
   }
  ],
  "trends": [
   {
-   "title": "AI stocks lead the swings",
-   "what": "Companies that make AI chips or build data centers now make up a big slice of the S&P 500 and Nasdaq.",
-   "why": "They drove Friday's drop. Broadcom reports earnings Wednesday after the Fed, a fresh test of AI spending.",
-   "risk": "When a few giant companies drive the index, an index fund (one fund that owns the whole index) swings with them.",
+   "title": "Earnings test for AI spending",
+   "what": "Broadcom and Adobe report Wednesday after the Fed. Costco reports Thursday afternoon.",
+   "why": "Broadcom makes chips for AI data centers. Its results show whether big tech is still spending heavily on AI.",
+   "risk": "AI stocks are a large slice of the S&P 500, so an index fund (one fund that owns the whole index) feels their swings.",
    "links": [
+    {
+     "source": "Regards of Wall Street",
+     "url": "https://www.regardsofwallstreet.com/news/stock-market-week-ahead-december-7-2026"
+    },
     {
      "source": "AP via La Nacion",
      "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-1242026-nid04122026/"
-    },
-    {
-     "source": "Reuters via Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/fed-interest-rate-outlook-set-100149694.html"
     }
    ]
   },
   {
-   "title": "Crypto's rough December",
-   "what": "Bitcoin is a digital currency with no company or government behind it. Its price is set purely by buyers and sellers.",
-   "why": "Fears that AI and quantum computers could someday crack crypto security sent bitcoin to two-year lows this week.",
-   "risk": "Crypto can drop 20% or more in days. Only put in money you could afford to lose entirely.",
-   "links": [
-    {
-     "source": "Bloomberg via Bloomberg Law",
-     "url": "https://news.bgov.com/crypto/bitcoin-rout-deepens-as-ai-quantum-fears-shake-crypto"
-    },
-    {
-     "source": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/technology/article/bitcoin-crashes-below-42000-as-quantum-stocks-big-week-runs-into-an-openai-rumor-014623435.html"
-    }
-   ]
-  },
-  {
-   "title": "Rates are high and may go higher",
+   "title": "Rates stay high",
    "what": "The 10-year Treasury yield is the interest rate on a 10-year loan to the U.S. government. It steers mortgage rates.",
-   "why": "It sits near 5%, and the Fed is expected to hike again. Savings accounts and CDs pay well, but borrowing costs more.",
-   "risk": "If rates keep climbing, existing bonds and bond funds lose value, and variable-rate debt like credit cards gets pricier.",
+   "why": "It sits near 5%, and another Fed hike is expected. Savings pay well, but borrowing costs more.",
+   "risk": "Rising rates make existing bonds lose value and make credit card debt pricier.",
    "links": [
     {
-     "source": "WSJ via Yahoo Finance",
-     "url": "https://finance.yahoo.com/economy/policy/articles/global-bond-yields-fall-crypto-100200237.html"
+     "source": "Kitco",
+     "url": "https://www.kitco.com/news/article/2026-12-04/gold-climbs-toward-3800-silver-gains-weak-us-jobs-data-lifts-metals-kitco"
     },
     {
-     "source": "Reuters via Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/fed-interest-rate-outlook-set-100149694.html"
+     "source": "Regards of Wall Street",
+     "url": "https://www.regardsofwallstreet.com/news/stock-market-week-ahead-december-7-2026"
     }
    ]
   }
  ],
- "lessonId": "debt",
+ "lessonId": "brokerage",
  "kidsTip": {
-  "title": "Teen with a holiday job? Think custodial Roth",
-  "line": "A custodial Roth IRA is a retirement account a parent manages for a kid who has earned income. You can put in up to what they earned, max $7,500 for 2026. Contributions can come back out tax-free anytime.",
+  "title": "Park the family emergency fund where it earns",
+  "line": "Top high-yield savings accounts pay up to about 5% APY (annual percentage yield, what you earn in a year), per NerdWallet as of Dec 4. Rates can change, and accounts are insured up to $250,000. Kids can watch interest grow too.",
   "links": [
    {
     "source": "NerdWallet",
-    "url": "https://www.nerdwallet.com/retirement/learn/why-your-kid-needs-a-roth-ira"
+    "url": "https://www.nerdwallet.com/banking/best/high-yield-online-savings-accounts"
    }
   ]
  },
  "business": {
-  "headline": "Four year-end tax moves before Dec 31",
-  "line": "Paychex lists buying needed equipment, paying bonuses, funding a retirement plan, and writing off dead inventory. Timing rules differ by accounting method, so check with your tax pro.",
-  "source": "Paychex",
-  "url": "https://www.paychex.com/articles/payroll-taxes/your-year-end-tax-planning-checklist"
+  "headline": "Speed up December cash flow",
+  "line": "Bill weekly instead of monthly, invoice as soon as a client signs off, and tell clients your year-end approval cutoff. Written by an invoice financing firm, so weigh the advice.",
+  "source": "Stacker (Gateway Commercial Finance)",
+  "url": "https://stacker.com/stories/business-economy/10-ways-accelerate-cash-flow-december-without-disrupting-customer"
  },
  "trumpAccounts": {
   "lastChecked": "2026-12-05",

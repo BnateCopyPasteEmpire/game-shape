@@ -1,0 +1,173 @@
+{
+ "date": "2026-12-07",
+ "edition": "weekday",
+ "asOf": "2026-12-07T06:30:00-05:00",
+ "snapshot": [
+  {
+   "name": "S&P 500",
+   "value": "7,297.07",
+   "changePct": -1.5,
+   "asOf": "Fri Dec 4 close",
+   "source": "AP via La Nacion",
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-1242026-nid04122026/"
+  },
+  {
+   "name": "Nasdaq",
+   "value": "24,186.78",
+   "changePct": -2.4,
+   "asOf": "Fri Dec 4 close",
+   "source": "AP via La Nacion",
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-1242026-nid04122026/"
+  },
+  {
+   "name": "Dow",
+   "value": "50,760.79",
+   "changePct": -0.8,
+   "asOf": "Fri Dec 4 close",
+   "source": "AP via La Nacion",
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-1242026-nid04122026/"
+  },
+  {
+   "name": "Russell 2000",
+   "value": "2,772.90",
+   "changePct": -0.2,
+   "asOf": "Fri Dec 4 close",
+   "source": "AP via La Nacion",
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-1242026-nid04122026/"
+  },
+  {
+   "name": "10-yr Treasury yield",
+   "value": "About 5.00%",
+   "changePct": null,
+   "asOf": "Fri Dec 4 afternoon",
+   "source": "Kitco",
+   "url": "https://www.kitco.com/news/article/2026-12-04/gold-climbs-toward-3800-silver-gains-weak-us-jobs-data-lifts-metals-kitco"
+  },
+  {
+   "name": "Oil (WTI)",
+   "value": "$83.15",
+   "changePct": -1.4,
+   "asOf": "Fri Dec 4 settle",
+   "source": "Kitco",
+   "url": "https://www.kitco.com/news/article/2026-12-04/gold-climbs-toward-3800-silver-gains-weak-us-jobs-data-lifts-metals-kitco"
+  },
+  {
+   "name": "Gold",
+   "value": "$3,793.40",
+   "changePct": 1.63,
+   "asOf": "Fri Dec 4, 5:08 PM ET",
+   "source": "Kitco",
+   "url": "https://www.kitco.com/news/article/2026-12-04/gold-climbs-toward-3800-silver-gains-weak-us-jobs-data-lifts-metals-kitco"
+  }
+ ],
+ "brief": [
+  "Big week: the Fed announces its rate decision Wednesday at 2 PM. Markets expect a quarter-point hike to a 4.00% to 4.25% range.",
+  "November inflation (CPI, the Consumer Price Index) comes out Thursday at 8:30 AM, the morning after the Fed.",
+  "Friday's jobs report was weak: employers cut 6,000 jobs in November, though unemployment dipped to 4.0%.",
+  "Stocks fell Friday as AI chip stocks slid. The Nasdaq dropped 2.4% but still ended the week slightly up.",
+  "Federal funding runs out at the end of Friday, Dec 11. Watch for a stopgap bill from Congress."
+ ],
+ "topStories": [
+  {
+   "headline": "Fed decision Wednesday, inflation Thursday",
+   "line": "Back to back, these two events will set the tone for rates on cards, loans and savings heading into 2027. The Fed's forecast for next year is the big focus.",
+   "source": "Regards of Wall Street",
+   "url": "https://www.regardsofwallstreet.com/news/stock-market-week-ahead-december-7-2026"
+  },
+  {
+   "headline": "November jobs report surprises to the downside",
+   "line": "Payrolls slipped by 6,000 when a gain was expected, and earlier months were revised lower. Gold rose on the news.",
+   "source": "Kitco",
+   "url": "https://www.kitco.com/news/article/2026-12-04/gold-climbs-toward-3800-silver-gains-weak-us-jobs-data-lifts-metals-kitco"
+  },
+  {
+   "headline": "AI stocks drag Friday's market lower",
+   "line": "The Nasdaq had its worst day in a while, but small company stocks held up and finished the week 0.8% higher.",
+   "source": "AP via La Nacion",
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-1242026-nid04122026/"
+  }
+ ],
+ "trends": [
+  {
+   "title": "Earnings test for AI spending",
+   "what": "Broadcom and Adobe report Wednesday after the Fed. Costco reports Thursday afternoon.",
+   "why": "Broadcom makes chips for AI data centers. Its results show whether big tech is still spending heavily on AI.",
+   "risk": "AI stocks are a large slice of the S&P 500, so an index fund (one fund that owns the whole index) feels their swings.",
+   "links": [
+    {
+     "source": "Regards of Wall Street",
+     "url": "https://www.regardsofwallstreet.com/news/stock-market-week-ahead-december-7-2026"
+    },
+    {
+     "source": "AP via La Nacion",
+     "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-1242026-nid04122026/"
+    }
+   ]
+  },
+  {
+   "title": "Rates stay high",
+   "what": "The 10-year Treasury yield is the interest rate on a 10-year loan to the U.S. government. It steers mortgage rates.",
+   "why": "It sits near 5%, and another Fed hike is expected. Savings pay well, but borrowing costs more.",
+   "risk": "Rising rates make existing bonds lose value and make credit card debt pricier.",
+   "links": [
+    {
+     "source": "Kitco",
+     "url": "https://www.kitco.com/news/article/2026-12-04/gold-climbs-toward-3800-silver-gains-weak-us-jobs-data-lifts-metals-kitco"
+    },
+    {
+     "source": "Regards of Wall Street",
+     "url": "https://www.regardsofwallstreet.com/news/stock-market-week-ahead-december-7-2026"
+    }
+   ]
+  }
+ ],
+ "lessonId": "brokerage",
+ "kidsTip": {
+  "title": "Park the family emergency fund where it earns",
+  "line": "Top high-yield savings accounts pay up to about 5% APY (annual percentage yield, what you earn in a year), per NerdWallet as of Dec 4. Rates can change, and accounts are insured up to $250,000. Kids can watch interest grow too.",
+  "links": [
+   {
+    "source": "NerdWallet",
+    "url": "https://www.nerdwallet.com/banking/best/high-yield-online-savings-accounts"
+   }
+  ]
+ },
+ "business": {
+  "headline": "Speed up December cash flow",
+  "line": "Bill weekly instead of monthly, invoice as soon as a client signs off, and tell clients your year-end approval cutoff. Written by an invoice financing firm, so weigh the advice.",
+  "source": "Stacker (Gateway Commercial Finance)",
+  "url": "https://stacker.com/stories/business-economy/10-ways-accelerate-cash-flow-december-without-disrupting-customer"
+ },
+ "trumpAccounts": {
+  "lastChecked": "2026-12-05",
+  "facts": [
+   "Trump Accounts are a new type of IRA for kids under 18, created by the 2025 tax law. Contributions began July 4, 2026.",
+   "U.S. citizen kids born Jan 1, 2025 through Dec 31, 2028 with a valid Social Security number can get a one-time $1,000 deposit from the Treasury.",
+   "Kids born before 2025 can still have an account. They just don't get the $1,000.",
+   "Family and others can put in up to $5,000 a year per child. An employer can add up to $2,500 of that. The $1,000 Treasury deposit doesn't count toward the limit.",
+   "Money is invested in low-cost funds that track U.S. stock indexes.",
+   "Michael and Susan Dell pledged $250 for many kids 10 and under born before 2025.",
+   "Sign up with IRS Form 4547, online through your IRS account or with your tax return.",
+   "Scam warning: only use irs.gov or trumpaccounts.gov. Never pay anyone to open one."
+  ],
+  "links": [
+   {
+    "source": "IRS: Trump Accounts",
+    "url": "https://irs.gov/TrumpAccounts"
+   },
+   {
+    "source": "IRS: Form 4547 instructions",
+    "url": "https://www.irs.gov/instructions/i4547"
+   },
+   {
+    "source": "IRS guidance (Dec 2025)",
+    "url": "https://irs.gov/newsroom/treasury-irs-issue-guidance-on-trump-accounts-established-under-the-working-families-tax-cuts-notice-announces-upcoming-regulations"
+   },
+   {
+    "source": "Axios",
+    "url": "https://www.axios.com/2025/12/02/trump-accounts-form-michael-susan-dell"
+   }
+  ]
+ },
+ "disclaimer": "Education, not financial advice."
+}
