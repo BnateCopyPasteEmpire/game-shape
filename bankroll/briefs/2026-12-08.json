@@ -1,0 +1,181 @@
+{
+ "date": "2026-12-08",
+ "edition": "weekday",
+ "asOf": "2026-12-08T06:30:00-05:00",
+ "snapshot": [
+  {
+   "name": "S&P 500",
+   "value": "7,222.54",
+   "changePct": -1.0,
+   "asOf": "Mon Dec 7 close",
+   "source": "AP via KRMG",
+   "url": "https://krmg.com/2026/12/07/how-major-us-stock-indexes-fared-monday-12-7-2026/"
+  },
+  {
+   "name": "Nasdaq",
+   "value": "23,826.04",
+   "changePct": -1.5,
+   "asOf": "Mon Dec 7 close",
+   "source": "AP via KRMG",
+   "url": "https://krmg.com/2026/12/07/how-major-us-stock-indexes-fared-monday-12-7-2026/"
+  },
+  {
+   "name": "Dow",
+   "value": "50,420.61",
+   "changePct": -0.7,
+   "asOf": "Mon Dec 7 close",
+   "source": "AP via KRMG",
+   "url": "https://krmg.com/2026/12/07/how-major-us-stock-indexes-fared-monday-12-7-2026/"
+  },
+  {
+   "name": "Russell 2000",
+   "value": "2,725.26",
+   "changePct": -1.7,
+   "asOf": "Mon Dec 7 close",
+   "source": "AP via KRMG",
+   "url": "https://krmg.com/2026/12/07/how-major-us-stock-indexes-fared-monday-12-7-2026/"
+  },
+  {
+   "name": "10-yr Treasury yield",
+   "value": "5.00%",
+   "changePct": null,
+   "asOf": "Tue Dec 8, about 4 AM ET",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+  },
+  {
+   "name": "Oil (WTI)",
+   "value": "$81.73",
+   "changePct": 0.17,
+   "asOf": "Tue Dec 8, about 4 AM ET",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+  },
+  {
+   "name": "Gold",
+   "value": "$3,801.10",
+   "changePct": 0.43,
+   "asOf": "Tue Dec 8, about 4 AM ET",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+  },
+  {
+   "name": "Bitcoin",
+   "value": "$47,906.94",
+   "changePct": -0.33,
+   "asOf": "Tue Dec 8, about 4 AM ET",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+  }
+ ],
+ "brief": [
+  "Stocks fell for a second straight day. The S&P 500 dropped 1% and small company stocks fell 1.7%.",
+  "Nvidia fell about 6% after delaying its quarterly report. Tesla fell more than 10% after SpaceX merger talks ended.",
+  "The Fed's two-day meeting starts today. A quarter-point hike to 4.00% to 4.25% is expected Wednesday at 2 PM.",
+  "Inflation is still hot: the Fed's favorite price gauge (PCE) was up 3.8% from a year earlier in October.",
+  "Federal funding runs out Friday, Dec 11. Congress is still working on a short-term extension."
+ ],
+ "topStories": [
+  {
+   "headline": "Nvidia and Tesla drag stocks lower",
+   "line": "Two of the biggest names in the market had rough days for company-specific reasons, pulling the whole S&P 500 down 1%.",
+   "source": "AP via KRMG",
+   "url": "https://krmg.com/2026/12/07/how-major-us-stock-indexes-fared-monday-12-7-2026/"
+  },
+  {
+   "headline": "Fed meeting begins, hike widely expected",
+   "line": "Futures traders put about a 95% chance on a quarter-point rate hike Wednesday. The Fed's 2027 rate forecast is the big thing to watch.",
+   "source": "Kiplinger",
+   "url": "https://www.kiplinger.com/investing/live/december-fed-meeting-2026-updates-and-commentary"
+  },
+  {
+   "headline": "Shutdown deadline is Friday",
+   "line": "Lawmakers need a stopgap spending bill by Dec 11 to keep the government open. Talks over the end date are still unsettled.",
+   "source": "Newsweek",
+   "url": "https://www.newsweek.com/us-government-shutdown-december-deadline-12778991"
+  }
+ ],
+ "trends": [
+  {
+   "title": "AI stocks get shaky",
+   "what": "Nvidia delayed a required quarterly filing with regulators, and chip stocks slid for two days.",
+   "why": "A handful of AI and tech giants make up a big share of the S&P 500. When they drop, the whole index feels it.",
+   "risk": "If you own an S&P 500 index fund (one fund that holds all 500 companies), you own these stocks too. Spreading money across other types of funds lowers that concentration.",
+   "links": [
+    {
+     "source": "AP via KRMG",
+     "url": "https://krmg.com/2026/12/07/how-major-us-stock-indexes-fared-monday-12-7-2026/"
+    },
+    {
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+    }
+   ]
+  },
+  {
+   "title": "Rates still climbing",
+   "what": "The 10-year Treasury yield (the interest rate on a 10-year loan to the government) sits near 5%, and another Fed hike is expected.",
+   "why": "It steers mortgage and car loan rates. High rates are good for savers and tough on borrowers.",
+   "risk": "When rates rise, existing bonds lose value, and variable-rate debt like credit cards gets more expensive.",
+   "links": [
+    {
+     "source": "Kiplinger",
+     "url": "https://www.kiplinger.com/investing/live/december-fed-meeting-2026-updates-and-commentary"
+    },
+    {
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+    }
+   ]
+  }
+ ],
+ "lessonId": "bond",
+ "kidsTip": {
+  "title": "SC parents: Future Scholar is a state tax break",
+  "line": "South Carolina lets you deduct 100% of what you put into a Future Scholar 529 college account from your state income tax. Grandparents who give to a child's account can deduct it too.",
+  "links": [
+   {
+    "source": "Future Scholar",
+    "url": "https://futurescholar.com/about-future-scholar/tax-benefits/"
+   }
+  ]
+ },
+ "business": {
+  "headline": "Year-end tax moves for small business owners",
+  "line": "Sit down with your accountant before Dec 31, max out retirement contributions, get any equipment you buy in service by year end, and write off invoices you will never collect.",
+  "source": "Philadelphia Inquirer",
+  "url": "https://www.inquirer.com/business/small-business/small-business-taxes-accounting-irs-20261124.html"
+ },
+ "trumpAccounts": {
+  "lastChecked": "2026-12-05",
+  "facts": [
+   "Trump Accounts are a new type of IRA for kids under 18, created by the 2025 tax law. Contributions began July 4, 2026.",
+   "U.S. citizen kids born Jan 1, 2025 through Dec 31, 2028 with a valid Social Security number can get a one-time $1,000 deposit from the Treasury.",
+   "Kids born before 2025 can still have an account. They just don't get the $1,000.",
+   "Family and others can put in up to $5,000 a year per child. An employer can add up to $2,500 of that. The $1,000 Treasury deposit doesn't count toward the limit.",
+   "Money is invested in low-cost funds that track U.S. stock indexes.",
+   "Michael and Susan Dell pledged $250 for many kids 10 and under born before 2025.",
+   "Sign up with IRS Form 4547, online through your IRS account or with your tax return.",
+   "Scam warning: only use irs.gov or trumpaccounts.gov. Never pay anyone to open one."
+  ],
+  "links": [
+   {
+    "source": "IRS: Trump Accounts",
+    "url": "https://irs.gov/TrumpAccounts"
+   },
+   {
+    "source": "IRS: Form 4547 instructions",
+    "url": "https://www.irs.gov/instructions/i4547"
+   },
+   {
+    "source": "IRS guidance (Dec 2025)",
+    "url": "https://irs.gov/newsroom/treasury-irs-issue-guidance-on-trump-accounts-established-under-the-working-families-tax-cuts-notice-announces-upcoming-regulations"
+   },
+   {
+    "source": "Axios",
+    "url": "https://www.axios.com/2025/12/02/trump-accounts-form-michael-susan-dell"
+   }
+  ]
+ },
+ "disclaimer": "Education, not financial advice."
+}
