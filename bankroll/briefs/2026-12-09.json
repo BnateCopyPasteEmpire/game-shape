@@ -1,0 +1,181 @@
+{
+ "date": "2026-12-09",
+ "edition": "weekday",
+ "asOf": "2026-12-09T06:30:00-05:00",
+ "snapshot": [
+  {
+   "name": "S&P 500",
+   "value": "7,257.08",
+   "changePct": 0.5,
+   "asOf": "Tue Dec 8 close",
+   "source": "AP via myMotherLode",
+   "url": "https://mymotherlode.com/news/national/11374894/how-major-us-stock-indexes-fared-tuesday-12-8-2026.html"
+  },
+  {
+   "name": "Nasdaq",
+   "value": "24,026.10",
+   "changePct": 0.8,
+   "asOf": "Tue Dec 8 close",
+   "source": "AP via myMotherLode",
+   "url": "https://mymotherlode.com/news/national/11374894/how-major-us-stock-indexes-fared-tuesday-12-8-2026.html"
+  },
+  {
+   "name": "Dow",
+   "value": "50,738.80",
+   "changePct": 0.6,
+   "asOf": "Tue Dec 8 close",
+   "source": "AP via myMotherLode",
+   "url": "https://mymotherlode.com/news/national/11374894/how-major-us-stock-indexes-fared-tuesday-12-8-2026.html"
+  },
+  {
+   "name": "Russell 2000",
+   "value": "2,716.49",
+   "changePct": -0.3,
+   "asOf": "Tue Dec 8 close",
+   "source": "AP via myMotherLode",
+   "url": "https://mymotherlode.com/news/national/11374894/how-major-us-stock-indexes-fared-tuesday-12-8-2026.html"
+  },
+  {
+   "name": "10-yr Treasury yield",
+   "value": "5.00%",
+   "changePct": null,
+   "asOf": "Wed Dec 9, about 4 AM ET",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"
+  },
+  {
+   "name": "Oil (WTI futures)",
+   "value": "$82.27",
+   "changePct": -0.02,
+   "asOf": "Wed Dec 9, about 4 AM ET",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"
+  },
+  {
+   "name": "Gold",
+   "value": "$3,801.40",
+   "changePct": 0.11,
+   "asOf": "Wed Dec 9, about 4 AM ET",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"
+  },
+  {
+   "name": "Bitcoin",
+   "value": "$48,315.13",
+   "changePct": 1.7,
+   "asOf": "Wed Dec 9, about 4 AM ET",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"
+  }
+ ],
+ "brief": [
+  "Stocks bounced back Tuesday. The S&P 500 rose 0.5%, the Dow 0.6% and the Nasdaq 0.8%. Small company stocks slipped 0.3%.",
+  "Software stocks led the way, with Microsoft up about 4%. Nvidia ended just below flat after four straight down days.",
+  "Fed decision day: a quarter-point rate hike to a 4% to 4.25% range is widely expected this afternoon.",
+  "The US trade deficit jumped to $120.3 billion in October, the widest in 19 months.",
+  "Early Wednesday, S&P 500 futures were down about 0.5%. Broadcom reports earnings after the close."
+ ],
+ "topStories": [
+  {
+   "headline": "Fed wraps up its last meeting of 2026",
+   "line": "A quarter-point hike is the expected outcome. The bigger question is the 'dot plot,' the Fed's chart of where officials think rates go next year.",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/economy/live/fed-meeting-live-updates-federal-reserve-meets-for-final-interest-rate-decision-of-2026-with-dot-plot-in-focus-153511028.html"
+  },
+  {
+   "headline": "Software lifts stocks, chips lag",
+   "line": "Investors moved money from chip makers into software names like Microsoft, Palantir and CrowdStrike, and the S&P 500 snapped a two-day slide.",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+  },
+  {
+   "headline": "Trade gap hits a 19-month high",
+   "line": "Imports rose 5.8% in October, helped by gear for AI data centers, pushing the monthly deficit to $120.3 billion.",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+  }
+ ],
+ "trends": [
+  {
+   "title": "Money rotates inside tech",
+   "what": "Investors are selling chip stocks and buying software stocks, even inside the same tech sector.",
+   "why": "Tech is a big slice of most stock index funds, so these swings show up in your 401(k) even if you never pick a stock.",
+   "risk": "Hot sectors can cool fast. A broad index fund (one fund holding hundreds of companies) spreads that risk out instead of betting on one corner.",
+   "links": [
+    {
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+    },
+    {
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"
+    }
+   ]
+  },
+  {
+   "title": "Rates may stay high longer",
+   "what": "The 10-year Treasury yield (the interest rate on a 10-year loan to the government) is sitting at 5% going into today's expected Fed hike.",
+   "why": "That rate steers mortgages and car loans. Savers earn more in high-yield savings and CDs, while borrowers pay more.",
+   "risk": "If the Fed signals more hikes, credit card and other variable-rate debt can get pricier again. Paying those balances down cuts that cost.",
+   "links": [
+    {
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/economy/live/fed-meeting-live-updates-federal-reserve-meets-for-final-interest-rate-decision-of-2026-with-dot-plot-in-focus-153511028.html"
+    },
+    {
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"
+    }
+   ]
+  }
+ ],
+ "lessonId": "rates",
+ "kidsTip": {
+  "title": "Teen with a job? Look at a custodial Roth IRA",
+  "line": "If your kid earns paychecks or babysitting money, you can open a Roth IRA (a retirement account where growth is tax-free) that you manage for them. They can put in up to $7,500 for 2026 or what they earned, whichever is less.",
+  "links": [
+   {
+    "source": "NerdWallet",
+    "url": "https://www.nerdwallet.com/retirement/learn/why-your-kid-needs-a-roth-ira"
+   }
+  ]
+ },
+ "business": {
+  "headline": "Get paid faster before year end",
+  "line": "Ask for deposits up front, invoice on the same schedule every month, take cards and ACH, and consider a small discount (like 2%) for paying within 10 days.",
+  "source": "Nav",
+  "url": "https://www.nav.com/blog/24-ways-to-improve-cash-flow-for-your-small-business-in-2026"
+ },
+ "trumpAccounts": {
+  "lastChecked": "2026-12-05",
+  "facts": [
+   "Trump Accounts are a new type of IRA for kids under 18, created by the 2025 tax law. Contributions began July 4, 2026.",
+   "U.S. citizen kids born Jan 1, 2025 through Dec 31, 2028 with a valid Social Security number can get a one-time $1,000 deposit from the Treasury.",
+   "Kids born before 2025 can still have an account. They just don't get the $1,000.",
+   "Family and others can put in up to $5,000 a year per child. An employer can add up to $2,500 of that. The $1,000 Treasury deposit doesn't count toward the limit.",
+   "Money is invested in low-cost funds that track U.S. stock indexes.",
+   "Michael and Susan Dell pledged $250 for many kids 10 and under born before 2025.",
+   "Sign up with IRS Form 4547, online through your IRS account or with your tax return.",
+   "Scam warning: only use irs.gov or trumpaccounts.gov. Never pay anyone to open one."
+  ],
+  "links": [
+   {
+    "source": "IRS: Trump Accounts",
+    "url": "https://irs.gov/TrumpAccounts"
+   },
+   {
+    "source": "IRS: Form 4547 instructions",
+    "url": "https://www.irs.gov/instructions/i4547"
+   },
+   {
+    "source": "IRS guidance (Dec 2025)",
+    "url": "https://irs.gov/newsroom/treasury-irs-issue-guidance-on-trump-accounts-established-under-the-working-families-tax-cuts-notice-announces-upcoming-regulations"
+   },
+   {
+    "source": "Axios",
+    "url": "https://www.axios.com/2025/12/02/trump-accounts-form-michael-susan-dell"
+   }
+  ]
+ },
+ "disclaimer": "Education, not financial advice."
+}
