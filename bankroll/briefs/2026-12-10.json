@@ -1,0 +1,185 @@
+{
+ "date": "2026-12-10",
+ "edition": "weekday",
+ "asOf": "2026-12-10T06:30:00-05:00",
+ "snapshot": [
+  {
+   "name": "S&P 500",
+   "value": "7,258.07",
+   "changePct": 0.01,
+   "asOf": "Wed Dec 9 close",
+   "source": "AP via Beloud",
+   "url": "https://www.beloud.com/news/151637740"
+  },
+  {
+   "name": "Nasdaq",
+   "value": "24,063.38",
+   "changePct": 0.2,
+   "asOf": "Wed Dec 9 close",
+   "source": "AP via Beloud",
+   "url": "https://www.beloud.com/news/151637740"
+  },
+  {
+   "name": "Dow",
+   "value": "50,735.17",
+   "changePct": -0.01,
+   "asOf": "Wed Dec 9 close",
+   "source": "AP via Beloud",
+   "url": "https://www.beloud.com/news/151637740"
+  },
+  {
+   "name": "Russell 2000",
+   "value": "2,734.85",
+   "changePct": 0.7,
+   "asOf": "Wed Dec 9 close",
+   "source": "AP via Beloud",
+   "url": "https://www.beloud.com/news/151637740"
+  },
+  {
+   "name": "10-yr Treasury yield",
+   "value": "4.94%",
+   "changePct": null,
+   "asOf": "Thu Dec 10, early morning",
+   "source": "Saxo",
+   "url": "https://www.home.saxo/content/articles/macro/market-quick-take---fomc-makes-few-waves-us-cpi-on-tap---10-december-2026-10122026"
+  },
+  {
+   "name": "Oil (WTI futures)",
+   "value": "$82.17",
+   "changePct": 0.2,
+   "asOf": "Wed Dec 9, after close",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-fed-hikes-interest-rates-210421172.html"
+  },
+  {
+   "name": "Gold",
+   "value": "$3,785.70",
+   "changePct": -0.42,
+   "asOf": "Wed Dec 9, after close",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-fed-hikes-interest-rates-210421172.html"
+  },
+  {
+   "name": "Bitcoin",
+   "value": "$48,896",
+   "changePct": -2.96,
+   "asOf": "Wed Dec 9, about 11 PM ET",
+   "source": "Saxo",
+   "url": "https://www.home.saxo/content/articles/macro/market-quick-take---fomc-makes-few-waves-us-cpi-on-tap---10-december-2026-10122026"
+  }
+ ],
+ "brief": [
+  "The Fed raised its key rate a quarter point to a 4% to 4.25% range. The vote was 12 to 0.",
+  "Fed officials now expect at least two more hikes in 2027. Their median 2027 rate forecast rose to 4.6%.",
+  "Stocks swung after the news but ended almost flat. The S&P 500 and Dow barely moved, the Nasdaq rose 0.2% and small companies gained 0.7%.",
+  "Broadcom said AI chip sales jumped 245% from a year ago. Its shares rose about 3% after hours.",
+  "Today at 8:30 AM ET: the November inflation report (CPI). Weekly jobless claims also come out."
+ ],
+ "topStories": [
+  {
+   "headline": "Fed hikes again and points to more in 2027",
+   "line": "Officials say inflation is still too high. Most now see rates climbing at least another half point next year, which keeps loan costs elevated.",
+   "source": "Reuters via Investing.com",
+   "url": "https://investing.com/news/economy-news/fed-raises-rates-by-quarter-percentage-point-sees-multiple-hikes-in-2027-5077188"
+  },
+  {
+   "headline": "Wall Street ends a wild Fed day right where it started",
+   "line": "Stocks dipped mid-afternoon on rate worries, then clawed back. Chip stocks were strong while Microsoft lagged.",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-fed-hikes-interest-rates-210421172.html"
+  },
+  {
+   "headline": "Broadcom's AI business keeps booming",
+   "line": "Quarterly sales hit $35.4 billion, nearly double last year, and the company guided next quarter above Wall Street's estimate.",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-surges-ai-chip-growth-215220244.html"
+  }
+ ],
+ "trends": [
+  {
+   "title": "Rates heading up, not down, in 2027",
+   "what": "The Fed has now hiked twice in 2026 and signals more next year. The average 30-year mortgage rate was 7.21% in Freddie Mac's Dec 3 survey.",
+   "why": "Higher rates make mortgages, car loans and credit card balances cost more. They also mean savers can earn more in high-yield savings accounts and CDs.",
+   "risk": "Variable-rate debt like credit cards and HELOCs adjusts quickly. Paying those down first is one way to limit the hit.",
+   "links": [
+    {
+     "source": "Chase",
+     "url": "https://www.chase.com/personal/investments/learning-and-insights/article/december-2026-federal-reserve-raises-rates-25-basis-points"
+    },
+    {
+     "source": "Mortgage Professional America",
+     "url": "https://www.mpamag.com/us/mortgage-industry/market-updates/mortgage-rates-hold-at-721-as-fed-decision-looms-next-week/599836"
+    }
+   ]
+  },
+  {
+   "title": "AI chip spending is still the market's engine",
+   "what": "Broadcom's AI chip revenue grew 245% in a year, and a fund that tracks chip stocks rose about 3% on Wednesday.",
+   "why": "Big tech companies make up a large share of S&P 500 index funds (funds that hold the 500 biggest US companies), so AI spending news moves most 401(k)s.",
+   "risk": "When a few companies drive the market, a slowdown in their spending can hit index funds hard. Knowing what your funds hold helps you avoid doubling up by accident.",
+   "links": [
+    {
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-surges-ai-chip-growth-215220244.html"
+    },
+    {
+     "source": "StockTitan",
+     "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-9-2026"
+    }
+   ]
+  }
+ ],
+ "lessonId": "diversify",
+ "kidsTip": {
+  "title": "SC families: Future Scholar 529 cuts your state tax",
+  "line": "A 529 is a college savings account where growth is tax-free for school costs. South Carolina lets you deduct 100% of what you put into the state's Future Scholar plan on your SC income tax return.",
+  "links": [
+   {
+    "source": "SC State Treasurer",
+    "url": "https://treasurer.sc.gov/about-us/newsroom/ready-for-it-end-of-the-year-tax-tips"
+   },
+   {
+    "source": "SC State Treasurer",
+    "url": "https://treasurer.sc.gov/about-us/newsroom/529-plan-tax-perks-in-south-carolina/"
+   }
+  ]
+ },
+ "business": {
+  "headline": "Three year-end tax moves for side businesses",
+  "line": "Equipment generally must be in use by Dec 31 to deduct it this year, cash-basis owners deduct bonuses paid by Dec 31, and estimated payments matter if you expect to owe $1,000 or more. Check with a tax pro first.",
+  "source": "Paychex",
+  "url": "https://www.paychex.com/articles/finance/year-end-tax-planning-tips-for-business"
+ },
+ "trumpAccounts": {
+  "lastChecked": "2026-12-05",
+  "facts": [
+   "Trump Accounts are a new type of IRA for kids under 18, created by the 2025 tax law. Contributions began July 4, 2026.",
+   "U.S. citizen kids born Jan 1, 2025 through Dec 31, 2028 with a valid Social Security number can get a one-time $1,000 deposit from the Treasury.",
+   "Kids born before 2025 can still have an account. They just don't get the $1,000.",
+   "Family and others can put in up to $5,000 a year per child. An employer can add up to $2,500 of that. The $1,000 Treasury deposit doesn't count toward the limit.",
+   "Money is invested in low-cost funds that track U.S. stock indexes.",
+   "Michael and Susan Dell pledged $250 for many kids 10 and under born before 2025.",
+   "Sign up with IRS Form 4547, online through your IRS account or with your tax return.",
+   "Scam warning: only use irs.gov or trumpaccounts.gov. Never pay anyone to open one."
+  ],
+  "links": [
+   {
+    "source": "IRS: Trump Accounts",
+    "url": "https://irs.gov/TrumpAccounts"
+   },
+   {
+    "source": "IRS: Form 4547 instructions",
+    "url": "https://www.irs.gov/instructions/i4547"
+   },
+   {
+    "source": "IRS guidance (Dec 2025)",
+    "url": "https://irs.gov/newsroom/treasury-irs-issue-guidance-on-trump-accounts-established-under-the-working-families-tax-cuts-notice-announces-upcoming-regulations"
+   },
+   {
+    "source": "Axios",
+    "url": "https://www.axios.com/2025/12/02/trump-accounts-form-michael-susan-dell"
+   }
+  ]
+ },
+ "disclaimer": "Education, not financial advice."
+}

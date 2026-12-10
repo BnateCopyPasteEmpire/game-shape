@@ -1,150 +1,154 @@
 {
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "edition": "weekday",
- "asOf": "2026-12-09T06:30:00-05:00",
+ "asOf": "2026-12-10T06:30:00-05:00",
  "snapshot": [
   {
    "name": "S&P 500",
-   "value": "7,257.08",
-   "changePct": 0.5,
-   "asOf": "Tue Dec 8 close",
-   "source": "AP via myMotherLode",
-   "url": "https://mymotherlode.com/news/national/11374894/how-major-us-stock-indexes-fared-tuesday-12-8-2026.html"
+   "value": "7,258.07",
+   "changePct": 0.01,
+   "asOf": "Wed Dec 9 close",
+   "source": "AP via Beloud",
+   "url": "https://www.beloud.com/news/151637740"
   },
   {
    "name": "Nasdaq",
-   "value": "24,026.10",
-   "changePct": 0.8,
-   "asOf": "Tue Dec 8 close",
-   "source": "AP via myMotherLode",
-   "url": "https://mymotherlode.com/news/national/11374894/how-major-us-stock-indexes-fared-tuesday-12-8-2026.html"
+   "value": "24,063.38",
+   "changePct": 0.2,
+   "asOf": "Wed Dec 9 close",
+   "source": "AP via Beloud",
+   "url": "https://www.beloud.com/news/151637740"
   },
   {
    "name": "Dow",
-   "value": "50,738.80",
-   "changePct": 0.6,
-   "asOf": "Tue Dec 8 close",
-   "source": "AP via myMotherLode",
-   "url": "https://mymotherlode.com/news/national/11374894/how-major-us-stock-indexes-fared-tuesday-12-8-2026.html"
+   "value": "50,735.17",
+   "changePct": -0.01,
+   "asOf": "Wed Dec 9 close",
+   "source": "AP via Beloud",
+   "url": "https://www.beloud.com/news/151637740"
   },
   {
    "name": "Russell 2000",
-   "value": "2,716.49",
-   "changePct": -0.3,
-   "asOf": "Tue Dec 8 close",
-   "source": "AP via myMotherLode",
-   "url": "https://mymotherlode.com/news/national/11374894/how-major-us-stock-indexes-fared-tuesday-12-8-2026.html"
+   "value": "2,734.85",
+   "changePct": 0.7,
+   "asOf": "Wed Dec 9 close",
+   "source": "AP via Beloud",
+   "url": "https://www.beloud.com/news/151637740"
   },
   {
    "name": "10-yr Treasury yield",
-   "value": "5.00%",
+   "value": "4.94%",
    "changePct": null,
-   "asOf": "Wed Dec 9, about 4 AM ET",
-   "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"
+   "asOf": "Thu Dec 10, early morning",
+   "source": "Saxo",
+   "url": "https://www.home.saxo/content/articles/macro/market-quick-take---fomc-makes-few-waves-us-cpi-on-tap---10-december-2026-10122026"
   },
   {
    "name": "Oil (WTI futures)",
-   "value": "$82.27",
-   "changePct": -0.02,
-   "asOf": "Wed Dec 9, about 4 AM ET",
+   "value": "$82.17",
+   "changePct": 0.2,
+   "asOf": "Wed Dec 9, after close",
    "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-fed-hikes-interest-rates-210421172.html"
   },
   {
    "name": "Gold",
-   "value": "$3,801.40",
-   "changePct": 0.11,
-   "asOf": "Wed Dec 9, about 4 AM ET",
+   "value": "$3,785.70",
+   "changePct": -0.42,
+   "asOf": "Wed Dec 9, after close",
    "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-fed-hikes-interest-rates-210421172.html"
   },
   {
    "name": "Bitcoin",
-   "value": "$48,315.13",
-   "changePct": 1.7,
-   "asOf": "Wed Dec 9, about 4 AM ET",
-   "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"
+   "value": "$48,896",
+   "changePct": -2.96,
+   "asOf": "Wed Dec 9, about 11 PM ET",
+   "source": "Saxo",
+   "url": "https://www.home.saxo/content/articles/macro/market-quick-take---fomc-makes-few-waves-us-cpi-on-tap---10-december-2026-10122026"
   }
  ],
  "brief": [
-  "Stocks bounced back Tuesday. The S&P 500 rose 0.5%, the Dow 0.6% and the Nasdaq 0.8%. Small company stocks slipped 0.3%.",
-  "Software stocks led the way, with Microsoft up about 4%. Nvidia ended just below flat after four straight down days.",
-  "Fed decision day: a quarter-point rate hike to a 4% to 4.25% range is widely expected this afternoon.",
-  "The US trade deficit jumped to $120.3 billion in October, the widest in 19 months.",
-  "Early Wednesday, S&P 500 futures were down about 0.5%. Broadcom reports earnings after the close."
+  "The Fed raised its key rate a quarter point to a 4% to 4.25% range. The vote was 12 to 0.",
+  "Fed officials now expect at least two more hikes in 2027. Their median 2027 rate forecast rose to 4.6%.",
+  "Stocks swung after the news but ended almost flat. The S&P 500 and Dow barely moved, the Nasdaq rose 0.2% and small companies gained 0.7%.",
+  "Broadcom said AI chip sales jumped 245% from a year ago. Its shares rose about 3% after hours.",
+  "Today at 8:30 AM ET: the November inflation report (CPI). Weekly jobless claims also come out."
  ],
  "topStories": [
   {
-   "headline": "Fed wraps up its last meeting of 2026",
-   "line": "A quarter-point hike is the expected outcome. The bigger question is the 'dot plot,' the Fed's chart of where officials think rates go next year.",
-   "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/economy/live/fed-meeting-live-updates-federal-reserve-meets-for-final-interest-rate-decision-of-2026-with-dot-plot-in-focus-153511028.html"
+   "headline": "Fed hikes again and points to more in 2027",
+   "line": "Officials say inflation is still too high. Most now see rates climbing at least another half point next year, which keeps loan costs elevated.",
+   "source": "Reuters via Investing.com",
+   "url": "https://investing.com/news/economy-news/fed-raises-rates-by-quarter-percentage-point-sees-multiple-hikes-in-2027-5077188"
   },
   {
-   "headline": "Software lifts stocks, chips lag",
-   "line": "Investors moved money from chip makers into software names like Microsoft, Palantir and CrowdStrike, and the S&P 500 snapped a two-day slide.",
+   "headline": "Wall Street ends a wild Fed day right where it started",
+   "line": "Stocks dipped mid-afternoon on rate worries, then clawed back. Chip stocks were strong while Microsoft lagged.",
    "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-fed-hikes-interest-rates-210421172.html"
   },
   {
-   "headline": "Trade gap hits a 19-month high",
-   "line": "Imports rose 5.8% in October, helped by gear for AI data centers, pushing the monthly deficit to $120.3 billion.",
+   "headline": "Broadcom's AI business keeps booming",
+   "line": "Quarterly sales hit $35.4 billion, nearly double last year, and the company guided next quarter above Wall Street's estimate.",
    "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+   "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-surges-ai-chip-growth-215220244.html"
   }
  ],
  "trends": [
   {
-   "title": "Money rotates inside tech",
-   "what": "Investors are selling chip stocks and buying software stocks, even inside the same tech sector.",
-   "why": "Tech is a big slice of most stock index funds, so these swings show up in your 401(k) even if you never pick a stock.",
-   "risk": "Hot sectors can cool fast. A broad index fund (one fund holding hundreds of companies) spreads that risk out instead of betting on one corner.",
+   "title": "Rates heading up, not down, in 2027",
+   "what": "The Fed has now hiked twice in 2026 and signals more next year. The average 30-year mortgage rate was 7.21% in Freddie Mac's Dec 3 survey.",
+   "why": "Higher rates make mortgages, car loans and credit card balances cost more. They also mean savers can earn more in high-yield savings accounts and CDs.",
+   "risk": "Variable-rate debt like credit cards and HELOCs adjusts quickly. Paying those down first is one way to limit the hit.",
    "links": [
     {
-     "source": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+     "source": "Chase",
+     "url": "https://www.chase.com/personal/investments/learning-and-insights/article/december-2026-federal-reserve-raises-rates-25-basis-points"
     },
     {
-     "source": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"
+     "source": "Mortgage Professional America",
+     "url": "https://www.mpamag.com/us/mortgage-industry/market-updates/mortgage-rates-hold-at-721-as-fed-decision-looms-next-week/599836"
     }
    ]
   },
   {
-   "title": "Rates may stay high longer",
-   "what": "The 10-year Treasury yield (the interest rate on a 10-year loan to the government) is sitting at 5% going into today's expected Fed hike.",
-   "why": "That rate steers mortgages and car loans. Savers earn more in high-yield savings and CDs, while borrowers pay more.",
-   "risk": "If the Fed signals more hikes, credit card and other variable-rate debt can get pricier again. Paying those balances down cuts that cost.",
+   "title": "AI chip spending is still the market's engine",
+   "what": "Broadcom's AI chip revenue grew 245% in a year, and a fund that tracks chip stocks rose about 3% on Wednesday.",
+   "why": "Big tech companies make up a large share of S&P 500 index funds (funds that hold the 500 biggest US companies), so AI spending news moves most 401(k)s.",
+   "risk": "When a few companies drive the market, a slowdown in their spending can hit index funds hard. Knowing what your funds hold helps you avoid doubling up by accident.",
    "links": [
     {
      "source": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/economy/live/fed-meeting-live-updates-federal-reserve-meets-for-final-interest-rate-decision-of-2026-with-dot-plot-in-focus-153511028.html"
+     "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-surges-ai-chip-growth-215220244.html"
     },
     {
-     "source": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"
+     "source": "StockTitan",
+     "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-9-2026"
     }
    ]
   }
  ],
- "lessonId": "rates",
+ "lessonId": "diversify",
  "kidsTip": {
-  "title": "Teen with a job? Look at a custodial Roth IRA",
-  "line": "If your kid earns paychecks or babysitting money, you can open a Roth IRA (a retirement account where growth is tax-free) that you manage for them. They can put in up to $7,500 for 2026 or what they earned, whichever is less.",
+  "title": "SC families: Future Scholar 529 cuts your state tax",
+  "line": "A 529 is a college savings account where growth is tax-free for school costs. South Carolina lets you deduct 100% of what you put into the state's Future Scholar plan on your SC income tax return.",
   "links": [
    {
-    "source": "NerdWallet",
-    "url": "https://www.nerdwallet.com/retirement/learn/why-your-kid-needs-a-roth-ira"
+    "source": "SC State Treasurer",
+    "url": "https://treasurer.sc.gov/about-us/newsroom/ready-for-it-end-of-the-year-tax-tips"
+   },
+   {
+    "source": "SC State Treasurer",
+    "url": "https://treasurer.sc.gov/about-us/newsroom/529-plan-tax-perks-in-south-carolina/"
    }
   ]
  },
  "business": {
-  "headline": "Get paid faster before year end",
-  "line": "Ask for deposits up front, invoice on the same schedule every month, take cards and ACH, and consider a small discount (like 2%) for paying within 10 days.",
-  "source": "Nav",
-  "url": "https://www.nav.com/blog/24-ways-to-improve-cash-flow-for-your-small-business-in-2026"
+  "headline": "Three year-end tax moves for side businesses",
+  "line": "Equipment generally must be in use by Dec 31 to deduct it this year, cash-basis owners deduct bonuses paid by Dec 31, and estimated payments matter if you expect to owe $1,000 or more. Check with a tax pro first.",
+  "source": "Paychex",
+  "url": "https://www.paychex.com/articles/finance/year-end-tax-planning-tips-for-business"
  },
  "trumpAccounts": {
   "lastChecked": "2026-12-05",
