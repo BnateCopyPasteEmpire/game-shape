@@ -1,0 +1,165 @@
+{
+ "date": "2026-12-11",
+ "edition": "weekday",
+ "asOf": "2026-12-11T06:30:00-05:00",
+ "snapshot": [
+  {
+   "name": "S&P 500",
+   "value": "7,046.57",
+   "changePct": -2.91,
+   "asOf": "Thu Dec 10 close",
+   "source": "AP via Yahoo Finance",
+   "url": "https://uk.finance.yahoo.com/news/major-us-stock-indexes-fared-214633896.html"
+  },
+  {
+   "name": "Nasdaq",
+   "value": "23,334.34",
+   "changePct": -3.03,
+   "asOf": "Thu Dec 10 close",
+   "source": "AP via Yahoo Finance",
+   "url": "https://uk.finance.yahoo.com/news/major-us-stock-indexes-fared-214633896.html"
+  },
+  {
+   "name": "Dow",
+   "value": "49,148.59",
+   "changePct": -3.13,
+   "asOf": "Thu Dec 10 close",
+   "source": "AP via Yahoo Finance",
+   "url": "https://uk.finance.yahoo.com/news/major-us-stock-indexes-fared-214633896.html"
+  },
+  {
+   "name": "Russell 2000",
+   "value": "2,653.03",
+   "changePct": -2.99,
+   "asOf": "Thu Dec 10 close",
+   "source": "AP via Yahoo Finance",
+   "url": "https://uk.finance.yahoo.com/news/major-us-stock-indexes-fared-214633896.html"
+  },
+  {
+   "name": "10-yr Treasury yield",
+   "value": "4.92%",
+   "changePct": null,
+   "asOf": "Thu Dec 10, end of day",
+   "source": "Babypips",
+   "url": "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-10"
+  },
+  {
+   "name": "Bitcoin",
+   "value": "$47,292",
+   "changePct": -5.97,
+   "asOf": "Thu Dec 10, end of day",
+   "source": "Babypips",
+   "url": "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-10"
+  }
+ ],
+ "brief": [
+  "Rough day: the Dow fell 1,587 points (3.1%). The S&P 500 dropped 2.9%, and the Nasdaq and small companies each lost about 3%.",
+  "Why: AI data center builder Nscale paused a big project while it hunts for financing. That revived fears AI spending could slow, and Nvidia fell about 5%.",
+  "November inflation: prices were 3.7% higher than a year ago. They dipped 0.1% from October, mostly because gas fell 8.6%.",
+  "Core inflation (which skips food and gas) hit 2.9%, its highest since May. Pay is up about 3% a year, so prices are still outrunning paychecks.",
+  "Investors moved to safety: the 10-year Treasury yield slipped to 4.92% and bitcoin fell about 6% to roughly $47,300."
+ ],
+ "topStories": [
+  {
+   "headline": "AI money worries knock Wall Street down hard",
+   "line": "A pause on a major AI data center over funding made investors question how long the AI building boom can last. Tech led the drop, and bonds and the dollar gained.",
+   "source": "Reuters via Investing.com",
+   "url": "https://www.investing.com/news/economy-news/stocks-slide-on-ai-financing-worries-bonds-and-dollar-gain-5080850"
+  },
+  {
+   "headline": "Inflation holds at 3.7% as gas gets cheaper",
+   "line": "Cheaper gas pulled prices down for the month, but groceries rose 0.5% and the yearly rate did not budge. The Fed just raised rates and expects more hikes in 2027.",
+   "source": "CBS News",
+   "url": "https://www.cbsnews.com/news/cpi-report-inflation-november-2026/"
+  },
+  {
+   "headline": "Adobe slips on a soft outlook for next year",
+   "line": "Adobe's quarter came in a bit better than expected, but its revenue forecast for fiscal 2027 fell short, and shares dropped about 5%.",
+   "source": "Charles Schwab",
+   "url": "https://www.schwab.com/learn/story/stock-market-update-open"
+  }
+ ],
+ "trends": [
+  {
+   "title": "Prices still running ahead of paychecks",
+   "what": "Yearly inflation is 3.7% while average hourly pay is up about 3%. Gas fell sharply last month, but food and housing costs kept climbing.",
+   "why": "When prices rise faster than pay, the same paycheck buys less. That is why a family budget can feel tighter even with a raise.",
+   "risk": "Cheap gas can flip fast. Building a budget around this month's lower pump prices could leave you short if they bounce back.",
+   "links": [
+    {
+     "source": "CBS News",
+     "url": "https://www.cbsnews.com/news/cpi-report-inflation-november-2026/"
+    },
+    {
+     "source": "BLS",
+     "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
+    }
+   ]
+  },
+  {
+   "title": "Nasdaq slides into a correction",
+   "what": "The Nasdaq is now about 16% below its peak. A correction means a drop of 10% or more from a recent high.",
+   "why": "A few giant tech companies make up a big slice of index funds (funds that own a whole market list of stocks), so tech swings show up in most 401(k)s.",
+   "risk": "Selling after a drop locks in the loss. Money you need within a few years generally belongs in safer places than stocks.",
+   "links": [
+    {
+     "source": "Business Insider via Yahoo Finance",
+     "url": "https://uk.finance.yahoo.com/news/fresh-ai-financing-fears-fed-174444079.html"
+    },
+    {
+     "source": "Reuters via Investing.com",
+     "url": "https://www.investing.com/news/economy-news/stocks-slide-on-ai-financing-worries-bonds-and-dollar-gain-5080850"
+    }
+   ]
+  }
+ ],
+ "lessonId": "risk",
+ "kidsTip": {
+  "title": "Kids savings accounts: watch the rate cap",
+  "line": "Many kids accounts pay a high rate only on the first $500 or $1,000, then the rate drops. Look for no monthly fees and a low opening deposit, and know that a custodial account becomes the child's when they come of age.",
+  "links": [
+   {
+    "source": "NerdWallet",
+    "url": "https://www.nerdwallet.com/banking/best/kids-savings-accounts"
+   }
+  ]
+ },
+ "business": {
+  "headline": "Chase your unpaid invoices before Dec 31",
+  "line": "Collecting past-due bills now gives you cash for January. Also gather W-9s from contractors: for 2026 payments, a 1099-NEC is generally needed only at $2,000 or more, and forms are due Feb 1, 2027.",
+  "source": "QuickBooks",
+  "url": "https://quickbooks.intuit.com/r/running-a-business/year-end-checklist/"
+ },
+ "trumpAccounts": {
+  "lastChecked": "2026-12-05",
+  "facts": [
+   "Trump Accounts are a new type of IRA for kids under 18, created by the 2025 tax law. Contributions began July 4, 2026.",
+   "U.S. citizen kids born Jan 1, 2025 through Dec 31, 2028 with a valid Social Security number can get a one-time $1,000 deposit from the Treasury.",
+   "Kids born before 2025 can still have an account. They just don't get the $1,000.",
+   "Family and others can put in up to $5,000 a year per child. An employer can add up to $2,500 of that. The $1,000 Treasury deposit doesn't count toward the limit.",
+   "Money is invested in low-cost funds that track U.S. stock indexes.",
+   "Michael and Susan Dell pledged $250 for many kids 10 and under born before 2025.",
+   "Sign up with IRS Form 4547, online through your IRS account or with your tax return.",
+   "Scam warning: only use irs.gov or trumpaccounts.gov. Never pay anyone to open one."
+  ],
+  "links": [
+   {
+    "source": "IRS: Trump Accounts",
+    "url": "https://irs.gov/TrumpAccounts"
+   },
+   {
+    "source": "IRS: Form 4547 instructions",
+    "url": "https://www.irs.gov/instructions/i4547"
+   },
+   {
+    "source": "IRS guidance (Dec 2025)",
+    "url": "https://irs.gov/newsroom/treasury-irs-issue-guidance-on-trump-accounts-established-under-the-working-families-tax-cuts-notice-announces-upcoming-regulations"
+   },
+   {
+    "source": "Axios",
+    "url": "https://www.axios.com/2025/12/02/trump-accounts-form-michael-susan-dell"
+   }
+  ]
+ },
+ "disclaimer": "Education, not financial advice."
+}
