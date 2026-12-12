@@ -1,0 +1,201 @@
+{
+ "date": "2026-12-12",
+ "edition": "weekend",
+ "asOf": "2026-12-12T06:30:00-05:00",
+ "snapshot": [
+  {
+   "name": "S&P 500",
+   "value": "7,066.17",
+   "changePct": 0.28,
+   "asOf": "Fri Dec 11 close (week: -3.2%)",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212529439.html"
+  },
+  {
+   "name": "Nasdaq",
+   "value": "23,587.96",
+   "changePct": 1.09,
+   "asOf": "Fri Dec 11 close (week: -2.5%)",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212529439.html"
+  },
+  {
+   "name": "Dow",
+   "value": "48,993.88",
+   "changePct": -0.31,
+   "asOf": "Fri Dec 11 close (week: -3.5%)",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212529439.html"
+  },
+  {
+   "name": "Russell 2000",
+   "value": "2,646.16",
+   "changePct": -0.26,
+   "asOf": "Fri Dec 11 close (week: -4.6%)",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212529439.html"
+  },
+  {
+   "name": "10-yr Treasury yield",
+   "value": "4.88%",
+   "changePct": null,
+   "asOf": "Fri Dec 11 close",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-rise-as-falling-oil-prices-offset-ai-jitters-184710504.html"
+  },
+  {
+   "name": "Oil (WTI)",
+   "value": "$77.20",
+   "changePct": -5.75,
+   "asOf": "Fri Dec 11 settle",
+   "source": "Reuters via AOL",
+   "url": "https://www.aol.com/articles/oil-falls-us-house-vote-020045000.html"
+  },
+  {
+   "name": "Gold",
+   "value": "$3,753.40",
+   "changePct": 0.2,
+   "asOf": "Fri Dec 11 close",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-rise-as-falling-oil-prices-offset-ai-jitters-184710504.html"
+  },
+  {
+   "name": "Bitcoin",
+   "value": "$46,791",
+   "changePct": -0.3,
+   "asOf": "Fri Dec 11, late day",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-rise-as-falling-oil-prices-offset-ai-jitters-184710504.html"
+  }
+ ],
+ "brief": [
+  "Tough week: the S&P 500 fell 3.2%, the Dow 3.5% and small companies 4.6%. It was the worst week since late November.",
+  "Friday was calmer. Chip stocks bounced about 4% and the Nasdaq gained 1.1%, while the Dow slipped 0.3%.",
+  "The Fed raised its key rate a quarter point to 4% to 4.25% on Wednesday and signaled more hikes are possible in 2027.",
+  "Oil dropped about 6% Friday to its lowest since August on hopes of easing tension with Iran. Airline stocks jumped on cheaper fuel.",
+  "Principal Financial's 401(k) website has been down since Dec 2 after a security scare. It says no customer data was hit."
+ ],
+ "topStories": [
+  {
+   "headline": "Fed raises rates again and hints at more",
+   "line": "All 12 voting Fed officials backed a quarter-point hike to fight sticky inflation. Higher Fed rates usually mean pricier car loans and credit cards, but better savings rates.",
+   "source": "Federal Reserve",
+   "url": "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+  },
+  {
+   "headline": "Stocks finish a rough week on a quieter note",
+   "line": "After Thursday's 3% plunge, the S&P 500 edged up Friday. Even so, all four major indexes ended the week lower, with small companies hit hardest.",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212529439.html"
+  },
+  {
+   "headline": "Oil slides to a four-month low",
+   "line": "Brent and U.S. crude both fell about 6% Friday as traders bet the Iran conflict may ease and stockpiles grew. That could mean cheaper gas in the weeks ahead.",
+   "source": "Reuters via AOL",
+   "url": "https://www.aol.com/articles/oil-falls-us-house-vote-020045000.html"
+  }
+ ],
+ "trends": [
+  {
+   "title": "Rates are going up, not down",
+   "what": "The Fed has now raised its key rate to 4% to 4.25%, and markets expect another hike as soon as January.",
+   "why": "Rising rates make borrowing cost more but help savers. A high-yield savings account (a bank account paying well above the national average) can earn more as rates climb.",
+   "risk": "Variable-rate debt like credit cards and HELOCs gets more expensive with each hike. Paying those down first is a common move.",
+   "links": [
+    {
+     "source": "Federal Reserve",
+     "url": "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+    },
+    {
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/economy/policy/articles/weekly-spread-oil-slide-ai-004434270.html"
+    }
+   ]
+  },
+  {
+   "title": "When your 401(k) website goes dark",
+   "what": "Principal, which serves more than 11 million retirement plan participants, took its systems offline after spotting suspicious activity. Some savers have been locked out for over a week.",
+   "why": "Your money is still in your account, but you can't see or move it during an outage. That is a reminder to keep your own records.",
+   "risk": "Scammers love outages. Ignore calls or texts offering to help you get in, and only use your plan's official site or phone number.",
+   "links": [
+    {
+     "source": "CBS News",
+     "url": "https://www.cbsnews.com/news/principal-financial-outage-401k-access-systems-offline/"
+    },
+    {
+     "source": "InvestmentNews",
+     "url": "https://www.investmentnews.com/retirement-planning/principal-financial-group-cyberattack-locks-millions-out-of-401k-accounts-for-ninth-day/269435"
+    }
+   ]
+  },
+  {
+   "title": "Cheaper oil, cheaper fuel",
+   "what": "U.S. crude is down more than 7% this week to about $77 a barrel. Airlines rallied because jet fuel is one of their biggest costs.",
+   "why": "Lower oil usually shows up at the pump a few weeks later, which helps family budgets and any business that runs trucks or vans.",
+   "risk": "Oil swings fast on world news. Don't build a budget around one good week at the pump.",
+   "links": [
+    {
+     "source": "Reuters via AOL",
+     "url": "https://www.aol.com/articles/oil-falls-us-house-vote-020045000.html"
+    },
+    {
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-rise-as-falling-oil-prices-offset-ai-jitters-184710504.html"
+    }
+   ]
+  }
+ ],
+ "lessonId": "timing",
+ "kidsTip": {
+  "title": "Give a 529 for Christmas (SC families get extra time)",
+  "line": "Grandparents can gift straight into a child's 529 college account. South Carolina lets you deduct Future Scholar 529 contributions from state income tax with no cap, and 2026 gifts count until April 15, 2027. Each person can give up to $19,000 per child in 2026 without filing a gift tax form.",
+  "links": [
+   {
+    "source": "Saving for College",
+    "url": "https://www.savingforcollege.com/article/529-plan-contribution-deadlines"
+   },
+   {
+    "source": "Fidelity",
+    "url": "https://www.fidelity.com/learning-center/personal-finance/college-planning/gift-education-529-contribution"
+   }
+  ]
+ },
+ "business": {
+  "headline": "Buying equipment? It has to be in use by Dec 31",
+  "line": "Qualifying equipment can be fully written off in 2026 under 100% bonus depreciation, but it generally must be set up and in service by year end, not just ordered. Also, your last 2026 estimated tax payment is due Jan 15, 2027.",
+  "source": "1-800Accountant via Stacker",
+  "url": "https://stacker.com/stories/small-business/7-year-end-strategies-small-businesses-are-using-prep-tax-season"
+ },
+ "trumpAccounts": {
+  "lastChecked": "2026-12-05",
+  "facts": [
+   "Trump Accounts are a new type of IRA for kids under 18, created by the 2025 tax law. Contributions began July 4, 2026.",
+   "U.S. citizen kids born Jan 1, 2025 through Dec 31, 2028 with a valid Social Security number can get a one-time $1,000 deposit from the Treasury.",
+   "Kids born before 2025 can still have an account. They just don't get the $1,000.",
+   "Family and others can put in up to $5,000 a year per child. An employer can add up to $2,500 of that. The $1,000 Treasury deposit doesn't count toward the limit.",
+   "Money is invested in low-cost funds that track U.S. stock indexes.",
+   "Michael and Susan Dell pledged $250 for many kids 10 and under born before 2025.",
+   "Sign up with IRS Form 4547, online through your IRS account or with your tax return.",
+   "Scam warning: only use irs.gov or trumpaccounts.gov. Never pay anyone to open one."
+  ],
+  "links": [
+   {
+    "source": "IRS: Trump Accounts",
+    "url": "https://irs.gov/TrumpAccounts"
+   },
+   {
+    "source": "IRS: Form 4547 instructions",
+    "url": "https://www.irs.gov/instructions/i4547"
+   },
+   {
+    "source": "IRS guidance (Dec 2025)",
+    "url": "https://irs.gov/newsroom/treasury-irs-issue-guidance-on-trump-accounts-established-under-the-working-families-tax-cuts-notice-announces-upcoming-regulations"
+   },
+   {
+    "source": "Axios",
+    "url": "https://www.axios.com/2025/12/02/trump-accounts-form-michael-susan-dell"
+   }
+  ]
+ },
+ "disclaimer": "Education, not financial advice."
+}

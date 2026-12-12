@@ -1,134 +1,170 @@
 {
- "date": "2026-12-11",
- "edition": "weekday",
- "asOf": "2026-12-11T06:30:00-05:00",
+ "date": "2026-12-12",
+ "edition": "weekend",
+ "asOf": "2026-12-12T06:30:00-05:00",
  "snapshot": [
   {
    "name": "S&P 500",
-   "value": "7,046.57",
-   "changePct": -2.91,
-   "asOf": "Thu Dec 10 close",
+   "value": "7,066.17",
+   "changePct": 0.28,
+   "asOf": "Fri Dec 11 close (week: -3.2%)",
    "source": "AP via Yahoo Finance",
-   "url": "https://uk.finance.yahoo.com/news/major-us-stock-indexes-fared-214633896.html"
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212529439.html"
   },
   {
    "name": "Nasdaq",
-   "value": "23,334.34",
-   "changePct": -3.03,
-   "asOf": "Thu Dec 10 close",
+   "value": "23,587.96",
+   "changePct": 1.09,
+   "asOf": "Fri Dec 11 close (week: -2.5%)",
    "source": "AP via Yahoo Finance",
-   "url": "https://uk.finance.yahoo.com/news/major-us-stock-indexes-fared-214633896.html"
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212529439.html"
   },
   {
    "name": "Dow",
-   "value": "49,148.59",
-   "changePct": -3.13,
-   "asOf": "Thu Dec 10 close",
+   "value": "48,993.88",
+   "changePct": -0.31,
+   "asOf": "Fri Dec 11 close (week: -3.5%)",
    "source": "AP via Yahoo Finance",
-   "url": "https://uk.finance.yahoo.com/news/major-us-stock-indexes-fared-214633896.html"
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212529439.html"
   },
   {
    "name": "Russell 2000",
-   "value": "2,653.03",
-   "changePct": -2.99,
-   "asOf": "Thu Dec 10 close",
+   "value": "2,646.16",
+   "changePct": -0.26,
+   "asOf": "Fri Dec 11 close (week: -4.6%)",
    "source": "AP via Yahoo Finance",
-   "url": "https://uk.finance.yahoo.com/news/major-us-stock-indexes-fared-214633896.html"
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212529439.html"
   },
   {
    "name": "10-yr Treasury yield",
-   "value": "4.92%",
+   "value": "4.88%",
    "changePct": null,
-   "asOf": "Thu Dec 10, end of day",
-   "source": "Babypips",
-   "url": "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-10"
+   "asOf": "Fri Dec 11 close",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-rise-as-falling-oil-prices-offset-ai-jitters-184710504.html"
+  },
+  {
+   "name": "Oil (WTI)",
+   "value": "$77.20",
+   "changePct": -5.75,
+   "asOf": "Fri Dec 11 settle",
+   "source": "Reuters via AOL",
+   "url": "https://www.aol.com/articles/oil-falls-us-house-vote-020045000.html"
+  },
+  {
+   "name": "Gold",
+   "value": "$3,753.40",
+   "changePct": 0.2,
+   "asOf": "Fri Dec 11 close",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-rise-as-falling-oil-prices-offset-ai-jitters-184710504.html"
   },
   {
    "name": "Bitcoin",
-   "value": "$47,292",
-   "changePct": -5.97,
-   "asOf": "Thu Dec 10, end of day",
-   "source": "Babypips",
-   "url": "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-10"
+   "value": "$46,791",
+   "changePct": -0.3,
+   "asOf": "Fri Dec 11, late day",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-rise-as-falling-oil-prices-offset-ai-jitters-184710504.html"
   }
  ],
  "brief": [
-  "Rough day: the Dow fell 1,587 points (3.1%). The S&P 500 dropped 2.9%, and the Nasdaq and small companies each lost about 3%.",
-  "Why: AI data center builder Nscale paused a big project while it hunts for financing. That revived fears AI spending could slow, and Nvidia fell about 5%.",
-  "November inflation: prices were 3.7% higher than a year ago. They dipped 0.1% from October, mostly because gas fell 8.6%.",
-  "Core inflation (which skips food and gas) hit 2.9%, its highest since May. Pay is up about 3% a year, so prices are still outrunning paychecks.",
-  "Investors moved to safety: the 10-year Treasury yield slipped to 4.92% and bitcoin fell about 6% to roughly $47,300."
+  "Tough week: the S&P 500 fell 3.2%, the Dow 3.5% and small companies 4.6%. It was the worst week since late November.",
+  "Friday was calmer. Chip stocks bounced about 4% and the Nasdaq gained 1.1%, while the Dow slipped 0.3%.",
+  "The Fed raised its key rate a quarter point to 4% to 4.25% on Wednesday and signaled more hikes are possible in 2027.",
+  "Oil dropped about 6% Friday to its lowest since August on hopes of easing tension with Iran. Airline stocks jumped on cheaper fuel.",
+  "Principal Financial's 401(k) website has been down since Dec 2 after a security scare. It says no customer data was hit."
  ],
  "topStories": [
   {
-   "headline": "AI money worries knock Wall Street down hard",
-   "line": "A pause on a major AI data center over funding made investors question how long the AI building boom can last. Tech led the drop, and bonds and the dollar gained.",
-   "source": "Reuters via Investing.com",
-   "url": "https://www.investing.com/news/economy-news/stocks-slide-on-ai-financing-worries-bonds-and-dollar-gain-5080850"
+   "headline": "Fed raises rates again and hints at more",
+   "line": "All 12 voting Fed officials backed a quarter-point hike to fight sticky inflation. Higher Fed rates usually mean pricier car loans and credit cards, but better savings rates.",
+   "source": "Federal Reserve",
+   "url": "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
   },
   {
-   "headline": "Inflation holds at 3.7% as gas gets cheaper",
-   "line": "Cheaper gas pulled prices down for the month, but groceries rose 0.5% and the yearly rate did not budge. The Fed just raised rates and expects more hikes in 2027.",
-   "source": "CBS News",
-   "url": "https://www.cbsnews.com/news/cpi-report-inflation-november-2026/"
+   "headline": "Stocks finish a rough week on a quieter note",
+   "line": "After Thursday's 3% plunge, the S&P 500 edged up Friday. Even so, all four major indexes ended the week lower, with small companies hit hardest.",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212529439.html"
   },
   {
-   "headline": "Adobe slips on a soft outlook for next year",
-   "line": "Adobe's quarter came in a bit better than expected, but its revenue forecast for fiscal 2027 fell short, and shares dropped about 5%.",
-   "source": "Charles Schwab",
-   "url": "https://www.schwab.com/learn/story/stock-market-update-open"
+   "headline": "Oil slides to a four-month low",
+   "line": "Brent and U.S. crude both fell about 6% Friday as traders bet the Iran conflict may ease and stockpiles grew. That could mean cheaper gas in the weeks ahead.",
+   "source": "Reuters via AOL",
+   "url": "https://www.aol.com/articles/oil-falls-us-house-vote-020045000.html"
   }
  ],
  "trends": [
   {
-   "title": "Prices still running ahead of paychecks",
-   "what": "Yearly inflation is 3.7% while average hourly pay is up about 3%. Gas fell sharply last month, but food and housing costs kept climbing.",
-   "why": "When prices rise faster than pay, the same paycheck buys less. That is why a family budget can feel tighter even with a raise.",
-   "risk": "Cheap gas can flip fast. Building a budget around this month's lower pump prices could leave you short if they bounce back.",
+   "title": "Rates are going up, not down",
+   "what": "The Fed has now raised its key rate to 4% to 4.25%, and markets expect another hike as soon as January.",
+   "why": "Rising rates make borrowing cost more but help savers. A high-yield savings account (a bank account paying well above the national average) can earn more as rates climb.",
+   "risk": "Variable-rate debt like credit cards and HELOCs gets more expensive with each hike. Paying those down first is a common move.",
    "links": [
     {
-     "source": "CBS News",
-     "url": "https://www.cbsnews.com/news/cpi-report-inflation-november-2026/"
+     "source": "Federal Reserve",
+     "url": "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
     },
     {
-     "source": "BLS",
-     "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/economy/policy/articles/weekly-spread-oil-slide-ai-004434270.html"
     }
    ]
   },
   {
-   "title": "Nasdaq slides into a correction",
-   "what": "The Nasdaq is now about 16% below its peak. A correction means a drop of 10% or more from a recent high.",
-   "why": "A few giant tech companies make up a big slice of index funds (funds that own a whole market list of stocks), so tech swings show up in most 401(k)s.",
-   "risk": "Selling after a drop locks in the loss. Money you need within a few years generally belongs in safer places than stocks.",
+   "title": "When your 401(k) website goes dark",
+   "what": "Principal, which serves more than 11 million retirement plan participants, took its systems offline after spotting suspicious activity. Some savers have been locked out for over a week.",
+   "why": "Your money is still in your account, but you can't see or move it during an outage. That is a reminder to keep your own records.",
+   "risk": "Scammers love outages. Ignore calls or texts offering to help you get in, and only use your plan's official site or phone number.",
    "links": [
     {
-     "source": "Business Insider via Yahoo Finance",
-     "url": "https://uk.finance.yahoo.com/news/fresh-ai-financing-fears-fed-174444079.html"
+     "source": "CBS News",
+     "url": "https://www.cbsnews.com/news/principal-financial-outage-401k-access-systems-offline/"
     },
     {
-     "source": "Reuters via Investing.com",
-     "url": "https://www.investing.com/news/economy-news/stocks-slide-on-ai-financing-worries-bonds-and-dollar-gain-5080850"
+     "source": "InvestmentNews",
+     "url": "https://www.investmentnews.com/retirement-planning/principal-financial-group-cyberattack-locks-millions-out-of-401k-accounts-for-ninth-day/269435"
+    }
+   ]
+  },
+  {
+   "title": "Cheaper oil, cheaper fuel",
+   "what": "U.S. crude is down more than 7% this week to about $77 a barrel. Airlines rallied because jet fuel is one of their biggest costs.",
+   "why": "Lower oil usually shows up at the pump a few weeks later, which helps family budgets and any business that runs trucks or vans.",
+   "risk": "Oil swings fast on world news. Don't build a budget around one good week at the pump.",
+   "links": [
+    {
+     "source": "Reuters via AOL",
+     "url": "https://www.aol.com/articles/oil-falls-us-house-vote-020045000.html"
+    },
+    {
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-rise-as-falling-oil-prices-offset-ai-jitters-184710504.html"
     }
    ]
   }
  ],
- "lessonId": "risk",
+ "lessonId": "timing",
  "kidsTip": {
-  "title": "Kids savings accounts: watch the rate cap",
-  "line": "Many kids accounts pay a high rate only on the first $500 or $1,000, then the rate drops. Look for no monthly fees and a low opening deposit, and know that a custodial account becomes the child's when they come of age.",
+  "title": "Give a 529 for Christmas (SC families get extra time)",
+  "line": "Grandparents can gift straight into a child's 529 college account. South Carolina lets you deduct Future Scholar 529 contributions from state income tax with no cap, and 2026 gifts count until April 15, 2027. Each person can give up to $19,000 per child in 2026 without filing a gift tax form.",
   "links": [
    {
-    "source": "NerdWallet",
-    "url": "https://www.nerdwallet.com/banking/best/kids-savings-accounts"
+    "source": "Saving for College",
+    "url": "https://www.savingforcollege.com/article/529-plan-contribution-deadlines"
+   },
+   {
+    "source": "Fidelity",
+    "url": "https://www.fidelity.com/learning-center/personal-finance/college-planning/gift-education-529-contribution"
    }
   ]
  },
  "business": {
-  "headline": "Chase your unpaid invoices before Dec 31",
-  "line": "Collecting past-due bills now gives you cash for January. Also gather W-9s from contractors: for 2026 payments, a 1099-NEC is generally needed only at $2,000 or more, and forms are due Feb 1, 2027.",
-  "source": "QuickBooks",
-  "url": "https://quickbooks.intuit.com/r/running-a-business/year-end-checklist/"
+  "headline": "Buying equipment? It has to be in use by Dec 31",
+  "line": "Qualifying equipment can be fully written off in 2026 under 100% bonus depreciation, but it generally must be set up and in service by year end, not just ordered. Also, your last 2026 estimated tax payment is due Jan 15, 2027.",
+  "source": "1-800Accountant via Stacker",
+  "url": "https://stacker.com/stories/small-business/7-year-end-strategies-small-businesses-are-using-prep-tax-season"
  },
  "trumpAccounts": {
   "lastChecked": "2026-12-05",
