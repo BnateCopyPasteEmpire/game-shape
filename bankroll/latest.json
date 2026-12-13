@@ -1,170 +1,122 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "edition": "weekend",
- "asOf": "2026-12-12T06:30:00-05:00",
+ "asOf": "2026-12-13T06:30:00-05:00",
  "snapshot": [
   {
    "name": "S&P 500",
    "value": "7,066.17",
    "changePct": 0.28,
-   "asOf": "Fri Dec 11 close (week: -3.2%)",
-   "source": "AP via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212529439.html"
+   "asOf": "Fri Dec 11 close (week: -3.2%, year: +3.2%)",
+   "source": "AP",
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"
   },
   {
    "name": "Nasdaq",
    "value": "23,587.96",
    "changePct": 1.09,
-   "asOf": "Fri Dec 11 close (week: -2.5%)",
-   "source": "AP via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212529439.html"
+   "asOf": "Fri Dec 11 close (week: -2.5%, year: +1.5%)",
+   "source": "AP",
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"
   },
   {
    "name": "Dow",
    "value": "48,993.88",
    "changePct": -0.31,
-   "asOf": "Fri Dec 11 close (week: -3.5%)",
-   "source": "AP via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212529439.html"
+   "asOf": "Fri Dec 11 close (week: -3.5%, year: +1.9%)",
+   "source": "AP",
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"
   },
   {
    "name": "Russell 2000",
    "value": "2,646.16",
    "changePct": -0.26,
-   "asOf": "Fri Dec 11 close (week: -4.6%)",
-   "source": "AP via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212529439.html"
-  },
-  {
-   "name": "10-yr Treasury yield",
-   "value": "4.88%",
-   "changePct": null,
-   "asOf": "Fri Dec 11 close",
-   "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-rise-as-falling-oil-prices-offset-ai-jitters-184710504.html"
+   "asOf": "Fri Dec 11 close (week: -4.6%, year: +6.6%)",
+   "source": "AP",
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"
   },
   {
    "name": "Oil (WTI)",
-   "value": "$77.20",
-   "changePct": -5.75,
-   "asOf": "Fri Dec 11 settle",
-   "source": "Reuters via AOL",
-   "url": "https://www.aol.com/articles/oil-falls-us-house-vote-020045000.html"
-  },
-  {
-   "name": "Gold",
-   "value": "$3,753.40",
-   "changePct": 0.2,
-   "asOf": "Fri Dec 11 close",
-   "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-rise-as-falling-oil-prices-offset-ai-jitters-184710504.html"
-  },
-  {
-   "name": "Bitcoin",
-   "value": "$46,791",
-   "changePct": -0.3,
-   "asOf": "Fri Dec 11, late day",
-   "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-rise-as-falling-oil-prices-offset-ai-jitters-184710504.html"
+   "value": "$77.14",
+   "changePct": -5.8,
+   "asOf": "Fri Dec 11 settle (week: -7.2%)",
+   "source": "Kiplinger",
+   "url": "https://kiplinger.com/investing/stocks/stocks-are-mixed-despite-crude-oils-collapse-stock-market-today"
   }
  ],
  "brief": [
-  "Tough week: the S&P 500 fell 3.2%, the Dow 3.5% and small companies 4.6%. It was the worst week since late November.",
-  "Friday was calmer. Chip stocks bounced about 4% and the Nasdaq gained 1.1%, while the Dow slipped 0.3%.",
-  "The Fed raised its key rate a quarter point to 4% to 4.25% on Wednesday and signaled more hikes are possible in 2027.",
-  "Oil dropped about 6% Friday to its lowest since August on hopes of easing tension with Iran. Airline stocks jumped on cheaper fuel.",
-  "Principal Financial's 401(k) website has been down since Dec 2 after a security scare. It says no customer data was hit."
+  "Week in review: the S&P 500 lost 3.2% and the Dow 3.5%. Even after that, the S&P 500 is still up about 3% for 2026.",
+  "Small companies had the roughest week. The Russell 2000 fell 4.6%, but it is still the best of the four big indexes this year, up 6.6%.",
+  "A rate hike from the Fed, a so-so inflation report and doubts about AI spending drove the selling. Chip stocks led a Friday bounce.",
+  "Oil fell below $80 for the first time since August. Cheaper fuel can reach the gas pump in a few weeks.",
+  "Week ahead: wholesale prices Tuesday and holiday-season retail sales Wednesday. Oracle, Micron and Nike report earnings."
  ],
  "topStories": [
   {
-   "headline": "Fed raises rates again and hints at more",
-   "line": "All 12 voting Fed officials backed a quarter-point hike to fight sticky inflation. Higher Fed rates usually mean pricier car loans and credit cards, but better savings rates.",
-   "source": "Federal Reserve",
-   "url": "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+   "headline": "Stocks post a losing week despite a Friday bounce",
+   "line": "All four major indexes ended the week lower, with small companies hit hardest. Year-to-date, every one is still in the green.",
+   "source": "AP",
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"
   },
   {
-   "headline": "Stocks finish a rough week on a quieter note",
-   "line": "After Thursday's 3% plunge, the S&P 500 edged up Friday. Even so, all four major indexes ended the week lower, with small companies hit hardest.",
-   "source": "AP via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212529439.html"
+   "headline": "Oil's slide helps airlines and drivers",
+   "line": "U.S. crude dropped about 6% Friday and 7% for the week. Airline stocks rallied because jet fuel is one of their biggest costs.",
+   "source": "Kiplinger",
+   "url": "https://kiplinger.com/investing/stocks/stocks-are-mixed-despite-crude-oils-collapse-stock-market-today"
   },
   {
-   "headline": "Oil slides to a four-month low",
-   "line": "Brent and U.S. crude both fell about 6% Friday as traders bet the Iran conflict may ease and stockpiles grew. That could mean cheaper gas in the weeks ahead.",
-   "source": "Reuters via AOL",
-   "url": "https://www.aol.com/articles/oil-falls-us-house-vote-020045000.html"
+   "headline": "Busy week ahead for data and earnings",
+   "line": "November producer prices (what businesses pay) land Tuesday and retail sales Wednesday. Those show whether inflation is cooling and if shoppers are still spending.",
+   "source": "TradingKey",
+   "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262346788-week-ahead-us-nov-ppi-micron-oracle-earnings-triple-witching-tradingkey"
   }
  ],
  "trends": [
   {
-   "title": "Rates are going up, not down",
-   "what": "The Fed has now raised its key rate to 4% to 4.25%, and markets expect another hike as soon as January.",
-   "why": "Rising rates make borrowing cost more but help savers. A high-yield savings account (a bank account paying well above the national average) can earn more as rates climb.",
-   "risk": "Variable-rate debt like credit cards and HELOCs gets more expensive with each hike. Paying those down first is a common move.",
+   "title": "Down weeks are normal, even in up years",
+   "what": "The S&P 500 fell 3.2% this week but is still up for 2026. Pullbacks like this happen most years.",
+   "why": "If you invest every paycheck through a 401(k), a down week means your next contribution buys shares at lower prices.",
+   "risk": "Selling after a bad week locks in the loss. Check your mix once or twice a year, not every time the market drops.",
    "links": [
     {
-     "source": "Federal Reserve",
-     "url": "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
-    },
-    {
-     "source": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/economy/policy/articles/weekly-spread-oil-slide-ai-004434270.html"
+     "source": "AP",
+     "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"
     }
    ]
   },
   {
-   "title": "When your 401(k) website goes dark",
-   "what": "Principal, which serves more than 11 million retirement plan participants, took its systems offline after spotting suspicious activity. Some savers have been locked out for over a week.",
-   "why": "Your money is still in your account, but you can't see or move it during an outage. That is a reminder to keep your own records.",
-   "risk": "Scammers love outages. Ignore calls or texts offering to help you get in, and only use your plan's official site or phone number.",
+   "title": "AI spending doubts hit tech stocks",
+   "what": "Investors are asking how long big companies can keep spending heavily on AI. That worry weighed on tech this week, though Broadcom's strong results helped Friday.",
+   "why": "An S&P 500 index fund (one fund that holds the 500 biggest U.S. companies) has a lot of its money in a handful of big tech names, so their swings move your balance.",
+   "risk": "A fund that looks diversified can still lean heavily on one theme. Look at the fund's top 10 holdings to see what you really own.",
    "links": [
     {
-     "source": "CBS News",
-     "url": "https://www.cbsnews.com/news/principal-financial-outage-401k-access-systems-offline/"
-    },
-    {
-     "source": "InvestmentNews",
-     "url": "https://www.investmentnews.com/retirement-planning/principal-financial-group-cyberattack-locks-millions-out-of-401k-accounts-for-ninth-day/269435"
-    }
-   ]
-  },
-  {
-   "title": "Cheaper oil, cheaper fuel",
-   "what": "U.S. crude is down more than 7% this week to about $77 a barrel. Airlines rallied because jet fuel is one of their biggest costs.",
-   "why": "Lower oil usually shows up at the pump a few weeks later, which helps family budgets and any business that runs trucks or vans.",
-   "risk": "Oil swings fast on world news. Don't build a budget around one good week at the pump.",
-   "links": [
-    {
-     "source": "Reuters via AOL",
-     "url": "https://www.aol.com/articles/oil-falls-us-house-vote-020045000.html"
-    },
-    {
-     "source": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-rise-as-falling-oil-prices-offset-ai-jitters-184710504.html"
+     "source": "Kiplinger",
+     "url": "https://kiplinger.com/investing/stocks/stocks-are-mixed-despite-crude-oils-collapse-stock-market-today"
     }
    ]
   }
  ],
- "lessonId": "timing",
+ "lessonId": "targetdate",
  "kidsTip": {
-  "title": "Give a 529 for Christmas (SC families get extra time)",
-  "line": "Grandparents can gift straight into a child's 529 college account. South Carolina lets you deduct Future Scholar 529 contributions from state income tax with no cap, and 2026 gifts count until April 15, 2027. Each person can give up to $19,000 per child in 2026 without filing a gift tax form.",
+  "title": "A first job can start a kid's Roth IRA",
+  "line": "If your teen earned money in 2026, even mowing lawns or babysitting, they can put up to that amount (max $7,500) in a custodial Roth IRA that you manage. Parents can chip in too, as long as the total doesn't pass what the kid earned. Contributions can come back out without penalty; it's the growth that waits for retirement.",
   "links": [
    {
-    "source": "Saving for College",
-    "url": "https://www.savingforcollege.com/article/529-plan-contribution-deadlines"
+    "source": "Schwab",
+    "url": "https://www.schwab.com/learn/story/roth-ira-for-kids"
    },
    {
-    "source": "Fidelity",
-    "url": "https://www.fidelity.com/learning-center/personal-finance/college-planning/gift-education-529-contribution"
+    "source": "Kiplinger",
+    "url": "https://www.kiplinger.com/article/retirement/T046-C001-S001-how-to-turn-a-teen-s-summer-wages-into-millions.html"
    }
   ]
  },
  "business": {
-  "headline": "Buying equipment? It has to be in use by Dec 31",
-  "line": "Qualifying equipment can be fully written off in 2026 under 100% bonus depreciation, but it generally must be set up and in service by year end, not just ordered. Also, your last 2026 estimated tax payment is due Jan 15, 2027.",
-  "source": "1-800Accountant via Stacker",
-  "url": "https://stacker.com/stories/small-business/7-year-end-strategies-small-businesses-are-using-prep-tax-season"
+  "headline": "Three weeks left: close out your books",
+  "line": "Match your bank and card statements to your records before Dec 31, and get a W-9 from every contractor you paid $2,000 or more. Those 1099-NEC forms go out by Jan 31, 2027, and your last 2026 estimated tax payment is due Jan 15.",
+  "source": "1-800Accountant",
+  "url": "https://1800accountant.com/blog/small-business-year-end-finance-checklist"
  },
  "trumpAccounts": {
   "lastChecked": "2026-12-05",

@@ -1,0 +1,153 @@
+{
+ "date": "2026-12-13",
+ "edition": "weekend",
+ "asOf": "2026-12-13T06:30:00-05:00",
+ "snapshot": [
+  {
+   "name": "S&P 500",
+   "value": "7,066.17",
+   "changePct": 0.28,
+   "asOf": "Fri Dec 11 close (week: -3.2%, year: +3.2%)",
+   "source": "AP",
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"
+  },
+  {
+   "name": "Nasdaq",
+   "value": "23,587.96",
+   "changePct": 1.09,
+   "asOf": "Fri Dec 11 close (week: -2.5%, year: +1.5%)",
+   "source": "AP",
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"
+  },
+  {
+   "name": "Dow",
+   "value": "48,993.88",
+   "changePct": -0.31,
+   "asOf": "Fri Dec 11 close (week: -3.5%, year: +1.9%)",
+   "source": "AP",
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"
+  },
+  {
+   "name": "Russell 2000",
+   "value": "2,646.16",
+   "changePct": -0.26,
+   "asOf": "Fri Dec 11 close (week: -4.6%, year: +6.6%)",
+   "source": "AP",
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"
+  },
+  {
+   "name": "Oil (WTI)",
+   "value": "$77.14",
+   "changePct": -5.8,
+   "asOf": "Fri Dec 11 settle (week: -7.2%)",
+   "source": "Kiplinger",
+   "url": "https://kiplinger.com/investing/stocks/stocks-are-mixed-despite-crude-oils-collapse-stock-market-today"
+  }
+ ],
+ "brief": [
+  "Week in review: the S&P 500 lost 3.2% and the Dow 3.5%. Even after that, the S&P 500 is still up about 3% for 2026.",
+  "Small companies had the roughest week. The Russell 2000 fell 4.6%, but it is still the best of the four big indexes this year, up 6.6%.",
+  "A rate hike from the Fed, a so-so inflation report and doubts about AI spending drove the selling. Chip stocks led a Friday bounce.",
+  "Oil fell below $80 for the first time since August. Cheaper fuel can reach the gas pump in a few weeks.",
+  "Week ahead: wholesale prices Tuesday and holiday-season retail sales Wednesday. Oracle, Micron and Nike report earnings."
+ ],
+ "topStories": [
+  {
+   "headline": "Stocks post a losing week despite a Friday bounce",
+   "line": "All four major indexes ended the week lower, with small companies hit hardest. Year-to-date, every one is still in the green.",
+   "source": "AP",
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"
+  },
+  {
+   "headline": "Oil's slide helps airlines and drivers",
+   "line": "U.S. crude dropped about 6% Friday and 7% for the week. Airline stocks rallied because jet fuel is one of their biggest costs.",
+   "source": "Kiplinger",
+   "url": "https://kiplinger.com/investing/stocks/stocks-are-mixed-despite-crude-oils-collapse-stock-market-today"
+  },
+  {
+   "headline": "Busy week ahead for data and earnings",
+   "line": "November producer prices (what businesses pay) land Tuesday and retail sales Wednesday. Those show whether inflation is cooling and if shoppers are still spending.",
+   "source": "TradingKey",
+   "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262346788-week-ahead-us-nov-ppi-micron-oracle-earnings-triple-witching-tradingkey"
+  }
+ ],
+ "trends": [
+  {
+   "title": "Down weeks are normal, even in up years",
+   "what": "The S&P 500 fell 3.2% this week but is still up for 2026. Pullbacks like this happen most years.",
+   "why": "If you invest every paycheck through a 401(k), a down week means your next contribution buys shares at lower prices.",
+   "risk": "Selling after a bad week locks in the loss. Check your mix once or twice a year, not every time the market drops.",
+   "links": [
+    {
+     "source": "AP",
+     "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"
+    }
+   ]
+  },
+  {
+   "title": "AI spending doubts hit tech stocks",
+   "what": "Investors are asking how long big companies can keep spending heavily on AI. That worry weighed on tech this week, though Broadcom's strong results helped Friday.",
+   "why": "An S&P 500 index fund (one fund that holds the 500 biggest U.S. companies) has a lot of its money in a handful of big tech names, so their swings move your balance.",
+   "risk": "A fund that looks diversified can still lean heavily on one theme. Look at the fund's top 10 holdings to see what you really own.",
+   "links": [
+    {
+     "source": "Kiplinger",
+     "url": "https://kiplinger.com/investing/stocks/stocks-are-mixed-despite-crude-oils-collapse-stock-market-today"
+    }
+   ]
+  }
+ ],
+ "lessonId": "targetdate",
+ "kidsTip": {
+  "title": "A first job can start a kid's Roth IRA",
+  "line": "If your teen earned money in 2026, even mowing lawns or babysitting, they can put up to that amount (max $7,500) in a custodial Roth IRA that you manage. Parents can chip in too, as long as the total doesn't pass what the kid earned. Contributions can come back out without penalty; it's the growth that waits for retirement.",
+  "links": [
+   {
+    "source": "Schwab",
+    "url": "https://www.schwab.com/learn/story/roth-ira-for-kids"
+   },
+   {
+    "source": "Kiplinger",
+    "url": "https://www.kiplinger.com/article/retirement/T046-C001-S001-how-to-turn-a-teen-s-summer-wages-into-millions.html"
+   }
+  ]
+ },
+ "business": {
+  "headline": "Three weeks left: close out your books",
+  "line": "Match your bank and card statements to your records before Dec 31, and get a W-9 from every contractor you paid $2,000 or more. Those 1099-NEC forms go out by Jan 31, 2027, and your last 2026 estimated tax payment is due Jan 15.",
+  "source": "1-800Accountant",
+  "url": "https://1800accountant.com/blog/small-business-year-end-finance-checklist"
+ },
+ "trumpAccounts": {
+  "lastChecked": "2026-12-05",
+  "facts": [
+   "Trump Accounts are a new type of IRA for kids under 18, created by the 2025 tax law. Contributions began July 4, 2026.",
+   "U.S. citizen kids born Jan 1, 2025 through Dec 31, 2028 with a valid Social Security number can get a one-time $1,000 deposit from the Treasury.",
+   "Kids born before 2025 can still have an account. They just don't get the $1,000.",
+   "Family and others can put in up to $5,000 a year per child. An employer can add up to $2,500 of that. The $1,000 Treasury deposit doesn't count toward the limit.",
+   "Money is invested in low-cost funds that track U.S. stock indexes.",
+   "Michael and Susan Dell pledged $250 for many kids 10 and under born before 2025.",
+   "Sign up with IRS Form 4547, online through your IRS account or with your tax return.",
+   "Scam warning: only use irs.gov or trumpaccounts.gov. Never pay anyone to open one."
+  ],
+  "links": [
+   {
+    "source": "IRS: Trump Accounts",
+    "url": "https://irs.gov/TrumpAccounts"
+   },
+   {
+    "source": "IRS: Form 4547 instructions",
+    "url": "https://www.irs.gov/instructions/i4547"
+   },
+   {
+    "source": "IRS guidance (Dec 2025)",
+    "url": "https://irs.gov/newsroom/treasury-irs-issue-guidance-on-trump-accounts-established-under-the-working-families-tax-cuts-notice-announces-upcoming-regulations"
+   },
+   {
+    "source": "Axios",
+    "url": "https://www.axios.com/2025/12/02/trump-accounts-form-michael-susan-dell"
+   }
+  ]
+ },
+ "disclaimer": "Education, not financial advice."
+}
