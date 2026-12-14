@@ -1,0 +1,157 @@
+{
+ "date": "2026-12-14",
+ "edition": "weekday",
+ "asOf": "2026-12-14T06:30:00-05:00",
+ "snapshot": [
+  {
+   "name": "S&P 500",
+   "value": "7,066.17",
+   "changePct": 0.28,
+   "asOf": "Fri Dec 11 close",
+   "source": "AP",
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"
+  },
+  {
+   "name": "Nasdaq",
+   "value": "23,587.96",
+   "changePct": 1.09,
+   "asOf": "Fri Dec 11 close",
+   "source": "AP",
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"
+  },
+  {
+   "name": "Dow",
+   "value": "48,993.88",
+   "changePct": -0.31,
+   "asOf": "Fri Dec 11 close",
+   "source": "AP",
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"
+  },
+  {
+   "name": "Russell 2000",
+   "value": "2,646.16",
+   "changePct": -0.26,
+   "asOf": "Fri Dec 11 close",
+   "source": "AP",
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"
+  },
+  {
+   "name": "10-yr Treasury",
+   "value": "4.88%",
+   "changePct": null,
+   "asOf": "Fri Dec 11 close",
+   "source": "Advisor Perspectives",
+   "url": "https://www.advisorperspectives.com/dshort/updates/2026/12/11/treasury-yields-snapshot-december-11-2026"
+  },
+  {
+   "name": "Oil (WTI)",
+   "value": "$77.14",
+   "changePct": -5.8,
+   "asOf": "Fri Dec 11 settle",
+   "source": "Kiplinger",
+   "url": "https://kiplinger.com/investing/stocks/stocks-are-mixed-despite-crude-oils-collapse-stock-market-today"
+  }
+ ],
+ "brief": [
+  "Markets start the week after a rough one. The S&P 500 fell 3.2% last week but is still up about 3% for 2026.",
+  "The Fed raised its key rate a quarter point to 4% to 4.25% last Wednesday, and officials expect two more hikes in 2027.",
+  "The 10-year Treasury yield ended Friday at 4.88%. That rate steers mortgages, so home loans stay pricey for now.",
+  "Big data week: wholesale prices (PPI) Tuesday, retail sales Wednesday. They show if inflation is cooling and shoppers are still spending.",
+  "Small business owners: equipment you put in service by Dec 31 may be fully deductible on your 2026 taxes."
+ ],
+ "topStories": [
+  {
+   "headline": "Fed hikes again and signals more to come",
+   "line": "The Fed voted unanimously to raise rates a quarter point. Its forecasts now show two more increases next year, up from one. Higher rates mean pricier car loans and card balances, but better savings yields.",
+   "source": "NPR via OPB",
+   "url": "https://www.opb.org/article/2026/12/09/federal-reserve-raises-interest-rate-despite-trump-pressure/"
+  },
+  {
+   "headline": "Oil drops below $80 for the first time since August",
+   "line": "U.S. crude fell 5.8% Friday and 7.2% for the week. Airline stocks jumped because fuel is one of their biggest costs, while energy stocks slipped.",
+   "source": "Kiplinger",
+   "url": "https://kiplinger.com/investing/stocks/stocks-are-mixed-despite-crude-oils-collapse-stock-market-today"
+  },
+  {
+   "headline": "Inflation data and earnings fill the week",
+   "line": "Producer prices land Tuesday and retail sales Wednesday. Micron, Nike, Lennar, General Mills and Cintas report earnings, and Friday is a big options-expiration day.",
+   "source": "Schaeffer's via Finviz",
+   "url": "https://finviz.com/news/432447/the-week-ahead-inflation-data-final-triple-witching-of-2026"
+  }
+ ],
+ "trends": [
+  {
+   "title": "Rising rates are back",
+   "what": "The Fed has now raised rates in September and December after years of cuts. Markets expect more in 2027.",
+   "why": "Every hike makes variable-rate debt (credit cards, HELOCs) cost more. It also lifts what high-yield savings accounts and CDs pay.",
+   "risk": "If you carry a card balance or HELOC, the rate can climb without notice. Paying it down is a sure return; savings rates can fall again later.",
+   "links": [
+    {
+     "source": "NPR via OPB",
+     "url": "https://www.opb.org/article/2026/12/09/federal-reserve-raises-interest-rate-despite-trump-pressure/"
+    }
+   ]
+  },
+  {
+   "title": "The market's fear gauge is elevated",
+   "what": "The VIX, an index that tracks how much swing traders expect in stocks, spiked near 28 Friday before settling around 23. A normal reading is roughly 12 to 20.",
+   "why": "A high VIX means bigger daily ups and downs in your 401(k). It does not tell you which way stocks go next.",
+   "risk": "Big swings tempt people to jump in and out. Steady paycheck contributions keep working through bumpy stretches.",
+   "links": [
+    {
+     "source": "Kiplinger",
+     "url": "https://kiplinger.com/investing/stocks/stocks-are-mixed-despite-crude-oils-collapse-stock-market-today"
+    }
+   ]
+  }
+ ],
+ "lessonId": "quote",
+ "kidsTip": {
+  "title": "SC families: a 529 gift that cuts your state taxes",
+  "line": "South Carolina lets you deduct 100% of what you put into a Future Scholar 529 college plan from your state income tax. Grandparents can give to a child's account too, which makes a solid Christmas gift. A 529 grows tax-free when used for school costs.",
+  "links": [
+   {
+    "source": "SC Treasurer",
+    "url": "https://treasurer.sc.gov/about-us/newsroom/529-plan-tax-perks-in-south-carolina/"
+   }
+  ]
+ },
+ "business": {
+  "headline": "Two weeks left to claim 2026 equipment write-offs",
+  "line": "Gear placed in service by Dec 31 can qualify for 100% bonus depreciation or Section 179 (up to $2.56 million in 2026). Also new: the 1099-NEC threshold rises to $2,000 for 2026 payments, so collect W-9s now. Check with your tax pro before you spend just to save tax.",
+  "source": "Business Observer",
+  "url": "https://www.businessobserverfl.com/news/2026/dec/03/year-end-tax-prep-businesses/"
+ },
+ "trumpAccounts": {
+  "lastChecked": "2026-12-05",
+  "facts": [
+   "Trump Accounts are a new type of IRA for kids under 18, created by the 2025 tax law. Contributions began July 4, 2026.",
+   "U.S. citizen kids born Jan 1, 2025 through Dec 31, 2028 with a valid Social Security number can get a one-time $1,000 deposit from the Treasury.",
+   "Kids born before 2025 can still have an account. They just don't get the $1,000.",
+   "Family and others can put in up to $5,000 a year per child. An employer can add up to $2,500 of that. The $1,000 Treasury deposit doesn't count toward the limit.",
+   "Money is invested in low-cost funds that track U.S. stock indexes.",
+   "Michael and Susan Dell pledged $250 for many kids 10 and under born before 2025.",
+   "Sign up with IRS Form 4547, online through your IRS account or with your tax return.",
+   "Scam warning: only use irs.gov or trumpaccounts.gov. Never pay anyone to open one."
+  ],
+  "links": [
+   {
+    "source": "IRS: Trump Accounts",
+    "url": "https://irs.gov/TrumpAccounts"
+   },
+   {
+    "source": "IRS: Form 4547 instructions",
+    "url": "https://www.irs.gov/instructions/i4547"
+   },
+   {
+    "source": "IRS guidance (Dec 2025)",
+    "url": "https://irs.gov/newsroom/treasury-irs-issue-guidance-on-trump-accounts-established-under-the-working-families-tax-cuts-notice-announces-upcoming-regulations"
+   },
+   {
+    "source": "Axios",
+    "url": "https://www.axios.com/2025/12/02/trump-accounts-form-michael-susan-dell"
+   }
+  ]
+ },
+ "disclaimer": "Education, not financial advice."
+}
