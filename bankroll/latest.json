@@ -1,126 +1,150 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "edition": "weekday",
- "asOf": "2026-12-14T06:30:00-05:00",
+ "asOf": "2026-12-15T06:30:00-05:00",
  "snapshot": [
   {
    "name": "S&P 500",
-   "value": "7,066.17",
-   "changePct": 0.28,
-   "asOf": "Fri Dec 11 close",
+   "value": "6,984.58",
+   "changePct": -1.15,
+   "asOf": "Mon Dec 14 close",
    "source": "AP",
-   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-monday-12142026-nid14122026/"
   },
   {
    "name": "Nasdaq",
-   "value": "23,587.96",
-   "changePct": 1.09,
-   "asOf": "Fri Dec 11 close",
+   "value": "23,308.75",
+   "changePct": -1.18,
+   "asOf": "Mon Dec 14 close",
    "source": "AP",
-   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-monday-12142026-nid14122026/"
   },
   {
    "name": "Dow",
-   "value": "48,993.88",
-   "changePct": -0.31,
-   "asOf": "Fri Dec 11 close",
+   "value": "48,499.55",
+   "changePct": -1.01,
+   "asOf": "Mon Dec 14 close",
    "source": "AP",
-   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-monday-12142026-nid14122026/"
   },
   {
    "name": "Russell 2000",
-   "value": "2,646.16",
-   "changePct": -0.26,
-   "asOf": "Fri Dec 11 close",
+   "value": "2,620.58",
+   "changePct": -0.97,
+   "asOf": "Mon Dec 14 close",
    "source": "AP",
-   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-monday-12142026-nid14122026/"
   },
   {
    "name": "10-yr Treasury",
-   "value": "4.88%",
+   "value": "4.86%",
    "changePct": null,
-   "asOf": "Fri Dec 11 close",
-   "source": "Advisor Perspectives",
-   "url": "https://www.advisorperspectives.com/dshort/updates/2026/12/11/treasury-yields-snapshot-december-11-2026"
+   "asOf": "Mon Dec 14 close",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-14-dow-sp-500-nasdaq-ai-trade-151411918.html"
   },
   {
    "name": "Oil (WTI)",
-   "value": "$77.14",
-   "changePct": -5.8,
-   "asOf": "Fri Dec 11 settle",
-   "source": "Kiplinger",
-   "url": "https://kiplinger.com/investing/stocks/stocks-are-mixed-despite-crude-oils-collapse-stock-market-today"
+   "value": "$77.29",
+   "changePct": -0.3,
+   "asOf": "Mon Dec 14 evening",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-14-dow-sp-500-nasdaq-ai-trade-151411918.html"
+  },
+  {
+   "name": "Bitcoin",
+   "value": "$45,584",
+   "changePct": -4.17,
+   "asOf": "Mon Dec 14 evening",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-14-dow-sp-500-nasdaq-ai-trade-151411918.html"
   }
  ],
  "brief": [
-  "Markets start the week after a rough one. The S&P 500 fell 3.2% last week but is still up about 3% for 2026.",
-  "The Fed raised its key rate a quarter point to 4% to 4.25% last Wednesday, and officials expect two more hikes in 2027.",
-  "The 10-year Treasury yield ended Friday at 4.88%. That rate steers mortgages, so home loans stay pricey for now.",
-  "Big data week: wholesale prices (PPI) Tuesday, retail sales Wednesday. They show if inflation is cooling and shoppers are still spending.",
-  "Small business owners: equipment you put in service by Dec 31 may be fully deductible on your 2026 taxes."
+  "Stocks slid Monday. The S&P 500 fell 1.2% and closed back under 7,000 after an early gain faded. Banks and tech led the drop.",
+  "Oracle beat forecasts after the bell. Its AI cloud sales jumped 146%, but it is spending far more cash than it brings in.",
+  "The gap between 2-year and 10-year Treasury yields is the smallest in about two years. Investors worry more Fed hikes will slow the economy.",
+  "Today brings November wholesale prices (PPI). Retail sales come Wednesday. Both show if inflation is cooling and shoppers are still spending.",
+  "Bitcoin fell about 4% Monday to near $45,600. It is down roughly 31% from a month ago."
  ],
  "topStories": [
   {
-   "headline": "Fed hikes again and signals more to come",
-   "line": "The Fed voted unanimously to raise rates a quarter point. Its forecasts now show two more increases next year, up from one. Higher rates mean pricier car loans and card balances, but better savings yields.",
-   "source": "NPR via OPB",
-   "url": "https://www.opb.org/article/2026/12/09/federal-reserve-raises-interest-rate-despite-trump-pressure/"
+   "headline": "Early rally fizzles and stocks drop about 1%",
+   "line": "All four major indexes fell Monday. Bank stocks were hit by worries that high rates will slow lending and raise defaults, and AI chip stocks also slipped. A failed drug trial sank Bristol Myers Squibb 8%.",
+   "source": "AP via BNN Bloomberg",
+   "url": "https://www.bnnbloomberg.ca/markets/2026/12/14/us-stocks-remain-relatively-steady-following-last-weeks-sell-off/"
   },
   {
-   "headline": "Oil drops below $80 for the first time since August",
-   "line": "U.S. crude fell 5.8% Friday and 7.2% for the week. Airline stocks jumped because fuel is one of their biggest costs, while energy stocks slipped.",
-   "source": "Kiplinger",
-   "url": "https://kiplinger.com/investing/stocks/stocks-are-mixed-despite-crude-oils-collapse-stock-market-today"
+   "headline": "Oracle tops estimates as AI cloud demand surges",
+   "line": "Sales rose 38% to $22.1 billion and AI cloud revenue more than doubled. The catch: it burned $24.4 billion in cash last quarter building data centers, so the stock's after-hours pop faded.",
+   "source": "The Motley Fool",
+   "url": "https://fool.com/investing/2026/12/15/oracle-just-crushed-earnings-so-why-isn-t-the-stock-higher"
   },
   {
-   "headline": "Inflation data and earnings fill the week",
-   "line": "Producer prices land Tuesday and retail sales Wednesday. Micron, Nike, Lennar, General Mills and Cintas report earnings, and Friday is a big options-expiration day.",
-   "source": "Schaeffer's via Finviz",
-   "url": "https://finviz.com/news/432447/the-week-ahead-inflation-data-final-triple-witching-of-2026"
+   "headline": "Bond market flattens as rate-hike fears grow",
+   "line": "Short-term Treasury yields are rising with expected Fed hikes while long-term yields hold steady on growth worries. Traders now see about an 83% chance of another hike in January.",
+   "source": "WSJ via Yahoo Finance",
+   "url": "https://finance.yahoo.com/economy/policy/articles/u-two-10-yield-spread-095000016.html"
   }
  ],
  "trends": [
   {
-   "title": "Rising rates are back",
-   "what": "The Fed has now raised rates in September and December after years of cuts. Markets expect more in 2027.",
-   "why": "Every hike makes variable-rate debt (credit cards, HELOCs) cost more. It also lifts what high-yield savings accounts and CDs pay.",
-   "risk": "If you carry a card balance or HELOC, the rate can climb without notice. Paying it down is a sure return; savings rates can fall again later.",
+   "title": "A flattening yield curve",
+   "what": "A yield is the interest a bond pays. Normally a 10-year Treasury pays a lot more than a 2-year. Right now the gap is only about 0.12 percentage point, the smallest in two years.",
+   "why": "When short-term rates catch up to long-term rates, banks earn less on loans and investors read it as a slowdown warning. It also means short-term savings and CDs pay nearly as much as long-term bonds.",
+   "risk": "A flat curve has preceded slowdowns before, but it is not a timer. Rates can move fast after each inflation report.",
    "links": [
     {
-     "source": "NPR via OPB",
-     "url": "https://www.opb.org/article/2026/12/09/federal-reserve-raises-interest-rate-despite-trump-pressure/"
+     "source": "WSJ via Yahoo Finance",
+     "url": "https://finance.yahoo.com/economy/policy/articles/u-two-10-yield-spread-095000016.html"
     }
    ]
   },
   {
-   "title": "The market's fear gauge is elevated",
-   "what": "The VIX, an index that tracks how much swing traders expect in stocks, spiked near 28 Friday before settling around 23. A normal reading is roughly 12 to 20.",
-   "why": "A high VIX means bigger daily ups and downs in your 401(k). It does not tell you which way stocks go next.",
-   "risk": "Big swings tempt people to jump in and out. Steady paycheck contributions keep working through bumpy stretches.",
+   "title": "The AI spending bill comes due",
+   "what": "Big tech firms are spending record sums on data centers. Oracle alone plans $90 to $95 billion of spending this year and expects to keep burning cash.",
+   "why": "Many S&P 500 index funds hold these companies in large amounts, so how AI spending pays off affects most 401(k)s.",
+   "risk": "If AI revenue grows slower than the spending, these stocks can swing hard, as they did last week. Spreading money across many companies softens the hit.",
    "links": [
     {
-     "source": "Kiplinger",
-     "url": "https://kiplinger.com/investing/stocks/stocks-are-mixed-despite-crude-oils-collapse-stock-market-today"
+     "source": "The Motley Fool",
+     "url": "https://fool.com/investing/2026/12/15/oracle-just-crushed-earnings-so-why-isn-t-the-stock-higher"
+    },
+    {
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-14-dow-sp-500-nasdaq-ai-trade-151411918.html"
+    }
+   ]
+  },
+  {
+   "title": "Bitcoin's slide deepens",
+   "what": "Bitcoin traded near $47,000 Monday morning, about 31% lower than a month earlier and about 47% lower than a year ago.",
+   "why": "Higher interest rates make safe savings more attractive, which can pull money out of risky assets like crypto.",
+   "risk": "Crypto can drop by a third in weeks. Only put in money you could lose without hurting your family's plans.",
+   "links": [
+    {
+     "source": "Fortune",
+     "url": "https://fortune.com/article/price-of-bitcoin-12-14-2026/"
     }
    ]
   }
  ],
- "lessonId": "quote",
+ "lessonId": "dividends",
  "kidsTip": {
-  "title": "SC families: a 529 gift that cuts your state taxes",
-  "line": "South Carolina lets you deduct 100% of what you put into a Future Scholar 529 college plan from your state income tax. Grandparents can give to a child's account too, which makes a solid Christmas gift. A 529 grows tax-free when used for school costs.",
+  "title": "Did your kid earn money this year? Think custodial Roth IRA",
+  "line": "If your child earned paychecks or self-employment money (babysitting, mowing), you can open a custodial Roth IRA for them. They can put in up to their earnings or $7,500 for 2026, whichever is less. The money grows tax-free for decades, and you manage it until they are an adult.",
   "links": [
    {
-    "source": "SC Treasurer",
-    "url": "https://treasurer.sc.gov/about-us/newsroom/529-plan-tax-perks-in-south-carolina/"
+    "source": "NerdWallet",
+    "url": "https://www.nerdwallet.com/retirement/learn/why-your-kid-needs-a-roth-ira"
    }
   ]
  },
  "business": {
-  "headline": "Two weeks left to claim 2026 equipment write-offs",
-  "line": "Gear placed in service by Dec 31 can qualify for 100% bonus depreciation or Section 179 (up to $2.56 million in 2026). Also new: the 1099-NEC threshold rises to $2,000 for 2026 payments, so collect W-9s now. Check with your tax pro before you spend just to save tax.",
-  "source": "Business Observer",
-  "url": "https://www.businessobserverfl.com/news/2026/dec/03/year-end-tax-prep-businesses/"
+  "headline": "Side business? Your next tax payment is due Jan 15",
+  "line": "The fourth-quarter estimated tax payment for 2026 is due January 15, 2027. To avoid an underpayment penalty, pay at least 100% of last year's tax (110% if your 2025 income topped $150,000). And if you use cash-basis books, expenses must be paid by Dec 31 to count for 2026.",
+  "source": "1-800Accountant",
+  "url": "https://1800accountant.com/blog/small-business-year-end-finance-checklist"
  },
  "trumpAccounts": {
   "lastChecked": "2026-12-05",
