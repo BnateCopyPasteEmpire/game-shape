@@ -987,8 +987,9 @@ const IDENTITY = [
 
 
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
-const APP_VERSION = "3.11.0";
+const APP_VERSION = "3.11.1";
 const CHANGELOG = {
+  "3.11.1": ["No practice Tue Dec 15. Today is a normal workout day for everyone."],
   "3.11.0": ["Water is easier to hit, starting today (Dec 14): 64 oz checks the box and counts for All In (20 pts), 80 oz = 40, 100 oz = 60 max. Same for everyone. Earlier days keep the old rules. Tip: two 32 oz bottles, one by noon and one by 5 PM."],
   "3.10.3": ["Fix: miles you log always pay 10 per mile (up to 50), even when today's planned workout is a run. Before, a run that finished your workout earned the 50 workout points but 0 for the miles. Fixed for the whole season."],
   "3.10.2": ["New sleep scoring for the whole season: 7 hrs = 25, 6 or 8 hrs = 20, 9+ = 15, 5 hrs = 5, under 5 = 0. Sleep still needs 6+ hrs to check the All In box."],
@@ -1521,14 +1522,16 @@ const at = (s, t) => { const d = pd(s); const [h, m] = t.split(":").map(Number);
    > LEG_DAY / FLEX (resolved per week: no back-to-back legs except Fri+Sat, max 3). */
 let weekCache = {};
 function invalidate() { weekCache = {}; }
+/* Team-wide cancelled practices (set by Brett). Applies to every phone; that day becomes a normal training day. */
+const TEAM_PRACTICE_OFF = ["2026-12-15"];
 function courtOn(s) {
-  const ev = [];
+  const ev = [], off = TEAM_PRACTICE_OFF.includes(s);
   (S.events || []).forEach(e => {
-    if (e.date !== s || e.cancelled || e.skipMe || e.affectsTraining === false || e.intensity === "low") return;
+    if (e.date !== s || e.cancelled || (off && e.type !== "game" && e.intensity !== "high") || e.skipMe || e.affectsTraining === false || e.intensity === "low") return;
     const st = e.start || "18:00";
     ev.push({ type: e.intensity === "high" ? "game" : "practice", kind: e.type, date: s, start: st, end: e.end || fromMin(toMin(st) + 60), label: (e.type === "game" ? "Game " : e.type === "race" ? "Race: " : "") + e.title, gym: e.location, id: e.id });
   });
-  if (S.practice.weekday >= 0 && dow(s) === S.practice.weekday && !S.practiceSkips.includes(s))
+  if (!off && S.practice.weekday >= 0 && dow(s) === S.practice.weekday && !S.practiceSkips.includes(s))
     ev.push({ type: "practice", kind: "practice", date: s, start: S.practice.start, end: S.practice.end, label: "Practice", gym: S.practice.location });
   return ev.sort((a, b) => toMin(a.start) - toMin(b.start));
 }
