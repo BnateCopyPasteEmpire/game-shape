@@ -1,0 +1,185 @@
+{
+ "date": "2026-12-16",
+ "edition": "weekday",
+ "asOf": "2026-12-16T06:30:00-05:00",
+ "snapshot": [
+  {
+   "name": "S&P 500",
+   "value": "6,893.46",
+   "changePct": -1.3,
+   "asOf": "Tue Dec 15 close",
+   "source": "AP",
+   "url": "https://mymotherlode.com/news/national/11393003/how-major-us-stock-indexes-fared-tuesday-12-15-2026.html"
+  },
+  {
+   "name": "Nasdaq",
+   "value": "23,106.43",
+   "changePct": -0.87,
+   "asOf": "Tue Dec 15 close",
+   "source": "AP",
+   "url": "https://mymotherlode.com/news/national/11393003/how-major-us-stock-indexes-fared-tuesday-12-15-2026.html"
+  },
+  {
+   "name": "Dow",
+   "value": "47,713.51",
+   "changePct": -1.62,
+   "asOf": "Tue Dec 15 close",
+   "source": "AP",
+   "url": "https://mymotherlode.com/news/national/11393003/how-major-us-stock-indexes-fared-tuesday-12-15-2026.html"
+  },
+  {
+   "name": "Russell 2000",
+   "value": "2,585.55",
+   "changePct": -1.34,
+   "asOf": "Tue Dec 15 close",
+   "source": "AP",
+   "url": "https://mymotherlode.com/news/national/11393003/how-major-us-stock-indexes-fared-tuesday-12-15-2026.html"
+  },
+  {
+   "name": "10-yr Treasury",
+   "value": "4.84%",
+   "changePct": null,
+   "asOf": "Tue Dec 15 close",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-erases-2026-gains-sp-500-and-nasdaq-sink-as-nvidia-stock-falls-fed-angst-grips-markets-213218523.html"
+  },
+  {
+   "name": "Oil (WTI)",
+   "value": "$76.05",
+   "changePct": -1.9,
+   "asOf": "Tue Dec 15 late afternoon",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-erases-2026-gains-sp-500-and-nasdaq-sink-as-nvidia-stock-falls-fed-angst-grips-markets-213218523.html"
+  },
+  {
+   "name": "Gold",
+   "value": "$3,727.10",
+   "changePct": 1.02,
+   "asOf": "Tue Dec 15 late afternoon",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-erases-2026-gains-sp-500-and-nasdaq-sink-as-nvidia-stock-falls-fed-angst-grips-markets-213218523.html"
+  },
+  {
+   "name": "Bitcoin",
+   "value": "$45,221",
+   "changePct": -2.43,
+   "asOf": "Tue Dec 15 evening",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-erases-2026-gains-sp-500-and-nasdaq-sink-as-nvidia-stock-falls-fed-angst-grips-markets-213218523.html"
+  }
+ ],
+ "brief": [
+  "Stocks fell for a second day. The S&P 500 dropped 1.3% and the Dow lost 786 points, wiping out its gains for 2026.",
+  "Wholesale prices (PPI) dipped 0.1% in November, but the core number that skips food and energy rose 0.4%, hotter than expected.",
+  "That keeps a Fed rate hike in January on the table. Fed officials project two more quarter-point hikes next year.",
+  "Nvidia fell 3.6% to its lowest close since May 2025. It is down about 35% this year, a big drag on S&P 500 index funds.",
+  "November retail sales come out this morning. It shows whether shoppers are still spending through the holidays as prices stay high."
+ ],
+ "topStories": [
+  {
+   "headline": "Dow erases its 2026 gains as stocks slide again",
+   "line": "All four major indexes fell about 1% or more Tuesday. Big tech names like Nvidia, Apple and Microsoft led the drop, while Oracle rose about 9% after strong earnings.",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-erases-2026-gains-sp-500-and-nasdaq-sink-as-nvidia-stock-falls-fed-angst-grips-markets-213218523.html"
+  },
+  {
+   "headline": "Wholesale inflation cools on top, runs hot underneath",
+   "line": "Producer prices fell 0.1% in November thanks to cheaper energy, but core prices rose 0.4%. Over 12 months, overall producer prices are up 5.7%.",
+   "source": "BLS",
+   "url": "https://www.bls.gov/news.release/ppi.nr0.htm"
+  },
+  {
+   "headline": "Cloudflare lands an $8.6 billion AI deal",
+   "line": "An unnamed U.S. AI company signed a seven-year deal to rent computing power on Cloudflare's network. Cloudflare expects to spend about $2.3 billion building it out.",
+   "source": "Cloudflare 8-K (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000063/net8k12142026exhibit991.htm"
+  }
+ ],
+ "trends": [
+  {
+   "title": "Inflation that will not quit",
+   "what": "Inflation means prices rising over time. The Fed fights it by raising interest rates, which makes borrowing cost more. Core wholesale prices are up 4.9% from a year ago, far above the Fed's 2% goal.",
+   "why": "More hikes mean higher rates on credit cards, car loans and HELOCs. The upside: high-yield savings and CDs keep paying well.",
+   "risk": "Each new inflation report can swing stocks and bond yields hard. If you carry variable-rate debt, paying it down beats most investments right now.",
+   "links": [
+    {
+     "source": "BLS",
+     "url": "https://www.bls.gov/news.release/ppi.nr0.htm"
+    },
+    {
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-erases-2026-gains-sp-500-and-nasdaq-sink-as-nvidia-stock-falls-fed-angst-grips-markets-213218523.html"
+    }
+   ]
+  },
+  {
+   "title": "AI money spreads beyond chip makers",
+   "what": "Nvidia is down about 35% this year, while companies that rent out data center power, like Oracle and Cloudflare, are landing huge AI contracts.",
+   "why": "An S&P 500 index fund (a fund that owns all 500 big companies) holds all of these at once, so your 401(k) rides the whole AI build-out, not one stock.",
+   "risk": "Big contracts also mean big spending before the cash comes in. If AI demand slows, these stocks can drop fast together.",
+   "links": [
+    {
+     "source": "Cloudflare 8-K (SEC)",
+     "url": "https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000063/net8k12142026exhibit991.htm"
+    },
+    {
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-erases-2026-gains-sp-500-and-nasdaq-sink-as-nvidia-stock-falls-fed-angst-grips-markets-213218523.html"
+    }
+   ]
+  }
+ ],
+ "lessonId": "capgains",
+ "kidsTip": {
+  "title": "SC 529 deposits still count for 2026 after New Year's",
+  "line": "South Carolina lets you deduct 100% of what you put into a Future Scholar 529 plan on your state tax return. Unlike most states, SC lets deposits made up to the state tax filing deadline count for the prior year. So holiday gift money from grandparents can still lower your 2026 SC tax bill.",
+  "links": [
+   {
+    "source": "SC Treasurer",
+    "url": "https://treasurer.sc.gov/about-us/newsroom/ready-for-it-end-of-the-year-tax-tips"
+   },
+   {
+    "source": "SC Treasurer",
+    "url": "https://treasurer.sc.gov/about-us/newsroom/sc-touted-as-one-of-7-states-offering-last-minute-tax-breaks-to-those-who-contribute-to-a-college-savings-plan/"
+   }
+  ]
+ },
+ "business": {
+  "headline": "Buying gear for your side business? Timing matters",
+  "line": "For 2026, Section 179 lets a business write off up to $2.56 million of equipment in the year it starts using it, and 100% bonus depreciation is now permanent. Equipment generally has to be in service by Dec 31 to count this year, so only buy what you actually need.",
+  "source": "Paychex",
+  "url": "https://www.paychex.com/articles/payroll-taxes/your-year-end-tax-planning-checklist"
+ },
+ "trumpAccounts": {
+  "lastChecked": "2026-12-05",
+  "facts": [
+   "Trump Accounts are a new type of IRA for kids under 18, created by the 2025 tax law. Contributions began July 4, 2026.",
+   "U.S. citizen kids born Jan 1, 2025 through Dec 31, 2028 with a valid Social Security number can get a one-time $1,000 deposit from the Treasury.",
+   "Kids born before 2025 can still have an account. They just don't get the $1,000.",
+   "Family and others can put in up to $5,000 a year per child. An employer can add up to $2,500 of that. The $1,000 Treasury deposit doesn't count toward the limit.",
+   "Money is invested in low-cost funds that track U.S. stock indexes.",
+   "Michael and Susan Dell pledged $250 for many kids 10 and under born before 2025.",
+   "Sign up with IRS Form 4547, online through your IRS account or with your tax return.",
+   "Scam warning: only use irs.gov or trumpaccounts.gov. Never pay anyone to open one."
+  ],
+  "links": [
+   {
+    "source": "IRS: Trump Accounts",
+    "url": "https://irs.gov/TrumpAccounts"
+   },
+   {
+    "source": "IRS: Form 4547 instructions",
+    "url": "https://www.irs.gov/instructions/i4547"
+   },
+   {
+    "source": "IRS guidance (Dec 2025)",
+    "url": "https://irs.gov/newsroom/treasury-irs-issue-guidance-on-trump-accounts-established-under-the-working-families-tax-cuts-notice-announces-upcoming-regulations"
+   },
+   {
+    "source": "Axios",
+    "url": "https://www.axios.com/2025/12/02/trump-accounts-form-michael-susan-dell"
+   }
+  ]
+ },
+ "disclaimer": "Education, not financial advice."
+}

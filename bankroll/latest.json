@@ -1,150 +1,154 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "edition": "weekday",
- "asOf": "2026-12-15T06:30:00-05:00",
+ "asOf": "2026-12-16T06:30:00-05:00",
  "snapshot": [
   {
    "name": "S&P 500",
-   "value": "6,984.58",
-   "changePct": -1.15,
-   "asOf": "Mon Dec 14 close",
+   "value": "6,893.46",
+   "changePct": -1.3,
+   "asOf": "Tue Dec 15 close",
    "source": "AP",
-   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-monday-12142026-nid14122026/"
+   "url": "https://mymotherlode.com/news/national/11393003/how-major-us-stock-indexes-fared-tuesday-12-15-2026.html"
   },
   {
    "name": "Nasdaq",
-   "value": "23,308.75",
-   "changePct": -1.18,
-   "asOf": "Mon Dec 14 close",
+   "value": "23,106.43",
+   "changePct": -0.87,
+   "asOf": "Tue Dec 15 close",
    "source": "AP",
-   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-monday-12142026-nid14122026/"
+   "url": "https://mymotherlode.com/news/national/11393003/how-major-us-stock-indexes-fared-tuesday-12-15-2026.html"
   },
   {
    "name": "Dow",
-   "value": "48,499.55",
-   "changePct": -1.01,
-   "asOf": "Mon Dec 14 close",
+   "value": "47,713.51",
+   "changePct": -1.62,
+   "asOf": "Tue Dec 15 close",
    "source": "AP",
-   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-monday-12142026-nid14122026/"
+   "url": "https://mymotherlode.com/news/national/11393003/how-major-us-stock-indexes-fared-tuesday-12-15-2026.html"
   },
   {
    "name": "Russell 2000",
-   "value": "2,620.58",
-   "changePct": -0.97,
-   "asOf": "Mon Dec 14 close",
+   "value": "2,585.55",
+   "changePct": -1.34,
+   "asOf": "Tue Dec 15 close",
    "source": "AP",
-   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-monday-12142026-nid14122026/"
+   "url": "https://mymotherlode.com/news/national/11393003/how-major-us-stock-indexes-fared-tuesday-12-15-2026.html"
   },
   {
    "name": "10-yr Treasury",
-   "value": "4.86%",
+   "value": "4.84%",
    "changePct": null,
-   "asOf": "Mon Dec 14 close",
+   "asOf": "Tue Dec 15 close",
    "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-14-dow-sp-500-nasdaq-ai-trade-151411918.html"
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-erases-2026-gains-sp-500-and-nasdaq-sink-as-nvidia-stock-falls-fed-angst-grips-markets-213218523.html"
   },
   {
    "name": "Oil (WTI)",
-   "value": "$77.29",
-   "changePct": -0.3,
-   "asOf": "Mon Dec 14 evening",
+   "value": "$76.05",
+   "changePct": -1.9,
+   "asOf": "Tue Dec 15 late afternoon",
    "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-14-dow-sp-500-nasdaq-ai-trade-151411918.html"
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-erases-2026-gains-sp-500-and-nasdaq-sink-as-nvidia-stock-falls-fed-angst-grips-markets-213218523.html"
+  },
+  {
+   "name": "Gold",
+   "value": "$3,727.10",
+   "changePct": 1.02,
+   "asOf": "Tue Dec 15 late afternoon",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-erases-2026-gains-sp-500-and-nasdaq-sink-as-nvidia-stock-falls-fed-angst-grips-markets-213218523.html"
   },
   {
    "name": "Bitcoin",
-   "value": "$45,584",
-   "changePct": -4.17,
-   "asOf": "Mon Dec 14 evening",
+   "value": "$45,221",
+   "changePct": -2.43,
+   "asOf": "Tue Dec 15 evening",
    "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-14-dow-sp-500-nasdaq-ai-trade-151411918.html"
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-erases-2026-gains-sp-500-and-nasdaq-sink-as-nvidia-stock-falls-fed-angst-grips-markets-213218523.html"
   }
  ],
  "brief": [
-  "Stocks slid Monday. The S&P 500 fell 1.2% and closed back under 7,000 after an early gain faded. Banks and tech led the drop.",
-  "Oracle beat forecasts after the bell. Its AI cloud sales jumped 146%, but it is spending far more cash than it brings in.",
-  "The gap between 2-year and 10-year Treasury yields is the smallest in about two years. Investors worry more Fed hikes will slow the economy.",
-  "Today brings November wholesale prices (PPI). Retail sales come Wednesday. Both show if inflation is cooling and shoppers are still spending.",
-  "Bitcoin fell about 4% Monday to near $45,600. It is down roughly 31% from a month ago."
+  "Stocks fell for a second day. The S&P 500 dropped 1.3% and the Dow lost 786 points, wiping out its gains for 2026.",
+  "Wholesale prices (PPI) dipped 0.1% in November, but the core number that skips food and energy rose 0.4%, hotter than expected.",
+  "That keeps a Fed rate hike in January on the table. Fed officials project two more quarter-point hikes next year.",
+  "Nvidia fell 3.6% to its lowest close since May 2025. It is down about 35% this year, a big drag on S&P 500 index funds.",
+  "November retail sales come out this morning. It shows whether shoppers are still spending through the holidays as prices stay high."
  ],
  "topStories": [
   {
-   "headline": "Early rally fizzles and stocks drop about 1%",
-   "line": "All four major indexes fell Monday. Bank stocks were hit by worries that high rates will slow lending and raise defaults, and AI chip stocks also slipped. A failed drug trial sank Bristol Myers Squibb 8%.",
-   "source": "AP via BNN Bloomberg",
-   "url": "https://www.bnnbloomberg.ca/markets/2026/12/14/us-stocks-remain-relatively-steady-following-last-weeks-sell-off/"
+   "headline": "Dow erases its 2026 gains as stocks slide again",
+   "line": "All four major indexes fell about 1% or more Tuesday. Big tech names like Nvidia, Apple and Microsoft led the drop, while Oracle rose about 9% after strong earnings.",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-erases-2026-gains-sp-500-and-nasdaq-sink-as-nvidia-stock-falls-fed-angst-grips-markets-213218523.html"
   },
   {
-   "headline": "Oracle tops estimates as AI cloud demand surges",
-   "line": "Sales rose 38% to $22.1 billion and AI cloud revenue more than doubled. The catch: it burned $24.4 billion in cash last quarter building data centers, so the stock's after-hours pop faded.",
-   "source": "The Motley Fool",
-   "url": "https://fool.com/investing/2026/12/15/oracle-just-crushed-earnings-so-why-isn-t-the-stock-higher"
+   "headline": "Wholesale inflation cools on top, runs hot underneath",
+   "line": "Producer prices fell 0.1% in November thanks to cheaper energy, but core prices rose 0.4%. Over 12 months, overall producer prices are up 5.7%.",
+   "source": "BLS",
+   "url": "https://www.bls.gov/news.release/ppi.nr0.htm"
   },
   {
-   "headline": "Bond market flattens as rate-hike fears grow",
-   "line": "Short-term Treasury yields are rising with expected Fed hikes while long-term yields hold steady on growth worries. Traders now see about an 83% chance of another hike in January.",
-   "source": "WSJ via Yahoo Finance",
-   "url": "https://finance.yahoo.com/economy/policy/articles/u-two-10-yield-spread-095000016.html"
+   "headline": "Cloudflare lands an $8.6 billion AI deal",
+   "line": "An unnamed U.S. AI company signed a seven-year deal to rent computing power on Cloudflare's network. Cloudflare expects to spend about $2.3 billion building it out.",
+   "source": "Cloudflare 8-K (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000063/net8k12142026exhibit991.htm"
   }
  ],
  "trends": [
   {
-   "title": "A flattening yield curve",
-   "what": "A yield is the interest a bond pays. Normally a 10-year Treasury pays a lot more than a 2-year. Right now the gap is only about 0.12 percentage point, the smallest in two years.",
-   "why": "When short-term rates catch up to long-term rates, banks earn less on loans and investors read it as a slowdown warning. It also means short-term savings and CDs pay nearly as much as long-term bonds.",
-   "risk": "A flat curve has preceded slowdowns before, but it is not a timer. Rates can move fast after each inflation report.",
+   "title": "Inflation that will not quit",
+   "what": "Inflation means prices rising over time. The Fed fights it by raising interest rates, which makes borrowing cost more. Core wholesale prices are up 4.9% from a year ago, far above the Fed's 2% goal.",
+   "why": "More hikes mean higher rates on credit cards, car loans and HELOCs. The upside: high-yield savings and CDs keep paying well.",
+   "risk": "Each new inflation report can swing stocks and bond yields hard. If you carry variable-rate debt, paying it down beats most investments right now.",
    "links": [
     {
-     "source": "WSJ via Yahoo Finance",
-     "url": "https://finance.yahoo.com/economy/policy/articles/u-two-10-yield-spread-095000016.html"
-    }
-   ]
-  },
-  {
-   "title": "The AI spending bill comes due",
-   "what": "Big tech firms are spending record sums on data centers. Oracle alone plans $90 to $95 billion of spending this year and expects to keep burning cash.",
-   "why": "Many S&P 500 index funds hold these companies in large amounts, so how AI spending pays off affects most 401(k)s.",
-   "risk": "If AI revenue grows slower than the spending, these stocks can swing hard, as they did last week. Spreading money across many companies softens the hit.",
-   "links": [
-    {
-     "source": "The Motley Fool",
-     "url": "https://fool.com/investing/2026/12/15/oracle-just-crushed-earnings-so-why-isn-t-the-stock-higher"
+     "source": "BLS",
+     "url": "https://www.bls.gov/news.release/ppi.nr0.htm"
     },
     {
      "source": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-14-dow-sp-500-nasdaq-ai-trade-151411918.html"
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-erases-2026-gains-sp-500-and-nasdaq-sink-as-nvidia-stock-falls-fed-angst-grips-markets-213218523.html"
     }
    ]
   },
   {
-   "title": "Bitcoin's slide deepens",
-   "what": "Bitcoin traded near $47,000 Monday morning, about 31% lower than a month earlier and about 47% lower than a year ago.",
-   "why": "Higher interest rates make safe savings more attractive, which can pull money out of risky assets like crypto.",
-   "risk": "Crypto can drop by a third in weeks. Only put in money you could lose without hurting your family's plans.",
+   "title": "AI money spreads beyond chip makers",
+   "what": "Nvidia is down about 35% this year, while companies that rent out data center power, like Oracle and Cloudflare, are landing huge AI contracts.",
+   "why": "An S&P 500 index fund (a fund that owns all 500 big companies) holds all of these at once, so your 401(k) rides the whole AI build-out, not one stock.",
+   "risk": "Big contracts also mean big spending before the cash comes in. If AI demand slows, these stocks can drop fast together.",
    "links": [
     {
-     "source": "Fortune",
-     "url": "https://fortune.com/article/price-of-bitcoin-12-14-2026/"
+     "source": "Cloudflare 8-K (SEC)",
+     "url": "https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000063/net8k12142026exhibit991.htm"
+    },
+    {
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-erases-2026-gains-sp-500-and-nasdaq-sink-as-nvidia-stock-falls-fed-angst-grips-markets-213218523.html"
     }
    ]
   }
  ],
- "lessonId": "dividends",
+ "lessonId": "capgains",
  "kidsTip": {
-  "title": "Did your kid earn money this year? Think custodial Roth IRA",
-  "line": "If your child earned paychecks or self-employment money (babysitting, mowing), you can open a custodial Roth IRA for them. They can put in up to their earnings or $7,500 for 2026, whichever is less. The money grows tax-free for decades, and you manage it until they are an adult.",
+  "title": "SC 529 deposits still count for 2026 after New Year's",
+  "line": "South Carolina lets you deduct 100% of what you put into a Future Scholar 529 plan on your state tax return. Unlike most states, SC lets deposits made up to the state tax filing deadline count for the prior year. So holiday gift money from grandparents can still lower your 2026 SC tax bill.",
   "links": [
    {
-    "source": "NerdWallet",
-    "url": "https://www.nerdwallet.com/retirement/learn/why-your-kid-needs-a-roth-ira"
+    "source": "SC Treasurer",
+    "url": "https://treasurer.sc.gov/about-us/newsroom/ready-for-it-end-of-the-year-tax-tips"
+   },
+   {
+    "source": "SC Treasurer",
+    "url": "https://treasurer.sc.gov/about-us/newsroom/sc-touted-as-one-of-7-states-offering-last-minute-tax-breaks-to-those-who-contribute-to-a-college-savings-plan/"
    }
   ]
  },
  "business": {
-  "headline": "Side business? Your next tax payment is due Jan 15",
-  "line": "The fourth-quarter estimated tax payment for 2026 is due January 15, 2027. To avoid an underpayment penalty, pay at least 100% of last year's tax (110% if your 2025 income topped $150,000). And if you use cash-basis books, expenses must be paid by Dec 31 to count for 2026.",
-  "source": "1-800Accountant",
-  "url": "https://1800accountant.com/blog/small-business-year-end-finance-checklist"
+  "headline": "Buying gear for your side business? Timing matters",
+  "line": "For 2026, Section 179 lets a business write off up to $2.56 million of equipment in the year it starts using it, and 100% bonus depreciation is now permanent. Equipment generally has to be in service by Dec 31 to count this year, so only buy what you actually need.",
+  "source": "Paychex",
+  "url": "https://www.paychex.com/articles/payroll-taxes/your-year-end-tax-planning-checklist"
  },
  "trumpAccounts": {
   "lastChecked": "2026-12-05",
