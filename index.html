@@ -705,6 +705,16 @@ img,svg,video{max-width:100%}
 @keyframes dangle{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-3px)}}
 .odcount{text-align:center}.odcount .n{font-size:44px;font-weight:900;color:var(--green);line-height:1}
 .sheet-panel.tall{min-height:88vh}
+.fb-pill{display:flex;align-items:center;gap:8px;width:100%;margin:-4px 0 14px;padding:10px 14px;border-radius:12px;border:1px dashed var(--line);background:transparent;font-weight:800;font-size:14px;color:var(--ink);text-align:left}
+.fb-pill .fb-sub{margin-left:auto;font-weight:600;font-size:12px;color:var(--ink-2)}
+.fb-flyer{text-align:center;padding:18px 14px;border-radius:16px;background:linear-gradient(135deg,var(--green),#0e5a2e);color:#fff}.fb-flyer h2{color:#fff;margin:4px 0 6px}.fb-flyer .small{color:rgba(255,255,255,.88)}
+.fb-new{font-size:11px;font-weight:900;letter-spacing:.12em;color:#ffcf3f}.fb-big{font-size:40px;line-height:1.1}
+.fb-cats,.fb-days{display:flex;flex-wrap:wrap;gap:6px}.fb-cats .chip,.fb-days .chip{min-height:38px;padding:0 11px;font-size:13px}
+.fb-thanks{text-align:center;padding:18px 6px}
+.fb-text{white-space:pre-wrap;font-size:15px;line-height:1.45;margin-top:6px}
+.fb-item.st-new{border-left:4px solid var(--orange,#ff8200)}.fb-item.st-planned{border-left:4px solid #3b82f6}.fb-item.st-done{opacity:.7;border-left:4px solid var(--green)}.fb-item.st-skip{opacity:.5}
+.chip.sm{min-height:34px;padding:0 10px;font-size:12px}
+.fb-votes{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0 4px;text-align:center}.fb-votes div{padding:6px 0;border-radius:8px;background:var(--surface);font-size:12px}.fb-votes b{display:block;font-size:16px}.fb-votes .top{background:var(--green);color:#fff}
 /* Today's scorecard */
 .scorecard .sc-total{font-size:40px;font-weight:900;color:var(--green);line-height:1;letter-spacing:-1px}
 .scr{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px;transition:background .25s,border-color .25s}
@@ -987,8 +997,9 @@ const IDENTITY = [
 
 
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
-const APP_VERSION = "3.11.1";
+const APP_VERSION = "3.12.0";
 const CHANGELOG = {
+  "3.12.0": ["New: Feedback for Brett. Tap the 💬 button on Today to send ideas, bugs, questions, or workouts that are too easy, too hard, or need gear you don't have. You can also vote for the best day for a group workout."],
   "3.11.1": ["No practice Tue Dec 15. Today is a normal workout day for everyone."],
   "3.11.0": ["Water is easier to hit, starting today (Dec 14): 64 oz checks the box and counts for All In (20 pts), 80 oz = 40, 100 oz = 60 max. Same for everyone. Earlier days keep the old rules. Tip: two 32 oz bottles, one by noon and one by 5 PM."],
   "3.10.3": ["Fix: miles you log always pay 10 per mile (up to 50), even when today's planned workout is a run. Before, a run that finished your workout earned the 50 workout points but 0 for the miles. Fixed for the whole season."],
@@ -2514,6 +2525,70 @@ function sendSetup(su) {
 function rerenderSetup() { if ($("suNotes") && UI.setup) UI.setup.notes = $("suNotes").value; if (UI.sheet && UI.sheet.kind === "setup") { const y = $("sheet").scrollTop; renderSheet(); $("sheet").scrollTop = y; } }
 Object.assign(window, { GS_SETUP: true });
 
+
+/* ---------------------------- FEEDBACK BOX (v3.12.0) ----------------------------
+   Everyone: a small "Feedback for Brett" button on Today opens a form. It pops up once on its own (through Dec 30).
+   Brett: Feedback inbox in More and Settings (admin PIN), with New / Planned / Done / Skip and delete. */
+const FB_INTRO_UNTIL = "2026-12-30";
+const FB_CATS = [["idea", "💡 Idea"], ["bug", "🐞 Bug"], ["workout", "🏋️ My workouts"], ["equipment", "🧰 Equipment"], ["group", "🤝 Group workout"], ["question", "❓ Question"], ["other", "💬 Other"]];
+const FB_STAT = [["new", "New"], ["planned", "Planned"], ["done", "Done"], ["skip", "Skip"]];
+const FB = { cat: "idea", days: [], text: "", sending: false, sent: false, items: null, err: "", loading: false, filter: "open" };
+const fbCatName = k => (FB_CATS.find(c => c[0] === k) || [0, k])[1];
+function fbButtonHTML() {
+  return `<button class="fb-pill" data-act="sheet" data-k="appfb"><span>💬</span> Feedback for Brett<span class="fb-sub">Ideas, bugs, workouts</span></button>`;
+}
+function appFbHTML(arg) {
+  if (FB.sent) return sheetTitle("Thanks!") + `<div class="fb-thanks"><div class="fb-big">🤘</div><b>Got it. Brett will read every word.</b><div class="small muted" style="margin-top:6px">Send as many as you want. Every bug, idea, and "this workout is too much" helps get the app ready for the Tropics.</div></div><div class="row" style="gap:8px;margin-top:14px"><button class="btn block" data-act="fbAgain">Send another</button><button class="btn primary block" data-act="closeSheet">Done</button></div>`;
+  const intro = arg === "intro";
+  return `${intro ? `<div class="fb-flyer"><div class="fb-new">NEW IN GAME SHAPE</div><div class="fb-big">💬</div><h2>Help Brett fine-tune the app</h2><div class="small">Bugs, ideas, questions, workouts that are too easy or too hard, gear you don't have. Anything goes.</div></div>` : sheetTitle("Feedback for Brett")}
+  <div class="small muted" style="margin:10px 0 6px">What's it about?</div>
+  <div class="fb-cats">${FB_CATS.map(c => `<button class="chip ${FB.cat === c[0] ? "on" : ""}" data-act="fbCat" data-v="${c[0]}">${c[1]}</button>`).join("")}</div>
+  <div class="small muted" style="margin:12px 0 6px">${FB.cat === "workout" ? "Too easy? Too hard? Anything you can't do with your equipment?" : FB.cat === "equipment" ? "Which exercise and what are you missing?" : FB.cat === "group" ? "What would make a weekly group workout work for you?" : "Tell Brett anything"}</div>
+  <textarea id="fbText" maxlength="2000" placeholder="Type here..." oninput="FB.text=this.value">${esc(FB.text)}</textarea>
+  <div class="small muted" style="margin:12px 0 6px">Best days for a group workout? <span style="font-weight:400">(optional, pick any)</span></div>
+  <div class="fb-days">${DOW.map((d, i) => `<button class="chip ${FB.days.includes(i) ? "on" : ""}" data-act="fbDay" data-v="${i}">${d}</button>`).join("")}</div>
+  <button class="btn primary block" style="margin-top:16px" data-act="fbSend" ${FB.sending ? "disabled" : ""}>${FB.sending ? "Sending..." : "Send to Brett"}</button>
+  ${intro ? `<button class="btn block" style="margin-top:8px" data-act="closeSheet">Maybe later</button><div class="small muted" style="text-align:center;margin-top:8px">Find it any time: the 💬 Feedback button on Today.</div>` : ""}`;
+}
+function loadFb(cb) {
+  if (!R().adminPin || FB.loading || location.protocol === "file:") return;
+  FB.loading = true;
+  fetch("/.netlify/functions/feedback?pin=" + encodeURIComponent(R().adminPin)).then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(d => { FB.items = d.items || []; FB.err = ""; }).catch(e => { FB.err = e === 401 ? "Wrong PIN." : "Could not load. Check your connection."; })
+    .finally(() => { FB.loading = false; if (cb) cb(); });
+}
+const fbNew = () => (FB.items || []).filter(x => x.status === "new");
+function fbAdminHTML() {
+  const T = sheetTitle("Feedback inbox");
+  if (!R().adminPin) return T + `<div class="small muted">Everything Mark, Will, and the crew send from the Feedback button. Enter your admin PIN.</div><div class="row" style="margin-top:10px"><input id="crewPin" type="password" inputmode="numeric" placeholder="PIN"><button class="btn sm" data-act="crewUnlock">Unlock</button></div>`;
+  if (!FB.items && !FB.err) { loadFb(() => { if (UI.sheet && UI.sheet.kind === "fbadmin") renderSheet(); }); return T + `<div class="muted">Loading...</div>`; }
+  if (FB.err) return T + `<div class="banner info">${esc(FB.err)}</div><button class="btn sm" data-act="fbReload">Try again</button>`;
+  const all = FB.items, list = all.filter(x => FB.filter === "all" ? true : FB.filter === "open" ? (x.status === "new" || x.status === "planned") : x.status === FB.filter);
+  const votes = [0, 0, 0, 0, 0, 0, 0]; const voted = {}; all.forEach(x => (x.days || []).forEach(d => { const k = x.id + d; if (!voted[k]) { voted[k] = 1; votes[d]++; } }));
+  const mx = Math.max(...votes);
+  return T + `<div class="small muted">${all.length} total • ${fbNew().length} new</div>
+  ${mx ? `<div class="card" style="background:var(--card2);margin-top:10px"><b>Group workout day votes</b><div class="fb-votes">${DOW.map((d, i) => `<div class="${votes[i] === mx ? "top" : ""}"><span>${d}</span><b>${votes[i]}</b></div>`).join("")}</div><div class="small muted">One vote per person per day.</div></div>` : ""}
+  <div class="seg" style="margin:12px 0">${[["open", "Open"], ["new", "New"], ["planned", "Planned"], ["done", "Done"], ["all", "All"]].map(f => `<button class="${FB.filter === f[0] ? "on" : ""}" data-act="fbFilter" data-v="${f[0]}">${f[1]}</button>`).join("")}</div>
+  ${list.length ? list.map(x => `<div class="card fb-item st-${x.status}"><div class="row between"><b>${esc(x.name)}</b><span class="small muted">${new Date(x.at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</span></div>
+    <div class="small" style="margin:4px 0"><span class="tg">${fbCatName(x.cat)}</span>${(x.days || []).length ? ` <span class="tg">Group: ${x.days.map(d => DOW[d]).join(", ")}</span>` : ""} <span class="small muted">v${esc(x.version || "")}</span></div>
+    ${x.text ? `<div class="fb-text">${esc(x.text)}</div>` : ""}
+    <div class="row wrap" style="gap:6px;margin-top:10px">${FB_STAT.map(st => `<button class="chip sm ${x.status === st[0] ? "on" : ""}" data-act="fbStatus" data-id="${x.fid}" data-v="${st[0]}">${st[1]}</button>`).join("")}<button class="chip sm" style="margin-left:auto" data-act="fbDel" data-id="${x.fid}">Delete</button></div></div>`).join("") : emptyState("Nothing here yet.")}
+  <button class="btn sm" style="margin-top:8px" data-act="fbReload">Refresh</button>`;
+}
+function fbAdmin(body) {
+  return fetch("/.netlify/functions/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ pin: R().adminPin }, body)) }).then(r => r.ok ? r.json() : Promise.reject(r.status));
+}
+/* One-time pop-up flyer: next open after this update, once per person, through Dec 30. Waits until nothing else is open. */
+(function fbIntro() {
+  if (todayStr() > FB_INTRO_UNTIL) return;
+  const K = "gs_fbintro_" + PID;
+  try { if (localStorage.getItem(K)) return; } catch (e) { return; }
+  let tries = 0;
+  const busy = () => UI.sheet || UI.wnPending || UI.wo || document.querySelector(".welcome,.mburst,.bburst,.fla,.eco,.brf,.nwi") || !document.getElementById("workout").classList.contains("hidden");
+  const tick = () => { if (++tries > 900) return; if (busy()) return setTimeout(tick, 1000); setTimeout(() => { if (busy()) return tick(); try { localStorage.setItem(K, "1"); } catch (e) {} openSheet("appfb", "intro"); }, 800); };
+  setTimeout(tick, 2500);
+})();
+
 /* ---------------------------- CREW CHECK-INS (Brett's view) ---------------------------- */
 const CREW = { people: null, err: "", loading: false };
 const eqName = k => (EQUIP_OPTS.find(e => e[0] === k) || [0, k])[1];
@@ -2750,7 +2825,7 @@ function renderToday() {
   const nc = nextCourt(), st = streak(), x = xp(), lvl = Math.floor(x / 300) + 1;
   let out = "", more = "";
   /* v3.0.8 Today: greeting + verse, workout, quick scores, medal line, live scoreboard, then everything else folded away. */
-  out += `<div class="card hero-mini"><img src="icon-180.png" alt=""><div style="flex:1;min-width:0"><div class="eyebrow">${weekNum(s) ? esc(ph.label) : "Starts " + fmtD(S.programStart)}</div><h2>${greet}, ${esc(myName())}</h2></div>${badgeFor(info)}</div>`;
+  out += `<div class="card hero-mini"><img src="icon-180.png" alt=""><div style="flex:1;min-width:0"><div class="eyebrow">${weekNum(s) ? esc(ph.label) : "Starts " + fmtD(S.programStart)}</div><h2>${greet}, ${esc(myName())}</h2></div>${badgeFor(info)}</div>` + fbButtonHTML();
   out += verseMiniHTML();
   out += bankrollMiniHTML();
   // only the banners that need action today stay up top
@@ -2774,6 +2849,7 @@ function renderToday() {
   // v3.5.2: "When did you train today?" removed to keep Today simple
   if (!upcomingEvents().length) more += `<div class="banner warn"><b>Add your schedule</b>Import your games and practices from a file, a calendar link, or a photo. Your plan builds around them.<div style="margin-top:10px"><button class="btn sm primary" data-act="sheet" data-k="import">Import schedule</button></div></div>`;
   if (!S.meta.lastBackup || between(S.meta.lastBackup, s) >= 7) more += `<div class="banner info"><b>Back up your data</b>iPhone can clear app storage. Takes 5 seconds. <div style="margin-top:10px"><button class="btn sm" data-act="export">Export backup</button></div></div>`;
+  if (!PERSON && R().adminPin) { if (!FB.items && !FB.err) loadFb(() => { if (UI.tab === "today" && fbNew().length) render(); }); const fn = fbNew(); if (fn.length) more += `<div class="banner info"><b>${fn.length} new feedback</b>From ${esc([...new Set(fn.map(x => x.name))].join(", "))}.<div style="margin-top:8px"><button class="btn sm" data-act="sheet" data-k="fbadmin">Open inbox</button></div></div>`; }
   if (!PERSON && R().adminPin) { if (!CREW.people && !CREW.err) loadCrew(() => { if (UI.tab === "today" && crewNew().length) render(); }); const nw = crewNew(); if (nw.length) more += `<div class="banner info"><b>New crew check-in</b>${esc(nw.map(p => p.name).join(" and "))} sent their workout setup.<div style="margin-top:8px"><button class="btn sm" data-act="sheet" data-k="crew">View</button></div></div>`; }
   more += `<div class="grid3"><div class="tile"><div class="k">Next court</div><div class="v">${nc ? countdown(nc.at) : "None"}</div><div class="small muted">${nc ? (nc.type === "game" ? "Game " : "Practice ") + fmtShort(nc.date) : ""}</div></div><div class="tile"><div class="k">Streak</div><div class="v">${st} ${I.flame}</div><div class="small muted">days</div></div><div class="tile"><div class="k">This week</div><div class="v">${weekHits(weekStart(s)).hits}<span class="small muted">/${WK_MAX}</span></div><div class="small muted">medal hits</div></div></div>`;
   if (dow(s) === 0) more += weeklyReview(s);
@@ -3465,7 +3541,7 @@ function closeSheet() { window.__tapGuard = Date.now(); if (UI.sheet && UI.sheet
 const back = `<button class="btn sm" data-act="sheet" data-k="menu" style="margin-bottom:10px">‹ Back</button>`;
 function renderSheet() {
   if (!UI.sheet) return; const { kind, arg } = UI.sheet; let o = "";
-  if (kind === "menu") o = sheetTitle("More") + (ME && ME.badgeImg ? `<div style="text-align:center;margin:2px 0 12px">${badgeHTML(false)}<b>${esc(ME.fullName || myName())}</b><div class="small muted">Game Shape Community</div></div>` : "") + `<div class="menu"><button data-act="openFL"><span class="mi"><img src="finish-line-icon.png" alt=""></span>Finish Line<span class="small muted" style="font-weight:600;margin-left:6px">to-do list</span><span class="chev">\u203A</span></button><button data-act="openBR"><span class="mi"><img src="bankroll-icon.png" alt=""></span>Bankroll<span class="small muted" style="font-weight:600;margin-left:6px">money brief</span><span class="chev">\u203A</span></button>${[["hoops", "ball", "Schedule"], ["supps", "pill", "Supplements"], ["appts", "cross", "Health appointments"], ["custom", "gear", "Customize"], ["settings", "gear", "Settings"], ["backup", "save", "Backup + restore"], ["whatsnew", "flag", "What's new"], ["tour", "flag", "How Season 1 works"], ...(ME && ME.onboard ? [["setup", "gear", "Workout setup"]] : []), ...(!ME ? [["crew", "flag", "Crew check-ins"]] : [])].map(m => `<button data-act="sheet" data-k="${m[0]}"><span class="mi">${I[m[1]]}</span>${m[2]}<span class="chev">\u203A</span></button>`).join("")}</div><div class="ver"><img src="wordmark-on-light.png" alt="">v${APP_VERSION}</div>`;
+  if (kind === "menu") o = sheetTitle("More") + (ME && ME.badgeImg ? `<div style="text-align:center;margin:2px 0 12px">${badgeHTML(false)}<b>${esc(ME.fullName || myName())}</b><div class="small muted">Game Shape Community</div></div>` : "") + `<div class="menu"><button data-act="openFL"><span class="mi"><img src="finish-line-icon.png" alt=""></span>Finish Line<span class="small muted" style="font-weight:600;margin-left:6px">to-do list</span><span class="chev">\u203A</span></button><button data-act="openBR"><span class="mi"><img src="bankroll-icon.png" alt=""></span>Bankroll<span class="small muted" style="font-weight:600;margin-left:6px">money brief</span><span class="chev">\u203A</span></button>${[["hoops", "ball", "Schedule"], ["supps", "pill", "Supplements"], ["appts", "cross", "Health appointments"], ["custom", "gear", "Customize"], ["settings", "gear", "Settings"], ["backup", "save", "Backup + restore"], ["whatsnew", "flag", "What's new"], ["tour", "flag", "How Season 1 works"], ...(ME && ME.onboard ? [["setup", "gear", "Workout setup"]] : []), ["appfb", "flag", "Feedback for Brett"], ...(!ME ? [["crew", "flag", "Crew check-ins"], ["fbadmin", "flag", "Feedback inbox"]] : [])].map(m => `<button data-act="sheet" data-k="${m[0]}"><span class="mi">${I[m[1]]}</span>${m[2]}<span class="chev">\u203A</span></button>`).join("")}</div><div class="ver"><img src="wordmark-on-light.png" alt="">v${APP_VERSION}</div>`;
   else if (kind === "whatsnew") o = back + whatsNewHTML();
   else if (kind === "hoops") { o = scheduleHTML();
   } else if (kind === "game") { o = eventFormHTML(arg);
@@ -3482,6 +3558,8 @@ function renderSheet() {
   } else if (kind === "quiz") { o = quizHTML();
   } else if (kind === "health") { o = healthSheetHTML();
   } else if (kind === "crew") { o = back + crewHTML();
+  } else if (kind === "appfb") { o = (arg === "intro" ? "" : back) + appFbHTML(arg);
+  } else if (kind === "fbadmin") { o = back + fbAdminHTML();
   } else if (kind === "setup") { o = (arg === "first" ? "" : back) + setupHTML();
   } else if (kind === "custom") { o = customizeHTML();
   } else if (kind === "supps") { o = supplementsHTML();
@@ -3489,7 +3567,7 @@ function renderSheet() {
     o = back + `${sheetTitle("Health appointments")}` + S.appointments.map((a, i) => `<div class="card" style="background:var(--card2)"><input value="${esc(a.title)}" data-in="appt" data-i="${i}" data-k="title" style="font-weight:700"><div class="grid2"><div><label class="f">Date</label><input type="date" value="${a.date}" data-in="appt" data-i="${i}" data-k="date"></div><div><label class="f">Status</label><select data-in="appt" data-i="${i}" data-k="status">${["To schedule", "Scheduled", "Done"].map(x => `<option ${a.status === x ? "selected" : ""}>${x}</option>`).join("")}</select></div></div><label class="f">Notes</label><textarea data-in="appt" data-i="${i}" data-k="notes">${esc(a.notes)}</textarea><button class="btn sm danger" style="margin-top:8px" data-act="apptDel" data-i="${i}">Delete</button></div>`).join("") + `<button class="btn primary block" data-act="apptAdd">+ Add appointment</button>`;
   } else if (kind === "settings") {
     const p = S.profile;
-    o = back + `${sheetTitle("Settings")}${badgeHTML(false)}<label class="f">Name</label><input value="${esc(p.name)}" data-in="prof" data-k="name"><label class="f">Nickname (optional)</label><input value="${esc(p.nickname || "")}" maxlength="20" placeholder="Shows instead of your first name" data-in="prof" data-k="nickname"><div class="small muted">Your nickname shows on Today, the Score tab, and the scoreboard.</div><div class="grid2"><div><label class="f">Weight (lb)</label><input type="number" value="${p.weight}" data-in="prof" data-k="weight"></div><div><label class="f">Protein goal (g)</label><input type="number" value="${p.protein}" data-in="prof" data-k="protein"></div><div><label class="f">Water goal</label><div class="small" style="padding:10px 0"><b>64 oz</b> checks the box, <b>100 oz</b> for max points. Same for everyone</div></div><div><label class="f">Program start</label><input type="date" value="${S.programStart}" data-in="start"></div></div><div class="banner info" style="margin-top:14px"><b>More to customize</b>Daily times, checklist items, habits, wind-down, affirmations, and quotes live in Customize.<div style="margin-top:8px"><button class="btn sm" data-act="sheet" data-k="custom">Open Customize</button></div></div><label class="f">Sleep-in day override</label><div class="small muted">Make a date a midday session (or cancel an automatic one).</div><div class="row" style="margin-top:6px"><input type="date" id="mdD"><button class="btn sm" data-act="midday" data-v="1">Sleep in</button><button class="btn sm" data-act="midday" data-v="0">Normal</button></div><h3 class="sh3" style="margin-top:22px">Feel</h3><button class="toggle ${S.meta.sound === false ? "" : "on"}" data-act="sndTog">Click sound on check-offs<span class="sw"></span></button><h3 class="sh3" style="margin-top:22px">Good Reads</h3><button class="toggle ${R().spicy ? "on" : ""}" data-act="spicy">Show spicy reads (18+)<span class="sw"></span></button><button class="btn sm block" style="margin-top:10px" data-act="unhideAll">Show books I hid (${(R().hidden || []).length})</button>${R().adminPin ? `<div class="banner info" style="margin-top:10px"><b>Admin mode on</b>You can hide or promote community picks.<div style="margin-top:8px"><button class="btn sm" data-act="adminLock">Turn off</button></div></div>` : `<label class="f">Admin PIN (Brett only)</label><div class="row"><input id="adPin" type="password" inputmode="numeric" placeholder="PIN"><button class="btn sm" data-act="adminUnlock">Unlock</button></div>`}${wmAdminHTML()}<button class="btn block danger" style="margin-top:24px" data-act="reset">Reset all data</button>`;
+    o = back + `${sheetTitle("Settings")}${!ME ? `<button class="btn block" style="margin-bottom:12px" data-act="sheet" data-k="fbadmin">📥 Feedback inbox${FB.items && fbNew().length ? " (" + fbNew().length + " new)" : ""}</button>` : ""}${badgeHTML(false)}<label class="f">Name</label><input value="${esc(p.name)}" data-in="prof" data-k="name"><label class="f">Nickname (optional)</label><input value="${esc(p.nickname || "")}" maxlength="20" placeholder="Shows instead of your first name" data-in="prof" data-k="nickname"><div class="small muted">Your nickname shows on Today, the Score tab, and the scoreboard.</div><div class="grid2"><div><label class="f">Weight (lb)</label><input type="number" value="${p.weight}" data-in="prof" data-k="weight"></div><div><label class="f">Protein goal (g)</label><input type="number" value="${p.protein}" data-in="prof" data-k="protein"></div><div><label class="f">Water goal</label><div class="small" style="padding:10px 0"><b>64 oz</b> checks the box, <b>100 oz</b> for max points. Same for everyone</div></div><div><label class="f">Program start</label><input type="date" value="${S.programStart}" data-in="start"></div></div><div class="banner info" style="margin-top:14px"><b>More to customize</b>Daily times, checklist items, habits, wind-down, affirmations, and quotes live in Customize.<div style="margin-top:8px"><button class="btn sm" data-act="sheet" data-k="custom">Open Customize</button></div></div><label class="f">Sleep-in day override</label><div class="small muted">Make a date a midday session (or cancel an automatic one).</div><div class="row" style="margin-top:6px"><input type="date" id="mdD"><button class="btn sm" data-act="midday" data-v="1">Sleep in</button><button class="btn sm" data-act="midday" data-v="0">Normal</button></div><h3 class="sh3" style="margin-top:22px">Feel</h3><button class="toggle ${S.meta.sound === false ? "" : "on"}" data-act="sndTog">Click sound on check-offs<span class="sw"></span></button><h3 class="sh3" style="margin-top:22px">Good Reads</h3><button class="toggle ${R().spicy ? "on" : ""}" data-act="spicy">Show spicy reads (18+)<span class="sw"></span></button><button class="btn sm block" style="margin-top:10px" data-act="unhideAll">Show books I hid (${(R().hidden || []).length})</button>${R().adminPin ? `<div class="banner info" style="margin-top:10px"><b>Admin mode on</b>You can hide or promote community picks.<div style="margin-top:8px"><button class="btn sm" data-act="adminLock">Turn off</button></div></div>` : `<label class="f">Admin PIN (Brett only)</label><div class="row"><input id="adPin" type="password" inputmode="numeric" placeholder="PIN"><button class="btn sm" data-act="adminUnlock">Unlock</button></div>`}${wmAdminHTML()}<button class="btn block danger" style="margin-top:24px" data-act="reset">Reset all data</button>`;
   } else if (kind === "backup") {
     o = back + `${sheetTitle("Backup + restore")}<div class="small muted">Last backup: ${S.meta.lastBackup ? fmtD(S.meta.lastBackup) : "never"}. Do it weekly. iPhone can clear web app storage.</div><button class="btn primary block" style="margin-top:14px" data-act="export">Export backup file</button><button class="btn block" style="margin-top:10px" data-act="copyBk">Copy backup to clipboard</button><button class="btn block" style="margin-top:10px" data-act="importF">Import backup file</button><label class="f">Or paste backup text</label><textarea id="pasteBk" placeholder='{"schemaVersion":1,...}'></textarea><button class="btn block" style="margin-top:10px" data-act="importP">Restore from pasted text</button>`;
   } else if (kind === "book") o = bookSheet(arg);
@@ -3613,6 +3691,22 @@ const ACT = {
     fetch("/.netlify/functions/quiz", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "grade", bookId: id, qid: QZ.qid, answers: QZ.picks }) })
       .then(r => r.json().then(d => r.ok ? d : Promise.reject(d.error))).then(d => { QZ.result = d; const prev = ss.quiz[id] || {}; ss.quiz[id] = d.pass ? { pass: true, date: todayStr(), score: d.correct, attempts: (prev.attempts || 0) + 1 } : { pass: false, failDate: new Date().toISOString(), score: d.correct, attempts: (prev.attempts || 0) + 1 }; save(); checkSeasonBadges(); queueScore(); })
       .catch(e => { QZ.err = typeof e === "string" ? e : "Couldn't grade. Try again."; }).finally(() => { QZ.loading = false; renderSheet(); }); },
+  fbCat: el => { FB.text = ($("fbText") || {}).value || FB.text; FB.cat = el.dataset.v; renderSheet(); },
+  fbDay: el => { FB.text = ($("fbText") || {}).value || FB.text; const d = +el.dataset.v; FB.days = FB.days.includes(d) ? FB.days.filter(x => x !== d) : [...FB.days, d]; renderSheet(); },
+  fbAgain: () => { FB.sent = false; FB.text = ""; FB.days = []; renderSheet(); },
+  fbSend: () => {
+    FB.text = (($("fbText") || {}).value || FB.text || "").trim();
+    if (!FB.text && !FB.days.length) return toast("Type something first");
+    if (location.protocol === "file:") return toast("Feedback works on the live app");
+    FB.sending = true; renderSheet();
+    fetch("/.netlify/functions/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: PID, name: myName(), version: APP_VERSION, cat: FB.cat, text: FB.text, days: FB.days }) })
+      .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(() => { FB.sent = true; FB.text = ""; FB.days = []; buzz(); if (FB.items) FB.items = null; })
+      .catch(e => toast(e === 429 ? "Slow down a sec, then try again" : "Couldn't send. Check your connection.")).finally(() => { FB.sending = false; if (UI.sheet && UI.sheet.kind === "appfb") renderSheet(); });
+  },
+  fbFilter: el => { FB.filter = el.dataset.v; renderSheet(); },
+  fbReload: () => { FB.items = null; FB.err = ""; renderSheet(); },
+  fbStatus: el => { const x = (FB.items || []).find(i => i.fid === el.dataset.id); if (!x) return; const old = x.status; x.status = el.dataset.v; renderSheet(); fbAdmin({ action: "status", fid: x.fid, status: x.status }).catch(() => { x.status = old; toast("Couldn't save"); renderSheet(); }); },
+  fbDel: el => { if (!confirm("Delete this feedback?")) return; const id = el.dataset.id; fbAdmin({ action: "delete", fid: id }).then(() => { FB.items = (FB.items || []).filter(i => i.fid !== id); renderSheet(); }).catch(() => toast("Couldn't delete")); },
   crewUnlock: () => { const v = ($("crewPin").value || "").trim(); if (!v) return toast("Enter your PIN"); R().adminPin = v; save(); CREW.people = null; CREW.err = ""; renderSheet(); },
   crewReset: el => { const id = el.dataset.id; if (UI.resetArm !== id) { UI.resetArm = id; el.textContent = "Tap again to reset " + el.dataset.n; return; } UI.resetArm = null;
     const pin = R().adminPin, post = (u) => fetch(u, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "reset", pin, id }) }).then(r => r.ok ? r.json() : Promise.reject(r.status));
