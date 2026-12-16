@@ -1,5 +1,6 @@
 // Game Shape feedback box. Anyone can send; only Brett (ADMIN_PIN) can read or manage.
-// POST {id, name, version, cat, text, days}                     -> saves one item
+// POST {cat, text, days}                       -> saves one ANONYMOUS item (no id, name, or version stored)
+// POST {named: true, id, name, cat, text, days} -> saves with the sender's name (they turned on "Add my name")
 // GET  ?pin=ADMIN_PIN                                            -> { items: [...] } newest first
 // POST {pin, action: "status", fid, status} | {pin, action: "delete", fid} | {pin, action: "note", fid, note}
 // Storage: Netlify Blobs store "feedback", key "items".
@@ -31,13 +32,14 @@ export default async (req) => {
     await store.setJSON("items", items);
     return json({ ok: true });
   }
-  const id = String(b.id || "").toLowerCase();
+  const named = b.named === true;
+  const id = named ? String(b.id || "").toLowerCase() : "";
   const text = clean(b.text, 2000);
   const days = (Array.isArray(b.days) ? b.days : []).slice(0, 7).map(n => Math.max(0, Math.min(6, Math.round(+n || 0))));
-  if (!/^[a-z0-9-]{2,20}$/.test(id) || (!text && !days.length)) return json({ error: "Bad request" }, 400);
-  const recent = items.filter(x => x.id === id && Date.now() - Date.parse(x.at) < 60000).length;
-  if (recent >= 3) return json({ error: "Slow down" }, 429);
-  const item = { fid: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), id, name: clean(b.name, 20) || id, version: clean(b.version, 12),
+  if ((named && !/^[a-z0-9-]{2,20}$/.test(id)) || (!text && !days.length)) return json({ error: "Bad request" }, 400);
+  const recent = items.filter(x => Date.now() - Date.parse(x.at) < 60000).length;   // site-wide spam guard (anonymous items carry no sender)
+  if (recent >= 10) return json({ error: "Slow down" }, 429);
+  const item = { fid: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), id, name: named ? (clean(b.name, 20) || id) : "Anonymous", anon: !named,
     cat: CATS.includes(b.cat) ? b.cat : "other", text, days: [...new Set(days)], at: new Date().toISOString(), status: "new", note: "" };
   items.push(item);
   await store.setJSON("items", items.slice(-500));
