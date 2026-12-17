@@ -1,0 +1,201 @@
+{
+ "date": "2026-12-17",
+ "edition": "weekday",
+ "asOf": "2026-12-17T06:30:00-05:00",
+ "snapshot": [
+  {
+   "name": "S&P 500",
+   "value": "6,974.08",
+   "changePct": 1.17,
+   "asOf": "Wed Dec 16 close",
+   "source": "AP",
+   "url": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/16/wall-street-rallies-best-day-weeks"
+  },
+  {
+   "name": "Nasdaq",
+   "value": "23,448.50",
+   "changePct": 1.48,
+   "asOf": "Wed Dec 16 close",
+   "source": "AP",
+   "url": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/16/wall-street-rallies-best-day-weeks"
+  },
+  {
+   "name": "Dow",
+   "value": "47,916.42",
+   "changePct": 0.43,
+   "asOf": "Wed Dec 16 close",
+   "source": "AP",
+   "url": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/16/wall-street-rallies-best-day-weeks"
+  },
+  {
+   "name": "Russell 2000",
+   "value": "2,606.77",
+   "changePct": 0.82,
+   "asOf": "Wed Dec 16 close",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-16-221653070.html"
+  },
+  {
+   "name": "10-yr Treasury",
+   "value": "4.90%",
+   "changePct": null,
+   "asOf": "Wed Dec 16 late afternoon",
+   "source": "AP",
+   "url": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/16/wall-street-rallies-best-day-weeks"
+  },
+  {
+   "name": "Oil (WTI)",
+   "value": "$78.72",
+   "changePct": 3.47,
+   "asOf": "Wed Dec 16 after close",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-16-221653070.html"
+  },
+  {
+   "name": "Gold",
+   "value": "$3,676.50",
+   "changePct": -1.65,
+   "asOf": "Wed Dec 16 after close",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-16-221653070.html"
+  },
+  {
+   "name": "Bitcoin",
+   "value": "$44,029",
+   "changePct": -2.19,
+   "asOf": "Wed Dec 16 evening",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-16-221653070.html"
+  }
+ ],
+ "brief": [
+  "Stocks bounced back. The S&P 500 rose 1.2% and the Nasdaq 1.5%, the best day in weeks after two days of losses.",
+  "Chip stocks led after China said the U.S. is willing to export more computer chips to China. AMD jumped 9.3% and Nvidia 3.4%.",
+  "November retail sales were flat at $748.7 billion because cheaper gas pulled the total down. Skip autos and gas, and sales rose 0.7%.",
+  "Oil climbed about 3.5% after attacks on tankers in the Middle East, and airline stocks fell. The 10-year Treasury yield rose to 4.90%.",
+  "Today: weekly jobless claims this morning, then Micron and Nike report earnings after the bell."
+ ],
+ "topStories": [
+  {
+   "headline": "Wall Street has its best day in weeks as chip stocks rally",
+   "line": "Reports that the U.S. may allow more chip sales to China lifted AI chip makers. Micron rose 7.9% after expanding its partnership with Apple. A separate survey showed U.S. business activity slipped to a nine-month low.",
+   "source": "AP",
+   "url": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/16/wall-street-rallies-best-day-weeks"
+  },
+  {
+   "headline": "Shoppers kept spending, even if the total looks flat",
+   "line": "Retail sales held steady in November as gas got cheaper. Most other categories grew, and restaurant and bar sales were up 7.8% from a year ago. The numbers are not adjusted for inflation.",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/economy/article/retail-sales-were-flat-in-november-but-not-for-holiday-shoppers-152307551.html"
+  },
+  {
+   "headline": "Tanker attacks push oil up from four-month lows",
+   "line": "Drone attacks hit tankers near Iraq's port of Basra, and Iran claimed tankers were burning in the Strait of Hormuz. U.S. crude supplies also fell by 2.1 million barrels when a rise was expected.",
+   "source": "Reuters",
+   "url": "https://kfgo.com/2026/12/16/oil-prices-rise-as-middle-east-tanker-attacks-revive-supply-concerns/"
+  }
+ ],
+ "trends": [
+  {
+   "title": "Chip stocks swing on trade headlines",
+   "what": "Chip makers moved sharply this week. They fell on AI worries, then rallied Wednesday on news about chip exports to China. Apple also signed an $8.5 billion deal with Micron for memory chips made in the U.S.",
+   "why": "Chip companies are a big slice of S&P 500 and Nasdaq index funds (funds that own a whole market list at once). Your 401(k) feels these swings even if you never pick a stock.",
+   "risk": "Trade news can reverse fast, and Beijing gave few details. Expect more big up and down days until the rules are clear.",
+   "links": [
+    {
+     "source": "AP",
+     "url": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/16/wall-street-rallies-best-day-weeks"
+    },
+    {
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sinks-sp-500-and-nasdaq-drift-higher-as-nvidia-stock-rebounds-144013819.html"
+    }
+   ]
+  },
+  {
+   "title": "Middle East shipping risk is back in oil prices",
+   "what": "Oil rose about 3% Wednesday and kept climbing overnight after attacks on tankers near Iraq and in the Strait of Hormuz, a key shipping lane for the world's oil.",
+   "why": "Cheaper gas is a big reason November retail sales looked flat. If oil keeps rising, gas and shipping costs can climb again right when budgets are tight after the holidays.",
+   "risk": "Oil can drop just as fast if tensions cool. Analysts still expect plenty of supply worldwide next year.",
+   "links": [
+    {
+     "source": "Reuters",
+     "url": "https://kfgo.com/2026/12/16/oil-prices-rise-as-middle-east-tanker-attacks-revive-supply-concerns/"
+    },
+    {
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/energy/articles/oil-prices-edge-higher-us-020410136.html"
+    }
+   ]
+  },
+  {
+   "title": "Bitcoin keeps sliding",
+   "what": "Bitcoin briefly fell below $43,000 Wednesday. It was above $50,000 a week ago and above $95,000 early this year. Crypto-linked stocks like Coinbase also fell.",
+   "why": "It is a live example of how volatile crypto is. A drop of more than half in one year is normal for it, not rare.",
+   "risk": "If you hold any crypto, keep it to money you could lose without hurting your family's plans. Today's lesson covers why.",
+   "links": [
+    {
+     "source": "AP",
+     "url": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/16/wall-street-rallies-best-day-weeks"
+    },
+    {
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sinks-sp-500-and-nasdaq-drift-higher-as-nvidia-stock-rebounds-144013819.html"
+    }
+   ]
+  }
+ ],
+ "lessonId": "crypto",
+ "kidsTip": {
+  "title": "Teen got a holiday job? Look at a custodial Roth IRA",
+  "line": "A kid with earned income from a job, babysitting or mowing can have a Roth IRA that a parent manages. For 2026 they can put in up to $7,500 or what they earned, whichever is less. Parents can chip in or match, and the money can grow tax-free for decades.",
+  "links": [
+   {
+    "source": "NerdWallet",
+    "url": "https://www.nerdwallet.com/retirement/learn/why-your-kid-needs-a-roth-ira"
+   },
+   {
+    "source": "Kiplinger",
+    "url": "https://www.kiplinger.com/article/retirement/T046-C001-S001-how-to-turn-a-teen-s-summer-wages-into-millions.html"
+   }
+  ]
+ },
+ "business": {
+  "headline": "Paid contractors this year? The 1099 bar just went up",
+  "line": "For payments made in 2026, a business only has to send a Form 1099-NEC or 1099-MISC to someone paid $2,000 or more, up from $600. Pull your 2026 contractor payments now so you know who crosses the line before January filing season.",
+  "source": "CPA Practice Advisor",
+  "url": "https://www.cpapracticeadvisor.com/2026/09/01/what-the-new-1099-reporting-rules-mean/189451/"
+ },
+ "trumpAccounts": {
+  "lastChecked": "2026-12-05",
+  "facts": [
+   "Trump Accounts are a new type of IRA for kids under 18, created by the 2025 tax law. Contributions began July 4, 2026.",
+   "U.S. citizen kids born Jan 1, 2025 through Dec 31, 2028 with a valid Social Security number can get a one-time $1,000 deposit from the Treasury.",
+   "Kids born before 2025 can still have an account. They just don't get the $1,000.",
+   "Family and others can put in up to $5,000 a year per child. An employer can add up to $2,500 of that. The $1,000 Treasury deposit doesn't count toward the limit.",
+   "Money is invested in low-cost funds that track U.S. stock indexes.",
+   "Michael and Susan Dell pledged $250 for many kids 10 and under born before 2025.",
+   "Sign up with IRS Form 4547, online through your IRS account or with your tax return.",
+   "Scam warning: only use irs.gov or trumpaccounts.gov. Never pay anyone to open one."
+  ],
+  "links": [
+   {
+    "source": "IRS: Trump Accounts",
+    "url": "https://irs.gov/TrumpAccounts"
+   },
+   {
+    "source": "IRS: Form 4547 instructions",
+    "url": "https://www.irs.gov/instructions/i4547"
+   },
+   {
+    "source": "IRS guidance (Dec 2025)",
+    "url": "https://irs.gov/newsroom/treasury-irs-issue-guidance-on-trump-accounts-established-under-the-working-families-tax-cuts-notice-announces-upcoming-regulations"
+   },
+   {
+    "source": "Axios",
+    "url": "https://www.axios.com/2025/12/02/trump-accounts-form-michael-susan-dell"
+   }
+  ]
+ },
+ "disclaimer": "Education, not financial advice."
+}
