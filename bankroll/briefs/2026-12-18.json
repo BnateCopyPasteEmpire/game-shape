@@ -1,0 +1,201 @@
+{
+ "date": "2026-12-18",
+ "edition": "weekday",
+ "asOf": "2026-12-18T06:30:00-05:00",
+ "snapshot": [
+  {
+   "name": "S&P 500",
+   "value": "7,196.60",
+   "changePct": 3.19,
+   "asOf": "Thu Dec 17 close",
+   "source": "Reuters",
+   "url": "https://investing.com/news/economy-news/trading-day-nvidia-supercharges-wall-street-surge-5093771"
+  },
+  {
+   "name": "Nasdaq",
+   "value": "24,420.18",
+   "changePct": 4.14,
+   "asOf": "Thu Dec 17 close",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-17-225415656.html"
+  },
+  {
+   "name": "Dow",
+   "value": "48,973.79",
+   "changePct": 2.21,
+   "asOf": "Thu Dec 17 close",
+   "source": "Reuters",
+   "url": "https://investing.com/news/economy-news/trading-day-nvidia-supercharges-wall-street-surge-5093771"
+  },
+  {
+   "name": "Russell 2000",
+   "value": "2,667.86",
+   "changePct": 2.34,
+   "asOf": "Thu Dec 17 close",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-17-225415656.html"
+  },
+  {
+   "name": "10-yr Treasury",
+   "value": "4.97%",
+   "changePct": null,
+   "asOf": "Thu Dec 17 close",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-17-225415656.html"
+  },
+  {
+   "name": "Oil (U.S. crude)",
+   "value": "$80.51",
+   "changePct": 2.77,
+   "asOf": "Thu Dec 17 morning",
+   "source": "AP",
+   "url": "https://ca.finance.yahoo.com/news/asian-shares-advance-led-tech-075427149.html"
+  },
+  {
+   "name": "Gold (spot)",
+   "value": "$3,671.06",
+   "changePct": 0.3,
+   "asOf": "Thu Dec 17, 9:15 AM ET",
+   "source": "Reuters via Kitco",
+   "url": "https://www.kitco.com/news/off-the-wire/2026-12-17/gold-rises-two-week-low-dollar-eases-fed-outlook-caps-gains"
+  },
+  {
+   "name": "Bitcoin",
+   "value": "$45,440",
+   "changePct": 3.31,
+   "asOf": "Thu Dec 17 afternoon",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-17-225415656.html"
+  }
+ ],
+ "brief": [
+  "Huge day for stocks. The S&P 500 jumped 3.2%, the Dow gained 1,057 points and the Nasdaq rose 4.1%. All 11 sectors finished higher.",
+  "Nvidia led, up nearly 12%, after a report that AI company Anthropic wants to borrow about $17 billion to buy more of its chips.",
+  "Weekly jobless claims fell to 181,000, the lowest in over 57 years. Catch: cyberattacks on unemployment systems in at least 17 states may have kept people from filing.",
+  "Micron posted record sales of $63.6 billion, but its stock slipped about 4% after hours. Nike's sales fell 11% and missed forecasts.",
+  "Rates keep climbing worldwide. The 10-year Treasury yield rose to about 4.97%, Europe's central bank raised rates, and traders see an 85% chance the Fed hikes again in January."
+ ],
+ "topStories": [
+  {
+   "headline": "Chip stocks power one of the best days of the year",
+   "line": "The S&P 500 rose 3.2% for a second straight strong day, led by tech. Nvidia surged on reports of a big Anthropic chip order. Much of the gain made back steep losses from earlier this month.",
+   "source": "Reuters",
+   "url": "https://investing.com/news/economy-news/trading-day-nvidia-supercharges-wall-street-surge-5093771"
+  },
+  {
+   "headline": "Layoff filings hit a 57-year low, with an asterisk",
+   "line": "Only 181,000 people filed new unemployment claims last week. But hacks on state unemployment websites may have blocked some filings, so the number could jump back once systems are fixed. Hiring is also slow: the median job search hit 12.2 weeks, a five-year high.",
+   "source": "Reuters",
+   "url": "https://www.investing.com/news/economic-indicators/us-weekly-jobless-claims-lowest-in-more-than-57-years-5092711"
+  },
+  {
+   "headline": "Nike's slump continues",
+   "line": "Nike's quarterly sales fell 11% to $11 billion, with declines in China, North America and Europe. Earnings came in under forecasts. The stock has lost nearly half its value this year.",
+   "source": "Investing.com",
+   "url": "https://www.investing.com/news/stock-market-news/nike-shares-fall-after-q2-miss-and-weak-fiscal-2027-outlook-5093615"
+  }
+ ],
+ "trends": [
+  {
+   "title": "AI chip stocks keep whipsawing",
+   "what": "Chip makers fell hard earlier this month, then rallied two days in a row. Nvidia jumped nearly 12% Thursday. Micron then reported record results but still fell after hours as its CEO flagged export rules and weak consumer demand.",
+   "why": "Big tech and chip companies are a large share of S&P 500 index funds (funds that own the whole list of 500 companies). Your 401(k) rides these swings even if you never buy one stock.",
+   "risk": "Two big up days do not mean the worries about AI spending and high valuations are gone. Expect more sharp moves both ways.",
+   "links": [
+    {
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-17-225415656.html"
+    },
+    {
+     "source": "StockAnalysis",
+     "url": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/"
+    }
+   ]
+  },
+  {
+   "title": "Central banks are raising rates again",
+   "what": "The Fed raised rates last week, the European Central Bank raised Thursday, and Japan's central bank decides today. The Bank of England surprised everyone by holding steady.",
+   "why": "Higher rates mean pricier mortgages, car loans, HELOCs and credit card balances. The upside: high-yield savings accounts and CDs keep paying more.",
+   "risk": "If rate hikes slow the economy too much, stocks and hiring can both take a hit. Lock in fixed rates on debt where you can and keep variable-rate debt small.",
+   "links": [
+    {
+     "source": "Reuters",
+     "url": "https://investing.com/news/economy-news/trading-day-nvidia-supercharges-wall-street-surge-5093771"
+    },
+    {
+     "source": "Reuters via Kitco",
+     "url": "https://www.kitco.com/news/off-the-wire/2026-12-17/gold-rises-two-week-low-dollar-eases-fed-outlook-caps-gains"
+    }
+   ]
+  },
+  {
+   "title": "Oil up again on Gulf tanker attacks",
+   "what": "U.S. crude climbed about 3% Wednesday and kept rising Thursday after attacks on tankers near Iraq and in the Strait of Hormuz, and a surprise drop in U.S. crude supplies.",
+   "why": "Higher oil can push gas prices back up just as holiday bills land.",
+   "risk": "Forecasters still expect more oil supply than demand next year, so prices could fall back fast if tensions ease.",
+   "links": [
+    {
+     "source": "Reuters",
+     "url": "https://www.brecorder.com/news/40454008/oil-settles-3pc-higher-on-me-tanker-attacks"
+    },
+    {
+     "source": "AP",
+     "url": "https://ca.finance.yahoo.com/news/asian-shares-advance-led-tech-075427149.html"
+    }
+   ]
+  }
+ ],
+ "lessonId": "scams",
+ "kidsTip": {
+  "title": "Future Scholar: SC's 100% tax deduction",
+  "line": "South Carolina lets you deduct 100% of what you put into a Future Scholar 529 college account on your state tax return. Contributions made up to the state tax deadline in April have counted toward the prior year, so holiday cash from grandparents can still help on your 2026 return.",
+  "links": [
+   {
+    "source": "SC Treasurer",
+    "url": "https://treasurer.sc.gov/about-us/newsroom/ready-for-it-end-of-the-year-tax-tips"
+   },
+   {
+    "source": "SC Treasurer",
+    "url": "https://treasurer.sc.gov/about-us/newsroom/loftis-contributing-to-a-future-scholar-plan-it-s-not-too-late-to-take-a-deduction/"
+   }
+  ]
+ },
+ "business": {
+  "headline": "Need equipment? The Dec. 31 clock matters",
+  "line": "Business gear generally has to be placed in service (delivered and in use) by Dec. 31 to count for 2026 write-offs. 100% bonus depreciation is back for good, and Section 179 lets you deduct up to $2.56 million this year. Only buy what the business needs, and check with your tax pro first.",
+  "source": "Business Observer (HBK)",
+  "url": "https://www.businessobserverfl.com/news/2026/dec/03/year-end-tax-prep-businesses/"
+ },
+ "trumpAccounts": {
+  "lastChecked": "2026-12-05",
+  "facts": [
+   "Trump Accounts are a new type of IRA for kids under 18, created by the 2025 tax law. Contributions began July 4, 2026.",
+   "U.S. citizen kids born Jan 1, 2025 through Dec 31, 2028 with a valid Social Security number can get a one-time $1,000 deposit from the Treasury.",
+   "Kids born before 2025 can still have an account. They just don't get the $1,000.",
+   "Family and others can put in up to $5,000 a year per child. An employer can add up to $2,500 of that. The $1,000 Treasury deposit doesn't count toward the limit.",
+   "Money is invested in low-cost funds that track U.S. stock indexes.",
+   "Michael and Susan Dell pledged $250 for many kids 10 and under born before 2025.",
+   "Sign up with IRS Form 4547, online through your IRS account or with your tax return.",
+   "Scam warning: only use irs.gov or trumpaccounts.gov. Never pay anyone to open one."
+  ],
+  "links": [
+   {
+    "source": "IRS: Trump Accounts",
+    "url": "https://irs.gov/TrumpAccounts"
+   },
+   {
+    "source": "IRS: Form 4547 instructions",
+    "url": "https://www.irs.gov/instructions/i4547"
+   },
+   {
+    "source": "IRS guidance (Dec 2025)",
+    "url": "https://irs.gov/newsroom/treasury-irs-issue-guidance-on-trump-accounts-established-under-the-working-families-tax-cuts-notice-announces-upcoming-regulations"
+   },
+   {
+    "source": "Axios",
+    "url": "https://www.axios.com/2025/12/02/trump-accounts-form-michael-susan-dell"
+   }
+  ]
+ },
+ "disclaimer": "Education, not financial advice."
+}

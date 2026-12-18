@@ -1,170 +1,170 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "edition": "weekday",
- "asOf": "2026-12-17T06:30:00-05:00",
+ "asOf": "2026-12-18T06:30:00-05:00",
  "snapshot": [
   {
    "name": "S&P 500",
-   "value": "6,974.08",
-   "changePct": 1.17,
-   "asOf": "Wed Dec 16 close",
-   "source": "AP",
-   "url": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/16/wall-street-rallies-best-day-weeks"
+   "value": "7,196.60",
+   "changePct": 3.19,
+   "asOf": "Thu Dec 17 close",
+   "source": "Reuters",
+   "url": "https://investing.com/news/economy-news/trading-day-nvidia-supercharges-wall-street-surge-5093771"
   },
   {
    "name": "Nasdaq",
-   "value": "23,448.50",
-   "changePct": 1.48,
-   "asOf": "Wed Dec 16 close",
-   "source": "AP",
-   "url": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/16/wall-street-rallies-best-day-weeks"
+   "value": "24,420.18",
+   "changePct": 4.14,
+   "asOf": "Thu Dec 17 close",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-17-225415656.html"
   },
   {
    "name": "Dow",
-   "value": "47,916.42",
-   "changePct": 0.43,
-   "asOf": "Wed Dec 16 close",
-   "source": "AP",
-   "url": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/16/wall-street-rallies-best-day-weeks"
+   "value": "48,973.79",
+   "changePct": 2.21,
+   "asOf": "Thu Dec 17 close",
+   "source": "Reuters",
+   "url": "https://investing.com/news/economy-news/trading-day-nvidia-supercharges-wall-street-surge-5093771"
   },
   {
    "name": "Russell 2000",
-   "value": "2,606.77",
-   "changePct": 0.82,
-   "asOf": "Wed Dec 16 close",
+   "value": "2,667.86",
+   "changePct": 2.34,
+   "asOf": "Thu Dec 17 close",
    "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-16-221653070.html"
+   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-17-225415656.html"
   },
   {
    "name": "10-yr Treasury",
-   "value": "4.90%",
+   "value": "4.97%",
    "changePct": null,
-   "asOf": "Wed Dec 16 late afternoon",
+   "asOf": "Thu Dec 17 close",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-17-225415656.html"
+  },
+  {
+   "name": "Oil (U.S. crude)",
+   "value": "$80.51",
+   "changePct": 2.77,
+   "asOf": "Thu Dec 17 morning",
    "source": "AP",
-   "url": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/16/wall-street-rallies-best-day-weeks"
+   "url": "https://ca.finance.yahoo.com/news/asian-shares-advance-led-tech-075427149.html"
   },
   {
-   "name": "Oil (WTI)",
-   "value": "$78.72",
-   "changePct": 3.47,
-   "asOf": "Wed Dec 16 after close",
-   "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-16-221653070.html"
-  },
-  {
-   "name": "Gold",
-   "value": "$3,676.50",
-   "changePct": -1.65,
-   "asOf": "Wed Dec 16 after close",
-   "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-16-221653070.html"
+   "name": "Gold (spot)",
+   "value": "$3,671.06",
+   "changePct": 0.3,
+   "asOf": "Thu Dec 17, 9:15 AM ET",
+   "source": "Reuters via Kitco",
+   "url": "https://www.kitco.com/news/off-the-wire/2026-12-17/gold-rises-two-week-low-dollar-eases-fed-outlook-caps-gains"
   },
   {
    "name": "Bitcoin",
-   "value": "$44,029",
-   "changePct": -2.19,
-   "asOf": "Wed Dec 16 evening",
+   "value": "$45,440",
+   "changePct": 3.31,
+   "asOf": "Thu Dec 17 afternoon",
    "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-16-221653070.html"
+   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-17-225415656.html"
   }
  ],
  "brief": [
-  "Stocks bounced back. The S&P 500 rose 1.2% and the Nasdaq 1.5%, the best day in weeks after two days of losses.",
-  "Chip stocks led after China said the U.S. is willing to export more computer chips to China. AMD jumped 9.3% and Nvidia 3.4%.",
-  "November retail sales were flat at $748.7 billion because cheaper gas pulled the total down. Skip autos and gas, and sales rose 0.7%.",
-  "Oil climbed about 3.5% after attacks on tankers in the Middle East, and airline stocks fell. The 10-year Treasury yield rose to 4.90%.",
-  "Today: weekly jobless claims this morning, then Micron and Nike report earnings after the bell."
+  "Huge day for stocks. The S&P 500 jumped 3.2%, the Dow gained 1,057 points and the Nasdaq rose 4.1%. All 11 sectors finished higher.",
+  "Nvidia led, up nearly 12%, after a report that AI company Anthropic wants to borrow about $17 billion to buy more of its chips.",
+  "Weekly jobless claims fell to 181,000, the lowest in over 57 years. Catch: cyberattacks on unemployment systems in at least 17 states may have kept people from filing.",
+  "Micron posted record sales of $63.6 billion, but its stock slipped about 4% after hours. Nike's sales fell 11% and missed forecasts.",
+  "Rates keep climbing worldwide. The 10-year Treasury yield rose to about 4.97%, Europe's central bank raised rates, and traders see an 85% chance the Fed hikes again in January."
  ],
  "topStories": [
   {
-   "headline": "Wall Street has its best day in weeks as chip stocks rally",
-   "line": "Reports that the U.S. may allow more chip sales to China lifted AI chip makers. Micron rose 7.9% after expanding its partnership with Apple. A separate survey showed U.S. business activity slipped to a nine-month low.",
-   "source": "AP",
-   "url": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/16/wall-street-rallies-best-day-weeks"
-  },
-  {
-   "headline": "Shoppers kept spending, even if the total looks flat",
-   "line": "Retail sales held steady in November as gas got cheaper. Most other categories grew, and restaurant and bar sales were up 7.8% from a year ago. The numbers are not adjusted for inflation.",
-   "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/economy/article/retail-sales-were-flat-in-november-but-not-for-holiday-shoppers-152307551.html"
-  },
-  {
-   "headline": "Tanker attacks push oil up from four-month lows",
-   "line": "Drone attacks hit tankers near Iraq's port of Basra, and Iran claimed tankers were burning in the Strait of Hormuz. U.S. crude supplies also fell by 2.1 million barrels when a rise was expected.",
+   "headline": "Chip stocks power one of the best days of the year",
+   "line": "The S&P 500 rose 3.2% for a second straight strong day, led by tech. Nvidia surged on reports of a big Anthropic chip order. Much of the gain made back steep losses from earlier this month.",
    "source": "Reuters",
-   "url": "https://kfgo.com/2026/12/16/oil-prices-rise-as-middle-east-tanker-attacks-revive-supply-concerns/"
+   "url": "https://investing.com/news/economy-news/trading-day-nvidia-supercharges-wall-street-surge-5093771"
+  },
+  {
+   "headline": "Layoff filings hit a 57-year low, with an asterisk",
+   "line": "Only 181,000 people filed new unemployment claims last week. But hacks on state unemployment websites may have blocked some filings, so the number could jump back once systems are fixed. Hiring is also slow: the median job search hit 12.2 weeks, a five-year high.",
+   "source": "Reuters",
+   "url": "https://www.investing.com/news/economic-indicators/us-weekly-jobless-claims-lowest-in-more-than-57-years-5092711"
+  },
+  {
+   "headline": "Nike's slump continues",
+   "line": "Nike's quarterly sales fell 11% to $11 billion, with declines in China, North America and Europe. Earnings came in under forecasts. The stock has lost nearly half its value this year.",
+   "source": "Investing.com",
+   "url": "https://www.investing.com/news/stock-market-news/nike-shares-fall-after-q2-miss-and-weak-fiscal-2027-outlook-5093615"
   }
  ],
  "trends": [
   {
-   "title": "Chip stocks swing on trade headlines",
-   "what": "Chip makers moved sharply this week. They fell on AI worries, then rallied Wednesday on news about chip exports to China. Apple also signed an $8.5 billion deal with Micron for memory chips made in the U.S.",
-   "why": "Chip companies are a big slice of S&P 500 and Nasdaq index funds (funds that own a whole market list at once). Your 401(k) feels these swings even if you never pick a stock.",
-   "risk": "Trade news can reverse fast, and Beijing gave few details. Expect more big up and down days until the rules are clear.",
+   "title": "AI chip stocks keep whipsawing",
+   "what": "Chip makers fell hard earlier this month, then rallied two days in a row. Nvidia jumped nearly 12% Thursday. Micron then reported record results but still fell after hours as its CEO flagged export rules and weak consumer demand.",
+   "why": "Big tech and chip companies are a large share of S&P 500 index funds (funds that own the whole list of 500 companies). Your 401(k) rides these swings even if you never buy one stock.",
+   "risk": "Two big up days do not mean the worries about AI spending and high valuations are gone. Expect more sharp moves both ways.",
    "links": [
     {
-     "source": "AP",
-     "url": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/16/wall-street-rallies-best-day-weeks"
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-17-225415656.html"
     },
     {
-     "source": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sinks-sp-500-and-nasdaq-drift-higher-as-nvidia-stock-rebounds-144013819.html"
+     "source": "StockAnalysis",
+     "url": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/"
     }
    ]
   },
   {
-   "title": "Middle East shipping risk is back in oil prices",
-   "what": "Oil rose about 3% Wednesday and kept climbing overnight after attacks on tankers near Iraq and in the Strait of Hormuz, a key shipping lane for the world's oil.",
-   "why": "Cheaper gas is a big reason November retail sales looked flat. If oil keeps rising, gas and shipping costs can climb again right when budgets are tight after the holidays.",
-   "risk": "Oil can drop just as fast if tensions cool. Analysts still expect plenty of supply worldwide next year.",
+   "title": "Central banks are raising rates again",
+   "what": "The Fed raised rates last week, the European Central Bank raised Thursday, and Japan's central bank decides today. The Bank of England surprised everyone by holding steady.",
+   "why": "Higher rates mean pricier mortgages, car loans, HELOCs and credit card balances. The upside: high-yield savings accounts and CDs keep paying more.",
+   "risk": "If rate hikes slow the economy too much, stocks and hiring can both take a hit. Lock in fixed rates on debt where you can and keep variable-rate debt small.",
    "links": [
     {
      "source": "Reuters",
-     "url": "https://kfgo.com/2026/12/16/oil-prices-rise-as-middle-east-tanker-attacks-revive-supply-concerns/"
+     "url": "https://investing.com/news/economy-news/trading-day-nvidia-supercharges-wall-street-surge-5093771"
     },
     {
-     "source": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/energy/articles/oil-prices-edge-higher-us-020410136.html"
+     "source": "Reuters via Kitco",
+     "url": "https://www.kitco.com/news/off-the-wire/2026-12-17/gold-rises-two-week-low-dollar-eases-fed-outlook-caps-gains"
     }
    ]
   },
   {
-   "title": "Bitcoin keeps sliding",
-   "what": "Bitcoin briefly fell below $43,000 Wednesday. It was above $50,000 a week ago and above $95,000 early this year. Crypto-linked stocks like Coinbase also fell.",
-   "why": "It is a live example of how volatile crypto is. A drop of more than half in one year is normal for it, not rare.",
-   "risk": "If you hold any crypto, keep it to money you could lose without hurting your family's plans. Today's lesson covers why.",
+   "title": "Oil up again on Gulf tanker attacks",
+   "what": "U.S. crude climbed about 3% Wednesday and kept rising Thursday after attacks on tankers near Iraq and in the Strait of Hormuz, and a surprise drop in U.S. crude supplies.",
+   "why": "Higher oil can push gas prices back up just as holiday bills land.",
+   "risk": "Forecasters still expect more oil supply than demand next year, so prices could fall back fast if tensions ease.",
    "links": [
     {
-     "source": "AP",
-     "url": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/16/wall-street-rallies-best-day-weeks"
+     "source": "Reuters",
+     "url": "https://www.brecorder.com/news/40454008/oil-settles-3pc-higher-on-me-tanker-attacks"
     },
     {
-     "source": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sinks-sp-500-and-nasdaq-drift-higher-as-nvidia-stock-rebounds-144013819.html"
+     "source": "AP",
+     "url": "https://ca.finance.yahoo.com/news/asian-shares-advance-led-tech-075427149.html"
     }
    ]
   }
  ],
- "lessonId": "crypto",
+ "lessonId": "scams",
  "kidsTip": {
-  "title": "Teen got a holiday job? Look at a custodial Roth IRA",
-  "line": "A kid with earned income from a job, babysitting or mowing can have a Roth IRA that a parent manages. For 2026 they can put in up to $7,500 or what they earned, whichever is less. Parents can chip in or match, and the money can grow tax-free for decades.",
+  "title": "Future Scholar: SC's 100% tax deduction",
+  "line": "South Carolina lets you deduct 100% of what you put into a Future Scholar 529 college account on your state tax return. Contributions made up to the state tax deadline in April have counted toward the prior year, so holiday cash from grandparents can still help on your 2026 return.",
   "links": [
    {
-    "source": "NerdWallet",
-    "url": "https://www.nerdwallet.com/retirement/learn/why-your-kid-needs-a-roth-ira"
+    "source": "SC Treasurer",
+    "url": "https://treasurer.sc.gov/about-us/newsroom/ready-for-it-end-of-the-year-tax-tips"
    },
    {
-    "source": "Kiplinger",
-    "url": "https://www.kiplinger.com/article/retirement/T046-C001-S001-how-to-turn-a-teen-s-summer-wages-into-millions.html"
+    "source": "SC Treasurer",
+    "url": "https://treasurer.sc.gov/about-us/newsroom/loftis-contributing-to-a-future-scholar-plan-it-s-not-too-late-to-take-a-deduction/"
    }
   ]
  },
  "business": {
-  "headline": "Paid contractors this year? The 1099 bar just went up",
-  "line": "For payments made in 2026, a business only has to send a Form 1099-NEC or 1099-MISC to someone paid $2,000 or more, up from $600. Pull your 2026 contractor payments now so you know who crosses the line before January filing season.",
-  "source": "CPA Practice Advisor",
-  "url": "https://www.cpapracticeadvisor.com/2026/09/01/what-the-new-1099-reporting-rules-mean/189451/"
+  "headline": "Need equipment? The Dec. 31 clock matters",
+  "line": "Business gear generally has to be placed in service (delivered and in use) by Dec. 31 to count for 2026 write-offs. 100% bonus depreciation is back for good, and Section 179 lets you deduct up to $2.56 million this year. Only buy what the business needs, and check with your tax pro first.",
+  "source": "Business Observer (HBK)",
+  "url": "https://www.businessobserverfl.com/news/2026/dec/03/year-end-tax-prep-businesses/"
  },
  "trumpAccounts": {
   "lastChecked": "2026-12-05",
