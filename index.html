@@ -1000,8 +1000,9 @@ const IDENTITY = [
 
 
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
-const APP_VERSION = "3.12.2";
+const APP_VERSION = "3.12.3";
 const CHANGELOG = {
+  "3.12.3": ["Small updates now install quietly, with no pop-up."],
   "3.12.2": ["Admin fix: the Feedback inbox now shows on Brett's app (Today, top of More, and Settings)."],
   "3.12.1": ["Suggestions & feedback is anonymous. It goes to Copy Paste Empire for review and updates, and nobody can see who sent it unless you turn on Add my name."],
   "3.12.0": ["New: Suggestions & feedback. Tap the 💬 button on Today to send ideas, bugs, questions, or workouts that are too easy, too hard, or need gear you don't have. You can also vote for the best day for a group workout."],
@@ -4497,13 +4498,16 @@ function whatsNewHTML() {
 const WN_SOLO = { "3.9.0": 1 };
 function wnSinceHTML(seen) {
   if (WN_SOLO[APP_VERSION]) return `<ul class="list">${(CHANGELOG[APP_VERSION] || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul><div class="small muted" style="margin-top:6px">Close this for a quick tour of all three.</div>`;
-  const vs = Object.keys(CHANGELOG).filter(v => !seen || cmpVer(v, seen) > 0).sort((a, b) => cmpVer(b, a));
+  const vs = Object.keys(CHANGELOG).filter(v => (!seen || cmpVer(v, seen) > 0) && (v === APP_VERSION || !QUIET_VERSIONS.includes(v))).sort((a, b) => cmpVer(b, a));
   if (vs.length <= 1) return `<ul class="list">${(CHANGELOG[APP_VERSION] || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
   const blk = v => `<div class="wn-v"><div class="eyebrow">Version ${v}</div><ul class="list">${CHANGELOG[v].map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
   return `<div class="small muted" style="margin:4px 0 8px">${vs.length} updates since you last opened the app:</div>` + vs.slice(0, 4).map(blk).join("") + (vs.length > 4 ? `<details class="wn-more"><summary>${vs.length - 4} earlier update${vs.length - 4 === 1 ? "" : "s"}</summary>${vs.slice(4).map(blk).join("")}</details>` : "");
 }
+/* Quiet updates: no "What's new" card, and left out of the list when the next big update announces itself. */
+const QUIET_VERSIONS = ["3.10.0", "3.10.1", "3.10.2", "3.10.3", "3.11.0", "3.11.1", "3.12.0", "3.12.1", "3.12.2", "3.12.3"];
 function showWhatsNew() {
   const seen = S.meta.seenVersion; if (seen === APP_VERSION) return;
+  if (Object.keys(CHANGELOG).filter(v => !seen || cmpVer(v, seen) > 0).every(v => QUIET_VERSIONS.includes(v))) { S.meta.seenVersion = APP_VERSION; UI.wnPending = null; save(); return false; }
   UI.wnPending = APP_VERSION;   // saved as seen only when they close it, so a reload can't eat it
   const needSetup = needsSetup();
   if (!seen && !Object.keys(S.logs).length) { S.meta.seenVersion = APP_VERSION; UI.wnPending = null; save(); return false; }   // brand new user: nothing to announce
