@@ -1,170 +1,166 @@
 {
- "date": "2026-12-18",
- "edition": "weekday",
- "asOf": "2026-12-18T06:30:00-05:00",
+ "date": "2026-12-19",
+ "edition": "weekend",
+ "asOf": "2026-12-19T06:30:00-05:00",
  "snapshot": [
   {
    "name": "S&P 500",
-   "value": "7,196.60",
-   "changePct": 3.19,
-   "asOf": "Thu Dec 17 close",
+   "value": "7,301.33",
+   "changePct": 1.46,
+   "asOf": "Fri Dec 18 close (week: +3.3%, year: about +6.6%)",
    "source": "Reuters",
-   "url": "https://investing.com/news/economy-news/trading-day-nvidia-supercharges-wall-street-surge-5093771"
+   "url": "https://www.investing.com/news/stock-market-news/equities-climb-in-broad-rally-but-micron-warning-weighs-on-semis-5095535"
   },
   {
    "name": "Nasdaq",
-   "value": "24,420.18",
-   "changePct": 4.14,
-   "asOf": "Thu Dec 17 close",
-   "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-17-225415656.html"
+   "value": "24,888.18",
+   "changePct": 1.92,
+   "asOf": "Fri Dec 18 close (week: +5.5%, year: about +7.1%)",
+   "source": "Reuters",
+   "url": "https://www.investing.com/news/stock-market-news/equities-climb-in-broad-rally-but-micron-warning-weighs-on-semis-5095535"
   },
   {
    "name": "Dow",
-   "value": "48,973.79",
-   "changePct": 2.21,
-   "asOf": "Thu Dec 17 close",
+   "value": "49,574.63",
+   "changePct": 1.23,
+   "asOf": "Fri Dec 18 close (week: +1.2%, year: about +3.1%)",
    "source": "Reuters",
-   "url": "https://investing.com/news/economy-news/trading-day-nvidia-supercharges-wall-street-surge-5093771"
+   "url": "https://www.investing.com/news/stock-market-news/equities-climb-in-broad-rally-but-micron-warning-weighs-on-semis-5095535"
   },
   {
    "name": "Russell 2000",
-   "value": "2,667.86",
-   "changePct": 2.34,
-   "asOf": "Thu Dec 17 close",
+   "value": "2,687.17",
+   "changePct": 0.72,
+   "asOf": "Fri Dec 18 close (week: +1.5%, year: about +8.3%)",
    "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-17-225415656.html"
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html"
   },
   {
    "name": "10-yr Treasury",
-   "value": "4.97%",
+   "value": "4.98%",
    "changePct": null,
-   "asOf": "Thu Dec 17 close",
+   "asOf": "Fri Dec 18 close",
    "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-17-225415656.html"
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html"
   },
   {
    "name": "Oil (U.S. crude)",
-   "value": "$80.51",
-   "changePct": 2.77,
-   "asOf": "Thu Dec 17 morning",
-   "source": "AP",
-   "url": "https://ca.finance.yahoo.com/news/asian-shares-advance-led-tech-075427149.html"
+   "value": "$81.25",
+   "changePct": -0.32,
+   "asOf": "Fri Dec 18 settle (week: +5.3%)",
+   "source": "EnergyNow (Reuters data)",
+   "url": "https://energynow.com/2026/12/oil-prices-rebound-more-than-5-this-week-as-middle-east-tanker-attacks-renew-supply-concerns-wti-closes-at-81-25-brent-at-90-01/"
   },
   {
-   "name": "Gold (spot)",
-   "value": "$3,671.06",
-   "changePct": 0.3,
-   "asOf": "Thu Dec 17, 9:15 AM ET",
-   "source": "Reuters via Kitco",
-   "url": "https://www.kitco.com/news/off-the-wire/2026-12-17/gold-rises-two-week-low-dollar-eases-fed-outlook-caps-gains"
+   "name": "Gold (futures)",
+   "value": "$3,677.90",
+   "changePct": -1.5,
+   "asOf": "Fri Dec 18 settle (2nd weekly loss)",
+   "source": "Reuters via The Nation",
+   "url": "https://www.nationthailand.com/business/trading-investment/40074806"
   },
   {
    "name": "Bitcoin",
-   "value": "$45,440",
-   "changePct": 3.31,
-   "asOf": "Thu Dec 17 afternoon",
+   "value": "$46,999",
+   "changePct": 5.46,
+   "asOf": "Sat Dec 19 early morning (24 hr)",
    "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-17-225415656.html"
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html"
   }
  ],
  "brief": [
-  "Huge day for stocks. The S&P 500 jumped 3.2%, the Dow gained 1,057 points and the Nasdaq rose 4.1%. All 11 sectors finished higher.",
-  "Nvidia led, up nearly 12%, after a report that AI company Anthropic wants to borrow about $17 billion to buy more of its chips.",
-  "Weekly jobless claims fell to 181,000, the lowest in over 57 years. Catch: cyberattacks on unemployment systems in at least 17 states may have kept people from filing.",
-  "Micron posted record sales of $63.6 billion, but its stock slipped about 4% after hours. Nike's sales fell 11% and missed forecasts.",
-  "Rates keep climbing worldwide. The 10-year Treasury yield rose to about 4.97%, Europe's central bank raised rates, and traders see an 85% chance the Fed hikes again in January."
+  "Week in review: stocks bounced back. The S&P 500 gained 3.3% and the Nasdaq 5.5%, their first winning week in three, after three straight up days to finish.",
+  "Friday's gain came without help from chips. Micron fell 6% despite record sales, after warning about export rules and weak China demand. Nike also fell nearly 7%.",
+  "Rates are still climbing. The Bank of Japan raised its rate to 1.5%, the 10-year Treasury yield sits near 5%, and traders expect the Fed to hike again in January.",
+  "Oil rose about 5% for the week on Middle East tanker attacks. Gold slipped for a second week as the dollar and yields rose.",
+  "Week ahead: a short Christmas week. Stocks close early at 1 PM Thursday, Dec. 24, and are closed Friday, Dec. 25."
  ],
  "topStories": [
   {
-   "headline": "Chip stocks power one of the best days of the year",
-   "line": "The S&P 500 rose 3.2% for a second straight strong day, led by tech. Nvidia surged on reports of a big Anthropic chip order. Much of the gain made back steep losses from earlier this month.",
+   "headline": "Stocks finish their best three-day run since April 2025",
+   "line": "The S&P 500 rose 1.5% Friday for a third straight gain and ended the week up 3.3%. A fear gauge for stocks, the VIX, hit its lowest level since early November. A record wave of expiring options pushed trading volume well above normal.",
    "source": "Reuters",
-   "url": "https://investing.com/news/economy-news/trading-day-nvidia-supercharges-wall-street-surge-5093771"
+   "url": "https://www.investing.com/news/stock-market-news/equities-climb-in-broad-rally-but-micron-warning-weighs-on-semis-5095535"
   },
   {
-   "headline": "Layoff filings hit a 57-year low, with an asterisk",
-   "line": "Only 181,000 people filed new unemployment claims last week. But hacks on state unemployment websites may have blocked some filings, so the number could jump back once systems are fixed. Hiring is also slow: the median job search hit 12.2 weeks, a five-year high.",
-   "source": "Reuters",
-   "url": "https://www.investing.com/news/economic-indicators/us-weekly-jobless-claims-lowest-in-more-than-57-years-5092711"
+   "headline": "Micron posts a record quarter and still drops 6%",
+   "line": "The memory-chip maker beat forecasts, but warned about export controls, weak China demand and tighter data-center rules. Other memory stocks like Sandisk and Western Digital fell with it.",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html"
   },
   {
-   "headline": "Nike's slump continues",
-   "line": "Nike's quarterly sales fell 11% to $11 billion, with declines in China, North America and Europe. Earnings came in under forecasts. The stock has lost nearly half its value this year.",
-   "source": "Investing.com",
-   "url": "https://www.investing.com/news/stock-market-news/nike-shares-fall-after-q2-miss-and-weak-fiscal-2027-outlook-5093615"
+   "headline": "Japan raises rates again, to 1.5%",
+   "line": "The Bank of Japan lifted its key rate to 1.5%, joining the Fed and Europe's central bank in hiking this month. The dollar still rose for an eighth straight week, a sign money keeps flowing to higher U.S. rates.",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html"
   }
  ],
  "trends": [
   {
-   "title": "AI chip stocks keep whipsawing",
-   "what": "Chip makers fell hard earlier this month, then rallied two days in a row. Nvidia jumped nearly 12% Thursday. Micron then reported record results but still fell after hours as its CEO flagged export rules and weak consumer demand.",
-   "why": "Big tech and chip companies are a large share of S&P 500 index funds (funds that own the whole list of 500 companies). Your 401(k) rides these swings even if you never buy one stock.",
-   "risk": "Two big up days do not mean the worries about AI spending and high valuations are gone. Expect more sharp moves both ways.",
+   "title": "Good news, falling stock: the 'priced in' problem",
+   "what": "Micron reported record sales and beat estimates, yet its stock fell 6% on Friday. Nike, which missed estimates, fell about the same amount.",
+   "why": "Stock prices move on how results compare to what investors already expected, not on whether the news is good. When hopes are sky high, even great results can disappoint. That is why picking single stocks is harder than it looks, and why most people do better in index funds (funds that own a whole market list like the S&P 500).",
+   "risk": "AI and chip stocks make up a big slice of popular index funds, so big swings in a few names still show up in your 401(k).",
    "links": [
+    {
+     "source": "Reuters",
+     "url": "https://www.investing.com/news/stock-market-news/equities-climb-in-broad-rally-but-micron-warning-weighs-on-semis-5095535"
+    },
     {
      "source": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-17-225415656.html"
-    },
-    {
-     "source": "StockAnalysis",
-     "url": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/"
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html"
     }
    ]
   },
   {
-   "title": "Central banks are raising rates again",
-   "what": "The Fed raised rates last week, the European Central Bank raised Thursday, and Japan's central bank decides today. The Bank of England surprised everyone by holding steady.",
-   "why": "Higher rates mean pricier mortgages, car loans, HELOCs and credit card balances. The upside: high-yield savings accounts and CDs keep paying more.",
-   "risk": "If rate hikes slow the economy too much, stocks and hiring can both take a hit. Lock in fixed rates on debt where you can and keep variable-rate debt small.",
+   "title": "Higher-for-longer rates around the world",
+   "what": "The Fed, the European Central Bank and the Bank of Japan have all raised rates this month. The 10-year Treasury yield is near 5%. New York Fed President John Williams said shifting inflation drivers point to tighter policy.",
+   "why": "The 10-year yield (the interest the government pays to borrow for 10 years) steers mortgage rates. Near 5% means home loans and HELOCs stay pricey, while savings accounts and CDs keep paying well.",
+   "risk": "If rates rise too far, hiring and stocks can both cool. Variable-rate debt like credit cards gets more expensive with each hike.",
    "links": [
     {
      "source": "Reuters",
-     "url": "https://investing.com/news/economy-news/trading-day-nvidia-supercharges-wall-street-surge-5093771"
+     "url": "https://www.investing.com/news/stock-market-news/equities-climb-in-broad-rally-but-micron-warning-weighs-on-semis-5095535"
     },
     {
-     "source": "Reuters via Kitco",
-     "url": "https://www.kitco.com/news/off-the-wire/2026-12-17/gold-rises-two-week-low-dollar-eases-fed-outlook-caps-gains"
+     "source": "Reuters via The Nation",
+     "url": "https://www.nationthailand.com/business/trading-investment/40074806"
     }
    ]
   },
   {
-   "title": "Oil up again on Gulf tanker attacks",
-   "what": "U.S. crude climbed about 3% Wednesday and kept rising Thursday after attacks on tankers near Iraq and in the Strait of Hormuz, and a surprise drop in U.S. crude supplies.",
-   "why": "Higher oil can push gas prices back up just as holiday bills land.",
-   "risk": "Forecasters still expect more oil supply than demand next year, so prices could fall back fast if tensions ease.",
+   "title": "Oil snaps back on tanker attacks",
+   "what": "U.S. crude rose about 5% this week to $81.25 after attacks on tankers in the Middle East and a drop in U.S. crude supplies.",
+   "why": "Higher oil can nudge gas prices up during holiday travel.",
+   "risk": "Forecasters still expect more supply than demand in 2027, so prices could drop quickly if tensions cool.",
    "links": [
     {
-     "source": "Reuters",
-     "url": "https://www.brecorder.com/news/40454008/oil-settles-3pc-higher-on-me-tanker-attacks"
-    },
-    {
-     "source": "AP",
-     "url": "https://ca.finance.yahoo.com/news/asian-shares-advance-led-tech-075427149.html"
+     "source": "EnergyNow (Reuters data)",
+     "url": "https://energynow.com/2026/12/oil-prices-rebound-more-than-5-this-week-as-middle-east-tanker-attacks-renew-supply-concerns-wti-closes-at-81-25-brent-at-90-01/"
     }
    ]
   }
  ],
- "lessonId": "scams",
+ "lessonId": "budget",
  "kidsTip": {
-  "title": "Future Scholar: SC's 100% tax deduction",
-  "line": "South Carolina lets you deduct 100% of what you put into a Future Scholar 529 college account on your state tax return. Contributions made up to the state tax deadline in April have counted toward the prior year, so holiday cash from grandparents can still help on your 2026 return.",
+  "title": "Teen with a job? Try a custodial Roth IRA",
+  "line": "If your kid earned money in 2026 (a summer job, mowing, babysitting), you can open a custodial Roth IRA for them. They can put in up to their earnings for the year, capped at $7,500 for 2026. You manage it until they reach adulthood (18 or 21, depending on the state), and decades of tax-free growth is the big win. Keep simple records of what they earned.",
   "links": [
    {
-    "source": "SC Treasurer",
-    "url": "https://treasurer.sc.gov/about-us/newsroom/ready-for-it-end-of-the-year-tax-tips"
+    "source": "NerdWallet",
+    "url": "https://www.nerdwallet.com/retirement/learn/why-your-kid-needs-a-roth-ira"
    },
    {
-    "source": "SC Treasurer",
-    "url": "https://treasurer.sc.gov/about-us/newsroom/loftis-contributing-to-a-future-scholar-plan-it-s-not-too-late-to-take-a-deduction/"
+    "source": "Kiplinger",
+    "url": "https://www.kiplinger.com/article/retirement/T046-C001-S001-how-to-turn-a-teen-s-summer-wages-into-millions.html"
    }
   ]
  },
  "business": {
-  "headline": "Need equipment? The Dec. 31 clock matters",
-  "line": "Business gear generally has to be placed in service (delivered and in use) by Dec. 31 to count for 2026 write-offs. 100% bonus depreciation is back for good, and Section 179 lets you deduct up to $2.56 million this year. Only buy what the business needs, and check with your tax pro first.",
-  "source": "Business Observer (HBK)",
-  "url": "https://www.businessobserverfl.com/news/2026/dec/03/year-end-tax-prep-businesses/"
+  "headline": "Side hustle? Mark Jan. 15 on the calendar",
+  "line": "If you run a side business or work for yourself, your last 2026 estimated tax payment is due Jan. 15, 2027. Paid contractors this year? Their 1099-NEC forms are due around Feb. 1, since Jan. 31 falls on a Sunday. Set money aside from each payment now so tax time is not a surprise.",
+  "source": "NerdWallet",
+  "url": "https://www.nerdwallet.com/article/small-business/business-tax-deadlines"
  },
  "trumpAccounts": {
   "lastChecked": "2026-12-05",
