@@ -714,6 +714,7 @@ img,svg,video{max-width:100%}
 .fb-thanks{text-align:center;padding:18px 6px}
 .fb-anon{margin-top:10px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.14);border-radius:10px;padding:8px 10px}.fb-anon.in{background:var(--card2);color:var(--ink);margin:-4px 0 4px}
 .fb-name{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}.fb-name input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none;accent-color:var(--green)}
+.ik-pre{white-space:pre-wrap;word-break:break-word;font-size:11px;background:var(--surface);border-radius:10px;padding:10px;max-height:50vh;overflow:auto;margin-top:10px}
 .fb-text{white-space:pre-wrap;font-size:15px;line-height:1.45;margin-top:6px}
 .fb-item.st-new{border-left:4px solid var(--orange,#ff8200)}.fb-item.st-planned{border-left:4px solid #3b82f6}.fb-item.st-done{opacity:.7;border-left:4px solid var(--green)}.fb-item.st-skip{opacity:.5}
 .chip.sm{min-height:34px;padding:0 10px;font-size:12px}
@@ -1000,8 +1001,9 @@ const IDENTITY = [
 
 
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
-const APP_VERSION = "3.13.0";
+const APP_VERSION = "3.13.1";
 const CHANGELOG = {
+  "3.13.1": ["Admin: Intakes inbox."],
   "3.12.3": ["Small updates now install quietly, with no pop-up."],
   "3.12.2": ["Admin fix: the Feedback inbox now shows on Brett's app (Today, top of More, and Settings)."],
   "3.12.1": ["Suggestions & feedback is anonymous. It goes to Copy Paste Empire for review and updates, and nobody can see who sent it unless you turn on Add my name."],
@@ -2588,6 +2590,21 @@ function fbAdminHTML() {
     <div class="row wrap" style="gap:6px;margin-top:10px">${FB_STAT.map(st => `<button class="chip sm ${x.status === st[0] ? "on" : ""}" data-act="fbStatus" data-id="${x.fid}" data-v="${st[0]}">${st[1]}</button>`).join("")}<button class="chip sm" style="margin-left:auto" data-act="fbDel" data-id="${x.fid}">Delete</button></div></div>`).join("") : emptyState("Nothing here yet.")}
   <button class="btn sm" style="margin-top:8px" data-act="fbReload">Refresh</button>`;
 }
+/* Intakes inbox (Brett): profiles sent from nick-intake.html land here. Copy the JSON and paste it to Claude to build the app. */
+const IK = { items: null, err: "", loading: false, open: null };
+function intakesHTML() {
+  const T = sheetTitle("Intakes");
+  if (!R().adminPin) return T + `<div class="small muted">Enter your admin PIN in the Feedback inbox first.</div>`;
+  if (!IK.items && !IK.err) { if (!IK.loading) { IK.loading = true; fetch("/.netlify/functions/intake?pin=" + encodeURIComponent(R().adminPin)).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => { IK.items = d.items || []; }).catch(e => { IK.err = e === 401 ? "Wrong PIN." : "Could not load."; }).finally(() => { IK.loading = false; if (UI.sheet && UI.sheet.kind === "intakes") renderSheet(); }); } return T + `<div class="muted">Loading...</div>`; }
+  if (IK.err) return T + `<div class="banner info">${esc(IK.err)}</div><button class="btn sm" data-act="ikReload">Try again</button>`;
+  return T + `<div class="small muted">Profiles people send from their intake link. Tap Copy and paste it to Claude to build their app.</div>` + (IK.items.length ? IK.items.map((x, i) => {
+    const p = x.profile || {}, pe = p.person || {}, tr = p.training || {};
+    return `<div class="card" style="margin-top:10px"><div class="row between"><b>${esc(x.name)}</b><span class="small muted">${new Date(x.at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</span></div>
+    <div class="small" style="margin-top:4px">${[pe.age ? pe.age + " yrs" : "", pe.weight ? pe.weight + " lb" : "", tr.split || "", tr.liftDays != null ? tr.liftDays + " lift days" : ""].filter(Boolean).map(esc).join(" • ")}</div>
+    ${(p.goals && p.goals.trainingFor) ? `<div class="fb-text">${esc(p.goals.trainingFor)}</div>` : ""}
+    <div class="row" style="gap:8px;margin-top:10px"><button class="btn sm" data-act="ikCopy" data-i="${i}">Copy answers</button><button class="btn sm" data-act="ikView" data-i="${i}">${IK.open === i ? "Hide" : "View all"}</button></div>
+    ${IK.open === i ? `<pre class="ik-pre">${esc(JSON.stringify(p, null, 1))}</pre>` : ""}</div>`; }).join("") : emptyState("No intakes yet."));
+}
 function fbAdmin(body) {
   return fetch("/.netlify/functions/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ pin: R().adminPin }, body)) }).then(r => r.ok ? r.json() : Promise.reject(r.status));
 }
@@ -3554,7 +3571,7 @@ function closeSheet() { window.__tapGuard = Date.now(); if (UI.sheet && UI.sheet
 const back = `<button class="btn sm" data-act="sheet" data-k="menu" style="margin-bottom:10px">‹ Back</button>`;
 function renderSheet() {
   if (!UI.sheet) return; const { kind, arg } = UI.sheet; let o = "";
-  if (kind === "menu") o = sheetTitle("More") + (ME && ME.badgeImg ? `<div style="text-align:center;margin:2px 0 12px">${badgeHTML(false)}<b>${esc(ME.fullName || myName())}</b><div class="small muted">Game Shape Community</div></div>` : "") + `<div class="menu"><button data-act="openFL"><span class="mi"><img src="finish-line-icon.png" alt=""></span>Finish Line<span class="small muted" style="font-weight:600;margin-left:6px">to-do list</span><span class="chev">\u203A</span></button><button data-act="openBR"><span class="mi"><img src="bankroll-icon.png" alt=""></span>Bankroll<span class="small muted" style="font-weight:600;margin-left:6px">money brief</span><span class="chev">\u203A</span></button>${[...(!PERSON ? [["fbadmin", "flag", "📥 Feedback inbox (admin)"]] : []), ["hoops", "ball", "Schedule"], ["supps", "pill", "Supplements"], ["appts", "cross", "Health appointments"], ["custom", "gear", "Customize"], ["settings", "gear", "Settings"], ["backup", "save", "Backup + restore"], ["whatsnew", "flag", "What's new"], ["tour", "flag", "How Season 1 works"], ...(ME && ME.onboard ? [["setup", "gear", "Workout setup"]] : []), ["appfb", "flag", "Suggestions & feedback"], ...(!PERSON ? [["crew", "flag", "Crew check-ins"]] : [])].map(m => `<button data-act="sheet" data-k="${m[0]}"><span class="mi">${I[m[1]]}</span>${m[2]}<span class="chev">\u203A</span></button>`).join("")}</div><div class="ver"><img src="wordmark-on-light.png" alt="">v${APP_VERSION}</div>`;
+  if (kind === "menu") o = sheetTitle("More") + (ME && ME.badgeImg ? `<div style="text-align:center;margin:2px 0 12px">${badgeHTML(false)}<b>${esc(ME.fullName || myName())}</b><div class="small muted">Game Shape Community</div></div>` : "") + `<div class="menu"><button data-act="openFL"><span class="mi"><img src="finish-line-icon.png" alt=""></span>Finish Line<span class="small muted" style="font-weight:600;margin-left:6px">to-do list</span><span class="chev">\u203A</span></button><button data-act="openBR"><span class="mi"><img src="bankroll-icon.png" alt=""></span>Bankroll<span class="small muted" style="font-weight:600;margin-left:6px">money brief</span><span class="chev">\u203A</span></button>${[...(!PERSON ? [["fbadmin", "flag", "📥 Feedback inbox (admin)"], ["intakes", "flag", "📝 Intakes (admin)"]] : []), ["hoops", "ball", "Schedule"], ["supps", "pill", "Supplements"], ["appts", "cross", "Health appointments"], ["custom", "gear", "Customize"], ["settings", "gear", "Settings"], ["backup", "save", "Backup + restore"], ["whatsnew", "flag", "What's new"], ["tour", "flag", "How Season 1 works"], ...(ME && ME.onboard ? [["setup", "gear", "Workout setup"]] : []), ["appfb", "flag", "Suggestions & feedback"], ...(!PERSON ? [["crew", "flag", "Crew check-ins"]] : [])].map(m => `<button data-act="sheet" data-k="${m[0]}"><span class="mi">${I[m[1]]}</span>${m[2]}<span class="chev">\u203A</span></button>`).join("")}</div><div class="ver"><img src="wordmark-on-light.png" alt="">v${APP_VERSION}</div>`;
   else if (kind === "whatsnew") o = back + whatsNewHTML();
   else if (kind === "hoops") { o = scheduleHTML();
   } else if (kind === "game") { o = eventFormHTML(arg);
@@ -3573,6 +3590,7 @@ function renderSheet() {
   } else if (kind === "crew") { o = back + crewHTML();
   } else if (kind === "appfb") { o = (arg === "intro" ? "" : back) + appFbHTML(arg);
   } else if (kind === "fbadmin") { o = back + fbAdminHTML();
+  } else if (kind === "intakes") { o = back + intakesHTML();
   } else if (kind === "setup") { o = (arg === "first" ? "" : back) + setupHTML();
   } else if (kind === "custom") { o = customizeHTML();
   } else if (kind === "supps") { o = supplementsHTML();
@@ -3716,6 +3734,9 @@ const ACT = {
       .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(() => { FB.sent = true; FB.lastNamed = FB.named; FB.text = ""; FB.days = []; FB.named = false; buzz(); if (FB.items) FB.items = null; })
       .catch(e => toast(e === 429 ? "Slow down a sec, then try again" : "Couldn't send. Check your connection.")).finally(() => { FB.sending = false; if (UI.sheet && UI.sheet.kind === "appfb") renderSheet(); });
   },
+  ikReload: () => { IK.items = null; IK.err = ""; renderSheet(); },
+  ikView: el => { const i = +el.dataset.i; IK.open = IK.open === i ? null : i; renderSheet(); },
+  ikCopy: el => { const x = (IK.items || [])[+el.dataset.i]; if (!x) return; const t = JSON.stringify(x.profile); try { navigator.clipboard.writeText(t).then(() => toast("Copied. Paste it to Claude."), () => toast("Tap View all, then select and copy")); } catch (e) { toast("Tap View all, then select and copy"); } },
   fbFilter: el => { FB.filter = el.dataset.v; renderSheet(); },
   fbReload: () => { FB.items = null; FB.err = ""; renderSheet(); },
   fbStatus: el => { const x = (FB.items || []).find(i => i.fid === el.dataset.id); if (!x) return; const old = x.status; x.status = el.dataset.v; renderSheet(); fbAdmin({ action: "status", fid: x.fid, status: x.status }).catch(() => { x.status = old; toast("Couldn't save"); renderSheet(); }); },
@@ -4504,7 +4525,7 @@ function wnSinceHTML(seen) {
   return `<div class="small muted" style="margin:4px 0 8px">${vs.length} updates since you last opened the app:</div>` + vs.slice(0, 4).map(blk).join("") + (vs.length > 4 ? `<details class="wn-more"><summary>${vs.length - 4} earlier update${vs.length - 4 === 1 ? "" : "s"}</summary>${vs.slice(4).map(blk).join("")}</details>` : "");
 }
 /* Quiet updates: no "What's new" card, and left out of the list when the next big update announces itself. */
-const QUIET_VERSIONS = ["3.10.0", "3.10.1", "3.10.2", "3.10.3", "3.11.0", "3.11.1", "3.12.0", "3.12.1", "3.12.2", "3.12.3"];
+const QUIET_VERSIONS = ["3.10.0", "3.10.1", "3.10.2", "3.10.3", "3.11.0", "3.11.1", "3.12.0", "3.12.1", "3.12.2", "3.12.3", "3.13.1"];
 function showWhatsNew() {
   const seen = S.meta.seenVersion; if (seen === APP_VERSION) return;
   if (Object.keys(CHANGELOG).filter(v => !seen || cmpVer(v, seen) > 0).every(v => QUIET_VERSIONS.includes(v))) { S.meta.seenVersion = APP_VERSION; UI.wnPending = null; save(); return false; }

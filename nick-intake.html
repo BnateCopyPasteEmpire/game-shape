@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Game Shape: Nick vs Brett Intake</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icon-16.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="apple-touch-icon" sizes="167x167" href="icon-167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icon-152.png">
+<meta name="description" content="Deep-dive intake for Nick. Builds his Game Shape app and his 1-on-1 match with Brett.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Game Shape">
+<meta property="og:title" content="Game Shape: Build Your Plan">
+<meta property="og:description" content="Deep-dive intake for Nick. Builds his Game Shape app and his 1-on-1 match with Brett.">
+<meta property="og:url" content="https://game-shape-os1.netlify.app/nick-intake.html">
+<meta property="og:image" content="https://game-shape-os1.netlify.app/og-intake.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Game Shape logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Game Shape: Build Your Plan">
+<meta name="twitter:description" content="Deep-dive intake for Nick. Builds his Game Shape app and his 1-on-1 match with Brett.">
+<meta name="twitter:image" content="https://game-shape-os1.netlify.app/og-intake.png?v=2">
+<style>
+/* BRAND tokens: identical to the app so every Game Shape page looks like one product */
+:root{--bg:#fff;--surface:#f7f8f6;--line:#e6e9e4;--ink:#0d1210;--ink-2:#55605a;--dim:#9aa39e;--green:#013919;--green-2:#0e5a2e;--green-tint:#e8f1eb;--orange:#ff8200;--orange-ink:#b85c00;--orange-tint:#fff1e2;--shadow:0 1px 2px rgba(1,57,25,.04),0 8px 24px rgba(1,57,25,.06);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;line-height:1.4;overflow-x:hidden}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:calc(var(--st) + 12px) 16px 10px;border-bottom:1px solid var(--line)}
+.topbar .row{display:flex;align-items:center;justify-content:space-between}
+.topbar img{height:20px}
+.cpe{text-align:right;line-height:1.15}
+.cpe-mark{font-size:10.5px;font-weight:900;letter-spacing:.9px;text-transform:uppercase;color:var(--green);white-space:nowrap}
+.cpe-mark i{display:inline-block;width:6px;height:6px;border-radius:1.5px;background:var(--orange);margin-right:5px;vertical-align:1px}
+.cpe-mark sup{font-size:7px;letter-spacing:0;margin-left:1px;vertical-align:5px}
+.topbar .cpe-logo{height:28px;width:auto;display:block;margin-left:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.cpe-date{font-size:11px;font-weight:700;color:var(--ink-2);margin-top:3px;white-space:nowrap}
+.topbar .row{align-items:flex-start}
+.topbar .cnt{display:block;margin-top:10px;font-size:12px;font-weight:800;color:var(--ink-2);letter-spacing:.4px}
+.prog{height:6px;border-radius:3px;background:var(--surface);margin-top:10px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--orange);border-radius:3px;transition:width .3s}
+main{position:relative;max-width:640px;margin:0 auto;padding:16px 16px calc(var(--sb) + 110px)}
+.art{position:absolute;pointer-events:none;z-index:0}
+.step,.hero,.finish{display:none;position:relative;z-index:1}
+.step.on,.hero.on,.finish.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateX(16px)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 16px;box-shadow:var(--shadow)}
+.card h2{margin:4px 0 4px;font-size:24px;font-weight:800;letter-spacing:-.5px}
+.eyebrow{font-size:12px;font-weight:800;color:var(--orange-ink);text-transform:uppercase;letter-spacing:.6px}
+.coach{margin:0 0 6px;padding:10px 12px;background:var(--green-tint);border-left:4px solid var(--green);border-radius:10px;font-size:14px;color:var(--green);font-weight:600}
+.hint{color:var(--ink-2);font-size:13px;margin:8px 0 4px}
+label{display:block;font-size:13px;color:var(--ink-2);font-weight:700;margin:14px 0 6px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;width:100%;min-height:48px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-offset:0}
+textarea{min-height:80px;resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.g3:has(select[name=practiceDay]){grid-template-columns:1fr 1.25fr 1.25fr}
+.g3 input[type=time]{padding:12px 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:700}
+.chips input{display:none}
+.chips label:has(input:checked){background:var(--green);color:#fff;border-color:var(--green)}
+.rank{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.rank span{font-weight:700;font-size:15px}
+.rank select{width:110px}
+.hero{text-align:center;padding:28px 8px 8px}
+.hero .icon{width:104px;height:104px;border-radius:24px;box-shadow:0 14px 36px rgba(1,57,25,.25)}
+.hero .wm{display:block;height:30px;margin:18px auto 14px}
+.hero h1{font-size:28px;line-height:1.15;letter-spacing:-.6px;margin:0 0 10px}
+.hero p{color:var(--ink-2);margin:0 0 16px;font-size:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--green);color:#fff;font-size:13px;font-weight:800}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.facts{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.facts span{font-size:13px;font-weight:700;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.finish{text-align:center;padding-top:10px}
+.burst{position:relative;display:inline-block}
+.burst:before{content:"";position:absolute;left:50%;top:50%;width:240px;height:240px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,130,0,.25),rgba(255,130,0,0) 65%)}
+.burst img{position:relative;width:110px;height:110px;border-radius:26px;box-shadow:0 14px 36px rgba(1,57,25,.25)}
+.finish h1{font-size:30px;margin:18px 0 6px;letter-spacing:-.6px}
+.finish p{color:var(--ink-2);margin:0 0 18px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:14px;font:inherit;font-weight:800;border:0;cursor:pointer;text-decoration:none;margin-top:10px}
+.primary{background:var(--orange);color:var(--ink);box-shadow:0 6px 16px rgba(255,130,0,.25)}
+.green{background:var(--green);color:#fff}
+.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+details{text-align:left;margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+details textarea{min-height:200px;font-family:ui-monospace,Menlo,monospace;font-size:12px;margin-top:8px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 16px calc(var(--sb) + 12px);background:rgba(255,255,255,.96);border-top:1px solid var(--line);display:flex;gap:10px}
+.bar button{flex:1;min-height:54px;border-radius:14px;font:inherit;font-weight:800;border:0;cursor:pointer}
+.bar .back{flex:0 0 34%;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.bar .next{background:var(--orange);color:var(--ink)}
+.schbox{margin-top:16px;padding:14px;border:1px dashed #cfd5cf;border-radius:14px;background:var(--surface)}
+.schbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+.schbtns .btn{min-height:46px;margin:0;font-size:13px}
+.schrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.schrow input{width:22px;min-height:22px;accent-color:#ff8200}
+.schteams{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.schteams button{border:1px solid var(--line);background:#fff;border-radius:10px;min-height:38px;padding:0 10px;font:inherit;font-size:13px;font-weight:700}
+.schteams button.on{background:var(--green);color:#fff;border-color:var(--green)}
+#schLinkBox{display:flex;gap:8px;margin-top:8px}
+#schLinkBox .btn{width:auto;margin:0;padding:0 14px}
+.toast{position:fixed;left:50%;top:calc(var(--st) + 16px);transform:translateX(-50%);background:var(--green);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;display:none;z-index:50}
+.wm-bg{position:fixed;right:-80px;bottom:calc(var(--sb) + 64px);width:380px;max-width:90vw;opacity:.07;z-index:0;pointer-events:none;user-select:none}
+.signoff{display:flex;align-items:center;justify-content:center;gap:8px;margin:22px 0 6px;color:#9aa39e;font-size:12px;font-weight:700;letter-spacing:.3px;position:relative;z-index:1}
+.signoff img{width:22px;height:22px;flex:none}
+.signoff{flex-wrap:wrap;text-align:center}
+.signoff .ball{color:var(--orange-ink);font-weight:900;letter-spacing:.5px}
+.step .eyebrow{display:flex;align-items:center;gap:7px}
+.step .eyebrow:before{content:"";width:16px;height:16px;background:url(gs-mark.png) center/contain no-repeat}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.dayrow{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center;margin:6px 0}
+.dayrow b{font-size:13px;color:var(--green)}
+.dayrow input{min-height:44px;padding:10px}
+.lift{display:grid;grid-template-columns:1fr 92px 70px;gap:8px;align-items:center;margin:6px 0}
+.lift span{font-weight:700;font-size:14px}
+.lift input{min-height:44px;padding:10px;text-align:center}
+.lifthd{display:grid;grid-template-columns:1fr 92px 70px;gap:8px;font-size:11px;font-weight:800;color:var(--ink-2);text-transform:uppercase;letter-spacing:.4px;margin-top:10px}
+.chips.scale{display:flex;flex-wrap:nowrap;gap:4px}.chips.scale label{flex:1 1 0;min-width:0;justify-content:center;padding:0;font-size:13px}
+.card{overflow:hidden}
+.vs{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 4px;font-weight:900;font-size:22px}
+.vs span{padding:8px 14px;border-radius:12px;background:var(--green);color:#fff}.vs span.o{background:var(--orange)}
+.sent{margin-top:12px;padding:12px;border-radius:12px;background:var(--green-tint);color:var(--green);font-weight:700;font-size:14px}
+.sent.err{background:var(--orange-tint);color:var(--orange-ink)}
+</style>
+</head>
+<body>
+<img class="wm-bg" src="gs-mark.png" alt="" aria-hidden="true">
+<header class="topbar"><div class="row"><img src="wordmark-on-light.png" alt="Game Shape"><div class="cpe"><img class="cpe-logo" src="cpe-logo.png?v=2" alt="Copy Paste Empire"><div class="cpe-date" id="hdrDate"></div></div></div><span class="cnt" id="cnt">Welcome</span><div class="prog"><i id="prog"></i></div></header>
+<main>
+<div class="art" style="top:-10px;right:-80px;width:320px"><svg viewBox="0 0 400 400" fill="none" stroke="#013919" stroke-width="3" opacity=".06"><circle cx="200" cy="400" r="60"/><path d="M40 0v120a160 160 0 0 0 320 0V0"/><rect x="140" y="0" width="120" height="150"/><circle cx="200" cy="150" r="60"/><path d="M175 30h50"/><circle cx="200" cy="45" r="10"/></svg></div>
+<div class="art" style="bottom:120px;left:-50px;width:420px;opacity:.07"><svg viewBox="0 0 400 200"><path d="M6 196C90 104 230 40 396 8C262 58 148 118 6 196Z" fill="#ff8200"/></svg></div>
+
+<section class="hero on" data-step="0">
+  <img class="icon" src="icon-512.png" alt="">
+  <img class="wm" src="wordmark-on-light.png" alt="Game Shape">
+  <h1>Nick, Brett wants a 1-on-1.</h1>
+  <p>Your own Game Shape app, built around your clinic gym and how you already train. Same scoring as Brett: workouts, water, protein, sleep, reading. Most points wins.</p>
+  <div class="vs"><span>NICK</span>vs<span class="o">BRETT</span></div>
+  <div class="facts"><span>About 15 min</span><span>Saves as you go</span><span>Private</span></div>
+</section>
+<form id="f" autocomplete="off" onsubmit="return false">
+<div class="card step" data-step="1"><div class="eyebrow">Step 1 of 13</div><h2>About you</h2><p class="coach">Numbers are just a starting line. Only you and Brett see these.</p>
+
+<div class="g2"><div><label>First name</label><input name="name" value="Nick"></div><div><label>Age</label><input name="age" type="number" inputmode="numeric"></div></div>
+<div class="g3"><div><label>Height (ft)</label><input name="heightFt" type="number" inputmode="numeric"></div><div><label>Height (in)</label><input name="heightIn" type="number" inputmode="numeric"></div><div><label>Weight (lb)</label><input name="weight" type="number" inputmode="decimal"></div></div>
+<div class="g2"><div><label>Waist (in, at belly button)</label><input name="waist" type="number" inputmode="decimal"></div><div><label>Goal weight (lb)</label><input name="goalWeight" type="number" inputmode="decimal" placeholder="Same is fine"></div></div>
+<div class="g2"><div><label>Body fat % (if you know it)</label><input name="bodyFat" type="number" inputmode="decimal" placeholder="Optional"></div><div><label>Resting heart rate</label><input name="restingHR" type="number" inputmode="numeric" placeholder="Optional"></div></div>
+<label>Phone</label><select name="phone"><option>iPhone</option><option>Android</option></select>
+<label>Watch or tracker</label><select name="tracker"><option>None</option><option>Apple Watch</option><option>Whoop</option><option>Garmin</option><option>Oura</option><option>Fitbit</option><option>Other</option></select>
+<label>How would you rate your shape right now?</label><div class="hint">1 = starting over, 10 = best shape of my life</div><div class="chips scale" data-radio="shape"><label><input type="radio" name="shape" value="1" >1</label><label><input type="radio" name="shape" value="2" >2</label><label><input type="radio" name="shape" value="3" >3</label><label><input type="radio" name="shape" value="4" >4</label><label><input type="radio" name="shape" value="5" >5</label><label><input type="radio" name="shape" value="6" >6</label><label><input type="radio" name="shape" value="7" >7</label><label><input type="radio" name="shape" value="8" >8</label><label><input type="radio" name="shape" value="9" >9</label><label><input type="radio" name="shape" value="10" >10</label></div>
+</div>
+
+<div class="card step" data-step="2"><div class="eyebrow">Step 2 of 13</div><h2>Your work week</h2><p class="coach">Your PT clinic is your gym. Help us fit training around your real day.</p>
+
+<label>Job / role</label><input name="job" placeholder="PT, PTA, tech, front desk...">
+<label>Days you work</label><div class="chips" data-group="workDays"><label><input type="checkbox" value="Mon">Mon</label><label><input type="checkbox" value="Tue">Tue</label><label><input type="checkbox" value="Wed">Wed</label><label><input type="checkbox" value="Thu">Thu</label><label><input type="checkbox" value="Fri">Fri</label><label><input type="checkbox" value="Sat">Sat</label><label><input type="checkbox" value="Sun">Sun</label></div>
+<div class="g2"><div><label>Work starts</label><input name="workStart" type="time" value="08:00"></div><div><label>Work ends</label><input name="workEnd" type="time" value="17:00"></div></div>
+<div class="g2"><div><label>Wake-up time</label><input name="wake" type="time" value="05:30"></div><div><label>Goal bedtime</label><input name="bedtime" type="time" value="22:00"></div></div>
+<label>When can you train at the clinic? (pick all)</label><div class="chips" data-group="trainWindows"><label><input type="checkbox" value="Before patients">Before patients</label><label><input type="checkbox" value="Lunch break">Lunch break</label><label><input type="checkbox" value="Between patients">Between patients</label><label><input type="checkbox" value="After work">After work</label><label><input type="checkbox" value="Weekends">Weekends</label></div>
+<div class="g2"><div><label>Best workout time</label><select name="workoutWhen"><option>Before work</option><option>Lunch</option><option>After work</option><option>Evening</option><option>It changes</option></select></div><div><label>Minutes you really have</label><select name="workoutMin"><option>20</option><option>30</option><option selected>45</option><option>60</option><option>75</option><option>90</option></select></div></div>
+<label>On your feet at work? (roughly)</label><select name="onFeet"><option>Most of the day</option><option>About half</option><option>Mostly sitting</option></select>
+<label>Days you CANNOT train (regularly)</label><div class="chips" data-group="blockedDays"><label><input type="checkbox" value="Mon">Mon</label><label><input type="checkbox" value="Tue">Tue</label><label><input type="checkbox" value="Wed">Wed</label><label><input type="checkbox" value="Thu">Thu</label><label><input type="checkbox" value="Fri">Fri</label><label><input type="checkbox" value="Sat">Sat</label><label><input type="checkbox" value="Sun">Sun</label></div>
+<label>Evenings and weekends: kids, church, side work, anything that eats time</label><textarea name="evenings" placeholder="Tue + Thu: kids practice. Sundays off."></textarea>
+</div>
+
+<div class="card step" data-step="3"><div class="eyebrow">Step 3 of 13</div><h2>Equipment at the clinic</h2><p class="coach">This is the big one. Every workout gets built from what you check here.</p>
+
+<label>Free weights + racks</label><div class="chips" data-group="eqWeights"><label><input type="checkbox" value="Dumbbells">Dumbbells</label><label><input type="checkbox" value="Kettlebells">Kettlebells</label><label><input type="checkbox" value="Barbell + plates">Barbell + plates</label><label><input type="checkbox" value="Squat rack / power rack">Squat rack / power rack</label><label><input type="checkbox" value="Smith machine">Smith machine</label><label><input type="checkbox" value="Trap bar">Trap bar</label><label><input type="checkbox" value="Landmine">Landmine</label><label><input type="checkbox" value="Adjustable bench">Adjustable bench</label><label><input type="checkbox" value="Flat bench">Flat bench</label><label><input type="checkbox" value="Plate-loaded machines">Plate-loaded machines</label><label><input type="checkbox" value="Weighted vest">Weighted vest</label><label><input type="checkbox" value="Sandbag">Sandbag</label></div>
+<div class="g2"><div><label>Dumbbells go up to (lb)</label><input name="maxDB" type="number" inputmode="numeric"></div><div><label>Kettlebells go up to (lb)</label><input name="maxKB" type="number" inputmode="numeric"></div></div>
+<label>Machines + cables</label><div class="chips" data-group="eqMachines"><label><input type="checkbox" value="Cable column / functional trainer">Cable column / functional trainer</label><label><input type="checkbox" value="Lat pulldown">Lat pulldown</label><label><input type="checkbox" value="Leg press">Leg press</label><label><input type="checkbox" value="Leg curl">Leg curl</label><label><input type="checkbox" value="Leg extension">Leg extension</label><label><input type="checkbox" value="Hip thrust machine">Hip thrust machine</label><label><input type="checkbox" value="Seated row">Seated row</label><label><input type="checkbox" value="Chest press">Chest press</label><label><input type="checkbox" value="Reformer (Pilates)">Reformer (Pilates)</label><label><input type="checkbox" value="Total Gym">Total Gym</label></div>
+<label>Rehab + PT gear</label><div class="chips" data-group="eqRehab"><label><input type="checkbox" value="Long bands">Long bands</label><label><input type="checkbox" value="Mini bands / loops">Mini bands / loops</label><label><input type="checkbox" value="TRX / suspension">TRX / suspension</label><label><input type="checkbox" value="BOSU">BOSU</label><label><input type="checkbox" value="Balance pads / foam">Balance pads / foam</label><label><input type="checkbox" value="Wobble / rocker boards">Wobble / rocker boards</label><label><input type="checkbox" value="Slant board">Slant board</label><label><input type="checkbox" value="Step / plyo box">Step / plyo box</label><label><input type="checkbox" value="Agility ladder">Agility ladder</label><label><input type="checkbox" value="Hurdles / cones">Hurdles / cones</label><label><input type="checkbox" value="Med balls">Med balls</label><label><input type="checkbox" value="Slam balls">Slam balls</label><label><input type="checkbox" value="Stability ball">Stability ball</label><label><input type="checkbox" value="Foam roller">Foam roller</label><label><input type="checkbox" value="Theraguns / massage gun">Theraguns / massage gun</label><label><input type="checkbox" value="Blood flow restriction cuffs">Blood flow restriction cuffs</label><label><input type="checkbox" value="Pull-up bar">Pull-up bar</label><label><input type="checkbox" value="Dip station">Dip station</label></div>
+<label>Cardio machines</label><div class="chips" data-group="eqCardio"><label><input type="checkbox" value="Treadmill">Treadmill</label><label><input type="checkbox" value="Bike (upright / recumbent)">Bike (upright / recumbent)</label><label><input type="checkbox" value="Assault / air bike">Assault / air bike</label><label><input type="checkbox" value="Rower">Rower</label><label><input type="checkbox" value="Elliptical">Elliptical</label><label><input type="checkbox" value="SkiErg">SkiErg</label><label><input type="checkbox" value="Stair climber">Stair climber</label><label><input type="checkbox" value="UBE (arm bike)">UBE (arm bike)</label><label><input type="checkbox" value="Sled / prowler">Sled / prowler</label></div>
+<label>Anything else you can use (or anything special the clinic has)?</label><textarea name="eqOther" placeholder="Alter-G treadmill, NormaTec boots, open turf area..."></textarea>
+<label>Gear at home (if you'll ever train there)</label><textarea name="eqHome" placeholder="Pair of 35s, pull-up bar, bike..."></textarea>
+<label>Any other gym you can use?</label><input name="otherGym" placeholder="Planet Fitness, YMCA, none">
+</div>
+
+<div class="card step" data-step="4"><div class="eyebrow">Step 4 of 13</div><h2>How you train right now</h2><p class="coach">Tell us your real week. We'll keep what works and push what doesn't.</p>
+
+<div class="g2"><div><label>Lifting days per week</label><select name="liftDays"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div><div><label>Cardio days per week</label><select name="cardioDays"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div></div>
+<label>Training style you follow</label><select name="split"><option>Full body</option><option>Upper / lower</option><option>Push / pull / legs</option><option>Body part split (chest day, back day...)</option><option>CrossFit / functional / circuits</option><option>Hybrid (lift + run)</option><option>Mostly cardio</option><option>No set plan, I wing it</option></select>
+<label>Your week, day by day</label><div class="hint">What do you actually do? "Upper body 45 min", "3 mi run", "Rest", "Pickup hoops"</div>
+<div class="dayrow"><b>Mon</b><input name="weekMon" placeholder="Upper body 45 min"></div><div class="dayrow"><b>Tue</b><input name="weekTue" placeholder="Run 3 mi"></div><div class="dayrow"><b>Wed</b><input name="weekWed" placeholder="Legs"></div><div class="dayrow"><b>Thu</b><input name="weekThu" placeholder="Rest"></div><div class="dayrow"><b>Fri</b><input name="weekFri" placeholder="Full body"></div><div class="dayrow"><b>Sat</b><input name="weekSat" placeholder="Hike"></div><div class="dayrow"><b>Sun</b><input name="weekSun" placeholder="Rest"></div>
+<label>How long have you been training this way?</label><select name="trainingAge"><option>Less than 3 months</option><option>3 to 12 months</option><option>1 to 3 years</option><option>3 to 10 years</option><option>10+ years</option></select>
+<label>How hard do your sessions usually feel?</label><div class="hint">1 = easy, 10 = all-out every set</div><div class="chips scale" data-radio="intensity"><label><input type="radio" name="intensity" value="1" >1</label><label><input type="radio" name="intensity" value="2" >2</label><label><input type="radio" name="intensity" value="3" >3</label><label><input type="radio" name="intensity" value="4" >4</label><label><input type="radio" name="intensity" value="5" >5</label><label><input type="radio" name="intensity" value="6" >6</label><label><input type="radio" name="intensity" value="7" >7</label><label><input type="radio" name="intensity" value="8" >8</label><label><input type="radio" name="intensity" value="9" >9</label><label><input type="radio" name="intensity" value="10" >10</label></div>
+<label>What do you like about your current routine?</label><textarea name="likeNow"></textarea>
+<label>What's missing or stale?</label><textarea name="missingNow" placeholder="No leg days, plateaued on bench, bored..."></textarea>
+</div>
+
+<div class="card step" data-step="5"><div class="eyebrow">Step 5 of 13</div><h2>Sets, reps, and style</h2><p class="coach">You know training. Tell us how you like it built so the app feels like yours.</p>
+
+<div class="g2"><div><label>Sets per exercise</label><select name="setsPref"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>Varies</option></select></div><div><label>Rep range you like</label><select name="repsPref"><option>3 to 5 (heavy)</option><option>6 to 8</option><option selected>8 to 12</option><option>12 to 15</option><option>15 to 20+</option><option>Mix it up</option></select></div></div>
+<div class="g2"><div><label>Rest between sets</label><select name="restPref"><option>30 sec or less</option><option selected>60 to 90 sec</option><option>2 min</option><option>3+ min (strength)</option></select></div><div><label>Exercises per session</label><select name="exPref"><option>3 to 4</option><option selected>5 to 6</option><option>7 to 8</option><option>9+</option></select></div></div>
+<label>Methods you use or want (pick any)</label><div class="chips" data-group="methods"><label><input type="checkbox" value="Supersets">Supersets</label><label><input type="checkbox" value="Circuits">Circuits</label><label><input type="checkbox" value="Drop sets">Drop sets</label><label><input type="checkbox" value="Pyramids">Pyramids</label><label><input type="checkbox" value="EMOM / AMRAP">EMOM / AMRAP</label><label><input type="checkbox" value="Tempo / slow eccentrics">Tempo / slow eccentrics</label><label><input type="checkbox" value="Isometric holds">Isometric holds</label><label><input type="checkbox" value="Plyometrics">Plyometrics</label><label><input type="checkbox" value="Unilateral work">Unilateral work</label><label><input type="checkbox" value="Blood flow restriction">Blood flow restriction</label><label><input type="checkbox" value="Mobility between sets">Mobility between sets</label><label><input type="checkbox" value="Progressive overload tracking">Progressive overload tracking</label></div>
+<label>How should the app treat your workouts?</label><select name="planMode"><option>Build them for me from these answers, and push me</option><option>I'll write my own week, the app tracks and scores it</option><option>Mix: build a base, I swap exercises as I want</option></select>
+<label>How hard should the app push you?</label><div class="hint">1 = keep it chill, 5 = make me hate you (safely)</div><div class="chips scale" data-radio="pushLevel"><label><input type="radio" name="pushLevel" value="1" >1</label><label><input type="radio" name="pushLevel" value="2" >2</label><label><input type="radio" name="pushLevel" value="3" checked>3</label><label><input type="radio" name="pushLevel" value="4" >4</label><label><input type="radio" name="pushLevel" value="5" >5</label></div>
+<label>If you could design your perfect week, what would it look like?</label><textarea name="dreamWeek" placeholder="4 lifting days (2 upper, 2 lower), 2 runs, 1 hoops, Sunday off"></textarea>
+</div>
+
+<div class="card step" data-step="6"><div class="eyebrow">Step 6 of 13</div><h2>Favorite lifts + numbers</h2><p class="coach">Working weights help us load your first week right. Skip anything you don't do.</p>
+
+<div class="lifthd"><span>Lift</span><span>Weight (lb)</span><span>Reps</span></div>
+<div class="lift"><span>Back or front squat</span><input name="lw_squat" inputmode="decimal" placeholder="lb"><input name="lr_squat" inputmode="numeric" placeholder="reps"></div><div class="lift"><span>Deadlift / trap bar</span><input name="lw_dead" inputmode="decimal" placeholder="lb"><input name="lr_dead" inputmode="numeric" placeholder="reps"></div><div class="lift"><span>RDL</span><input name="lw_rdl" inputmode="decimal" placeholder="lb"><input name="lr_rdl" inputmode="numeric" placeholder="reps"></div><div class="lift"><span>Bench press</span><input name="lw_bench" inputmode="decimal" placeholder="lb"><input name="lr_bench" inputmode="numeric" placeholder="reps"></div><div class="lift"><span>DB bench (each hand)</span><input name="lw_dbbench" inputmode="decimal" placeholder="lb"><input name="lr_dbbench" inputmode="numeric" placeholder="reps"></div><div class="lift"><span>Overhead press</span><input name="lw_ohp" inputmode="decimal" placeholder="lb"><input name="lr_ohp" inputmode="numeric" placeholder="reps"></div><div class="lift"><span>Row (any)</span><input name="lw_row" inputmode="decimal" placeholder="lb"><input name="lr_row" inputmode="numeric" placeholder="reps"></div><div class="lift"><span>Pull-ups (bodyweight = 0)</span><input name="lw_pullup" inputmode="decimal" placeholder="lb"><input name="lr_pullup" inputmode="numeric" placeholder="reps"></div><div class="lift"><span>Hip thrust</span><input name="lw_hipthrust" inputmode="decimal" placeholder="lb"><input name="lr_hipthrust" inputmode="numeric" placeholder="reps"></div><div class="lift"><span>Split squat / lunge (each hand)</span><input name="lw_split" inputmode="decimal" placeholder="lb"><input name="lr_split" inputmode="numeric" placeholder="reps"></div><div class="lift"><span>Leg press</span><input name="lw_legpress" inputmode="decimal" placeholder="lb"><input name="lr_legpress" inputmode="numeric" placeholder="reps"></div><div class="lift"><span>Goblet squat / KB swing</span><input name="lw_goblet" inputmode="decimal" placeholder="lb"><input name="lr_goblet" inputmode="numeric" placeholder="reps"></div>
+<label>Top 5 exercises you love</label><textarea name="favLifts" placeholder="Trap bar deadlift, incline DB press, Bulgarian split squats..."></textarea>
+<label>Exercises you hate or can't do (and why)</label><textarea name="hateLifts" placeholder="Back squats (low back), burpees..."></textarea>
+<label>Exercises you use with patients that you'd love in your own plan</label><textarea name="ptFavs" placeholder="Copenhagen planks, slant board squats, single-leg RDL to row..."></textarea>
+</div>
+
+<div class="card step" data-step="7"><div class="eyebrow">Step 7 of 13</div><h2>Cardio + conditioning</h2><p class="coach">Medium effort is the base. Tell us what you do now and what you want.</p>
+
+<label>Cardio you do (pick any)</label><div class="chips" data-group="cardioTypes"><label><input type="checkbox" value="Running outside">Running outside</label><label><input type="checkbox" value="Treadmill">Treadmill</label><label><input type="checkbox" value="Bike / Peloton">Bike / Peloton</label><label><input type="checkbox" value="Air bike">Air bike</label><label><input type="checkbox" value="Rowing">Rowing</label><label><input type="checkbox" value="Stairs">Stairs</label><label><input type="checkbox" value="Walking / rucking">Walking / rucking</label><label><input type="checkbox" value="Swimming">Swimming</label><label><input type="checkbox" value="Hiking">Hiking</label><label><input type="checkbox" value="HIIT classes">HIIT classes</label><label><input type="checkbox" value="Sports / pickup">Sports / pickup</label><label><input type="checkbox" value="Jump rope">Jump rope</label></div>
+<div class="g2"><div><label>Usual session (min)</label><input name="cardioMin" type="number" inputmode="numeric" placeholder="30"></div><div><label>Usual distance (mi)</label><input name="cardioMi" inputmode="decimal" placeholder="3"></div></div>
+<div class="g2"><div><label>Easy mile pace</label><input name="easyPace" placeholder="9:30"></div><div><label>Steps per day (guess)</label><input name="steps" type="number" inputmode="numeric" placeholder="10000"></div></div>
+<label>What do you want cardio to do for you?</label><div class="chips" data-group="cardioGoals"><label><input type="checkbox" value="Lose fat">Lose fat</label><label><input type="checkbox" value="Run faster">Run faster</label><label><input type="checkbox" value="Run farther">Run farther</label><label><input type="checkbox" value="Sport conditioning">Sport conditioning</label><label><input type="checkbox" value="Heart health">Heart health</label><label><input type="checkbox" value="Recovery / zone 2">Recovery / zone 2</label><label><input type="checkbox" value="Train for a race">Train for a race</label></div>
+<div class="g2"><div><label>Race or event (optional)</label><input name="eventName" placeholder="Half marathon, Spartan..."></div><div><label>Event date</label><input name="eventDate" type="date"></div></div>
+</div>
+
+<div class="card step" data-step="8"><div class="eyebrow">Step 8 of 13</div><h2>Sports + other activities</h2><p class="coach">Anything active outside the gym counts. We plan around it.</p>
+
+<label>What else do you do? (pick any)</label><div class="chips" data-group="activities"><label><input type="checkbox" value="Basketball">Basketball</label><label><input type="checkbox" value="Pickleball">Pickleball</label><label><input type="checkbox" value="Golf">Golf</label><label><input type="checkbox" value="Softball">Softball</label><label><input type="checkbox" value="Soccer">Soccer</label><label><input type="checkbox" value="Tennis">Tennis</label><label><input type="checkbox" value="Volleyball">Volleyball</label><label><input type="checkbox" value="Hiking">Hiking</label><label><input type="checkbox" value="Cycling">Cycling</label><label><input type="checkbox" value="Martial arts">Martial arts</label><label><input type="checkbox" value="Yoga">Yoga</label><label><input type="checkbox" value="Hunting / fishing">Hunting / fishing</label><label><input type="checkbox" value="Yard / house work">Yard / house work</label><label><input type="checkbox" value="Chasing kids">Chasing kids</label></div>
+<label>Your weekly activities: day, time, how long</label><textarea name="activityDetails" placeholder="Wed 7 PM rec basketball, 60 min. Sat morning golf."></textarea>
+<label>Want any of these to get better? (pick any)</label><div class="chips" data-group="perfGoals"><label><input type="checkbox" value="Jump higher">Jump higher</label><label><input type="checkbox" value="Faster first step">Faster first step</label><label><input type="checkbox" value="Better endurance">Better endurance</label><label><input type="checkbox" value="More power">More power</label><label><input type="checkbox" value="Better agility">Better agility</label><label><input type="checkbox" value="Stay injury-free">Stay injury-free</label><label><input type="checkbox" value="Play for years">Play for years</label></div>
+</div>
+
+<div class="card step" data-step="9"><div class="eyebrow">Step 9 of 13</div><h2>Goals + why</h2><p class="coach">You go 1-on-1 with Brett. What does winning these 3 months look like for you?</p>
+
+<div class="hint">Rank each: 1 = top priority, 5 = does not matter.</div>
+<div id="ranks"></div>
+<label>What are you really training for?</label><textarea name="trainingFor" placeholder="Look better at the beach, keep up with my kids, deadlift 500, feel 25 again"></textarea>
+<label>3-month win, in numbers if you can</label><textarea name="winDef" placeholder="185 lb, 15% body fat, 10 strict pull-ups, sub-24 min 5K"></textarea>
+<label>Body parts you most want to improve</label><div class="chips" data-group="focusMuscles"><label><input type="checkbox" value="Chest">Chest</label><label><input type="checkbox" value="Back">Back</label><label><input type="checkbox" value="Shoulders">Shoulders</label><label><input type="checkbox" value="Arms">Arms</label><label><input type="checkbox" value="Abs / core">Abs / core</label><label><input type="checkbox" value="Glutes">Glutes</label><label><input type="checkbox" value="Quads">Quads</label><label><input type="checkbox" value="Hamstrings">Hamstrings</label><label><input type="checkbox" value="Calves">Calves</label><label><input type="checkbox" value="Overall size">Overall size</label><label><input type="checkbox" value="Overall lean">Overall lean</label></div>
+<label>Why now? What's pushing you?</label><textarea name="driver"></textarea>
+</div>
+
+<div class="card step" data-step="10"><div class="eyebrow">Step 10 of 13</div><h2>Injuries + your body</h2><p class="coach">You know bodies better than anyone. Give us the clinical version.</p>
+
+<label>Areas that give you trouble</label><div class="chips" data-group="trouble"><label><input type="checkbox" value="Neck">Neck</label><label><input type="checkbox" value="Shoulders">Shoulders</label><label><input type="checkbox" value="Elbows">Elbows</label><label><input type="checkbox" value="Wrists / hands">Wrists / hands</label><label><input type="checkbox" value="Upper back">Upper back</label><label><input type="checkbox" value="Low back">Low back</label><label><input type="checkbox" value="Hips">Hips</label><label><input type="checkbox" value="Groin">Groin</label><label><input type="checkbox" value="Hamstrings">Hamstrings</label><label><input type="checkbox" value="Knees">Knees</label><label><input type="checkbox" value="Calves">Calves</label><label><input type="checkbox" value="Achilles">Achilles</label><label><input type="checkbox" value="Ankles">Ankles</label><label><input type="checkbox" value="Feet / plantar fascia">Feet / plantar fascia</label></div>
+<label>Current or lingering issues: what, which side, how long, what aggravates it</label><textarea name="injuryNotes" placeholder="L patellar tendinopathy, 6 months, worse with deep knee flexion under load"></textarea>
+<label>Past surgeries or big injuries</label><textarea name="surgeries" placeholder="R ACL 2015, fully cleared"></textarea>
+<label>Anything hurting RIGHT NOW (pain, not soreness)?</label><input name="painNow" placeholder="No">
+<label>Mobility limits you know you have</label><textarea name="mobilityLimits" placeholder="Limited ankle DF on the left, tight T-spine, hip IR"></textarea>
+<label>Prehab or corrective work you already do</label><textarea name="prehab" placeholder="Copenhagen planks, eccentric calf raises, banded hip work"></textarea>
+<label>Movements to avoid or modify</label><input name="avoid" placeholder="Overhead pressing with a barbell">
+<label>Doctor restrictions, conditions, or meds that matter (optional)</label><textarea name="conditions" placeholder="Optional"></textarea>
+</div>
+
+<div class="card step" data-step="11"><div class="eyebrow">Step 11 of 13</div><h2>Sleep + recovery</h2><p class="coach">Same scoring as Brett: sleep, water, and recovery all count.</p>
+
+<div class="g2"><div><label>Sleep most nights (hrs)</label><input name="sleepNow" type="number" inputmode="decimal" placeholder="7"></div><div><label>Sleep quality</label><select name="sleepQuality"><option>Great</option><option selected>OK</option><option>Poor</option><option>Kids wake me up</option></select></div></div>
+<label>Recovery tools you can use</label><div class="chips" data-group="recovery"><label><input type="checkbox" value="Hot tub">Hot tub</label><label><input type="checkbox" value="Sauna">Sauna</label><label><input type="checkbox" value="Cold plunge">Cold plunge</label><label><input type="checkbox" value="Foam roller">Foam roller</label><label><input type="checkbox" value="Massage gun">Massage gun</label><label><input type="checkbox" value="Compression boots">Compression boots</label><label><input type="checkbox" value="Stim / e-stim">Stim / e-stim</label><label><input type="checkbox" value="Epsom bath">Epsom bath</label><label><input type="checkbox" value="Massage / soft tissue at work">Massage / soft tissue at work</label></div>
+<label>How sore are you most days?</label><select name="soreness"><option>Rarely sore</option><option>A little, normal</option><option>Often beat up</option></select>
+<label>Stretching / mobility now</label><select name="mobilityNow"><option>Almost never</option><option>A few minutes after workouts</option><option>Most days</option><option>Every day, dialed in</option></select>
+<label>Evening wind-down you would actually do</label><div class="chips" data-group="winddown"><label><input type="checkbox" value="Reading">Reading</label><label><input type="checkbox" value="Stretching">Stretching</label><label><input type="checkbox" value="Meditation / breathing">Meditation / breathing</label><label><input type="checkbox" value="Prayer / devotional">Prayer / devotional</label><label><input type="checkbox" value="Journaling">Journaling</label><label><input type="checkbox" value="Affirmations">Affirmations</label><label><input type="checkbox" value="No screens">No screens</label></div>
+</div>
+
+<div class="card step" data-step="12"><div class="eyebrow">Step 12 of 13</div><h2>Food + drinks</h2><p class="coach">Same targets as Brett: protein, water, and real food. No crazy diet.</p>
+
+<label>Eating style</label><select name="dietStyle"><option>Eat everything</option><option>Mostly whole foods</option><option>High protein / I track macros</option><option>Low carb</option><option>Intermittent fasting</option><option>Vegetarian</option></select>
+<div class="g2"><div><label>Protein now (grams/day, guess)</label><input name="proteinNow" type="number" inputmode="numeric"></div><div><label>Do you track food?</label><select name="trackFood"><option>No</option><option>Sometimes</option><option>Yes, daily</option></select></div></div>
+<label>Allergies or foods you will NOT eat</label><input name="noFoods">
+<label>Favorite proteins</label><div class="chips" data-group="proteins"><label><input type="checkbox" value="Chicken">Chicken</label><label><input type="checkbox" value="Beef">Beef</label><label><input type="checkbox" value="Turkey">Turkey</label><label><input type="checkbox" value="Pork">Pork</label><label><input type="checkbox" value="Salmon">Salmon</label><label><input type="checkbox" value="Shrimp">Shrimp</label><label><input type="checkbox" value="Eggs">Eggs</label><label><input type="checkbox" value="Greek yogurt">Greek yogurt</label><label><input type="checkbox" value="Cottage cheese">Cottage cheese</label><label><input type="checkbox" value="Protein shakes">Protein shakes</label><label><input type="checkbox" value="Jerky">Jerky</label></div>
+<label>Typical breakfast</label><input name="breakfast">
+<label>Typical lunch at work</label><input name="lunch" placeholder="Packed, fast food, skip it">
+<label>Typical dinner</label><input name="dinner">
+<label>Snacks / late-night habits</label><input name="snacks">
+<div class="g2"><div><label>Coffee (cups/day)</label><input name="coffee" type="number" inputmode="numeric"></div><div><label>Soda / energy drinks (per day)</label><input name="soda" type="number" inputmode="numeric"></div></div>
+<div class="g2"><div><label>Alcohol (drinks/week)</label><input name="alcohol" type="number" inputmode="numeric"></div><div><label>Water now (oz/day, guess)</label><input name="water" type="number" inputmode="numeric"></div></div>
+<label>Supplements (name and dose, one per line)</label><textarea name="supplements" placeholder="Creatine 5 g&#10;Whey 1 scoop"></textarea>
+</div>
+
+<div class="card step" data-step="13"><div class="eyebrow">Step 13 of 13</div><h2>The 1-on-1 with Brett</h2><p class="coach">Last one. This is how the app keeps you locked in, and how you beat your brother.</p>
+
+<div class="vs"><span>NICK</span>vs<span class="o">BRETT</span></div>
+<label>What made you fall off in the past?</label><textarea name="pastQuit"></textarea>
+<label>Coaching style you want</label><select name="tone"><option>Supportive coach</option><option>Straight shooter, no fluff</option><option selected>Push me hard</option></select>
+<label>Motivators (pick any)</label><div class="chips" data-group="motivators"><label><input type="checkbox" value="Beating Brett">Beating Brett</label><label><input type="checkbox" value="Streaks">Streaks</label><label><input type="checkbox" value="Badges and levels">Badges and levels</label><label><input type="checkbox" value="Progress charts">Progress charts</label><label><input type="checkbox" value="PR tracking">PR tracking</label><label><input type="checkbox" value="Daily quotes / affirmations">Daily quotes / affirmations</label><label><input type="checkbox" value="Weekly check-ins">Weekly check-ins</label></div>
+<label>Trash talk level in the app</label><select name="trash"><option>Keep it clean</option><option selected>Light jabs</option><option>Full brother mode</option></select>
+<label>3 lines you want to see on tough mornings</label><textarea name="affirmations" placeholder="One per line"></textarea>
+<label>Favorite app color</label><select name="accent"><option value="#3ecf7a">Green</option><option value="#4cc9f0">Ice blue</option><option value="#a78bfa">Purple</option><option value="#ff3b5c">Red</option><option value="#facc15">Gold</option><option value="#ff8200">Orange (Brett's)</option></select>
+<label>Anything else Brett should know to build your app?</label><textarea name="anythingElse"></textarea>
+</div>
+
+</form>
+<section class="finish" data-step="14">
+  <div class="burst"><img src="icon-512.png" alt=""></div>
+  <h1 id="doneH">You're in.</h1>
+  <p id="doneP">Send it and Brett builds your app.</p>
+  <button class="btn primary" id="send" type="button">Send to Brett</button>
+  <div id="sentMsg"></div>
+  <a class="btn sec" id="sms" href="#">Text it to Brett too</a>
+  <button class="btn green" id="copy" type="button">Copy my answers</button>
+  <button class="btn sec" id="edit" type="button">Go back and edit</button>
+  <details><summary>Show my answers</summary><textarea id="json" readonly></textarea></details>
+</section>
+<div class="signoff"><img src="gs-mark.png" alt=""><span>Train. Fuel. Read. Recover. <b class="ball">BALL</b> out your Life.</span></div>
+</main>
+<div class="bar"><button class="back" id="back" type="button">Back</button><button class="next" id="next" type="button">Let's go</button></div>
+<div class="toast" id="toast"></div>
+<script>
+/* Nick's deep-dive intake (profileSchema 2). Saves to /.netlify/functions/intake and can be texted or copied to Brett. */
+const TOTAL = 13, DONE = TOTAL + 1;
+const GOALS = [["strength", "Get stronger"], ["muscle", "Build muscle / size"], ["fatloss", "Lose fat / get lean"], ["conditioning", "Conditioning / endurance"], ["athletic", "Athletic performance"], ["injury", "Stay healthy + mobile"], ["longevity", "Long-term health"]];
+document.getElementById("ranks").innerHTML = GOALS.map(g => `<div class="rank"><span>${g[1]}</span><select name="goal_${g[0]}">${[1, 2, 3, 4, 5].map(n => `<option ${n === 3 ? "selected" : ""}>${n}</option>`).join("")}</select></div>`).join("");
+const F = document.getElementById("f"), DK = "gameShapeNickIntake";
+const Q = new URLSearchParams(location.search), PHONE = (Q.get("phone") || "").replace(/[^0-9+]/g, "");
+function collect() {
+  const o = {};
+  F.querySelectorAll("input[name]:not([type=radio]),select[name],textarea[name]").forEach(el => o[el.name] = el.value);
+  F.querySelectorAll("[data-radio]").forEach(g => { const c = g.querySelector("input:checked"); o[g.dataset.radio] = c ? c.value : ""; });
+  F.querySelectorAll("[data-group]").forEach(g => o[g.dataset.group] = [...g.querySelectorAll("input:checked")].map(i => i.value));
+  return o;
+}
+function restore(o) {
+  F.querySelectorAll("input[name]:not([type=radio]),select[name],textarea[name]").forEach(el => { if (o[el.name] != null) el.value = o[el.name]; });
+  F.querySelectorAll("[data-radio]").forEach(g => g.querySelectorAll("input").forEach(i => i.checked = String(o[g.dataset.radio]) === i.value));
+  F.querySelectorAll("[data-group]").forEach(g => g.querySelectorAll("input").forEach(i => i.checked = (o[g.dataset.group] || []).includes(i.value)));
+}
+try { const d = localStorage.getItem(DK); if (d) restore(JSON.parse(d)); } catch (e) {}
+const saveDraft = () => { try { localStorage.setItem(DK, JSON.stringify(collect())); } catch (e) {} };
+F.addEventListener("input", saveDraft); F.addEventListener("change", saveDraft);
+function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.style.display = "block"; setTimeout(() => t.style.display = "none", 2400); }
+const lines = s => (s || "").split("\n").map(x => x.trim()).filter(Boolean);
+function build() {
+  const r = collect(), n = x => x === "" || x == null ? null : +x;
+  const LIFTS = ["squat", "dead", "rdl", "bench", "dbbench", "ohp", "row", "pullup", "hipthrust", "split", "legpress", "goblet"];
+  const lifts = {}; LIFTS.forEach(k => { if (r["lw_" + k] || r["lr_" + k]) lifts[k] = { lb: n(r["lw_" + k]), reps: n(r["lr_" + k]) }; });
+  const week = {}; ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].forEach(d => week[d] = r["week" + d] || "");
+  return {
+    profileSchema: 2, id: "nick", league: "brothers", rival: "brett", createdAt: new Date().toISOString().slice(0, 10),
+    person: { name: r.name || "Nick", age: n(r.age), heightIn: (n(r.heightFt) || 0) * 12 + (n(r.heightIn) || 0), weight: n(r.weight), waist: n(r.waist), goalWeight: n(r.goalWeight), bodyFat: n(r.bodyFat), restingHR: n(r.restingHR), phone: r.phone, tracker: r.tracker, shapeSelf: n(r.shape) },
+    work: { job: r.job, days: r.workDays, start: r.workStart, end: r.workEnd, onFeet: r.onFeet },
+    schedule: { wake: r.wake, bedtime: r.bedtime, trainWindows: r.trainWindows, workoutWhen: r.workoutWhen, workoutMin: n(r.workoutMin), blockedDays: r.blockedDays, evenings: r.evenings },
+    equipment: { clinic: { weights: r.eqWeights, machines: r.eqMachines, rehab: r.eqRehab, cardio: r.eqCardio, other: r.eqOther }, maxDB: n(r.maxDB), maxKB: n(r.maxKB), home: r.eqHome, otherGym: r.otherGym },
+    training: { liftDays: n(r.liftDays), cardioDays: n(r.cardioDays), split: r.split, week, trainingAge: r.trainingAge, intensity: n(r.intensity), likeNow: r.likeNow, missingNow: r.missingNow,
+      prefs: { sets: r.setsPref, reps: r.repsPref, rest: r.restPref, exercises: r.exPref, methods: r.methods }, planMode: r.planMode, pushLevel: n(r.pushLevel), dreamWeek: r.dreamWeek,
+      lifts, favorites: r.favLifts, hates: r.hateLifts, ptFavorites: r.ptFavs },
+    cardio: { types: r.cardioTypes, minutes: n(r.cardioMin), miles: r.cardioMi, easyPace: r.easyPace, steps: n(r.steps), goals: r.cardioGoals, event: r.eventName ? { name: r.eventName, date: r.eventDate || null } : null },
+    activities: { list: r.activities, details: r.activityDetails, perfGoals: r.perfGoals },
+    goals: { ranked: GOALS.map(g => ({ id: g[0], rank: +r["goal_" + g[0]] })).sort((a, b) => a.rank - b.rank), trainingFor: r.trainingFor, win: r.winDef, focusMuscles: r.focusMuscles, driver: r.driver },
+    health: { troubleAreas: r.trouble, injuryNotes: r.injuryNotes, surgeries: r.surgeries, painNow: r.painNow, mobilityLimits: r.mobilityLimits, prehab: r.prehab, avoid: r.avoid, conditions: r.conditions },
+    recovery: { sleepNow: n(r.sleepNow), sleepQuality: r.sleepQuality, tools: r.recovery, soreness: r.soreness, mobilityNow: r.mobilityNow, winddown: r.winddown },
+    nutrition: { style: r.dietStyle, proteinNow: n(r.proteinNow), tracks: r.trackFood, noFoods: r.noFoods, proteins: r.proteins, breakfast: r.breakfast, lunch: r.lunch, dinner: r.dinner, snacks: r.snacks, coffee: n(r.coffee), soda: n(r.soda), alcohol: n(r.alcohol), water: n(r.water) },
+    supplements: lines(r.supplements),
+    motivation: { pastQuit: r.pastQuit, tone: r.tone, motivators: r.motivators, trashTalk: r.trash, affirmations: lines(r.affirmations), anythingElse: r.anythingElse },
+    theme: { accent: r.accent },
+  };
+}
+const STEPS = [document.querySelector(".hero"), ...document.querySelectorAll(".step"), document.querySelector(".finish")];
+let cur = 0; try { cur = Math.min(+(localStorage.getItem(DK + "_step") || 0), TOTAL); } catch (e) {}
+function show(i) {
+  cur = Math.max(0, Math.min(STEPS.length - 1, i));
+  STEPS.forEach((s, k) => s.classList.toggle("on", k === cur));
+  document.getElementById("prog").style.width = (cur === 0 ? 0 : Math.min(100, Math.round(cur / TOTAL * 100))) + "%";
+  document.getElementById("cnt").textContent = cur === 0 ? "Welcome" : cur === DONE ? "Done" : "Step " + cur + " of " + TOTAL;
+  document.getElementById("back").style.visibility = cur === 0 ? "hidden" : "visible";
+  document.querySelector(".bar").style.display = cur === DONE ? "none" : "flex";
+  document.getElementById("next").textContent = cur === 0 ? "Let's go" : cur === TOTAL ? "Finish" : "Next";
+  try { localStorage.setItem(DK + "_step", cur < DONE ? cur : TOTAL); } catch (e) {}
+  window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+  if (cur === DONE) finish();
+}
+let SENT = false;
+function finish() {
+  const data = build(), j = JSON.stringify(data, null, 1), nm = data.person.name || "Nick";
+  document.getElementById("json").value = j;
+  document.getElementById("doneH").textContent = "You're in, " + nm + ".";
+  document.getElementById("doneP").textContent = "Tap Send and your answers go straight to Brett. He builds your app and your 1-on-1 match from here.";
+  const sms = document.getElementById("sms");
+  if (PHONE) sms.href = "sms:" + PHONE + "&body=" + encodeURIComponent("Game Shape intake for " + nm + ":\n" + JSON.stringify(data)); else sms.style.display = "none";
+  if (!SENT) send();
+}
+function send() {
+  const out = document.getElementById("sentMsg"), data = build();
+  if (!/^https?:$/.test(location.protocol)) { out.innerHTML = '<div class="sent err">Sending works on the live link. Use Copy my answers.</div>'; return; }
+  out.innerHTML = '<div class="sent">Sending...</div>';
+  fetch("/.netlify/functions/intake", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: "nick", name: data.person.name || "Nick", profile: data }) })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(() => { SENT = true; out.innerHTML = '<div class="sent">✅ Sent to Brett. Change something? Edit it and tap Send again.</div>'; document.getElementById("send").textContent = "Send again"; })
+    .catch(() => { out.innerHTML = '<div class="sent err">Couldn\'t send. Check your signal and tap Send to Brett, or use Copy my answers and text them.</div>'; });
+}
+document.getElementById("send").addEventListener("click", send);
+document.getElementById("next").addEventListener("click", () => show(cur + 1));
+document.getElementById("back").addEventListener("click", () => show(cur - 1));
+document.getElementById("edit").addEventListener("click", () => { SENT = false; show(TOTAL); });
+document.getElementById("copy").addEventListener("click", () => {
+  const j = document.getElementById("json").value;
+  try { navigator.clipboard.writeText(j).then(() => toast("Copied. Paste it in a text to Brett."), () => toast("Open Show my answers, then Select All, Copy")); } catch (e) { toast("Open Show my answers, then Select All, Copy"); }
+});
+let tx = null, ty = null;
+document.addEventListener("touchstart", e => { if (e.target.closest("input,textarea,select,label")) return; tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+document.addEventListener("touchend", e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null; if (Math.abs(dx) > 70 && Math.abs(dy) < 50 && cur < DONE) show(cur + (dx < 0 ? 1 : -1)); }, { passive: true });
+document.getElementById("hdrDate").textContent = new Date().toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+show(cur);
+</script>
+</body>
+</html>
