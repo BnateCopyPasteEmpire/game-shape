@@ -25,7 +25,7 @@ a{color:var(--green)}
 .wrap{max-width:640px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .backgs{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
-.cpe{height:26px;opacity:.75}
+.cpe{height:30px;opacity:1;filter:drop-shadow(0 0 8px rgba(0,245,255,.18))}
 .iconb{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;padding:0;cursor:pointer}
 h1{font:800 40px/1 Montserrat,system-ui,sans-serif;letter-spacing:-1px;margin:16px 0 6px;display:flex;align-items:center;gap:12px}
 h1 img{width:52px;height:52px;border-radius:13px;box-shadow:0 0 22px rgba(251,191,36,.25)}
@@ -136,13 +136,13 @@ details[open] .body{animation:fadein .35s ease}
 <div class="wrap">
   <div class="top">
     <a class="backgs" id="backGs" href="/">&larr; Game Shape</a>
-    <div class="row" style="gap:8px"><img class="cpe" src="cpe-logo.png" alt="Copy Paste Empire"><button class="iconb" id="shareBtn" aria-label="Share Bankroll"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8h16v-8"/><path d="M12 3v13"/><path d="M7 8l5-5 5 5"/></svg></button></div>
+    <div class="row" style="gap:8px"><img class="cpe" src="cpe-logo.png?v=2" alt="Copy Paste Empire"><button class="iconb" id="shareBtn" aria-label="Share Bankroll"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8h16v-8"/><path d="M12 3v13"/><path d="M7 8l5-5 5 5"/></svg></button></div>
   </div>
   <h1><img src="bankroll-icon.png" alt=""><span id="appName">Bank<b>roll</b></span></h1>
   <div class="meta" id="meta"><span>Loading today's brief...</span></div>
   <div class="disc" id="discTop">Education, not financial advice. Talk to a licensed professional before you invest.</div>
   <div id="main"></div>
-  <div class="foot"><img src="bankroll-logo.png" alt="Bankroll" style="height:72px;border-radius:16px;opacity:1;margin-bottom:10px"><img src="cpe-logo.png" alt="">Education, not financial advice. Talk to a licensed professional before you invest.<br>Made by Copy Paste Empire. No login. No tracking.</div>
+  <div class="foot"><img src="bankroll-logo.png" alt="Bankroll" style="height:72px;border-radius:16px;opacity:1;margin-bottom:10px"><img src="cpe-logo.png?v=2" alt="">Education, not financial advice. Talk to a licensed professional before you invest.<br>Made by Copy Paste Empire. No login. No tracking.</div>
 </div>
 <div class="toast" id="toast"></div>
 <script>
