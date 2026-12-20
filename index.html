@@ -717,6 +717,9 @@ img,svg,video{max-width:100%}
 .pl-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.pl-row:last-child{border:0}.pl-row i{font-style:normal;width:22px;text-align:center;color:var(--ink-2)}.pl-row.ok i{color:var(--green);font-weight:900}.pl-row span{flex:1;font-weight:700}.pl-row b{font-weight:800}
 .pl-wk{display:grid;grid-template-columns:40px 1fr 20px;gap:8px;padding:6px 0;font-size:14px}.pl-wk span{color:var(--ink-2);font-weight:700}.pl-wk.now{background:var(--surface);border-radius:8px;padding:6px}.pl-wk.done i{color:var(--green);font-weight:900}.pl-wk i{font-style:normal}
 .rm-row{cursor:pointer}
+.bw-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;margin:5px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}.bw-row>span{display:flex;flex-direction:column;gap:2px;min-width:0}.bw-row i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;background:var(--surface);color:var(--ink-2)}.bw-row.on{border:2px solid var(--green)}.bw-row.on i{background:var(--green);color:#fff}
+.bw-h{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:14px 0 4px}.bw-q{width:100%;margin:6px 0 2px}.bw-pick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.bw-bar{position:sticky;bottom:0;display:flex;gap:8px;padding:12px 0 4px;background:linear-gradient(to top,var(--card) 70%,transparent)}
 .fb-anon{margin-top:10px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.14);border-radius:10px;padding:8px 10px}.fb-anon.in{background:var(--card2);color:var(--ink);margin:-4px 0 4px}
 .fb-name{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}.fb-name input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none;accent-color:var(--green)}
 .ik-pre{white-space:pre-wrap;word-break:break-word;font-size:11px;background:var(--surface);border-radius:10px;padding:10px;max-height:50vh;overflow:auto;margin-top:10px}
@@ -1006,8 +1009,9 @@ const IDENTITY = [
 
 
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
-const APP_VERSION = "3.14.0";
+const APP_VERSION = "3.14.1";
 const CHANGELOG = {
+  "3.14.1": ["Also from our very own EPC Tropics: Build my own. Tap Change, then Build my own, and hand-pick exercises from everything you've done so far. Same videos, sets, reps, and rest timer. Your planned workout still loads every day around games and practices."],
   "3.14.0": ["Suggested by our very own EPC Tropics: pick your own workout. Tap Change on today's workout to pick where you're training and which workout fits your day. Points are the same either way.", "Suggested by our very own EPC Tropics: see each other's day, not just the score. Tap a name on the Live scoreboard (or See his day on the Score tab) for his workout, water, protein, sleep, reading, miles, streak, and week."],
   "3.13.1": ["Admin: Intakes inbox."],
   "3.12.3": ["Small updates now install quietly, with no pop-up."],
@@ -1634,10 +1638,35 @@ function pickWoHTML(s) {
   return `${sheetTitle(s === t ? "Change today's workout" : "Change " + fmtShort(s))}
   <div class="small muted" style="margin-bottom:12px">Pick what fits your day. Points are the same no matter which workout you do.</div>
   ${locs.length > 1 ? `<div class="small" style="font-weight:800;margin-bottom:6px">Where are you training?</div><div class="row" style="gap:8px;margin-bottom:14px">${locs.map(k => `<button class="chip ${lc === k ? "on" : ""}" style="flex:1" data-act="pwLoc" data-date="${s}" data-v="${k}">${lc === k ? "✓ " : ""}${esc(LOCS[k] || k)}</button>`).join("")}</div>` : ""}
-  <div class="small" style="font-weight:800;margin-bottom:6px">Which workout?</div>
-  ${opts.map(k => { const T = TPL[k] || {}, on = cur === k; return `<button class="pw-opt ${on ? "on" : ""}" data-act="pwPick" data-date="${s}" data-v="${k}"><span><b>${esc(T.focus || k)}</b><span class="small muted">${T.min ? T.min + " min" : ""}${k === plan ? " • your plan for this day" : ""}</span></span><i>${on ? "✓" : ""}</i></button>`; }).join("")}
-  ${l.pick ? `<button class="btn block" style="margin-top:12px" data-act="pwReset" data-date="${s}">Back to my plan</button>` : ""}
+  <button class="pw-opt ${l.custom && l.custom.length ? "on" : ""}" style="border-style:dashed" data-act="sheet" data-k="buildwo" data-a="${s}"><span><b>🛠️ Build my own</b><span class="small muted">${l.custom && l.custom.length ? "My Pick: " + l.custom.length + " exercises • tap to edit" : "Hand-pick exercises you've done before"}</span></span><i>${l.custom && l.custom.length ? "✓" : "›"}</i></button>
+  <div class="small" style="font-weight:800;margin:14px 0 6px">Or pick a full workout</div>
+  ${opts.map(k => { const T = TPL[k] || {}, on = cur === k && !(l.custom && l.custom.length); return `<button class="pw-opt ${on ? "on" : ""}" data-act="pwPick" data-date="${s}" data-v="${k}"><span><b>${esc(T.focus || k)}</b><span class="small muted">${T.min ? T.min + " min" : ""}${k === plan ? " • your plan for this day" : ""}</span></span><i>${on ? "✓" : ""}</i></button>`; }).join("")}
+  ${l.pick || (l.custom && l.custom.length) ? `<button class="btn block" style="margin-top:12px" data-act="pwReset" data-date="${s}">Back to my plan</button>` : ""}
   <button class="btn primary block" style="margin-top:8px" data-act="closeSheet">Done</button>`;
+}
+/* v3.14.1: Build my own. Pick exercises from everything you've done so far plus everything in your workouts. Same workout mode, videos, sets, rest timer. */
+function myExerciseIds() {
+  const ids = new Set(), add = m => { const id = Array.isArray(m) ? m[0] : m; if (LIB[id]) ids.add(id); };
+  woOptions().forEach(k => { const T = TPL[k]; if (!T) return; (T.main || []).forEach(add); (T.core || []).forEach(add); if (T.byLoc) Object.values(T.byLoc).forEach(v => { (v.A || []).forEach(add); (v.B || []).forEach(add); }); });
+  if (PERSON && PERSON.gymSwap) Object.values(PERSON.gymSwap).forEach(k => { const T = TPL[k]; if (T) { (T.main || []).forEach(add); (T.core || []).forEach(add); } });
+  return ids;
+}
+function doneCounts() { const c = {}; Object.values(S.logs).forEach(l => Object.entries((l && l.sets) || {}).forEach(([id, a]) => { if (LIB[id] && (a || []).some(Boolean)) c[id] = (c[id] || 0) + 1; })); return c; }
+function buildWoHTML(s) {
+  s = s || todayStr(); const t = todayStr();
+  if (!UI.bw || UI.bw.date !== s) { const l = S.logs[s] || {}; UI.bw = { date: s, ids: Array.isArray(l.custom) ? l.custom.slice() : [], q: "" }; }
+  const B = UI.bw, cnt = doneCounts(), pool = new Set([...myExerciseIds(), ...Object.keys(cnt)]);
+  const all = [...pool].filter(id => LIB[id]).sort((a, b) => (cnt[b] || 0) - (cnt[a] || 0) || LIB[a].name.localeCompare(LIB[b].name));
+  const q = (B.q || "").toLowerCase(), match = id => !q || (LIB[id].name + " " + (LIB[id].target || "")).toLowerCase().includes(q);
+  const done = all.filter(id => cnt[id] && match(id)), more = all.filter(id => !cnt[id] && match(id));
+  const row = id => { const ex = LIB[id], n = B.ids.indexOf(id); return `<button class="bw-row ${n >= 0 ? "on" : ""}" data-act="bwTog" data-id="${id}"><i>${n >= 0 ? n + 1 : "+"}</i><span><b>${esc(ex.name)}</b><span class="small muted">${esc(ex.target || "")}${cnt[id] ? " • done " + cnt[id] + "x" : ""}</span></span></button>`; };
+  return `${sheetTitle(s === t ? "Build my own workout" : "Build " + fmtShort(s))}
+  <div class="small muted" style="margin-bottom:10px">Tap exercises in the order you want them. You get the same videos, sets, reps, and rest timer. Warm-up and cool-down stay in.</div>
+  ${B.ids.length ? `<div class="bw-pick">${B.ids.map((id, i) => `<span class="tg">${i + 1}. ${esc(LIB[id].name)}</span>`).join(" ")}</div>` : ""}
+  <input class="bw-q" placeholder="Search exercises" value="${esc(B.q || "")}" oninput="UI.bw.q=this.value;clearTimeout(window.__bwq);window.__bwq=setTimeout(()=>{renderSheet();const q=document.querySelector('.bw-q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}},250)">
+  ${done.length ? `<div class="bw-h">You've done these</div>${done.map(row).join("")}` : ""}
+  ${more.length ? `<div class="bw-h">More from your workouts</div>${more.map(row).join("")}` : ""}
+  <div class="bw-bar"><button class="btn" data-act="bwClear">Clear</button><button class="btn primary" style="flex:2" data-act="bwSave" ${B.ids.length ? "" : "disabled"}>${B.ids.length ? "Use these " + B.ids.length : "Pick at least 1"}</button></div>`;
 }
 /* v3.14.0 (EPC Tropics idea): see each other's home page, not just the score. */
 function myHomeSnap() {
@@ -1646,7 +1675,7 @@ function myHomeSnap() {
   const week = []; for (let i = 0; i < 7; i++) { const d = addDays(ws, i), ld = S.logs[d] || {}; let f = ""; try { const T = TPL[tplKey(dayInfo(d))] || {}; f = T.short || T.focus || ""; } catch (e) {} week.push({ d, f, done: !!(ld.done || ld.mvdDone) }); }
   let sl = null; try { sl = sleepOf(l); } catch (e) {}
   let stk = 0; try { stk = streak(); } catch (e) {}
-  return { date: t, wo, woDone: !!(l.done || l.mvdDone), quick: !!l.mvdDone && !l.done, picked: !!l.pick, loc: LOCS[todayLoc(t)] || "", water: +l.water || 0, protein: +l.protein || 0, sleep: sl, read: +l.reading || 0, miles: Math.round(cardioMi(t) * 10) / 10, streak: stk, week };
+  return { date: t, wo, woDone: !!(l.done || l.mvdDone), quick: !!l.mvdDone && !l.done, picked: !!(l.pick || (l.custom && l.custom.length)), loc: LOCS[todayLoc(t)] || "", water: +l.water || 0, protein: +l.protein || 0, sleep: sl, read: +l.reading || 0, miles: Math.round(cardioMi(t) * 10) / 10, streak: stk, week };
 }
 function playerHTML(id) {
   const t = todayStr(), me = id === PID, p = me ? { id: PID, name: myName(), accent: ACCENT } : ((SB.standings || []).find(x => x.id === id) || { id, name: id });
@@ -1753,6 +1782,8 @@ function buildSession(s, mvd) {
   const loc0 = todayLoc(s), wkB = weekNum(s) > 0 && weekNum(s) % 2 === 0;
   let src = T.main, abTag = "";
   if (T.byLoc) { const v = T.byLoc[loc0] || T.byLoc.home; if (v) { src = wkB && v.B ? v.B : v.A; if (v.B) abTag = wkB ? " (Week B)" : " (Week A)"; } }
+  const myPick = S.logs[s] && Array.isArray(S.logs[s].custom) ? S.logs[s].custom.filter(id => LIB[id]) : null;
+  if (myPick && myPick.length) src = myPick;
   let slots = [];
   src.forEach(m => {
     let id = Array.isArray(m) ? m[0] : m, fixed = Array.isArray(m) ? m[1] : null;
@@ -1770,12 +1801,13 @@ function buildSession(s, mvd) {
   const loc = todayLoc(s); if (loc) main = locSwap(main, loc); if (loc === "ymca" && !PERSON) main = ymcaUp(main, info);
   const su9 = C().setup || {}, lightNote = loc === "home" && (su9.equip || []).includes("db") && +su9.maxDB > 0 && +su9.maxDB < 30 && !(PERSON && PERSON.highReps) ? " Light dumbbells at home: 3 sec lowering, pause at the bottom, and take sets to 1 or 2 reps from failure." : "";
   let warm = T.warm.slice(), core = T.core.map(id => ({ id, ex: LIB[id], sets: T.coreSets || Math.min(2, ph.sets) })), cool = T.cool.slice();
+  if (myPick && myPick.length) { const W = TPL[woOptions().find(k => TPL[k] && (TPL[k].warm || []).length > 2 && (TPL[k].cool || []).length > 2)] || {}; if (warm.length < 3) warm = (W.warm || warm).slice(); if (cool.length < 3) cool = (W.cool || cool).slice(); }
   if (mvd) { warm = warm.slice(0, 3); main = main.slice(0, 3).map(m => Object.assign({}, m, { sets: Math.min(2, m.sets) })); core = core.slice(0, 1); cool = cool.slice(0, 3); }
   const tips = T.tips || TIPS[info.type] || TIPS.FLEX, tip = tips[pd(s).getDate() % tips.length];
   const wins = myWindows(), lg = S.logs[s];
-  if (wins.length) { const tm = (lg && lg.slot ? "Trained: " + lg.slot : wins.length > 2 ? "Pick today's window" : wins.join(" or ")) + (loc ? " • " + LOCS[loc] : ""); return { date: s, info, ph, key, focus: T.focus + abTag, min: mvd ? 15 : T.min, warm, main, core, cool, tub: T.tub, tip, time: tm, note: T.note + lightNote + (lg && /after kids|8 to 10/i.test(lg.slot || "") ? " Late session: finish 60 min before bed and skip caffeine." : ""), run: !!T.run }; }
+  if (wins.length) { const tm = (lg && lg.slot ? "Trained: " + lg.slot : wins.length > 2 ? "Pick today's window" : wins.join(" or ")) + (loc ? " • " + LOCS[loc] : ""); return { date: s, info, ph, key, focus: myPick && myPick.length ? "My Pick: " + myPick.length + " exercises" : T.focus + abTag, min: mvd ? 15 : myPick && myPick.length ? Math.max(20, myPick.length * 7 + 10) : T.min, warm, main, core, cool, tub: T.tub, tip, time: tm, note: myPick && myPick.length ? "Your hand-picked session. Same videos, sets, and rest timer." : T.note + lightNote + (lg && /after kids|8 to 10/i.test(lg.slot || "") ? " Late session: finish 60 min before bed and skip caffeine." : ""), run: !!T.run && !(myPick && myPick.length), mine: !!(myPick && myPick.length) }; }
   const wt = (C().times && C().times.workout) || "05:00", wh = +wt.split(":")[0], time = info.midday ? "12:00 PM (sleep in)" : ((wh % 12) || 12) + ":" + wt.split(":")[1] + (wh < 12 ? " AM" : " PM");
-  return { date: s, info, ph, key, focus: T.focus + abTag, min: mvd ? 15 : T.min, warm, main, core, cool, tub: T.tub, tip, time, note: T.note + lightNote, run: !!T.run };
+  return { date: s, info, ph, key, focus: myPick && myPick.length ? "My Pick: " + myPick.length + " exercises" : T.focus + abTag, min: mvd ? 15 : myPick && myPick.length ? Math.max(20, myPick.length * 7 + 10) : T.min, warm, main, core, cool, tub: T.tub, tip, time, note: myPick && myPick.length ? "Your hand-picked session. Same videos, sets, and rest timer." : T.note + lightNote, run: !!T.run && !(myPick && myPick.length), mine: !!(myPick && myPick.length) };
 }
 
 /* ---------------------------- STATS ---------------------------- */
@@ -2883,7 +2915,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const CHK = '<svg viewBox="0 0 24 24" fill="none" stroke="#1a0d00" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
 const typeBadge = (t, extra, label) => `<span class="badge ${t}" style="--T:var(--${t})"><span class="dot"></span>${label || TYPE_NAME[t]}${extra ? " " + extra : ""}</span>`;
-const badgeFor = info => PERSON && PERSON.weekPlan ? typeBadge(info.type, "", (TPL[tplKey(info)] || {}).short) : typeBadge(info.type, info.leg || "");
+const badgeFor = info => (S.logs[info.date] && (S.logs[info.date].custom || []).length) ? typeBadge(info.type, "", "My Pick") : PERSON && PERSON.weekPlan ? typeBadge(info.type, "", (TPL[tplKey(info)] || {}).short) : typeBadge(info.type, info.leg || "");
 function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2200); }
 function buzz() { try { navigator.vibrate && navigator.vibrate(15); } catch (e) {} }
 function ring(val, goal, color, label, unit) {
@@ -2930,7 +2962,7 @@ function renderToday() {
   if (nextCheckin() === s) out += `<div class="banner info"><b>4-week check-in today</b>Weigh in, measure your waist, and fill out the check-in in Progress.<div style="margin-top:10px"><button class="btn sm" data-tab="progress">Open check-in</button></div></div>`;
   // workout: one compact card
   const done = l.done || l.mvdDone, tl = todayLoc(s);
-  out += `<div class="card wo-mini"><div class="row between" style="align-items:flex-start;gap:10px"><button class="wo-mini-t" data-tab="train"><span class="eyebrow">${esc(sess.time)} • ${sess.min} min${tl ? " • " + esc(LOCS[tl] || "") : ""}</span><b>${esc(sess.focus)} <span class="scr-go">›</span></b></button><button class="chip sm" style="flex:none" data-act="sheet" data-k="pickwo" data-a="${s}">${l.pick ? "✓ Picked" : "Change"}</button></div>
+  out += `<div class="card wo-mini"><div class="row between" style="align-items:flex-start;gap:10px"><button class="wo-mini-t" data-tab="train"><span class="eyebrow">${esc(sess.time)} • ${sess.min} min${tl ? " • " + esc(LOCS[tl] || "") : ""}</span><b>${esc(sess.focus)} <span class="scr-go">›</span></b></button><button class="chip sm" style="flex:none" data-act="sheet" data-k="pickwo" data-a="${s}">${l.pick || (l.custom && l.custom.length) ? "✓ Picked" : "Change"}</button></div>
   <div class="row" style="margin-top:10px;gap:8px">${done ? `<button class="btn block" data-act="openWO" data-date="${s}">✓ Done. View session</button>` : `<button class="btn primary" style="flex:2" data-act="openWO" data-date="${s}">Start workout</button><button class="btn" style="flex:1" data-act="openWO" data-date="${s}" data-mvd="1">15 min</button>`}</div></div>`;
   out += scorecardHTML(s);
   out += medalLineHTML();
@@ -3656,6 +3688,7 @@ function renderSheet() {
   } else if (kind === "fbadmin") { o = back + fbAdminHTML();
   } else if (kind === "intakes") { o = back + intakesHTML();
   } else if (kind === "pickwo") { o = back + pickWoHTML(arg);
+  } else if (kind === "buildwo") { o = back + buildWoHTML(arg);
   } else if (kind === "player") { o = back + playerHTML(arg);
   } else if (kind === "setup") { o = (arg === "first" ? "" : back) + setupHTML();
   } else if (kind === "custom") { o = customizeHTML();
@@ -3800,9 +3833,12 @@ const ACT = {
       .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(() => { FB.sent = true; FB.lastNamed = FB.named; FB.text = ""; FB.days = []; FB.named = false; buzz(); if (FB.items) FB.items = null; })
       .catch(e => toast(e === 429 ? "Slow down a sec, then try again" : "Couldn't send. Check your connection.")).finally(() => { FB.sending = false; if (UI.sheet && UI.sheet.kind === "appfb") renderSheet(); });
   },
-  pwPick: el => { const d = el.dataset.date, l = L(d), info = dayInfo(d); delete l.pick; const plan = baseTpl(planKey(info)); if (el.dataset.v !== plan) l.pick = el.dataset.v; invalidate(); save(); buzz(); renderSheet(); render(); queueScore(); },
+  pwPick: el => { const d = el.dataset.date, l = L(d), info = dayInfo(d); delete l.pick; delete l.custom; const plan = baseTpl(planKey(info)); if (el.dataset.v !== plan) l.pick = el.dataset.v; invalidate(); save(); buzz(); renderSheet(); render(); queueScore(); },
   pwLoc: el => { const l = L(el.dataset.date); l.loc = el.dataset.v; invalidate(); save(); renderSheet(); render(); queueScore(); },
-  pwReset: el => { const l = L(el.dataset.date); delete l.pick; invalidate(); save(); renderSheet(); render(); queueScore(); toast("Back to your plan"); },
+  pwReset: el => { const l = L(el.dataset.date); delete l.pick; delete l.custom; invalidate(); save(); renderSheet(); render(); queueScore(); toast("Back to your plan"); },
+  bwTog: el => { const B = UI.bw, id = el.dataset.id, i = B.ids.indexOf(id); if (i >= 0) B.ids.splice(i, 1); else B.ids.push(id); const y = document.querySelector(".sheet-panel") ? document.querySelector(".sheet-panel").scrollTop : 0; renderSheet(); const p = document.querySelector(".sheet-panel"); if (p) p.scrollTop = y; },
+  bwClear: () => { UI.bw.ids = []; renderSheet(); },
+  bwSave: () => { const B = UI.bw, l = L(B.date); l.custom = B.ids.slice(); delete l.pick; UI.bw = null; invalidate(); save(); buzz(); render(); queueScore(); openSheet("pickwo", B.date); toast("Your workout is set"); },
   ikReload: () => { IK.items = null; IK.err = ""; renderSheet(); },
   ikView: el => { const i = +el.dataset.i; IK.open = IK.open === i ? null : i; renderSheet(); },
   ikCopy: el => { const x = (IK.items || [])[+el.dataset.i]; if (!x) return; const t = JSON.stringify(x.profile); try { navigator.clipboard.writeText(t).then(() => toast("Copied. Paste it to Claude."), () => toast("Tap View all, then select and copy")); } catch (e) { toast("Tap View all, then select and copy"); } },
