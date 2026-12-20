@@ -128,6 +128,12 @@ details[open] .body{animation:fadein .35s ease}
 .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.aur i,h1 img,h1 b{animation:none}.rv{opacity:1;transform:none;transition:none}details.sec:hover,.tile:hover{transform:none}}
+.libnote{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 10px}
+.meter{height:6px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:99px;transition:width .4s ease}
+.addnote{display:flex;gap:8px;margin-bottom:12px}.addnote input{flex:1;min-width:0;background:rgba(0,0,0,.25);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px}.addnote input:focus{outline:none;border-color:rgba(34,197,94,.6)}
+.upsell{border:1px solid rgba(251,191,36,.35);background:linear-gradient(135deg,rgba(251,191,36,.12),rgba(34,197,94,.05));border-radius:16px;padding:14px;margin-bottom:12px;font-size:14px;line-height:1.5}
+details.code{margin:-4px 0 12px}details.code summary{cursor:pointer;color:var(--muted);font-size:12px;font-weight:700;list-style:none}details.code summary::-webkit-details-marker{display:none}details.code[open] summary{margin-bottom:8px}
+details.lib::before{background:linear-gradient(120deg,rgba(251,191,36,.6),transparent 35%,transparent 65%,rgba(34,197,94,.5))}
 </style>
 </head>
 <body>
@@ -206,6 +212,10 @@ function asOfStamp(b) {
   return "As of " + t + " ET, " + fmtDate(b.date);
 }
 function sid(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 60); }
+var FREE_MAX = 10, MEMBER_MAX = 100, MEMBER_HASH = "7b2acd76ceededb9b9c04e3e937d99cecb77121894f7b45d423699d65a9d8ac7", JOIN_URL = "https://copypasteempire.com/empire.html";
+function libMax() { return ST.member ? MEMBER_MAX : FREE_MAX; }
+function libFull() { return ST.saved.length >= libMax(); }
+function sha(t) { return crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(function (b) { return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, "0"); }).join(""); }); }
 function isSaved(id) { return ST.saved.some(function (x) { return x.id === id; }); }
 
 /* ===== data ===== */
@@ -314,12 +324,6 @@ function render() {
   } else s5 = '<div class="empty">A small-business pick shows up with each brief.</div>';
   out += sec("biz", "5", "Business corner", s5);
 
-  /* Saved */
-  var sv = ST.saved.length ? ST.saved.map(function (x) {
-    return '<div class="item"><h4>' + esc(x.headline) + '</h4><div class="src">' + esc(x.source || "") + ' &middot; ' + esc(fmtDate(x.date)) + '</div><div class="row" style="margin-top:4px">' + (safeUrl(x.url) ? '<a class="mini go" href="' + esc(safeUrl(x.url)) + '" target="_blank" rel="noopener">Open &rsaquo;</a>' : "") + '<button class="mini" data-unsave="' + esc(x.id) + '">Remove</button></div></div>';
-  }).join("") : '<div class="empty">Tap &#9734; Save on any story to keep it here.</div>';
-  out += '<details class="sec" data-sec="saved"' + (ST.closed.saved ? "" : " open") + '><summary><span class="n">&#9733;</span>Saved (' + ST.saved.length + ')<span class="chev">&rsaquo;</span></summary><div class="body">' + sv + '</div></details>';
-
   /* 6. Glossary + how this works */
   var G = [["Stock", "A small piece of ownership in a company."], ["Bond", "A loan to a government or company that pays you interest."], ["Index", "A list of companies used to measure a slice of the market, like the S&P 500."], ["Index fund", "A fund that owns every company in an index, so you get all of them in one buy."], ["ETF", "Exchange-traded fund. A fund that trades during the day like a stock."], ["Expense ratio", "The yearly fee a fund charges, as a percent of your money."], ["Yield", "The income an investment pays, shown as a percent of its price."], ["10-year Treasury yield", "The interest rate the U.S. government pays to borrow for 10 years. Mortgage rates tend to follow it."], ["The Fed", "The Federal Reserve, the U.S. central bank. It raises or lowers a key interest rate to fight inflation or support jobs."], ["Inflation", "Prices rising over time, so each dollar buys less."], ["Dividend", "Cash some companies pay to owners out of profits."], ["Small caps", "Stocks of smaller companies. The Russell 2000 tracks them."], ["APY", "Annual percentage yield. What a savings account pays in a year, counting interest on interest."], ["Diversification", "Spreading money across many investments so one bad pick can't sink you."]];
   var s6 = '<dl class="gl">' + G.map(function (g) { return "<dt>" + esc(g[0]) + "</dt><dd>" + esc(g[1]) + "</dd>"; }).join("") + '</dl>' +
@@ -327,10 +331,38 @@ function render() {
     '<div class="disc" style="margin-bottom:0">' + DISC + ' ' + APP_NAME + ' never tells you to buy or sell anything. It explains what happened and why, so you can ask better questions.</div>';
   out += sec("glossary", "6", "Glossary + how this works", s6);
 
+  /* My Library: per person, on this device. 10 free, 100 for Empire members. */
+  var cnt = ST.saved.length, mx = libMax();
+  var lib = '<p class="libnote">Your own private library. It lives on this phone or computer only, so nobody else sees it. ' + (ST.member ? 'Empire member: save up to ' + MEMBER_MAX + '.' : 'Free: save up to ' + FREE_MAX + '. Empire members save up to ' + MEMBER_MAX + '.') + '</p>' +
+    '<div class="meter"><i style="width:' + Math.min(100, Math.round(cnt / mx * 100)) + '%"></i></div><div class="src" style="margin:6px 0 12px">' + cnt + ' of ' + mx + ' saved</div>' +
+    '<form class="addnote" id="addNote"><input id="noteIn" maxlength="280" placeholder="Save anything: a note, idea or link" aria-label="Save a note or link"><button class="readbtn" type="submit">Save</button></form>';
+  if (libFull() && !ST.member) lib += '<div class="upsell"><b>Your library is full (' + FREE_MAX + ' of ' + FREE_MAX + ').</b> Join the Empire to save up to ' + MEMBER_MAX + '. $2 your first month, then $9.<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><a class="readbtn" href="' + JOIN_URL + '" target="_blank" rel="noopener">Join the Empire</a></div><form class="addnote" id="codeForm" style="margin-top:10px"><input id="codeIn" placeholder="Member code" aria-label="Member code" autocomplete="off"><button class="mini" type="submit">Unlock</button></form></div>';
+  else if (!ST.member) lib += '<details class="code"><summary>Empire member? Enter your code</summary><form class="addnote" id="codeForm"><input id="codeIn" placeholder="Member code" aria-label="Member code" autocomplete="off"><button class="mini" type="submit">Unlock</button></form></details>';
+  lib += cnt ? ST.saved.map(function (x) {
+    var u = safeUrl(x.url);
+    return '<div class="item"><h4>' + esc(x.headline) + '</h4><div class="src">' + esc(x.source || "") + ' &middot; ' + esc(fmtDate(x.date)) + '</div><div class="row" style="margin-top:4px">' + (u ? '<a class="mini go" href="' + esc(u) + '" target="_blank" rel="noopener">Open &rsaquo;</a>' : '') + '<button class="mini" data-unsave="' + esc(x.id) + '">Remove</button></div></div>';
+  }).join("") : '<div class="empty">Tap &#9734; Save on any story, or type a note above.</div>';
+  out += '<details class="sec lib" data-sec="saved"' + (ST.closed.saved ? "" : " open") + '><summary><span class="n">&#9733;</span>My Library (' + cnt + ')<span class="chev">&rsaquo;</span></summary><div class="body">' + lib + '</div></details>';
+
   document.getElementById("main").innerHTML = out;
 }
 
 /* ===== events ===== */
+document.getElementById("main").addEventListener("submit", function (e) {
+  var f = e.target; e.preventDefault();
+  if (f.id === "addNote") {
+    var v = (document.getElementById("noteIn").value || "").trim(); if (!v) return;
+    if (libFull()) { toast(ST.member ? "Library full (" + MEMBER_MAX + "). Remove one to save more." : "Free library is full. Join the Empire to save up to " + MEMBER_MAX + "."); render(); return; }
+    var link = /^https?:\/\/\S+$/i.test(v) ? v : "";
+    ST.saved.unshift({ id: "note-" + Date.now(), headline: link ? v.replace(/^https?:\/\//i, "").slice(0, 90) : v, source: link ? "My link" : "My note", url: link, date: new Date().toISOString().slice(0, 10) });
+    save(); render(); toast("Saved to My Library"); return;
+  }
+  if (f.id === "codeForm") {
+    var c = (document.getElementById("codeIn").value || "").trim().toUpperCase(); if (!c) return;
+    if (!(window.crypto && crypto.subtle)) { toast("Open this page over https to unlock."); return; }
+    sha(c).then(function (h) { if (h === MEMBER_HASH) { ST.member = true; save(); render(); toast("Empire unlocked. Save up to " + MEMBER_MAX + "."); } else toast("That code didn't match. Check the Empire group for the current code."); });
+  }
+});
 document.getElementById("main").addEventListener("toggle", function (e) {
   var d = e.target; if (!d.dataset || !d.dataset.sec) return;
   ST.closed[d.dataset.sec] = !d.open; save();
@@ -347,7 +379,8 @@ document.getElementById("main").addEventListener("click", function (e) {
   if (t.dataset.save) {
     var o = ITEMS[t.dataset.save]; if (!o) return;
     if (isSaved(o.id)) ST.saved = ST.saved.filter(function (x) { return x.id !== o.id; });
-    else { ST.saved.unshift({ id: o.id, headline: o.headline, source: o.source, url: o.url, date: o.date }); ST.saved = ST.saved.slice(0, 100); toast("Saved"); }
+    else if (libFull()) { toast(ST.member ? "Library full (" + MEMBER_MAX + "). Remove one to save more." : "Free library is full. Join the Empire to save up to " + MEMBER_MAX + "."); ST.closed.saved = false; save(); render(); var lb = document.querySelector(".lib"); if (lb) lb.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    else { ST.saved.unshift({ id: o.id, headline: o.headline, source: o.source, url: o.url, date: o.date }); toast("Saved to My Library"); }
     save(); render(); return;
   }
   if (t.dataset.unsave) { ST.saved = ST.saved.filter(function (x) { return x.id !== t.dataset.unsave; }); save(); render(); return; }
@@ -387,7 +420,8 @@ function countUp(el){if(RM||el.dataset.cu)return;var txt=el.textContent,m=txt.ma
  function fmt(v){return v.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});}
  function step(ts){if(!s0)s0=ts;var k=Math.min(1,(ts-s0)/d),e=1-Math.pow(1-k,3);el.textContent=pre+fmt(end*e)+post;if(k<1)requestAnimationFrame(step);else el.textContent=txt;}
  requestAnimationFrame(step);}
-function wire(root){var i=0;(root||document).querySelectorAll("#main details.sec,#main .tile,.disc").forEach(function(el){if(el.classList.contains("rv"))return;el.classList.add("rv");el.style.transitionDelay=(Math.min(i++,8)*60)+"ms";if(io)io.observe(el);else el.classList.add("in");});
+var settled=false;setTimeout(function(){settled=true;},2500);
+function wire(root){var i=0;(root||document).querySelectorAll("#main details.sec,#main .tile,.disc").forEach(function(el){if(el.classList.contains("rv"))return;if(settled){el.classList.add("rv","in");return;}el.classList.add("rv");el.style.transitionDelay=(Math.min(i++,8)*60)+"ms";if(io)io.observe(el);else el.classList.add("in");});
  document.querySelectorAll("#main .tile .v").forEach(countUp);}
 var main=document.getElementById("main");
 if(main&&"MutationObserver" in window){new MutationObserver(function(){wire();}).observe(main,{childList:true,subtree:true});}
