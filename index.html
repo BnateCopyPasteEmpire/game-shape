@@ -712,6 +712,11 @@ img,svg,video{max-width:100%}
 .fb-new{font-size:11px;font-weight:900;letter-spacing:.12em;color:#ffcf3f}.fb-big{font-size:40px;line-height:1.1}
 .fb-cats,.fb-days{display:flex;flex-wrap:wrap;gap:6px}.fb-cats .chip,.fb-days .chip{min-height:38px;padding:0 11px;font-size:13px}
 .fb-thanks{text-align:center;padding:18px 6px}
+.pw-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:12px 14px;margin:6px 0;border:1px solid var(--line);border-radius:14px;background:var(--card)}.pw-opt>span{display:flex;flex-direction:column;gap:2px}.pw-opt.on{border:2px solid var(--green);background:var(--green-tint,rgba(1,57,25,.06))}.pw-opt i{font-style:normal;font-weight:900;color:var(--green);font-size:18px}
+.pl-head{display:flex;align-items:baseline;justify-content:space-between;padding:12px 14px;border-radius:14px;background:var(--ac);color:#fff;margin-bottom:12px}.pl-head b{font-size:22px}.pl-head span{font-weight:700;opacity:.9}
+.pl-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.pl-row:last-child{border:0}.pl-row i{font-style:normal;width:22px;text-align:center;color:var(--ink-2)}.pl-row.ok i{color:var(--green);font-weight:900}.pl-row span{flex:1;font-weight:700}.pl-row b{font-weight:800}
+.pl-wk{display:grid;grid-template-columns:40px 1fr 20px;gap:8px;padding:6px 0;font-size:14px}.pl-wk span{color:var(--ink-2);font-weight:700}.pl-wk.now{background:var(--surface);border-radius:8px;padding:6px}.pl-wk.done i{color:var(--green);font-weight:900}.pl-wk i{font-style:normal}
+.rm-row{cursor:pointer}
 .fb-anon{margin-top:10px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.14);border-radius:10px;padding:8px 10px}.fb-anon.in{background:var(--card2);color:var(--ink);margin:-4px 0 4px}
 .fb-name{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}.fb-name input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none;accent-color:var(--green)}
 .ik-pre{white-space:pre-wrap;word-break:break-word;font-size:11px;background:var(--surface);border-radius:10px;padding:10px;max-height:50vh;overflow:auto;margin-top:10px}
@@ -1001,8 +1006,9 @@ const IDENTITY = [
 
 
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
-const APP_VERSION = "3.13.1";
+const APP_VERSION = "3.14.0";
 const CHANGELOG = {
+  "3.14.0": ["Suggested by our very own EPC Tropics: pick your own workout. Tap Change on today's workout to pick where you're training and which workout fits your day. Points are the same either way.", "Suggested by our very own EPC Tropics: see each other's day, not just the score. Tap a name on the Live scoreboard (or See his day on the Score tab) for his workout, water, protein, sleep, reading, miles, streak, and week."],
   "3.13.1": ["Admin: Intakes inbox."],
   "3.12.3": ["Small updates now install quietly, with no pop-up."],
   "3.12.2": ["Admin fix: the Feedback inbox now shows on Brett's app (Today, top of More, and Settings)."],
@@ -1607,7 +1613,63 @@ function phase(wk) {
   return { wk, label: "Block " + block + ", Week " + b, sets: 3, rpe: b === 3 ? "7" : "6 to 7", calf: "ecc", agil: 2, note: "Add 5 percent when a lift feels easy twice in a row." };
 }
 const COURT_FROM = "2026-12-01";
+/* v3.14.0 (EPC Tropics idea): pick your own workout for any day. Stored as S.logs[date].pick. Location still swaps gear. */
 function tplKey(info) {
+  const pk = S.logs[info.date] && S.logs[info.date].pick;
+  if (pk && TPL[pk]) {
+    let k = pk;
+    if (PERSON && PERSON.gymSwap && PERSON.gymSwap[k]) { const su = C().setup, lc = todayLoc(info.date); if (lc ? lc !== "home" : su && su.gym && (su.gymDays || []).includes(dow(info.date))) k = PERSON.gymSwap[k]; }
+    return k;
+  }
+  return planKey(info);
+}
+function woOptions() {
+  const ks = PERSON && PERSON.weekPlan ? [...Object.values(PERSON.weekPlan), PERSON.restTpl, PERSON.practiceTpl] : ["LEG_A", "LEG_B", "FLEX", "PRE_PRACTICE", "PRE_GAME", "RECOVERY"];
+  return [...new Set(ks.filter(k => k && TPL[k]))];
+}
+const baseTpl = k => { if (PERSON && PERSON.gymSwap) { const f = Object.keys(PERSON.gymSwap).find(x => PERSON.gymSwap[x] === k); if (f) return f; } return k; };
+function pickWoHTML(s) {
+  s = s || todayStr(); const t = todayStr(), info = dayInfo(s), l = S.logs[s] || {}, plan = baseTpl(planKey(info)), cur = baseTpl(tplKey(info)), locs = myLocs(), lc = todayLoc(s);
+  const opts = woOptions(); if (!opts.includes(plan) && TPL[plan]) opts.unshift(plan);
+  return `${sheetTitle(s === t ? "Change today's workout" : "Change " + fmtShort(s))}
+  <div class="small muted" style="margin-bottom:12px">Pick what fits your day. Points are the same no matter which workout you do.</div>
+  ${locs.length > 1 ? `<div class="small" style="font-weight:800;margin-bottom:6px">Where are you training?</div><div class="row" style="gap:8px;margin-bottom:14px">${locs.map(k => `<button class="chip ${lc === k ? "on" : ""}" style="flex:1" data-act="pwLoc" data-date="${s}" data-v="${k}">${lc === k ? "✓ " : ""}${esc(LOCS[k] || k)}</button>`).join("")}</div>` : ""}
+  <div class="small" style="font-weight:800;margin-bottom:6px">Which workout?</div>
+  ${opts.map(k => { const T = TPL[k] || {}, on = cur === k; return `<button class="pw-opt ${on ? "on" : ""}" data-act="pwPick" data-date="${s}" data-v="${k}"><span><b>${esc(T.focus || k)}</b><span class="small muted">${T.min ? T.min + " min" : ""}${k === plan ? " • your plan for this day" : ""}</span></span><i>${on ? "✓" : ""}</i></button>`; }).join("")}
+  ${l.pick ? `<button class="btn block" style="margin-top:12px" data-act="pwReset" data-date="${s}">Back to my plan</button>` : ""}
+  <button class="btn primary block" style="margin-top:8px" data-act="closeSheet">Done</button>`;
+}
+/* v3.14.0 (EPC Tropics idea): see each other's home page, not just the score. */
+function myHomeSnap() {
+  const t = todayStr(), l = S.logs[t] || {}, ws = weekStart(t);
+  let wo = ""; try { wo = buildSession(t).focus || ""; } catch (e) {}
+  const week = []; for (let i = 0; i < 7; i++) { const d = addDays(ws, i), ld = S.logs[d] || {}; let f = ""; try { const T = TPL[tplKey(dayInfo(d))] || {}; f = T.short || T.focus || ""; } catch (e) {} week.push({ d, f, done: !!(ld.done || ld.mvdDone) }); }
+  let sl = null; try { sl = sleepOf(l); } catch (e) {}
+  let stk = 0; try { stk = streak(); } catch (e) {}
+  return { date: t, wo, woDone: !!(l.done || l.mvdDone), quick: !!l.mvdDone && !l.done, picked: !!l.pick, loc: LOCS[todayLoc(t)] || "", water: +l.water || 0, protein: +l.protein || 0, sleep: sl, read: +l.reading || 0, miles: Math.round(cardioMi(t) * 10) / 10, streak: stk, week };
+}
+function playerHTML(id) {
+  const t = todayStr(), me = id === PID, p = me ? { id: PID, name: myName(), accent: ACCENT } : ((SB.standings || []).find(x => x.id === id) || { id, name: id });
+  const h = me ? myHomeSnap() : p.home, ac = esc(p.accent || "#ff8200"), td = me ? null : (p.today && p.today.date === t ? p.today : null);
+  const head = `<div class="pl-head" style="--ac:${ac}"><b>${esc(me ? myName() : p.name)}</b><span>${me ? "Your day" : "Today"}${td ? " • " + td.pts + " pts" : ""}</span></div>`;
+  if (!h || h.date !== t) return sheetTitle(esc(p.name) + "'s day") + head + `<div class="card"><div class="muted">${h ? "Hasn't opened the app yet today." : esc(p.name) + "'s day shows up once he opens the latest version of the app."}</div></div>`;
+  const row = (ok, label, val) => `<div class="pl-row ${ok ? "ok" : ""}"><i>${ok ? "✓" : "○"}</i><span>${label}</span><b>${val}</b></div>`;
+  const chk = (td && td.checks) || {};
+  const days = (h.week || []).map(x => `<div class="pl-wk ${x.d === t ? "now" : ""} ${x.done ? "done" : ""}"><span>${DOW[dow(x.d)] || ""}</span><b>${esc(x.f || "")}</b><i>${x.done ? "✓" : x.d < t ? "–" : ""}</i></div>`).join("");
+  return sheetTitle(esc(me ? "My" : p.name + "'s") + " day") + head + `
+  <div class="card"><div class="eyebrow">${h.loc ? esc(h.loc) + " • " : ""}Today's workout${h.picked ? " • picked his own" : ""}</div><div style="font-size:18px;font-weight:900;margin-top:4px">${esc(h.wo || "Rest")}</div><div class="small" style="margin-top:6px;font-weight:800;color:${h.woDone ? "var(--green)" : "var(--ink-2)"}">${h.woDone ? (h.quick ? "✓ Did the 15-min version" : "✓ Done") : "Not done yet"}</div></div>
+  <div class="card">
+    ${row(me ? h.sleep != null && h.sleep >= 6 : chk.sleep, "Sleep", h.sleep != null ? h.sleep + " hrs" : "not logged")}
+    ${row(me ? waterCheck(S.logs[t], t) : chk.water, "Water", h.water + " oz")}
+    ${row(me ? h.woDone : chk.workout, "Workout", h.woDone ? "done" : "not yet")}
+    ${row(me ? proteinHit(S.logs[t]) : chk.protein, "Protein", h.protein ? h.protein + " g" : "not logged")}
+    ${row(me ? h.read >= 10 : chk.read, "Reading", h.read + " min")}
+    ${row(h.miles > 0, "Run / bike", h.miles + " mi")}
+    ${row(me ? !!(S.logs[t] && S.logs[t].checks && S.logs[t].checks.affirm) : chk.affirm, "Affirmations", "")}
+  </div>
+  <div class="card"><div class="row between"><b>This week</b><span class="small muted">🔥 ${h.streak || 0}-day streak</span></div><div style="margin-top:8px">${days}</div></div>`;
+}
+function planKey(info) {
   if (info.date >= COURT_FROM && (info.type === "GAME_DAY" || info.type === "PRACTICE_DAY")) return info.type === "GAME_DAY" ? "COURT_GAME" : "COURT_PRACTICE";
   if (PERSON && PERSON.weekPlan) {
     if (info.type === "GAME_DAY") return PERSON.gameTpl || "GAME_DAY";
@@ -2087,8 +2149,8 @@ function medalLineHTML() {
 function rivalsMiniHTML() {
   const { pre, list } = standingsList(), t = todayStr();
   const rows = list.map(p => { const td = p.today && p.today.date === t ? p.today : null, c = esc(p.accent || "#ff8200");
-    return `<span class="rm-row"><i class="dot" style="background:${c}"></i><b>${esc(p.id === PID ? myName() : p.name)}</b><span class="rm-dots">${RV_KEYS.map(([k]) => `<i class="${td && td.checks && td.checks[k] ? "on" : ""}" style="--c:${c}"></i>`).join("")}</span><em>${td ? td.pts : 0}</em></span>`; }).join("");
-  return `<button class="card rivals-mini" data-tab="progress"><span class="row between" style="align-items:center"><b class="brand">Live scoreboard</b>${livePill()}</span>${rows}<span class="small muted">${pre ? "Everyone shows 0 until Opening Day. " : ""}Tap for graphs and standings ›</span></button>`;
+    return `<span class="rm-row" data-act="sheet" data-k="player" data-a="${esc(p.id)}"><i class="dot" style="background:${c}"></i><b>${esc(p.id === PID ? myName() : p.name)}</b><span class="rm-dots">${RV_KEYS.map(([k]) => `<i class="${td && td.checks && td.checks[k] ? "on" : ""}" style="--c:${c}"></i>`).join("")}</span><em>${td ? td.pts : 0}</em></span>`; }).join("");
+  return `<button class="card rivals-mini" data-tab="progress"><span class="row between" style="align-items:center"><b class="brand">Live scoreboard</b>${livePill()}</span>${rows}<span class="small muted">${pre ? "Everyone shows 0 until Opening Day. " : ""}Tap a name to see his day • Tap here for standings ›</span></button>`;
 }
 function weekCardHTML() {
   const t = todayStr(), sz = seasonOf(t);
@@ -2195,7 +2257,7 @@ function seasonHTML(compact) {
       <div class="row between"><span style="font-size:18px"><b>${medal(i)}</b> ${dot(p.accent)}<b>${esc(p.name)}</b></span><span style="text-align:right"><b class="brand" style="font-size:26px">${p.points}</b><div class="small muted" style="margin-top:-4px">season pts</div></span></div>
       <div class="grid3" style="margin-top:10px"><div class="tile"><div class="k">Today</div><div class="v" style="font-size:20px">${td ? td.pts : 0}</div></div><div class="tile"><div class="k">Week pts</div><div class="v" style="font-size:20px">${p.weekPts || 0}</div></div><div class="tile"><div class="k">This week</div><div class="v" style="font-size:20px">${p.weekHits || 0}<span class="small muted">/${WK_MAX}</span></div></div></div>
       ${checks}${btHTML}
-      <div class="small muted" style="margin-top:8px">${open ? "Tap to close" : "Tap for the full breakdown"}${td ? "" : " • not synced today yet"}</div></button>${detail}</div>`;
+      <div class="small muted" style="margin-top:8px">${open ? "Tap to close" : "Tap for the full breakdown"}${td ? "" : " • not synced today yet"}</div></button><button class="btn sm block" style="margin-top:10px" data-act="sheet" data-k="player" data-a="${esc(p.id)}">👀 See ${p.id === PID ? "my" : esc(p.name) + "'s"} day</button>${detail}</div>`;
   }).join("");
   const prize = `<div class="banner info" style="margin-top:12px"><b>Season ${sz.n} prize</b>${esc(SB.prize || DEFAULT_PRIZE)}. Most points on ${fmtD(sz.end)} wins.${R().adminPin && !PERSON ? `<div style="margin-top:8px"><button class="btn sm" data-act="prizeEdit">Edit prize</button></div>` : ""}</div>`;
   const me = list.find(p => p.id === PID) || {}, have = st ? st.badges : [];
@@ -2235,6 +2297,7 @@ function syncScore(force) {
   const st = todayStr() >= sz.start ? seasonStats(sz) : null;
   const season = Object.assign(st ? { id: sz.id, points: st.points - (st.tot.badges || 0), tot: st.tot, badges: st.badges, miles: st.miles, books: st.booksPassed, allInDays: st.allInDays } : { id: sz.id, points: 0, tot: {}, badges: [], miles: 0, books: 0, allInDays: 0 }, myExtras());
   season.shelf = myShelfSnap();
+  try { season.home = myHomeSnap(); } catch (e) {}
   fetch("/.netlify/functions/scoreboard", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: PID, name: myName(), accent: ACCENT, week: ws, score: me.score, stats: me.stats, season }) })
     .then(r => r.ok ? r.json() : Promise.reject()).then(d => applyBoard(d, ws, sz.id))
     .catch(() => { SB.err = true; liveAge(); });
@@ -2867,7 +2930,7 @@ function renderToday() {
   if (nextCheckin() === s) out += `<div class="banner info"><b>4-week check-in today</b>Weigh in, measure your waist, and fill out the check-in in Progress.<div style="margin-top:10px"><button class="btn sm" data-tab="progress">Open check-in</button></div></div>`;
   // workout: one compact card
   const done = l.done || l.mvdDone, tl = todayLoc(s);
-  out += `<div class="card wo-mini"><div class="row between" style="align-items:flex-start;gap:10px"><button class="wo-mini-t" data-tab="train"><span class="eyebrow">${esc(sess.time)} • ${sess.min} min${tl ? " • " + esc(LOCS[tl] || "") : ""}</span><b>${esc(sess.focus)} <span class="scr-go">›</span></b></button></div>
+  out += `<div class="card wo-mini"><div class="row between" style="align-items:flex-start;gap:10px"><button class="wo-mini-t" data-tab="train"><span class="eyebrow">${esc(sess.time)} • ${sess.min} min${tl ? " • " + esc(LOCS[tl] || "") : ""}</span><b>${esc(sess.focus)} <span class="scr-go">›</span></b></button><button class="chip sm" style="flex:none" data-act="sheet" data-k="pickwo" data-a="${s}">${l.pick ? "✓ Picked" : "Change"}</button></div>
   <div class="row" style="margin-top:10px;gap:8px">${done ? `<button class="btn block" data-act="openWO" data-date="${s}">✓ Done. View session</button>` : `<button class="btn primary" style="flex:2" data-act="openWO" data-date="${s}">Start workout</button><button class="btn" style="flex:1" data-act="openWO" data-date="${s}" data-mvd="1">15 min</button>`}</div></div>`;
   out += scorecardHTML(s);
   out += medalLineHTML();
@@ -2910,6 +2973,7 @@ function renderTrain() {
   out += `<div class="week">${Object.values(wk).map(d => `<button class="day ${d.date === sel ? "sel" : ""} ${d.date === t ? "today" : ""}" data-act="selDay" data-date="${d.date}"><div class="d">${DOW[dow(d.date)]}</div><div class="n">${pd(d.date).getDate()}</div><div class="ty" style="background:var(--${d.type})"></div><div class="mk">${courtOn(d.date).length ? I.ball : d.midday ? "Zz" : ""}</div></button>`).join("")}</div>`;
   out += `<div class="banner info"><b>${esc(ph.label)}</b>${esc(ph.note)}</div>`;
   const pa = painAreas(); if (pa.length) out += `<div class="banner warn"><b>Pain swaps active</b>${pa.map(a => AREAS.find(x => x[0] === a)[1]).join(", ")}</div>`;
+  out += `<button class="btn block" style="margin-bottom:12px" data-act="sheet" data-k="pickwo" data-a="${sel}">🔁 Pick a different workout${sel === t ? " today" : " for " + fmtShort(sel)}</button>`;
   if (myLocs().length > 1) { const cur = todayLoc(sel); out += `<div class="card"><h3 style="margin:0 0 8px">Where are you training ${sel === t ? "today" : fmtShort(sel)}?</h3><div class="row">${myLocs().map(k => `<button class="chip ${cur === k ? "on" : ""}" style="flex:1" data-act="locDay" data-date="${sel}" data-v="${k}">${cur === k ? "✓ " : ""}${LOCS[k]}</button>`).join("")}</div><div class="small muted" style="margin-top:6px">${PERSON && PERSON.locsDefault ? "Each place has its own workout. Tap where you are and it changes." : "Pick the YMCA and that day's workout uses the full gym."}</div></div>`; }
   out += sessionHTML(buildSession(sel), false);
   return out;
@@ -3591,6 +3655,8 @@ function renderSheet() {
   } else if (kind === "appfb") { o = (arg === "intro" ? "" : back) + appFbHTML(arg);
   } else if (kind === "fbadmin") { o = back + fbAdminHTML();
   } else if (kind === "intakes") { o = back + intakesHTML();
+  } else if (kind === "pickwo") { o = back + pickWoHTML(arg);
+  } else if (kind === "player") { o = back + playerHTML(arg);
   } else if (kind === "setup") { o = (arg === "first" ? "" : back) + setupHTML();
   } else if (kind === "custom") { o = customizeHTML();
   } else if (kind === "supps") { o = supplementsHTML();
@@ -3734,6 +3800,9 @@ const ACT = {
       .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(() => { FB.sent = true; FB.lastNamed = FB.named; FB.text = ""; FB.days = []; FB.named = false; buzz(); if (FB.items) FB.items = null; })
       .catch(e => toast(e === 429 ? "Slow down a sec, then try again" : "Couldn't send. Check your connection.")).finally(() => { FB.sending = false; if (UI.sheet && UI.sheet.kind === "appfb") renderSheet(); });
   },
+  pwPick: el => { const d = el.dataset.date, l = L(d), info = dayInfo(d); delete l.pick; const plan = baseTpl(planKey(info)); if (el.dataset.v !== plan) l.pick = el.dataset.v; invalidate(); save(); buzz(); renderSheet(); render(); queueScore(); },
+  pwLoc: el => { const l = L(el.dataset.date); l.loc = el.dataset.v; invalidate(); save(); renderSheet(); render(); queueScore(); },
+  pwReset: el => { const l = L(el.dataset.date); delete l.pick; invalidate(); save(); renderSheet(); render(); queueScore(); toast("Back to your plan"); },
   ikReload: () => { IK.items = null; IK.err = ""; renderSheet(); },
   ikView: el => { const i = +el.dataset.i; IK.open = IK.open === i ? null : i; renderSheet(); },
   ikCopy: el => { const x = (IK.items || [])[+el.dataset.i]; if (!x) return; const t = JSON.stringify(x.profile); try { navigator.clipboard.writeText(t).then(() => toast("Copied. Paste it to Claude."), () => toast("Tap View all, then select and copy")); } catch (e) { toast("Tap View all, then select and copy"); } },
@@ -3867,7 +3936,7 @@ const ACT = {
   importP: () => restore($("pasteBk").value)
 };
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-tab]"); if (t && !t.dataset.act) { ACT.tab(t); return; }
+  const t = e.target.closest("[data-tab]"), a0 = e.target.closest("[data-act]"); if (t && !t.dataset.act && !(a0 && t.contains(a0))) { ACT.tab(t); return; }
   const el = e.target.closest("[data-act]"); if (!el || !ACT[el.dataset.act]) return;
   if (LOG_ACTS.has(el.dataset.act) && Date.now() - (window.__tapGuard || 0) < 500) return;   // v3.0.9: ignore the "ghost" tap that lands after a reload, update, or a popup closing
   if (POP_ACTS.has(el.dataset.act)) withPop(el, () => ACT[el.dataset.act](el, e)); else ACT[el.dataset.act](el, e);

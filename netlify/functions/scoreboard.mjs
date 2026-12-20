@@ -10,6 +10,13 @@ const okWeek = w => /^\d{4}-\d{2}-\d{2}$/.test(String(w || ""));
 const okSeason = s => /^S\d{1,3}$/.test(String(s || ""));
 const num = (v, max) => Math.max(0, Math.min(max, Math.round(+v || 0)));
 const clean = (v, max) => String(v == null ? "" : v).replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, max);
+// Home snapshot (v3.14.0): each player's day so the crew can see each other's home page, not just a score.
+function home(h) {
+  if (!h || typeof h !== "object") return null;
+  const dec = (v, max) => v == null || v === "" ? null : Math.max(0, Math.min(max, Math.round((+v || 0) * 10) / 10));
+  return { date: okWeek(h.date) ? h.date : "", wo: clean(h.wo, 80), woDone: !!h.woDone, quick: !!h.quick, picked: !!h.picked, loc: clean(h.loc, 30), water: num(h.water, 400), protein: num(h.protein, 600), sleep: dec(h.sleep, 16), read: num(h.read, 1440), miles: dec(h.miles, 100), streak: num(h.streak, 5000),
+    week: (Array.isArray(h.week) ? h.week : []).slice(0, 7).map(x => ({ d: okWeek(x && x.d) ? x.d : "", f: clean(x && x.f, 40), done: !!(x && x.done) })) };
+}
 // Book shelf for the Crew Board: what each player is reading and has finished.
 function shelf(a) { return (Array.isArray(a) ? a : []).slice(0, 60).map(x => x && typeof x === "object" ? { id: String(x.id || "").replace(/[^a-z0-9-]/gi, "").slice(0, 80), t: clean(x.t, 120), a: clean(x.a, 80), s: x.s === "done" ? "done" : "reading", p: num(x.p, 100), m: num(x.m, 100000), h: x.h === "a" ? "a" : "r", r: num(x.r, 5), d: okWeek(x.d) ? x.d : "" } : null).filter(x => x && x.id && x.t); }
 const DEFAULT_PRIZE = "The first-ever Game Shape T-shirt and matching beanie";
@@ -95,7 +102,7 @@ export default async (req) => {
     sdata[id] = { id, name, accent, points: num(se.points, 60000), tot, badges: (Array.isArray(se.badges) ? se.badges : []).slice(0, 40).map(x => String(x).slice(0, 12)),
       miles: Math.max(0, Math.min(3000, Math.round((+se.miles || 0) * 10) / 10)), books: num(se.books, 100), allInDays: num(se.allInDays, 400),
       days: days(se.days), today: today(se.today), weekPts: num(se.weekPts, 5000), weekHits: num(se.weekHits, 35), weeks: weeks(se.weeks), badgesToday: (Array.isArray(se.badgesToday) ? se.badgesToday : []).slice(0, 20).map(x => String(x).slice(0, 12)),
-      lifetime: num(se.lifetime, 5000), allInEver: num(se.allInEver, 5000), shelf: Array.isArray(se.shelf) ? shelf(se.shelf) : ((sdata[id] || {}).shelf || []), updated: rec.updated };
+      lifetime: num(se.lifetime, 5000), allInEver: num(se.allInEver, 5000), shelf: Array.isArray(se.shelf) ? shelf(se.shelf) : ((sdata[id] || {}).shelf || []), home: se.home ? home(se.home) : ((sdata[id] || {}).home || null), updated: rec.updated };
     await store.setJSON(sk, sdata);
   }
   return json({ ok: true, ...(await read(store, b.week, se && se.id)) });
