@@ -1,0 +1,28 @@
+rules_version = '2';
+// Bankroll accounts. Free: 10 saves. Empire (doc at members/<email lower case>, added by Brett): 100.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function isMember() {
+      return signedIn() && request.auth.token.email_verified == true
+        && exists(/databases/$(db)/documents/members/$(request.auth.token.email.lower()));
+    }
+    function maxSaves() { return isMember() ? 100 : 10; }
+    match /libraries/{uid} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['email', 'items', 'updated'])
+        && request.resource.data.items is list
+        && (request.resource.data.items.size() <= maxSaves()
+            || (resource != null && request.resource.data.items.size() < resource.data.items.size()));
+    }
+    match /optins/{uid} {
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['email', 'at', 'source']);
+    }
+    match /members/{email} {
+      allow read: if signedIn() && request.auth.token.email.lower() == email;
+      allow write: if false;
+    }
+  }
+}

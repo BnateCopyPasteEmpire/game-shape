@@ -132,6 +132,22 @@ details[open] .body{animation:fadein .35s ease}
 .meter{height:6px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:99px;transition:width .4s ease}
 .addnote{display:flex;gap:8px;margin-bottom:12px}.addnote input{flex:1;min-width:0;background:rgba(0,0,0,.25);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px}.addnote input:focus{outline:none;border-color:rgba(34,197,94,.6)}
 .upsell{border:1px solid rgba(251,191,36,.35);background:linear-gradient(135deg,rgba(251,191,36,.12),rgba(34,197,94,.05));border-radius:16px;padding:14px;margin-bottom:12px;font-size:14px;line-height:1.5}
+.joinbox{border:1px solid rgba(34,197,94,.35);background:linear-gradient(135deg,rgba(34,197,94,.13),rgba(251,191,36,.06));border-radius:18px;padding:16px;margin-bottom:14px;font-size:14px;line-height:1.5}.joinbox p{margin:4px 0 12px;color:#cfe3d7}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tiers>div{border:1px solid var(--line);border-radius:14px;padding:10px;background:rgba(0,0,0,.2);display:flex;flex-direction:column;gap:2px}.tiers b{font-size:13px}.tiers span{font-size:20px;font-weight:800;color:var(--green)}.tiers .emp span{color:var(--gold)}.tiers em{font-style:normal;font-size:11px;color:var(--muted)}.tiers .emp{border-color:rgba(251,191,36,.4)}
+.acct{display:flex;align-items:center;gap:10px;border:1px solid rgba(34,197,94,.3);border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:13px}.acct>div{flex:1;min-width:0;overflow-wrap:anywhere}.acct .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);flex:none}
+.sheet{position:fixed;inset:0;z-index:80;background:rgba(2,6,4,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center}
+.sheet .pane{width:100%;max-width:440px;background:linear-gradient(170deg,#13221b,#0a140f);border:1px solid rgba(143,168,154,.2);border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));animation:up .3s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:600px){.sheet{align-items:center}.sheet .pane{border-radius:22px}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h3{margin:0 0 4px;font-size:20px}.sheet .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+.sheet input[type=email],.sheet input[type=password]{width:100%;box-sizing:border-box;background:rgba(0,0,0,.3);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px;font:inherit;font-size:15px;margin-bottom:8px}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:14px 0}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.sheet .go{width:100%;background:var(--green);color:#04130a;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;margin-top:4px}
+.sheet .opt{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#cfe3d7;line-height:1.4;margin:12px 0 4px}.sheet .opt input{margin-top:2px;accent-color:#22c55e}
+.sheet .links{display:flex;justify-content:space-between;margin-top:12px;font-size:12px}.sheet .links a,.sheet .links button{color:var(--muted);background:none;border:0;font:inherit;cursor:pointer;text-decoration:underline;padding:0}
+.sheet .err{color:var(--red);font-size:13px;min-height:18px;margin-top:6px}
+.sheet .x{float:right;background:none;border:0;color:var(--muted);font-size:24px;cursor:pointer;line-height:1}
 details.code{margin:-4px 0 12px}details.code summary{cursor:pointer;color:var(--muted);font-size:12px;font-weight:700;list-style:none}details.code summary::-webkit-details-marker{display:none}details.code[open] summary{margin-bottom:8px}
 details.lib::before{background:linear-gradient(120deg,rgba(251,191,36,.6),transparent 35%,transparent 65%,rgba(34,197,94,.5))}
 </style>
@@ -197,7 +213,7 @@ document.title = APP_NAME + " | Copy Paste Empire";
 function load() { try { var s = JSON.parse(localStorage.getItem(KEY) || "{}"); return s && typeof s === "object" ? s : {}; } catch (e) { return {}; } }
 var ST = load();
 ST.saved = ST.saved || []; ST.read = ST.read || {}; ST.closed = ST.closed || {};
-function save() { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} if (window.BRCLOUD && BRCLOUD.user) BRCLOUD.push(ST.saved); }
 
 /* ===== helpers ===== */
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -212,10 +228,16 @@ function asOfStamp(b) {
   return "As of " + t + " ET, " + fmtDate(b.date);
 }
 function sid(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 60); }
-var FREE_MAX = 10, MEMBER_MAX = 100, MEMBER_HASH = "7b2acd76ceededb9b9c04e3e937d99cecb77121894f7b45d423699d65a9d8ac7", JOIN_URL = "https://copypasteempire.com/empire.html";
-function libMax() { return ST.member ? MEMBER_MAX : FREE_MAX; }
+var FREE_MAX = 10, MEMBER_MAX = 100, JOIN_URL = "https://copypasteempire.com/empire.html";
+function isMem() { return !!(window.BRCLOUD && BRCLOUD.member); }
+function libMax() { return isMem() ? MEMBER_MAX : FREE_MAX; }
+/* bridge for bankroll-cloud.js (accounts + sync) */
+window.BRAPP = {
+  get: function () { return ST.saved; },
+  set: function (items) { ST.saved = items || []; try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} render(); },
+  rerender: function () { render(); }, toast: function (m) { toast(m); }, max: function () { return libMax(); }
+};
 function libFull() { return ST.saved.length >= libMax(); }
-function sha(t) { return crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(function (b) { return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, "0"); }).join(""); }); }
 function isSaved(id) { return ST.saved.some(function (x) { return x.id === id; }); }
 
 /* ===== data ===== */
@@ -333,11 +355,13 @@ function render() {
 
   /* My Library: per person, on this device. 10 free, 100 for Empire members. */
   var cnt = ST.saved.length, mx = libMax();
-  var lib = '<p class="libnote">Your own private library. It lives on this phone or computer only, so nobody else sees it. ' + (ST.member ? 'Empire member: save up to ' + MEMBER_MAX + '.' : 'Free: save up to ' + FREE_MAX + '. Empire members save up to ' + MEMBER_MAX + '.') + '</p>' +
-    '<div class="meter"><i style="width:' + Math.min(100, Math.round(cnt / mx * 100)) + '%"></i></div><div class="src" style="margin:6px 0 12px">' + cnt + ' of ' + mx + ' saved</div>' +
+  var C = window.BRCLOUD || {}, U = C.user, mem = isMem();
+  var lib = '';
+  if (U) lib += '<div class="acct"><span class="dot"></span><div><b>' + (mem ? 'Empire member' : 'Free member') + '</b> &middot; ' + esc(U.email || "") + '<div class="src">Synced across your phone and computer.</div></div><button class="mini" data-act="signout">Sign out</button></div>';
+  else lib += '<div class="joinbox"><b>Keep your saves on your phone and computer, in one place.</b><p>Sign up free to join the movement and we\'ll hold onto everything you save.</p><div class="tiers"><div><b>Free</b><span>10 saves</span><em>Join the movement</em></div><div class="emp"><b>Empire</b><span>100 saves</span><em>$2 first month, then $9</em></div></div><div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><button class="readbtn" data-act="signup">Sign up free</button><button class="mini" data-act="signin">I have an account</button></div></div>';
+  lib += '<div class="meter"><i style="width:' + Math.min(100, Math.round(cnt / mx * 100)) + '%"></i></div><div class="src" style="margin:6px 0 12px">' + cnt + ' of ' + mx + ' saved' + (U ? '' : ' on this device') + '</div>' +
     '<form class="addnote" id="addNote"><input id="noteIn" maxlength="280" placeholder="Save anything: a note, idea or link" aria-label="Save a note or link"><button class="readbtn" type="submit">Save</button></form>';
-  if (libFull() && !ST.member) lib += '<div class="upsell"><b>Your library is full (' + FREE_MAX + ' of ' + FREE_MAX + ').</b> Join the Empire to save up to ' + MEMBER_MAX + '. $2 your first month, then $9.<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><a class="readbtn" href="' + JOIN_URL + '" target="_blank" rel="noopener">Join the Empire</a></div><form class="addnote" id="codeForm" style="margin-top:10px"><input id="codeIn" placeholder="Member code" aria-label="Member code" autocomplete="off"><button class="mini" type="submit">Unlock</button></form></div>';
-  else if (!ST.member) lib += '<details class="code"><summary>Empire member? Enter your code</summary><form class="addnote" id="codeForm"><input id="codeIn" placeholder="Member code" aria-label="Member code" autocomplete="off"><button class="mini" type="submit">Unlock</button></form></details>';
+  if (libFull() && !mem) lib += '<div class="upsell"><b>Your library is full (' + FREE_MAX + ' of ' + FREE_MAX + ').</b> Join the Empire to save up to ' + MEMBER_MAX + '. $2 your first month, then $9.<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><a class="readbtn" href="' + JOIN_URL + '" target="_blank" rel="noopener">Join the Empire</a>' + (U ? '' : '<button class="mini" data-act="signin">Already a member? Sign in</button>') + '</div>' + (U ? '<div class="src" style="margin-top:8px">Already joined? Use the same email here as in the Empire, and you\'ll be upgraded within a day.</div>' : '') + '</div>';
   lib += cnt ? ST.saved.map(function (x) {
     var u = safeUrl(x.url);
     return '<div class="item"><h4>' + esc(x.headline) + '</h4><div class="src">' + esc(x.source || "") + ' &middot; ' + esc(fmtDate(x.date)) + '</div><div class="row" style="margin-top:4px">' + (u ? '<a class="mini go" href="' + esc(u) + '" target="_blank" rel="noopener">Open &rsaquo;</a>' : '') + '<button class="mini" data-unsave="' + esc(x.id) + '">Remove</button></div></div>';
@@ -352,16 +376,12 @@ document.getElementById("main").addEventListener("submit", function (e) {
   var f = e.target; e.preventDefault();
   if (f.id === "addNote") {
     var v = (document.getElementById("noteIn").value || "").trim(); if (!v) return;
-    if (libFull()) { toast(ST.member ? "Library full (" + MEMBER_MAX + "). Remove one to save more." : "Free library is full. Join the Empire to save up to " + MEMBER_MAX + "."); render(); return; }
+    if (libFull()) { toast(isMem() ? "Library full (" + MEMBER_MAX + "). Remove one to save more." : "Free library is full. Join the Empire to save up to " + MEMBER_MAX + "."); render(); return; }
     var link = /^https?:\/\/\S+$/i.test(v) ? v : "";
     ST.saved.unshift({ id: "note-" + Date.now(), headline: link ? v.replace(/^https?:\/\//i, "").slice(0, 90) : v, source: link ? "My link" : "My note", url: link, date: new Date().toISOString().slice(0, 10) });
     save(); render(); toast("Saved to My Library"); return;
   }
-  if (f.id === "codeForm") {
-    var c = (document.getElementById("codeIn").value || "").trim().toUpperCase(); if (!c) return;
-    if (!(window.crypto && crypto.subtle)) { toast("Open this page over https to unlock."); return; }
-    sha(c).then(function (h) { if (h === MEMBER_HASH) { ST.member = true; save(); render(); toast("Empire unlocked. Save up to " + MEMBER_MAX + "."); } else toast("That code didn't match. Check the Empire group for the current code."); });
-  }
+
 });
 document.getElementById("main").addEventListener("toggle", function (e) {
   var d = e.target; if (!d.dataset || !d.dataset.sec) return;
@@ -379,10 +399,12 @@ document.getElementById("main").addEventListener("click", function (e) {
   if (t.dataset.save) {
     var o = ITEMS[t.dataset.save]; if (!o) return;
     if (isSaved(o.id)) ST.saved = ST.saved.filter(function (x) { return x.id !== o.id; });
-    else if (libFull()) { toast(ST.member ? "Library full (" + MEMBER_MAX + "). Remove one to save more." : "Free library is full. Join the Empire to save up to " + MEMBER_MAX + "."); ST.closed.saved = false; save(); render(); var lb = document.querySelector(".lib"); if (lb) lb.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    else if (libFull()) { toast(isMem() ? "Library full (" + MEMBER_MAX + "). Remove one to save more." : "Free library is full. Join the Empire to save up to " + MEMBER_MAX + "."); ST.closed.saved = false; save(); render(); var lb = document.querySelector(".lib"); if (lb) lb.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     else { ST.saved.unshift({ id: o.id, headline: o.headline, source: o.source, url: o.url, date: o.date }); toast("Saved to My Library"); }
     save(); render(); return;
   }
+  if (t.dataset.act === "signup" || t.dataset.act === "signin") { if (window.BRCLOUD) BRCLOUD.open(t.dataset.act); else toast("Sign-in is loading. Try again in a second."); return; }
+  if (t.dataset.act === "signout") { if (window.BRCLOUD) BRCLOUD.signOut(); return; }
   if (t.dataset.unsave) { ST.saved = ST.saved.filter(function (x) { return x.id !== t.dataset.unsave; }); save(); render(); return; }
   if (t.dataset.share) { var s = ITEMS[t.dataset.share]; if (s) share(s.headline, s.line || "", safeUrl(s.url)); }
 });
@@ -428,5 +450,7 @@ if(main&&"MutationObserver" in window){new MutationObserver(function(){wire();})
 wire();
 })();
 </script>
+<script src="bankroll-config.js?v=1"></script>
+<script type="module" src="bankroll-cloud.js?v=1"></script>
 </body>
 </html>
