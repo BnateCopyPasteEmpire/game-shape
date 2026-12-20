@@ -1,0 +1,177 @@
+{
+ "date": "2026-12-20",
+ "edition": "weekend",
+ "asOf": "2026-12-20T06:30:00-05:00",
+ "snapshot": [
+  {
+   "name": "S&P 500",
+   "value": "7,301.33",
+   "changePct": 1.46,
+   "asOf": "Fri Dec 18 close (week: about +3.3%)",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html"
+  },
+  {
+   "name": "Nasdaq",
+   "value": "24,888.18",
+   "changePct": 1.92,
+   "asOf": "Fri Dec 18 close (week: about +5.5%)",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html"
+  },
+  {
+   "name": "Dow",
+   "value": "49,574.63",
+   "changePct": 1.23,
+   "asOf": "Fri Dec 18 close (week: about +1.2%)",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html"
+  },
+  {
+   "name": "Russell 2000",
+   "value": "2,687.17",
+   "changePct": 0.72,
+   "asOf": "Fri Dec 18 close",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html"
+  },
+  {
+   "name": "10-yr Treasury",
+   "value": "4.98%",
+   "changePct": null,
+   "asOf": "Fri Dec 18 close",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html"
+  },
+  {
+   "name": "Oil (U.S. crude)",
+   "value": "$81.25",
+   "changePct": -0.32,
+   "asOf": "Fri Dec 18 settle (week: +5.3%)",
+   "source": "EnergyNow (Reuters data)",
+   "url": "https://energynow.com/2026/12/oil-prices-rebound-more-than-5-this-week-as-middle-east-tanker-attacks-renew-supply-concerns-wti-closes-at-81-25-brent-at-90-01/"
+  },
+  {
+   "name": "Gold (futures)",
+   "value": "$3,677.90",
+   "changePct": -1.52,
+   "asOf": "Fri Dec 18 close (2nd weekly loss)",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html"
+  },
+  {
+   "name": "Bitcoin",
+   "value": "$46,397",
+   "changePct": -1.69,
+   "asOf": "Sun Dec 20, about 6:15 AM ET (24 hr)",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BTC-USD/history/"
+  }
+ ],
+ "brief": [
+  "Week in review: stocks bounced. The S&P 500 rose about 3.3% and the Nasdaq about 5.5% after three straight up days, but the S&P is still below its October record.",
+  "Rates are the big story. The Fed hiked this month, Japan raised its rate to 1.5%, and the 10-year Treasury yield ended the week near 5%.",
+  "Oil jumped about 5% for the week on Middle East tanker attacks. Gold fell for a second week as rate-hike bets grew.",
+  "Week ahead: the PCE inflation report, the Fed's favorite price gauge, comes out Wednesday along with a final look at third-quarter growth (GDP).",
+  "Holiday hours: U.S. stock markets close early Thursday, Dec. 24, and are closed Friday, Dec. 25. Bills and transfers may take an extra day."
+ ],
+ "topStories": [
+  {
+   "headline": "Stocks post a strong week after a rough month",
+   "line": "A three-day rally lifted the S&P 500 about 3.3% for the week and the Nasdaq about 5.5%. Chipmaker Micron fell 6% Friday despite record results, a reminder that stocks trade on expectations, not just good news.",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html"
+  },
+  {
+   "headline": "Traders bet on another Fed rate hike in January",
+   "line": "Gold slid as stubborn inflation and tough talk from Fed officials raised the odds of a January hike to about 85%, based on futures pricing. Weekly jobless claims also hit their lowest level in more than 57 years.",
+   "source": "Reuters via Business Recorder",
+   "url": "https://www.brecorder.com/news/40454236/"
+  },
+  {
+   "headline": "Oil climbs 5% on tanker attacks",
+   "line": "U.S. crude settled at $81.25 Friday, up about 5% for the week, after attacks on oil tankers in the Middle East and a drop in U.S. crude supplies. Forecasts for extra supply in 2027 kept a lid on the gain.",
+   "source": "EnergyNow (Reuters data)",
+   "url": "https://energynow.com/2026/12/oil-prices-rebound-more-than-5-this-week-as-middle-east-tanker-attacks-renew-supply-concerns-wti-closes-at-81-25-brent-at-90-01/"
+  }
+ ],
+ "trends": [
+  {
+   "title": "The inflation report that could steer 2027 rates",
+   "what": "The November PCE price index lands Wednesday. PCE is the government's measure of what households pay for goods and services, and it is the inflation number the Fed watches most. A Reuters poll expects core PCE (leaving out food and energy) up 3.3% from a year ago.",
+   "why": "The Fed has raised rates twice in 2026, and markets expect about two more hikes in 2027. A hot reading could push those bets higher, which affects credit card rates, car loans and mortgages. It also keeps savings and CD rates attractive.",
+   "risk": "One month of data can swing markets in a thin holiday week, when fewer traders are around and moves can look bigger than they are.",
+   "links": [
+    {
+     "source": "Reuters via Yahoo Finance",
+     "url": "https://finance.yahoo.com/economy/policy/articles/inflation-data-headlines-holiday-shortened-100314929.html"
+    },
+    {
+     "source": "Trading Economics",
+     "url": "https://tradingeconomics.com/articles/12182026183700.htm"
+    }
+   ]
+  },
+  {
+   "title": "What is a 'Santa Claus rally'?",
+   "what": "It is the name for the last five trading days of the year plus the first two of the new year. Since 1950 the S&P 500 has averaged about a 1.2% gain in that stretch, per the Stock Trader's Almanac. This year's window starts Thursday.",
+   "why": "It is fun market trivia, but an average is not a promise. Some years the window is down. Long-term investors in index funds (funds that own a whole market list like the S&P 500) usually do best by sticking to their plan rather than timing holidays.",
+   "risk": "The S&P 500 was still on pace for a fourth straight monthly drop in December as of Thursday, so a holiday bounce is not a given.",
+   "links": [
+    {
+     "source": "Reuters via Yahoo Finance",
+     "url": "https://finance.yahoo.com/economy/policy/articles/inflation-data-headlines-holiday-shortened-100314929.html"
+    }
+   ]
+  }
+ ],
+ "lessonId": "sinking",
+ "kidsTip": {
+  "title": "The best holiday gift for your family: a cash cushion",
+  "line": "An emergency fund keeps a surprise bill off the credit card. Start with about $500, then work toward three to six months of basic expenses. Keep it in a high-yield savings account (a savings account paying much more interest than a regular one) separate from checking, and set an automatic transfer on payday. Kids learn by watching, so tell them what the fund is for.",
+  "links": [
+   {
+    "source": "NerdWallet",
+    "url": "https://www.nerdwallet.com/article/banking/emergency-fund-why-it-matters"
+   }
+  ]
+ },
+ "business": {
+  "headline": "Small business? Use the quiet week to close your books",
+  "line": "Before Dec. 31, chase overdue invoices, match your bank and card statements to your books, and collect W-9 forms from anyone you paid. The 1099-NEC reporting bar is $2,000 for 2026, up from $600. Equipment must be in use by Dec. 31 to count for a 2026 write-off.",
+  "source": "QuickBooks",
+  "url": "https://quickbooks.intuit.com/r/running-a-business/year-end-checklist/"
+ },
+ "trumpAccounts": {
+  "lastChecked": "2026-12-05",
+  "facts": [
+   "Trump Accounts are a new type of IRA for kids under 18, created by the 2025 tax law. Contributions began July 4, 2026.",
+   "U.S. citizen kids born Jan 1, 2025 through Dec 31, 2028 with a valid Social Security number can get a one-time $1,000 deposit from the Treasury.",
+   "Kids born before 2025 can still have an account. They just don't get the $1,000.",
+   "Family and others can put in up to $5,000 a year per child. An employer can add up to $2,500 of that. The $1,000 Treasury deposit doesn't count toward the limit.",
+   "Money is invested in low-cost funds that track U.S. stock indexes.",
+   "Michael and Susan Dell pledged $250 for many kids 10 and under born before 2025.",
+   "Sign up with IRS Form 4547, online through your IRS account or with your tax return.",
+   "Scam warning: only use irs.gov or trumpaccounts.gov. Never pay anyone to open one."
+  ],
+  "links": [
+   {
+    "source": "IRS: Trump Accounts",
+    "url": "https://irs.gov/TrumpAccounts"
+   },
+   {
+    "source": "IRS: Form 4547 instructions",
+    "url": "https://www.irs.gov/instructions/i4547"
+   },
+   {
+    "source": "IRS guidance (Dec 2025)",
+    "url": "https://irs.gov/newsroom/treasury-irs-issue-guidance-on-trump-accounts-established-under-the-working-families-tax-cuts-notice-announces-upcoming-regulations"
+   },
+   {
+    "source": "Axios",
+    "url": "https://www.axios.com/2025/12/02/trump-accounts-form-michael-susan-dell"
+   }
+  ]
+ },
+ "disclaimer": "Education, not financial advice."
+}
