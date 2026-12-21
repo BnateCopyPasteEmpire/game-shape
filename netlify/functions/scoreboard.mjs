@@ -40,9 +40,10 @@ function today(t) {
    A week belongs to the month its Thursday falls in. */
 const TV = { gold: 3, silver: 2, bronze: 1, poop: 0 }, GOLDEN = 300;
 function thursdayMonth(ws) { const d = new Date(ws + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + 3); return d.toISOString().slice(0, 7); }
-function goldens(recs) {
+function goldens(recs, season) {
+  const bro = /^B/.test(String(season || ""));   // Brett vs Nick: Golden Spartan. Trial weeks (December) count toward January.
   const nowM = new Date().toISOString().slice(0, 7), by = {};
-  recs.forEach(r => Object.entries(r.weeks || {}).forEach(([ws, w]) => { if (!w || !w.tier) return; const m = thursdayMonth(ws); if (m >= nowM) return; by[m] = by[m] || {}; const e = by[m][r.id] = by[m][r.id] || { v: 0, h: 0 }; e.v += TV[w.tier] || 0; e.h += +w.pts || 0; }));
+  recs.forEach(r => Object.entries(r.weeks || {}).forEach(([ws, w]) => { if (!w || !w.tier) return; let m = thursdayMonth(ws); if (bro && m < "2027-01") m = "2027-01"; if (m >= nowM) return; by[m] = by[m] || {}; const e = by[m][r.id] = by[m][r.id] || { v: 0, h: 0 }; e.v += TV[w.tier] || 0; e.h += +w.pts || 0; }));
   const out = {};
   for (const m in by) { const es = Object.entries(by[m]); const best = Math.max(...es.map(([, e]) => e.v)); if (best <= 0) continue; const top = es.filter(([, e]) => e.v === best), bh = Math.max(...top.map(([, e]) => e.h)); out[m] = top.filter(([, e]) => e.h === bh).map(([id]) => id); }
   return out;
@@ -52,7 +53,7 @@ async function read(store, week, season) {
   if (okWeek(week)) out.players = Object.values((await store.get(weekKey(week, season), { type: "json" })) || {}).sort(byScore);
   if (okSeason(season)) {
     const recs = Object.values((await store.get("season-" + season, { type: "json" })) || {});
-    out.goldens = goldens(recs);
+    out.goldens = goldens(recs, season);
     recs.forEach(r => { const n = Object.values(out.goldens).filter(ids => ids.includes(r.id)).length; r.goldenCount = n; r.points = (r.points || 0) + n * GOLDEN; });
     out.standings = recs.sort((a, b) => b.points - a.points);
     out.prize = (await store.get("prize-" + season, { type: "json" })) || DEFAULT_PRIZE;

@@ -1522,7 +1522,7 @@ const ME = PERSON || window.GS_SELF || null;
    Brett logs once; his app posts to both. He flips between them on Today and Score. */
 let LEAGUE = PERSON ? (PERSON.league === "bro" ? "bro" : "crew") : (() => { try { return localStorage.getItem("gs_league") === "bro" ? "bro" : "crew"; } catch (e) { return "crew"; } })();
 const isBro = () => LEAGUE === "bro";
-const SPARTAN_IMG = "golden-spartan.png";
+const SPARTAN_IMG = "golden-spartan.webp";
 function brand(h) {
   if (!isBro() || !h) return h;
   return h.replace(/Golden Tropics Basketball/g, "Golden Spartan").replace(/Golden Tropics/g, "Golden Spartan").replace(/EPC Tropics/g, "Golden Spartan")
@@ -1970,7 +1970,7 @@ const CARDIO_DAILY_FROM = "2026-11-30";
 function cardioCredit(s, depth) { if (!cardioQual(s) || runIsWorkout(s)) return false; if (s >= CARDIO_DAILY_FROM) return true; if ((depth || 0) > 60) return true; return !cardioCredit(addDays(s, -1), (depth || 0) + 1); }
 const DEFAULT_PRIZE = "The first-ever Game Shape T-shirt and matching beanie";
 function seasonOf(d, lg) {
-  if ((lg || LEAGUE) === "bro") return { id: "B1", n: 1, start: "2026-12-21", end: "2027-02-28", bro: true };
+  if ((lg || LEAGUE) === "bro") return { id: "B1", n: 1, start: "2027-01-01", end: "2027-02-28", bro: true, trialFrom: "2026-12-21" };   // Dec 21 to 31 = trial days; their medals count toward January
   if (d < "2027-03-01") return { id: "S1", n: 1, start: "2026-11-30", end: "2027-02-28" };
   const [y, m] = d.split("-").map(Number), k = Math.floor(((y - 2027) * 12 + (m - 3)) / 3);   // 3-month blocks from Mar 2027
   const sm0 = 2 + k * 3, sy = 2027 + Math.floor(sm0 / 12), sm = (sm0 % 12) + 1, start = sy + "-" + pad(sm) + "-01";
@@ -2102,11 +2102,11 @@ function dayHits(d) {
 }
 function weekHits(ws) { const t = todayStr(); let hits = 0, days = 0; const per = []; for (let i = 0; i < 7; i++) { const d = addDays(ws, i); if (d > t) { per.push(null); continue; } const g = dayHits(d); hits += g.n; days++; per.push(g); } return { ws, hits, days, per }; }
 function seasonWeeks(sz) {
-  const out = {}, t = todayStr(); if (t < sz.start) return out;
-  for (let ws = weekStart(sz.start); ws <= sz.end && ws <= t; ws = addDays(ws, 7)) { const w = weekHits(ws), done = addDays(ws, 6) < t; let pts = 0; for (let i = 0; i < 7; i++) { const d = addDays(ws, i); if (d <= t) pts += Object.values(dayPoints(d)).reduce((a, v) => a + v, 0); } out[ws] = { hits: w.hits, pts, tier: done ? tierOf(w.hits) : null, live: !done }; }
+  const out = {}, t = todayStr(), from = sz.trialFrom || sz.start; if (t < from) return out;
+  for (let ws = weekStart(from); ws <= sz.end && ws <= t; ws = addDays(ws, 7)) { const w = weekHits(ws), done = addDays(ws, 6) < t; let pts = 0; for (let i = 0; i < 7; i++) { const d = addDays(ws, i); if (d <= t) pts += Object.values(dayPoints(d)).reduce((a, v) => a + v, 0); } out[ws] = { hits: w.hits, pts, tier: done ? tierOf(w.hits) : null, live: !done }; }
   return out;
 }
-const monthOfWeek = ws => addDays(ws, 3).slice(0, 7);   // the week belongs to the month its Thursday is in
+const monthOfWeek = ws => { const m = addDays(ws, 3).slice(0, 7); return isBro() && m < "2027-01" ? "2027-01" : m; };   // bro trial weeks count toward January   // the week belongs to the month its Thursday is in
 function myGoldens(sz) { const g = SB.goldens || {}; return Object.keys(g).filter(m => (g[m] || []).includes(PID) && m >= sz.start.slice(0, 7) && m <= sz.end.slice(0, 7)); }
 const MONTH_NAME = m => new Date(+m.slice(0, 4), +m.slice(5, 7) - 1, 1).toLocaleDateString("en-US", { month: "long" });
 function checkWeekly() {
@@ -2120,13 +2120,13 @@ function checkWeekly() {
 function medalSVG(t, size) {
   size = size || 44;
   if (t === "poop") return `<svg width="${size}" height="${size}" viewBox="0 0 100 100"><path d="M50 8c6 8 2 14-4 16 12 0 20 8 16 18 12 2 18 12 14 22 10 4 14 14 8 22-4 6-12 8-20 8H30c-10 0-18-4-20-12-2-8 4-16 12-18-4-10 2-20 14-22-4-10 4-18 14-18-2-6 0-12 0-16z" fill="#7a4a22" stroke="#4a2a10" stroke-width="3"/><circle cx="38" cy="62" r="6" fill="#fff"/><circle cx="62" cy="62" r="6" fill="#fff"/><circle cx="38" cy="64" r="3" fill="#222"/><circle cx="62" cy="64" r="3" fill="#222"/><path d="M38 84q12-10 24 0" stroke="#222" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M29 57l14-6M71 57l-14-6" stroke="#222" stroke-width="3" stroke-linecap="round"/><path d="M33 72q-3 6 0 9q3-3 0-9z" fill="#6ec6ff"/></svg>`;
-  if (t === "golden") return `<span class="gtb3" style="--s:${size}px" title="Golden Tropics Badge"><img src="golden-badge.webp?v=302" alt="Golden Tropics Badge"></span>`;
+  if (t === "golden") return isBro() ? `<span class="gtb3 spartan" style="--s:${size}px" title="Golden Spartan Badge"><img src="${SPARTAN_IMG}?v=1" alt="Golden Spartan Badge"></span>` : `<span class="gtb3" style="--s:${size}px" title="Golden Tropics Badge"><img src="golden-badge.webp?v=302" alt="Golden Tropics Badge"></span>`;
   const c = TIERS[t].c, d = t === "gold" ? "#a87a12" : t === "silver" ? "#7d8792" : "#7a4518";
   return `<svg width="${size}" height="${size}" viewBox="0 0 100 100"><path d="M30 4h14l8 26H38zM70 4H56l-8 26h14z" fill="${t === "gold" ? "#0e5a2e" : t === "silver" ? "#4a2d76" : "#555"}"/><circle cx="50" cy="60" r="34" fill="${c}" stroke="${d}" stroke-width="5"/><circle cx="50" cy="60" r="24" fill="none" stroke="${d}" stroke-width="2" opacity=".6"/><text x="50" y="70" text-anchor="middle" font-size="28" font-weight="900" fill="${d}" font-family="Arial">${t === "gold" ? "1" : t === "silver" ? "2" : "3"}</text></svg>`;
 }
 /* Medal animations: Gold = bright and cool. Silver = okay, a little sad. Bronze = blah. Poop = huge and sad. Golden Tropics Badge = the biggest. */
 function medalBurst(t, hits, month) {
-  const MSG = { golden: ["Golden Tropics Badge", "Best of " + (month ? MONTH_NAME(month) : "the month") + ". +" + PTS.golden + " points. The jersey earned it."],
+  const MSG = { golden: isBro() ? ["Golden Spartan Badge", month === "intro" ? "One a month. Best medal record wins it, +" + PTS.golden + " points. Your first shot is January, and this week's medals count." : "Best of " + (month ? MONTH_NAME(month) : "the month") + ". +" + PTS.golden + " points. Spartan earned."] : ["Golden Tropics Badge", "Best of " + (month ? MONTH_NAME(month) : "the month") + ". +" + PTS.golden + " points. The jersey earned it."],
     gold: ["Gold week!", hits + " of " + WK_MAX + ". Streak locked in. Keep it rolling."], silver: ["Silver week", hits + " of " + WK_MAX + ". So close. Gold was right there."],
     bronze: ["Bronze week", hits + " of " + WK_MAX + ". It counts... barely. Let's go."], poop: ["Poop week", hits + " of " + WK_MAX + ". Oof. Fresh week, fresh start."] };
   BURST.q.push({ medal: t, title: MSG[t][0], sub: MSG[t][1] }); if (!BURST.on) nextBurst();
@@ -2262,6 +2262,7 @@ function medalsInline(c, size) { return `<span class="medal-row">${["gold", "sil
 function myDays() { const sz = seasonOf(todayStr()), t = todayStr(), out = {}; if (t < sz.start) return out; for (let d = sz.start; d <= t && d <= sz.end; d = addDays(d, 1)) { const v = Object.values(dayPoints(d)).reduce((a, x) => a + x, 0); if (v) out[d] = v; } return out; }
 function myExtras() {
   const t = todayStr(), sz = seasonOf(t);
+  if (t < sz.start && sz.trialFrom && t >= sz.trialFrom) { const p = dayPoints(t), c = dayChecks(t); return { days: myDays(), today: { date: t, pts: Object.values(p).reduce((a, v) => a + v, 0), cats: p, checks: c }, weekPts: myWeekScore(weekStart(t)).score, weekHits: weekHits(weekStart(t)).hits, weeks: seasonWeeks(sz), badgesToday: [], lifetime: 0, allInEver: 0, trial: true }; }   // trial days: live daily points + medals, season points start Jan 1
   if (t < sz.start) return { today: { date: t, pts: 0, cats: {}, checks: {} }, weekPts: 0, weekHits: 0, weeks: {}, days: {}, badgesToday: [], lifetime: 0, allInEver: 0 };   // pre-season: everyone shows 0 until Opening Day
   const p = dayPoints(t), c = dayChecks(t);
   return { days: myDays(), today: { date: t, pts: Object.values(p).reduce((a, v) => a + v, 0), cats: p, checks: c }, weekPts: myWeekScore(weekStart(t)).score, weekHits: weekHits(weekStart(t)).hits, weeks: seasonWeeks(seasonOf(t)), badgesToday: [], lifetime: 0, allInEver: allInEver() };
@@ -2536,7 +2537,21 @@ function tourPages() {
 const TOUR_V = "launch-298";
 /* v2.9.9 launch: app tour after the score rundown, then the 3-question intake. */
 function tabIco(k) { const e = document.querySelector(`#tabbar [data-tab="${k}"] svg, nav [data-tab="${k}"] svg, [data-tab="${k}"] svg`); return e ? e.outerHTML : ""; }
+function broRulesPage() {
+  const sz = seasonOf(todayStr());
+  return `<div class="show-hd"><div class="eyebrow">Your 1-on-1</div><h2>Nick vs Brett: the rules</h2><div class="muted">Same app, same points, just you two.</div></div>
+  <div class="climb">
+    <div class="climb-step"><b>Dec 21 to Dec 31: Trial days</b><span>Learn the app, log everything, talk trash. Daily points show live. Season points start at 0 on Jan 1.</span></div><div class="climb-arrow">▼</div>
+    <div class="climb-step"><b>Every week</b><span>5 goals a day. ${TIERS.gold.min}+ hits = Gold, ${TIERS.silver.min}+ = Silver, ${TIERS.bronze.min}+ = Bronze. Trial week medals count toward January.</span></div><div class="climb-arrow">▼</div>
+    <div class="climb-step gold"><b>Every month</b><span>Best medal record wins the Golden Spartan Badge.</span><div style="margin:14px 0 6px">${medalSVG("golden", 72)}</div><b style="font-size:22px">+${PTS.golden} points</b></div><div class="climb-arrow">▼</div>
+    <div class="climb-step"><b>${fmtD(sz.start)} to ${fmtD(sz.end)}</b><span>Most points on Feb 28 wins. It's just you two: nobody else sees this scoreboard.</span></div>
+  </div>`;
+}
 function appTourPages() {
+  if (isBro() && PERSON) return appTourPagesBase().concat([broRulesPage()]);
+  return appTourPagesBase();
+}
+function appTourPagesBase() {
   const p = (title, sub, body) => `<div class="show-hd"><div class="eyebrow">App tour</div><h2>${title}</h2><div class="muted">${sub}</div></div>${body}`;
   const tab = (k, n, items) => `<div class="at-tab"><div class="at-hd"><span class="at-ico">${tabIco(k)}</span><b>${n}</b></div>${items.map(([a, b]) => `<div class="at-row"><span>${a}</span>${b ? `<em>${b}</em>` : ""}</div>`).join("")}</div>`;
   return [
@@ -2758,13 +2773,22 @@ function intakesHTML() {
 function fbAdmin(body) {
   return fetch("/.netlify/functions/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ pin: R().adminPin }, body)) }).then(r => r.ok ? r.json() : Promise.reject(r.status));
 }
+/* Nick's launch finale: once the tour and health check are done, the Golden Spartan badge drops in with the full burst. */
+(function spartanIntro() {
+  if (!isBro() || !PERSON) return;
+  const K = "gs_spartan_intro_" + PID; try { if (localStorage.getItem(K)) return; } catch (e) { return; }
+  let tries = 0;
+  const busy = () => UI.sheet || UI.wnPending || UI.wo || S.meta.tourSeen !== TOUR_V || document.querySelector(".welcome,.mburst,.bburst,.fla,.eco,.brf,.nwi") || !document.getElementById("workout").classList.contains("hidden");
+  const tick = () => { if (++tries > 1800) return; if (busy()) return setTimeout(tick, 1000); setTimeout(() => { if (busy()) return tick(); try { localStorage.setItem(K, "1"); } catch (e) {} medalBurst("golden", 0, "intro"); }, 700); };
+  setTimeout(tick, 2000);
+})();
 /* One-time pop-up flyer: next open after this update, once per person, through Dec 30. Waits until nothing else is open. */
 (function fbIntro() {
   if (todayStr() > FB_INTRO_UNTIL) return;
   const K = "gs_fbintro2_" + PID;   // v3.12.1: re-shown once so everyone sees the anonymous version
   try { if (localStorage.getItem(K)) return; } catch (e) { return; }
   let tries = 0;
-  const busy = () => UI.sheet || UI.wnPending || UI.wo || document.querySelector(".welcome,.mburst,.bburst,.fla,.eco,.brf,.nwi") || !document.getElementById("workout").classList.contains("hidden");
+  const busy = () => UI.sheet || UI.wnPending || UI.wo || document.querySelector(".welcome,.mburst,.bburst,.fla,.eco,.brf,.nwi") || !document.getElementById("workout").classList.contains("hidden") || (isBro() && PERSON && !localStorage.getItem("gs_spartan_intro_" + PID));
   const tick = () => { if (++tries > 900) return; if (busy()) return setTimeout(tick, 1000); setTimeout(() => { if (busy()) return tick(); try { localStorage.setItem(K, "1"); } catch (e) {} openSheet("appfb", "intro"); }, 800); };
   setTimeout(tick, 2500);
 })();
@@ -2918,7 +2942,7 @@ function maybeWelcome() {
 }
 function showWelcome(launch, then) {
   const w = document.createElement("div"); w.className = "welcome";
-  w.innerHTML = brand(`${badgeHTML(true)}<h2>Welcome to the Game Shape Community, ${esc(ME.fullName || myName())}</h2><p>${launch ? "Season 1 starts " + fmtD(seasonOf(todayStr()).start) + ". Let's show you how to play and how to win." : "You're all set up. Your plan, your badge, your season."}</p><p style="font-weight:800;color:var(--orange)">It's a grind, but it's all for the mind.</p><button class="btn primary" id="wGo">Let's go</button>${launch ? `<button class="btn block" id="wRestore" style="margin-top:12px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)">Already playing? Restore your backup</button>` : ""}<div style="margin-top:10px;font-size:12px;opacity:.7">Your badge lives on your profile in More.</div>`);
+  w.innerHTML = brand(`${badgeHTML(true)}<h2>Welcome to the Game Shape Community, ${esc(ME.fullName || myName())}</h2><p>${launch ? (isBro() ? "Trial days start " + fmtD(seasonOf(todayStr()).trialFrom) + ". Your 1-on-1 with Brett counts from " + fmtD(seasonOf(todayStr()).start) + ". Let's show you how to play and how to win." : "Season 1 starts " + fmtD(seasonOf(todayStr()).start) + ". Let's show you how to play and how to win.") : "You're all set up. Your plan, your badge, your season."}</p><p style="font-weight:800;color:var(--orange)">It's a grind, but it's all for the mind.</p><button class="btn primary" id="wGo">Let's go</button>${launch ? `<button class="btn block" id="wRestore" style="margin-top:12px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)">Already playing? Restore your backup</button>` : ""}<div style="margin-top:10px;font-size:12px;opacity:.7">Your badge lives on your profile in More.</div>`);
   document.body.appendChild(w);
   for (let i = 0; i < 70; i++) { const c = document.createElement("i"); c.className = "confetti"; c.style.cssText = `left:${Math.random() * 100}vw;background:${[ACCENT, "#ff8200", "#ffffff", "#0e5a2e"][i % 4]};animation-duration:${2.2 + Math.random() * 2.2}s;animation-delay:${Math.random() * .8}s`; document.body.appendChild(c); setTimeout(() => c.remove(), 5500); }
   const wr = w.querySelector("#wRestore"); if (wr) wr.onclick = () => { window.__tapGuard = Date.now(); w.remove(); document.querySelectorAll("i.confetti").forEach(c => c.remove()); $("importFile").click(); };   // v3.6.1: new phone or new home screen icon, skip the check-in
