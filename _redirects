@@ -10,3 +10,7 @@
 /nick    /index.html  200
 /nick/   /index.html  200
 /nick/*  /:splat      200
+
+# Finish Line (standalone, forever): one page, a personal link per person, e.g. /finishline/tj
+/finishline      /finishline.html  200
+/finishline/*    /finishline.html  200

@@ -26,3 +26,5 @@
   Cache-Control: no-cache
 /bankroll/*
   Cache-Control: no-cache
+/finishline.html
+  Cache-Control: no-cache
