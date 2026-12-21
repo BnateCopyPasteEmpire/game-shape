@@ -1010,8 +1010,9 @@ const IDENTITY = [
 
 
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
-const APP_VERSION = "3.16.0";
+const APP_VERSION = "3.16.1";
 const CHANGELOG = {
+  "3.16.1": ["Brett vs Nick season runs through Mar 31."],
   "3.16.0": ["New water points starting today (Dec 20): 64 oz = 15 and still checks the box for All In, 80 oz = 30, 100 oz = 50. Same for everyone. Earlier days keep the points they earned."],
   "3.15.1": ["Nick: no basketball practice anywhere in his app or intro. Reset link for previews."],
   "3.15.0": ["Brett vs Nick 1-on-1 league, Golden Spartan badge, and Brett's Crew / Nick scoreboard switch."],
@@ -1531,7 +1532,7 @@ function brand(h) {
     .replace(/epc-tropics\.jpg(\?v=\d+)?/g, SPARTAN_IMG).replace(/Brett, Mark, and Will's/g, "Brett and Nick's").replace(/Brett, Mark, and Will/g, "Brett and Nick")
     .replace(/Mark and Will show up here the first time their app syncs\./g, (PERSON ? "Brett" : "Nick") + " shows up here the first time his app syncs.")
     .replace(/Season (\d+) starts/g, "Your 1-on-1 with " + (PERSON ? "Brett" : "Nick") + " starts").replace(/Season 1 Standings/g, "Brett vs Nick").replace(/Season 1 standings/g, "Brett vs Nick")
-    .replace(/Welcome to the Game Shape Community/g, "Welcome to Game Shape").replace(/What's new in Game Shape/g, PERSON ? "How Game Shape works" : "What's new in Game Shape").replace(/Everything new for Opening Day\./g, "Everything you need for your 1-on-1 with Brett.");
+    .replace(/Welcome to the Game Shape Community/g, "Welcome to Game Shape").replace(/Nov 30 to Feb 28/g, "Jan 1 to Mar 31").replace(/Opening Day: Monday, Nov 30/g, "Season starts: Friday, Jan 1").replace(/Monday, Nov 30/g, "Friday, Jan 1").replace(/Mon, Nov 30/g, "Fri, Jan 1").replace(/\(Dec, Jan, Feb\)/g, "(Jan, Feb, Mar)").replace(/Sun, Feb 28/g, "Wed, Mar 31").replace(/Feb 28/g, "Mar 31").replace(/What's new in Game Shape/g, PERSON ? "How Game Shape works" : "What's new in Game Shape").replace(/Everything new for Opening Day\./g, "Everything you need for your 1-on-1 with Brett.");
 }   // onboarding + badge settings (Brett has these without a custom plan)
 const KEY = PID === "brett" ? "gameShape_v1" : "gameShape_" + PID + "_v1", SCHEMA = 1;   // each person saves separately
 /* ?reset=1 on a person's link: wipe that person's app on THIS browser only (fresh welcome + tour), and undo a mistaken
@@ -1539,13 +1540,17 @@ const KEY = PID === "brett" ? "gameShape_v1" : "gameShape_" + PID + "_v1", SCHEM
 (function () {
   if (!PERSON) return;
   try {
-    const q = new URLSearchParams(location.search); if (q.get("reset") !== "1") return;
+    const q = new URLSearchParams(location.search), ls0 = localStorage, FRESH = "1220b";
+    const auto = PERSON.league === "bro" && ls0.getItem("gs_fresh_" + PID) !== FRESH && !!ls0.getItem(KEY);   // Brett's preview from before Dec 20 evening: wipe once
+    if (PERSON.league === "bro") ls0.setItem("gs_fresh_" + PID, FRESH);
+    if (q.get("reset") !== "1" && !auto) return;
     const ls = localStorage, moved = ls.getItem("gameShape_v1_moved_" + PID);
     if (moved && !ls.getItem("gameShape_v1")) ls.setItem("gameShape_v1", moved);
     ls.removeItem("gameShape_v1_moved_" + PID);
     if (ls.getItem("gs_owner") === PID) ls.removeItem("gs_owner");
     [KEY, "gs_spartan_intro_" + PID, "gs_fbintro_" + PID, "gs_fbintro2_" + PID].forEach(k => ls.removeItem(k));
     Object.keys(ls).filter(k => k.indexOf("_" + PID) > 0 && /^gs_/.test(k)).forEach(k => ls.removeItem(k));
+    if (PERSON.league === "bro") ls.setItem("gs_fresh_" + PID, FRESH);
     window.__GS_GONE = 1; location.replace(location.pathname);
   } catch (e) {}
 })();
@@ -1989,7 +1994,7 @@ const CARDIO_DAILY_FROM = "2026-11-30";
 function cardioCredit(s, depth) { if (!cardioQual(s) || runIsWorkout(s)) return false; if (s >= CARDIO_DAILY_FROM) return true; if ((depth || 0) > 60) return true; return !cardioCredit(addDays(s, -1), (depth || 0) + 1); }
 const DEFAULT_PRIZE = "The first-ever Game Shape T-shirt and matching beanie";
 function seasonOf(d, lg) {
-  if ((lg || LEAGUE) === "bro") return { id: "B1", n: 1, start: "2027-01-01", end: "2027-02-28", bro: true, trialFrom: "2026-12-21" };   // Dec 21 to 31 = trial days; their medals count toward January
+  if ((lg || LEAGUE) === "bro") return { id: "B1", n: 1, start: "2027-01-01", end: "2027-03-31", bro: true, trialFrom: "2026-12-21" };   // Dec 21 to 31 = trial days; their medals count toward January
   if (d < "2027-03-01") return { id: "S1", n: 1, start: "2026-11-30", end: "2027-02-28" };
   const [y, m] = d.split("-").map(Number), k = Math.floor(((y - 2027) * 12 + (m - 3)) / 3);   // 3-month blocks from Mar 2027
   const sm0 = 2 + k * 3, sy = 2027 + Math.floor(sm0 / 12), sm = (sm0 % 12) + 1, start = sy + "-" + pad(sm) + "-01";
@@ -2563,7 +2568,7 @@ function broRulesPage() {
     <div class="climb-step"><b>Dec 21 to Dec 31: Trial days</b><span>Learn the app, log everything, talk trash. Daily points show live. Season points start at 0 on Jan 1.</span></div><div class="climb-arrow">▼</div>
     <div class="climb-step"><b>Every week</b><span>5 goals a day. ${TIERS.gold.min}+ hits = Gold, ${TIERS.silver.min}+ = Silver, ${TIERS.bronze.min}+ = Bronze. Trial week medals count toward January.</span></div><div class="climb-arrow">▼</div>
     <div class="climb-step gold"><b>Every month</b><span>Best medal record wins the Golden Spartan Badge.</span><div style="margin:14px 0 6px">${medalSVG("golden", 72)}</div><b style="font-size:22px">+${PTS.golden} points</b></div><div class="climb-arrow">▼</div>
-    <div class="climb-step"><b>${fmtD(sz.start)} to ${fmtD(sz.end)}</b><span>Most points on Feb 28 wins. It's just you two: nobody else sees this scoreboard.</span></div>
+    <div class="climb-step"><b>${fmtD(sz.start)} to ${fmtD(sz.end)}</b><span>Most points on ${fmtShort(sz.end)} wins. It's just you two: nobody else sees this scoreboard.</span></div>
   </div>`;
 }
 function appTourPages() {
@@ -4729,7 +4734,7 @@ function wnSinceHTML(seen) {
   return `<div class="small muted" style="margin:4px 0 8px">${vs.length} updates since you last opened the app:</div>` + vs.slice(0, 4).map(blk).join("") + (vs.length > 4 ? `<details class="wn-more"><summary>${vs.length - 4} earlier update${vs.length - 4 === 1 ? "" : "s"}</summary>${vs.slice(4).map(blk).join("")}</details>` : "");
 }
 /* Quiet updates: no "What's new" card, and left out of the list when the next big update announces itself. */
-const QUIET_VERSIONS = ["3.10.0", "3.10.1", "3.10.2", "3.10.3", "3.11.0", "3.11.1", "3.12.0", "3.12.1", "3.12.2", "3.12.3", "3.13.1", "3.15.0", "3.15.1"];
+const QUIET_VERSIONS = ["3.10.0", "3.10.1", "3.10.2", "3.10.3", "3.11.0", "3.11.1", "3.12.0", "3.12.1", "3.12.2", "3.12.3", "3.13.1", "3.15.0", "3.15.1", "3.16.1"];
 function showWhatsNew() {
   const seen = S.meta.seenVersion; if (seen === APP_VERSION) return;
   if (Object.keys(CHANGELOG).filter(v => !seen || cmpVer(v, seen) > 0).every(v => QUIET_VERSIONS.includes(v))) { S.meta.seenVersion = APP_VERSION; UI.wnPending = null; save(); return false; }
