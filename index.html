@@ -1010,8 +1010,9 @@ const IDENTITY = [
 
 
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
-const APP_VERSION = "3.15.1";
+const APP_VERSION = "3.16.0";
 const CHANGELOG = {
+  "3.16.0": ["New water points starting today (Dec 20): 64 oz = 15 and still checks the box for All In, 80 oz = 30, 100 oz = 50. Same for everyone. Earlier days keep the points they earned."],
   "3.15.1": ["Nick: no basketball practice anywhere in his app or intro. Reset link for previews."],
   "3.15.0": ["Brett vs Nick 1-on-1 league, Golden Spartan badge, and Brett's Crew / Nick scoreboard switch."],
   "3.14.1": ["Also from our very own EPC Tropics: Build my own. Tap Change, then Build my own, and hand-pick exercises from everything you've done so far. Same videos, sets, reps, and rest timer. Your planned workout still loads every day around games and practices."],
@@ -1876,7 +1877,9 @@ const WATER_FROM = "2026-12-02", WATER_GOAL = 125, WATER_TIERS = [[125, 60], [10
 const WATER_CHECK = 85, WATER_CHECK_FROM = "2026-12-06";   // through Dec 5 the box needed the full goal (125 oz)
 /* v3.11.0 (Dec 14): water made reachable. 64 oz checks the box (20), 80 oz = 40, 100 oz = 60 max. Days before keep the old rules. */
 const WATER2_FROM = "2026-12-14", WATER2_GOAL = 100, WATER2_TIERS = [[100, 60], [80, 40], [64, 20]], WATER2_CHECK = 64;
-const waterTiers = s => s >= WATER2_FROM ? WATER2_TIERS : WATER_TIERS;
+/* v3.16.0 (Dec 20): water points trimmed. 64 oz = 15 (checks the box), 80 oz = 30, 100 oz = 50 max. Earlier days keep their rules. */
+const WATER3_FROM = "2026-12-20", WATER3_TIERS = [[100, 50], [80, 30], [64, 15]], WATER_TOP = 50;
+const waterTiers = s => s >= WATER3_FROM ? WATER3_TIERS : s >= WATER2_FROM ? WATER2_TIERS : WATER_TIERS;
 const waterCheckOz = s => s >= WATER2_FROM ? WATER2_CHECK : s >= WATER_CHECK_FROM ? WATER_CHECK : waterGoal(s);
 const waterTiersTxt = s => { const t = waterTiers(s).slice().reverse(); return t[0][0] + " oz checks the box (" + t[0][1] + " pts) · " + t.slice(1).map(([oz, p]) => oz + " oz = " + p).join(" · "); };
 const waterCheck = (l, s) => !!(l && (l.water || 0) >= waterCheckOz(s));
@@ -2058,13 +2061,13 @@ function seasonStats(sz) {
   for (let d = sz.start; d <= to; d = addDays(d, 1)) {
     const p = dayPoints(d), l = S.logs[d] || null; st.days.push([d, p, l]);
     for (const k in p) st.tot[k] += p[k];
-    if (l) { st.miles += +l.miles || 0; if (l.done || l.mvdDone) st.workouts++; if (p.water === PTS.water) st.waterDays++; if (p.sleep === PTS.sleepBest) st.sleepGood++; if (l.checks && l.checks.affirm) st.affirmDays++; if (p.bonus) st.allInDays++; }
+    if (l) { st.miles += +l.miles || 0; if (l.done || l.mvdDone) st.workouts++; if (p.water >= WATER_TOP) st.waterDays++; if (p.sleep === PTS.sleepBest) st.sleepGood++; if (l.checks && l.checks.affirm) st.affirmDays++; if (p.bonus) st.allInDays++; }
   }
   const ss = SSN(), inS = d => d >= sz.start && d <= sz.end;
   const bought = Object.values(ss.bought).filter(x => inS(x.date)), passed = Object.values(ss.quiz).filter(x => x.pass && inS(x.date));
   st.tot.books = bought.reduce((a, x) => a + (x.price != null ? Math.floor((+x.price || 0) * PTS.perDollar) : (x.pts || 0)), 0) + passed.length * PTS.quiz; st.booksPassed = passed.length; st.booksBought = bought.length;
   st.miles = Math.round(st.miles * 10) / 10;
-  st.waterRun = runOf(st.days, p => p.water === PTS.water); st.activeRun = runOf(st.days, (p, l) => !!(l && (l.done || l.mvdDone || (l.checks && l.checks.court) || l.miles > 0 || l.bike > 0)));
+  st.waterRun = runOf(st.days, p => p.water >= WATER_TOP); st.activeRun = runOf(st.days, (p, l) => !!(l && (l.done || l.mvdDone || (l.checks && l.checks.court) || l.miles > 0 || l.bike > 0)));
   const wkm = {}; st.days.forEach(([dt, , l]) => { if (l) { const w = weekStart(dt); wkm[w] = (wkm[w] || 0) + (+l.miles || 0); } }); st.bestWeekMi = Math.round(Math.max(0, ...Object.values(wkm)) * 10) / 10;
   st.weeks = seasonWeeks(sz); st.badges = [];
   st.goldens = myGoldens(sz); st.tot.badges = st.goldens.length * PTS.golden;
@@ -2076,7 +2079,7 @@ function seasonBadges(sz, st) {
   const e = [], add = id => e.push(id), d = st.days;
   if (st.miles > 0) add("run1"); [[10, "mi10"], [25, "mi25"], [50, "mi50"], [100, "mi100"]].forEach(([m, id]) => { if (st.miles >= m) add(id); });
   const wk = {}; d.forEach(([dt, , l]) => { if (l) { const w = weekStart(dt); wk[w] = (wk[w] || 0) + (+l.miles || 0); } }); if (Object.values(wk).some(m => m >= 5)) add("run5wk");
-  if (runOf(d, p => p.water === PTS.water) >= 3) add("water3"); if (runOf(d, p => p.water === PTS.water) >= 7) add("water7"); if (st.waterDays >= 28) add("water28");
+  if (runOf(d, p => p.water >= WATER_TOP) >= 3) add("water3"); if (runOf(d, p => p.water >= WATER_TOP) >= 7) add("water7"); if (st.waterDays >= 28) add("water28");
   if (st.sleepGood >= 7) add("sleep7");
   [[10, "wo10"], [25, "wo25"], [50, "wo50"]].forEach(([n, id]) => { if (st.workouts >= n) add(id); });
   if (runOf(d, (p, l) => !!(l && (l.done || l.mvdDone || (l.checks && l.checks.court) || l.miles > 0))) >= 7) add("streak7");
@@ -2186,14 +2189,14 @@ const CAT_LABEL = [["workout", "Workouts"], ["water", "Water"], ["run", "Cardio"
 function rulebookHTML() {
   const sz = seasonOf(todayStr()), st = todayStr() >= sz.start ? seasonStats(sz) : seasonStats({ id: "PRE", n: 0, start: todayStr(), end: todayStr() });
   const row = (a, b, c) => `<div class="row between small" style="padding:7px 0;border-bottom:1px solid var(--line)"><span>${a}${c ? `<div class="muted" style="font-size:12px">${c}</div>` : ""}</span><b class="brand">${b}</b></div>`;
-  const perfect = PTS.workout + PTS.practice + PTS.water + PTS.readCap + PTS.sleepBest + PTS.proteinTop + PTS.allIn;
+  const perfect = PTS.workout + PTS.practice + WATER_TOP + PTS.readCap + PTS.sleepBest + PTS.proteinTop + PTS.allIn;
   const q = UI.rq || {}, qs = [["What's worth the most on a normal day?", ["Reading", "Hitting your water goal", "Affirmations"], 1], ["What wins the monthly Golden Tropics Badge (+300)?", ["Most points that month", "Best weekly medal record that month", "Most miles run"], 1], ["You run 3 miles today. Points?", ["10", "30", "50"], 1]];
   return `${sheetTitle("How to win Season " + sz.n)}<div class="rb">
   <div class="card" style="text-align:center;background:var(--card2)"><div class="eyebrow">The prize</div><h2 style="margin:6px 0">The first-ever Game Shape merch</h2><div>Matching Game Shape T-shirt and beanie. One winner.</div><div class="small muted" style="margin-top:6px">Season ${sz.n}: ${fmtD(sz.start)} to ${fmtD(sz.end)}. Most points wins.</div></div>
   <details open><summary>1. How the game works</summary><ul class="list small"><li>Every day you log your plan, you stack points.</li><li>Points are measured against YOUR plan and YOUR targets. Mark's beginner day, Will's light day, and Brett's leg day all score the same.</li><li>Points + badges = your season total on the Score tab. Everyone can see everyone.</li><li>Log it the day it happens. The app counts the day you log it.</li></ul></details>
   <details><summary>2. Daily points, line by line</summary>
     ${(PERSON && PERSON.noTeam) ? "" : row("Basketball practice", PTS.practice, "Show up to Tuesday 7 PM practice. Check in on Today.")}${row("Full workout", PTS.workout, "Finish today's session. The 15-min version is " + PTS.quick + ".")}${row("Game, played", PTS.gamePlay, "At the game but couldn't play: " + PTS.gameWatch + ".")}
-    ${row("Water (same for everyone)", PTS.water, "64 oz checks the box and counts for All In (20). 80 oz = 40, 100 oz = 60.")}${row("Run or bike (optional)", PTS.cardioCap, PTS.cardioMi + " points per mile, up to 5 miles = " + PTS.cardioCap + ". Counts every day, even when your workout is a run.")}${row("Reading", "up to " + PTS.readCap, "1 point per minute. Log minutes on Reads.")}
+    ${row("Water (same for everyone)", WATER_TOP, "64 oz checks the box and counts for All In (15). 80 oz = 30, 100 oz = 50.")}${row("Run or bike (optional)", PTS.cardioCap, PTS.cardioMi + " points per mile, up to 5 miles = " + PTS.cardioCap + ". Counts every day, even when your workout is a run.")}${row("Reading", "up to " + PTS.readCap, "1 point per minute. Log minutes on Reads.")}
     ${row("Sleep 7 hours (7:00 to 7:59)", PTS.sleepBest, "6 hrs or 8 hrs: " + PTS.sleepMid + ". 9+: " + PTS.sleepLong + ". 5 hrs: " + PTS.sleepLow + ". Under 5: 0. Log it on Recover.")}${row("Protein", "up to " + PTS.proteinTop, protTiersTxt() + ". Log grams on Today or Fuel.")}${row("Affirmations", PTS.affirm, "Read them and check them off. Not needed for All In.")}
     ${row("Bought a book", "2 per $1", "Enter what you paid. A $20 book = 40 points. Brett checks the affiliate report.")}${row("Book Test (season-end)", PTS.quiz + " per book", "In the last week of the season, pass a 3-question test on each book you read. Get 2 of 3 right.")}
     <div class="banner info" style="margin-top:10px"><b>A perfect practice day = ${perfect} points</b>Workout, practice, water, 35 min reading, 7 hrs sleep, protein, plus the All In bonus.</div></details>
@@ -2357,7 +2360,7 @@ function seasonHTML(compact) {
   const me = list.find(p => p.id === PID) || {}, have = st ? st.badges : [];
   const mine = medalsCardHTML(list);
   const guide = `<details style="margin-top:12px"><summary class="small"><b>How points work</b></summary><ul class="list small">
-    <li>Full workout ${PTS.workout} (the biggest daily points), quick 15-min ${PTS.quick}. On a run day, a 1+ mile run is the workout and the miles still pay</li><li>Water (same for everyone): 64 oz checks the box for 20, 80 oz 40, 100 oz ${PTS.water}</li><li>Run or bike (optional): ${PTS.cardioMi} per mile, even when your workout is a run, up to 5 miles = ${PTS.cardioCap}, every day</li>
+    <li>Full workout ${PTS.workout} (the biggest daily points), quick 15-min ${PTS.quick}. On a run day, a 1+ mile run is the workout and the miles still pay</li><li>Water (same for everyone): 64 oz checks the box for 15, 80 oz 30, 100 oz ${WATER_TOP}</li><li>Run or bike (optional): ${PTS.cardioMi} per mile, even when your workout is a run, up to 5 miles = ${PTS.cardioCap}, every day</li>
     <li>Reading 1 per minute (${PTS.readCap} max a day)</li><li>Practice ${PTS.practice}, game played ${PTS.gamePlay}, at the game but couldn't play ${PTS.gameWatch}</li><li>Protein: ${protTiersTxt()}</li><li>Sleep: 7 hrs ${PTS.sleepBest}, 6 or 8 hrs ${PTS.sleepMid}, 9+ hrs ${PTS.sleepLong}, 5 hrs ${PTS.sleepLow}, under 5 hrs 0</li><li>Affirmations ${PTS.affirm} a day</li><li><b>All In:</b> sleep 6 to 9 hrs + water goal + workout + 50 g protein + 10 min reading in one day = All In badge and +${PTS.allIn}</li>
     <li>Buy a book: 2 points for every $1 you paid, the day you buy it. Season-end Book Test: +${PTS.quiz} per book read and passed</li><li>Weekly medals: Gold ${TIERS.gold.min}+ hits, Silver ${TIERS.silver.min}+, Bronze ${TIERS.bronze.min}+, Poop under ${TIERS.bronze.min} (5 goals a day, ${WK_MAX} a week)</li><li>Golden Tropics Badge: best medal record each month (then most points) wins +${PTS.golden}</li><li>Every goal is YOUR target, so a beginner day and a hard day count the same</li></ul></details>`;
   return leagueSeg() + `<div class="card"><h2 class="brand" style="margin:0">Season ${sz.n} Standings</h2><div class="row between" style="margin:6px 0 0;gap:8px;align-items:center"><div class="small muted">${head}</div>${livePill()}</div>${LIVE.feed.length ? `<div class="rv-feed">${LIVE.feed.slice(0, 4).map(f => `<div><b style="color:${esc(f.accent || "#ff8200")}">${esc(f.name)}</b> ${esc(f.msg)}${f.pts ? ` <b>+${f.pts}</b>` : ""}<span class="ago" data-at="${f.at}">${agoTxt(f.at)}</span></div>`).join("")}</div>` : ""}<button class="btn primary block" style="margin-top:12px" data-act="sheet" data-k="rules">How to win: points, medals, and streaks</button>${pre ? `<div class="small muted" style="margin-top:6px">Points start counting ${fmtD(sz.start)}. Everyone shows 0 until then. Practice taps before then do not count.</div>` : ""}${prize}</div>`
@@ -2535,7 +2538,7 @@ function tourPages() {
          ["Reads", "400+ books in 22 sections, plus a daily verse. Log minutes for points, earn 2 points per $1 on books, and pass the season-end Book Test for +" + PTS.quiz + "."],
          ["Recover", "Sleep logging, a nightly wind-down, calf and back care routines, affirmations, and an injury check that adjusts your plan."]].map(([h, t]) => `<div class="wn-item"><b>${h}</b><span>${t}</span></div>`).join("")}</div>`),
     p("How points work", "Every point comes from doing YOUR plan and hitting YOUR targets. A beginner day and a hard day count the same.", `<div>
-      ${row("Full workout (the big one)", PTS.workout)}${row("Water: 64 oz checks the box (20), 80 oz = 40, 100 oz = 60", PTS.water)}${row("Run or bike, optional (10 per mile, max 50, every day)", PTS.cardioCap)}
+      ${row("Full workout (the big one)", PTS.workout)}${row("Water: 64 oz checks the box (15), 80 oz = 30, 100 oz = 50", WATER_TOP)}${row("Run or bike, optional (10 per mile, max 50, every day)", PTS.cardioCap)}
       ${row("Reading, 1 per minute", "up to " + PTS.readCap)}${(PERSON && PERSON.noTeam) ? row("Run or bike, per mile", "+" + PTS.cardioMi + " (up to " + PTS.cardioCap + ")") : row("Basketball practice", PTS.practice) + row("Game, played", PTS.gamePlay) + row("Game, there but couldn't play", PTS.gameWatch)}${row("15-min quick workout", PTS.quick)}
       ${row("Sleep 7 hours (7:00 to 7:59)", PTS.sleepBest)}${row("Sleep 6 hrs or 8 hrs", PTS.sleepMid)}${row("Sleep 9+ hours", PTS.sleepLong)}${row("Sleep 5 hours", PTS.sleepLow)}${row("Sleep under 5 hours", 0)}
       ${row("Protein (" + protTiersTxt() + ")", "up to " + PTS.proteinTop)}${row("Affirmations", PTS.affirm)}${row("Bought a book", "2 per $1")}${row("Season-end Book Test, per book", PTS.quiz)}</div>
@@ -2571,7 +2574,7 @@ function appTourPagesBase() {
   const p = (title, sub, body) => `<div class="show-hd"><div class="eyebrow">App tour</div><h2>${title}</h2><div class="muted">${sub}</div></div>${body}`;
   const tab = (k, n, items) => `<div class="at-tab"><div class="at-hd"><span class="at-ico">${tabIco(k)}</span><b>${n}</b></div>${items.map(([a, b]) => `<div class="at-row"><span>${a}</span>${b ? `<em>${b}</em>` : ""}</div>`).join("")}</div>`;
   return [
-    p("Today: your scorecard", "Open the app, check the boxes. This is where most points come from.", tab("today", "Today", [["Tap your water as you drink (64, 80, 100 oz)", "+20 / +40 / +" + PTS.water], ["Mark your workout done (full or 15-min)", "+" + PTS.workout + " / +" + PTS.quick], ["Tap your sleep hours", "up to +" + PTS.sleepBest], ["Tap reading minutes", "up to +" + PTS.readCap], ["Log protein: 50, 100, or 125 g", "+5 / +10 / +15"], (PERSON && PERSON.noTeam ? ["Run or bike miles", "+" + PTS.cardioMi + " per mile, up to +" + PTS.cardioCap] : ["Practice, game, run, or bike", "+" + PTS.gamePlay + " to +" + PTS.practice]), ["All 5 goals = All In", "+" + PTS.allIn]]) + `<div class="small muted" style="margin-top:8px">Below the scorecard: your weekly medal chase and the live scoreboard.</div>`),
+    p("Today: your scorecard", "Open the app, check the boxes. This is where most points come from.", tab("today", "Today", [["Tap your water as you drink (64, 80, 100 oz)", "+15 / +30 / +" + WATER_TOP], ["Mark your workout done (full or 15-min)", "+" + PTS.workout + " / +" + PTS.quick], ["Tap your sleep hours", "up to +" + PTS.sleepBest], ["Tap reading minutes", "up to +" + PTS.readCap], ["Log protein: 50, 100, or 125 g", "+5 / +10 / +15"], (PERSON && PERSON.noTeam ? ["Run or bike miles", "+" + PTS.cardioMi + " per mile, up to +" + PTS.cardioCap] : ["Practice, game, run, or bike", "+" + PTS.gamePlay + " to +" + PTS.practice]), ["All 5 goals = All In", "+" + PTS.allIn]]) + `<div class="small muted" style="margin-top:8px">Below the scorecard: your weekly medal chase and the live scoreboard.</div>`),
     p("Train + Fuel", "Your workout and your food, built around your schedule.", tab("train", "Train", [["Start workout, tap each set as you finish it", ""], ["Short on time? Switch to 15 min", "+" + PTS.quick], ["Finish workout for the big splash", "+" + PTS.workout], ["Something hurts? Tell the app and it swaps the move", ""]]) + tab("fuel", "Fuel", [["+8 / +16 oz buttons for water", "goal = +" + PTS.water], ["Protein buttons and 'Ate this' on every meal", "50 g = +" + PTS.protein], ["+ Add puts any meal or item in your Walmart cart", ""], ["Fuel playbook: what to eat and when", ""]])),
     p("Reads + Recover", "Feed the mind, protect the body.", tab("reads", "Reads", [["Pick a book, tap Start reading, log minutes", "1 pt per min"], ["Bought it? Enter the price", "2 pts per $1"], ["Finish it, pass the Book Test in the last week", "+" + PTS.quiz], ["Suggest a book for everyone", ""]]) + tab("recover", "Recover", [["Log bedtime and wake time", "sleep points"], ["Nightly wind-down and affirmations", ""], ["Calf, back, and full-body care routines", ""], ["Red flags: when to see a doctor", ""]])),
     p("Score + More", "See the race and make the app yours.", tab("progress", "Score", [["Head to head: Day, Week, Month, Season graphs", ""], ["Season standings with everyone's checks today", ""], ["How to win: the full rulebook", ""]]) + `<div class="at-tab"><div class="at-hd"><span class="at-ico" style="font-weight:900">•••</span><b>More (top right)</b></div><div class="at-row"><span>Settings: name, nickname, color, click sound</span></div><div class="at-row"><span>Your plan, schedule, and backups</span></div></div>`),
@@ -2588,7 +2591,7 @@ function startLaunch() {
   if (ME && ME.badgeImg && !S.meta.welcomed) showWelcome(true, go); else go();
 }
 /* ===== Opening Day: interactive "how the score works" show (daily > weekly > monthly > season), then a 2-question intake ===== */
-const DEMO_TASKS = [["water", "Water goal", 60], ...(PERSON && PERSON.noTeam ? [] : [["practice", "Practice", 55]]), ["workout", "Workout", 50], ["cardio", "Run or bike", 25], ["read", "Read 35 min", 35], ["sleep", "Sleep 7 hrs", 25], ["protein", "Protein 125 g", 15]];
+const DEMO_TASKS = [["water", "Water: 100 oz", 50], ...(PERSON && PERSON.noTeam ? [] : [["practice", "Practice", 55]]), ["workout", "Workout", 50], ["cardio", "Run or bike", 25], ["read", "Read 35 min", 35], ["sleep", "Sleep 7 hrs", 25], ["protein", "Protein 125 g", 15]];
 const SLOT_OPTS = ["Early (5 to 6 AM)", "Morning (6 to 8 AM)", "Lunch (11 to 1)", "Afternoon (3 to 5 PM)", "Evening (6 to 8 PM)", "Late (8 to 10 PM)"];
 function D() { return UI.demo || (UI.demo = { day: {}, week: [0, 0, 0, 0, 0, 0, 0], shown: 0, mi: { place: (C().setup && C().setup.home) || null, slots: ((C().setup && C().setup.windows) || []).filter(w => SLOT_OPTS.includes(w)) } }); }
 function demoDayPts() { const d = D().day; let p = DEMO_TASKS.reduce((a, [k, , v]) => a + (d[k] ? v : 0), 0); const all = d.workout && d.water && d.sleep && d.read && d.protein; if (all) p += PTS.allIn; return { p, all }; }
