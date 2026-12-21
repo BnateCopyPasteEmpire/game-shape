@@ -7,7 +7,10 @@ import { getStore } from "@netlify/blobs";
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 const okWeek = w => /^\d{4}-\d{2}-\d{2}$/.test(String(w || ""));
-const okSeason = s => /^S\d{1,3}$/.test(String(s || ""));
+const okSeason = s => /^[SB]\d{1,3}$/.test(String(s || ""));
+// Leagues: "S" seasons = the crew (Brett, Mark, Will). "B" seasons = Brett vs Nick. Each league keeps its own week boards too,
+// so Mark and Will never see Nick and Nick never sees them.
+const weekKey = (week, season) => (/^B/.test(String(season || "")) ? "bweek-" : "week-") + week;
 const num = (v, max) => Math.max(0, Math.min(max, Math.round(+v || 0)));
 const clean = (v, max) => String(v == null ? "" : v).replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, max);
 // Home snapshot (v3.14.0): each player's day so the crew can see each other's home page, not just a score.
@@ -46,7 +49,7 @@ function goldens(recs) {
 }
 async function read(store, week, season) {
   const out = {};
-  if (okWeek(week)) out.players = Object.values((await store.get("week-" + week, { type: "json" })) || {}).sort(byScore);
+  if (okWeek(week)) out.players = Object.values((await store.get(weekKey(week, season), { type: "json" })) || {}).sort(byScore);
   if (okSeason(season)) {
     const recs = Object.values((await store.get("season-" + season, { type: "json" })) || {});
     out.goldens = goldens(recs);
@@ -71,7 +74,7 @@ export default async (req) => {
     if (!process.env.ADMIN_PIN || b.pin !== process.env.ADMIN_PIN) return json({ error: "Wrong PIN" }, 401);
     const rid = String(b.id || "").toLowerCase(); if (!/^[a-z0-9-]{2,20}$/.test(rid)) return json({ error: "Bad request" }, 400);
     const { blobs } = await store.list(); let n = 0;
-    for (const bl of blobs) { if (!/^(week|season)-/.test(bl.key)) continue; const d = (await store.get(bl.key, { type: "json" })) || {}; if (d[rid]) { delete d[rid]; await store.setJSON(bl.key, d); n++; } }
+    for (const bl of blobs) { if (!/^(b?week|season)-/.test(bl.key)) continue; const d = (await store.get(bl.key, { type: "json" })) || {}; if (d[rid]) { delete d[rid]; await store.setJSON(bl.key, d); n++; } }
     return json({ ok: true, cleared: n });
   }
   if (b.action === "prize") {
@@ -91,7 +94,7 @@ export default async (req) => {
     stats: { workouts: num(s.workouts, 7), quick: num(s.quick, 7), active: num(s.active, 7), water: num(s.water, 7), protein: num(s.protein, 7), readMin: num(s.readMin, 2000), sleep: num(s.sleep, 7), miles: Math.max(0, Math.min(200, Math.round((+s.miles || 0) * 10) / 10)) },
     updated: new Date().toISOString()
   };
-  const wk = "week-" + b.week, wdata = (await store.get(wk, { type: "json" })) || {};
+  const wk = weekKey(b.week, b.season && b.season.id), wdata = (await store.get(wk, { type: "json" })) || {};
   wdata[id] = rec; await store.setJSON(wk, wdata);
 
   const se = b.season;

@@ -717,6 +717,7 @@ img,svg,video{max-width:100%}
 .pl-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.pl-row:last-child{border:0}.pl-row i{font-style:normal;width:22px;text-align:center;color:var(--ink-2)}.pl-row.ok i{color:var(--green);font-weight:900}.pl-row span{flex:1;font-weight:700}.pl-row b{font-weight:800}
 .pl-wk{display:grid;grid-template-columns:40px 1fr 20px;gap:8px;padding:6px 0;font-size:14px}.pl-wk span{color:var(--ink-2);font-weight:700}.pl-wk.now{background:var(--surface);border-radius:8px;padding:6px}.pl-wk.done i{color:var(--green);font-weight:900}.pl-wk i{font-style:normal}
 .rm-row{cursor:pointer}
+.lg-seg{margin:0 0 10px}
 .bw-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;margin:5px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}.bw-row>span{display:flex;flex-direction:column;gap:2px;min-width:0}.bw-row i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;background:var(--surface);color:var(--ink-2)}.bw-row.on{border:2px solid var(--green)}.bw-row.on i{background:var(--green);color:#fff}
 .bw-h{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:14px 0 4px}.bw-q{width:100%;margin:6px 0 2px}.bw-pick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .bw-bar{position:sticky;bottom:0;display:flex;gap:8px;padding:12px 0 4px;background:linear-gradient(to top,var(--card) 70%,transparent)}
@@ -1009,8 +1010,9 @@ const IDENTITY = [
 
 
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
-const APP_VERSION = "3.14.1";
+const APP_VERSION = "3.15.0";
 const CHANGELOG = {
+  "3.15.0": ["Brett vs Nick 1-on-1 league, Golden Spartan badge, and Brett's Crew / Nick scoreboard switch."],
   "3.14.1": ["Also from our very own EPC Tropics: Build my own. Tap Change, then Build my own, and hand-pick exercises from everything you've done so far. Same videos, sets, reps, and rest timer. Your planned workout still loads every day around games and practices."],
   "3.14.0": ["Suggested by our very own EPC Tropics: pick your own workout. Tap Change on today's workout to pick where you're training and which workout fits your day. Points are the same either way.", "Suggested by our very own EPC Tropics: see each other's day, not just the score. Tap a name on the Live scoreboard (or See his day on the Score tab) for his workout, water, protein, sleep, reading, miles, streak, and week."],
   "3.13.1": ["Admin: Intakes inbox."],
@@ -1258,6 +1260,21 @@ const LIB = {
   cable_lateral: X("Cable Lateral Raise", "Side delts", "12/side", "2 sec down", 45, "Light. Shoulders, not traps", ["Cable on the low setting, handle in the far hand", "Raise out to shoulder height", "Slow lower, no swinging"], "lateral_raise", [], ["calf-safe", "back-safe"]),
   skull_crusher: X("DB Skull Crusher", "Triceps", "12", "3 sec down", 60, "15 to 25 lb DBs", ["Lie on a bench or the floor, DBs over your shoulders", "Bend only at the elbows, DBs beside your head", "Straighten all the way, squeeze the triceps"], "oh_tri_ext", [], ["calf-safe", "back-safe"]),
   cg_pushup: X("Close-Grip Push-Up", "Triceps, chest", "10", "2 sec down", 60, "Bodyweight. Hands on a bench if needed", ["Hands under the shoulders, elbows tight to the ribs", "Chest to the floor", "Lock out and squeeze the triceps"], "incline_pushup", [], ["calf-safe", "back-safe"]),
+  trap_bar: X("Trap Bar Deadlift", "Glutes, hamstrings, quads", "6 to 8", "Push the floor away", 120, "Start around 185 lb. Add 5 to 10 lb when every set hits 8", ["Stand in the middle, handles at mid-foot", "Hips back, chest proud, brace hard", "Push the floor away and lock out with your glutes. No leaning back"], "kb_swing_lite", ["back"], []),
+  calf_hsr: X("Slow Calf Raise (Smith or leg press)", "Calves, Achilles", "10 to 12", "3 sec up, 3 sec down", 90, "Moderate load. Pain stays 3/10 or less", ["Full range: heels down, then all the way up", "3 seconds up, 3 seconds down, no bouncing", "Both legs. Go single-leg once 12 feel easy"], "calf_iso", ["calf", "achilles"], []),
+  slant_goblet: X("Slant Board Goblet Squat", "Quads, knees (ankle-friendly)", "10", "3 sec down", 75, "35 to 50 lb DB", ["Heels on the slant board, DB at chest", "Sit straight down, knees forward over toes", "Stand tall, squeeze quads at the top"], "goblet_squat", ["knee"], ["back-safe", "calf-safe"]),
+  short_foot: X("Short Foot + Towel Scrunch", "Foot arch, plantar fascia", "10 x 5 sec", "Hold each one", 30, "Barefoot", ["Pull the ball of the foot toward the heel without curling the toes", "Hold 5 sec, 10 times each foot", "Then 1 min of towel scrunches per foot"], "tandem", ["foot"], ["calf-safe", "back-safe"]),
+  trx_row: X("TRX Row", "Upper back, biceps", "10 to 12", "2 sec squeeze", 60, "Walk your feet forward to make it harder", ["Body straight like a plank", "Pull hands to ribs, squeeze shoulder blades", "Lower slow, arms long"], "cable_row", [], ["calf-safe", "back-safe"]),
+  landmine_press: X("Half-Kneeling Landmine Press", "Shoulders, chest, core", "8/side", "Smooth press", 75, "Bar + 10 to 25 lb", ["Down knee same side as the pressing hand", "Squeeze that glute, ribs down", "Press up and out, reach at the top"], "hk_press", ["shoulder"], ["calf-safe"]),
+  mb_chest_pass: X("Med Ball Chest Pass (wall)", "Chest, triceps, power", "8", "Explode out, catch soft", 60, "8 to 12 lb ball", ["Athletic stance 3 ft from the wall", "Push the ball as fast as you can", "Catch, reset, repeat. Every rep fast"], "pushup", ["shoulder"], ["calf-safe", "back-safe"]),
+  mb_slam: X("Med Ball Slam", "Lats, core, power", "8", "Fast", 60, "15 to 20 lb slam ball", ["Ball overhead, up on your toes", "Slam it down hard, hinge at the hips", "Squat to pick it up, don't round your back"], "mb_chest_pass", ["back"], ["calf-safe"]),
+  mb_rot_throw: X("Med Ball Rotational Throw", "Obliques, hips, power", "6/side", "Hips first", 60, "8 to 10 lb ball", ["Sideways to the wall, ball at the back hip", "Turn the hips first, then throw", "Feet stay planted. No pivot on a sore ankle"], "pallof", ["back"], ["calf-safe"]),
+  pallof: X("Pallof Press", "Anti-rotation core", "10/side", "2 sec hold", 45, "Light cable or band", ["Stand sideways to the cable, handle at chest", "Press straight out and hold 2 sec", "Don't let it pull you. Ribs down"], "dead_bug", [], ["calf-safe", "back-safe"]),
+  farmer: X("Farmer Carry", "Grip, core, posture", "40 yd", "Tall and slow", 60, "45 to 50 lb DBs", ["Stand tall, shoulders down and back", "Short, quiet steps", "Set them down, don't drop them"], "suitcase", [], []),
+  bfr_leg_ext: X("BFR Leg Extension", "Quads (low load, big pump)", "30, 15, 15, 15", "30 sec rest", 30, "20 to 30 percent of your normal weight, cuffs on", ["Cuffs high on the thighs, snug, not painful", "30 reps, then 3 sets of 15 with 30 sec rest", "Cuffs off right after. Stop if anything goes numb"], "leg_ext", ["knee"], ["calf-safe", "back-safe"]),
+  row_z2: X("Rower, Air Bike, or Swim: Zone 2", "Heart, lungs, fat loss", "25 to 30 min", "Talk in short sentences", 0, "Steady pace, not all-out", ["Pick one: rower, air bike, or swim", "You should be able to talk in short sentences", "Same pace the whole way. Log it as cardio if you bike"], "bike_z2", [], ["calf-safe", "back-safe"], false),
+  incline_walk: X("Incline Treadmill Walk", "Heart, fat loss, recovery", "30 to 40 min", "Brisk", 0, "3.2 to 3.6 mph, 5 to 8 percent incline", ["Good shoes, always (your feet asked)", "Don't hold the rails", "Drop the incline if your Achilles talks back"], "walk", ["calf", "achilles"], [], false),
+  pilates: X("Pilates (class or reformer)", "Core, mobility, control", "45 min", "Controlled", 0, "Your Tuesday class counts", ["Take your class or do 45 min on the reformer", "Tell the instructor about your feet and low back", "Mark it done when you finish"], "dead_bug", [], ["calf-safe", "back-safe"], false),
   kb_swing: X("KB Swing", "Hips, hamstrings, power", "15", "Snap the hips", 75, "25 to 35 lb KB", ["Hike the bell back like a football snap", "Snap the hips forward. Arms are just ropes", "Bell floats to chest height, stand tall and squeeze"], "kb_swing_lite", ["back", "hamstring"], ["calf-safe"]),
   squat_jump: X("Squat Jump (soft landing)", "Vertical jump, power", "4", "Max effort up, quiet landing", 75, "Bodyweight. Rest fully between sets", ["Quarter squat and swing the arms", "Jump straight up as high as you can", "Land soft, knees out, stick it 2 sec"], "snap_down", ["knee", "ankle"], [], false),
   bike_pickups: X("Bike Pickups", "Engine, legs", "6 x 30 sec", "30 sec strong, 90 sec easy", 0, "Strong = you can only say 2 or 3 words", ["5 min easy first", "6 rounds: 30 sec strong, 90 sec easy", "Finish with 5 min easy"], "bike_z2", [], ["back-safe"], false),
@@ -1287,7 +1304,16 @@ const C_M_UP = ["Doorway chest stretch 45 sec/side", "Cross-body shoulder stretc
 const C_M_LEG = ["Couch stretch 45 sec/side", "Figure-4 stretch 45 sec/side", "Hamstring stretch 45 sec/side", "Wall calf stretch 30 sec/side", "Foam roll quads + calves 3 min"];
 const W_W_UP = ["Treadmill walk 4 min (or easy jog)", "Cat-cow x10", "90/90 hip switches x6/side", "Adductor rock-back x8/side", "Leg swings x10 each direction", "Glute bridge x12"];
 const C_W = ["Figure-4 stretch 45 sec/side", "Butterfly groin stretch 45 sec", "Half-kneeling hip flexor stretch 45 sec/side", "Child's pose 60 sec", "Knees-to-chest 60 sec", "Foam roll or massage gun: hips, quads, calves 3 min"];
+const W_NICK = ["Bike or rower 4 min easy", "Knee-to-wall ankle rocks x10/side", "Short foot holds x5/side", "World's greatest stretch x4/side", "90/90 hip switches x8/side", "Glute bridge x12", "1 light warm-up set of the first exercise"];
+const C_NICK = ["Wall calf stretch, straight + bent knee, 30 sec each/side", "Couch stretch 45 sec/side", "Figure-4 stretch 45 sec/side", "Child's pose 60 sec", "Foam roll or massage gun: calves and feet 2 min"];
 const TPL = {
+  N_LOWER: { short: "Lower Power", focus: "Lower Power: Trap Bar + Single-Leg", min: 45, warm: W_NICK, main: ["trap_bar", "kb_swing", "bulgarian_ss", "slant_goblet", "calf_hsr"], core: ["dead_bug", "pallof"], coreSets: 2, cool: C_NICK, tub: 0, note: "Circuit class today? Do the trap bar, swings, and split squats after class and log it. Goal: trap bar up 20 percent by the end of February. Superset the split squats with the swings to save time." },
+  N_UPPER: { short: "Upper + Pull-Ups", focus: "Upper Strength + Pull-Up Ladder", min: 45, warm: W_NICK, main: ["pullup", "db_incline_press", "trx_row", "landmine_press", "mb_chest_pass", "face_pull"], core: ["side_plank", "dead_bug"], coreSets: 2, cool: C_M_UP, tub: 0, note: "Pull-ups are bodyweight only (no weight belt, protect the elbow). Use a band to hit 3 x 8, then chase 10. Superset rows with presses." },
+  N_ATHLETE: { short: "Full Body Athletic", focus: "Full Body Athletic + BFR", min: 45, warm: W_NICK, main: ["hip_thrust", "mb_rot_throw", "step_up", "bfr_leg_ext", "pushup", "farmer"], core: ["mb_slam", "pallof"], coreSets: 2, cool: C_NICK, tub: 0, note: "Power without pounding your ankles: throws and slams instead of jumps while your feet heal. BFR cuffs on for the leg extensions only." },
+  N_PILATES: { short: "Pilates + Feet", focus: "Pilates + Foot and Ankle Care", min: 55, warm: [], main: [["pilates", 1], "ankle_mob", "short_foot", "calf_iso", "tib_raise", "sl_balance"], core: [], cool: ["Wall calf stretch 30 sec each way/side", "Roll the bottom of each foot on a ball 60 sec"], tub: 0, note: "Both feet hurt right now, so this day builds them back up. Isometric calf holds calm a cranky Achilles." },
+  N_WALK: { short: "Walk + Mobility", focus: "Incline Walk + Mobility", min: 45, warm: [], main: [["incline_walk", 1], "wgs", "open_book", "hip_9090", "calf_wall"], core: [], cool: ["Breathing 2 min"], tub: 0, note: "Recovery day that still counts. Walk the dogs if you want: any brisk 30 to 40 min walk works." },
+  N_ENGINE: { short: "Engine", focus: "Engine: Zone 2 + Core", min: 45, warm: ["Easy pace 3 min", "Leg swings x10 each way", "Ankle circles x10 each way"], main: [["row_z2", 1], "tib_raise", "sl_balance"], core: ["dead_bug", "side_plank", "bird_dog"], coreSets: 2, cool: C_NICK, tub: 0, note: "More cardio, lower blood pressure, less belly. Keep it conversational. Swimming counts here." },
+  N_SUNDAY: { short: "Walk + Light Lift", focus: "Sunday: Walk + Light Lift", min: 50, warm: [], main: [["walk", 1], "db_row", "pushup", "glute_bridge", "calf_iso"], core: [], cool: C_NICK, tub: 0, note: "Your usual Sunday: 30 min walk, then 20 to 30 min of easy lifting. Leave a few reps in the tank." },
   W_LOWER: { short: "Hips + Legs", focus: "Hips + Legs (Home)", min: 35, warm: W_W_UP, main: ["bw_squat", "glute_bridge", "rev_lunge", "adductor_rock", "clam", "calf_raise"], core: ["dead_bug", "bird_dog"], cool: C_W, tub: 0, note: "2 sets, high reps, light. Hips, groin, and low back should feel better after, not worse." },
   W_UPPER: { short: "Upper + Core", focus: "Upper + Core (Home)", min: 30, warm: W_W_UP, main: ["incline_pushup", "prone_ytw", "mb_thruster", "mb_halo", "glute_bridge"], core: ["plank", "side_plank", "dead_bug"], cool: C_W, tub: 0, note: "Posture and a tight midsection. Smooth reps, no straining." },
   W_FULL: { short: "Full Body", focus: "Full Body (Home)", min: 35, warm: W_W_UP, main: ["bw_squat", "incline_pushup", "glute_bridge", "prone_ytw", "mb_thruster", "calf_raise"], core: ["bird_dog", "side_plank"], cool: C_W, tub: 0, note: "Finish the week. Leave a few reps in the tank." },
@@ -1491,7 +1517,20 @@ const RED_FLAGS = [
 
 /* ---------------------------- STORAGE ---------------------------- */
 const PERSON = window.GS_PERSON || null, PID = PERSON ? PERSON.id : "brett";
-const ME = PERSON || window.GS_SELF || null;   // onboarding + badge settings (Brett has these without a custom plan)
+const ME = PERSON || window.GS_SELF || null;
+/* Leagues (v3.15.0): "crew" = Brett, Mark, Will. "bro" = Brett vs Nick, its own season (B1) and scoreboard.
+   Brett logs once; his app posts to both. He flips between them on Today and Score. */
+let LEAGUE = PERSON ? (PERSON.league === "bro" ? "bro" : "crew") : (() => { try { return localStorage.getItem("gs_league") === "bro" ? "bro" : "crew"; } catch (e) { return "crew"; } })();
+const isBro = () => LEAGUE === "bro";
+const SPARTAN_IMG = "golden-spartan.png";
+function brand(h) {
+  if (!isBro() || !h) return h;
+  return h.replace(/Golden Tropics Basketball/g, "Golden Spartan").replace(/Golden Tropics/g, "Golden Spartan").replace(/EPC Tropics/g, "Golden Spartan")
+    .replace(/epc-tropics\.jpg(\?v=\d+)?/g, SPARTAN_IMG).replace(/Brett, Mark, and Will's/g, "Brett and Nick's").replace(/Brett, Mark, and Will/g, "Brett and Nick")
+    .replace(/Mark and Will show up here the first time their app syncs\./g, (PERSON ? "Brett" : "Nick") + " shows up here the first time his app syncs.")
+    .replace(/Season (\d+) starts/g, "Your 1-on-1 with " + (PERSON ? "Brett" : "Nick") + " starts").replace(/Season 1 Standings/g, "Brett vs Nick").replace(/Season 1 standings/g, "Brett vs Nick")
+    .replace(/Welcome to the Game Shape Community/g, "Welcome to Game Shape").replace(/What's new in Game Shape/g, PERSON ? "How Game Shape works" : "What's new in Game Shape").replace(/Everything new for Opening Day\./g, "Everything you need for your 1-on-1 with Brett.");
+}   // onboarding + badge settings (Brett has these without a custom plan)
 const KEY = PID === "brett" ? "gameShape_v1" : "gameShape_" + PID + "_v1", SCHEMA = 1;   // each person saves separately
 const clone = o => JSON.parse(JSON.stringify(o));
 function gamesToEvents(games) {
@@ -1514,6 +1553,7 @@ function applyPerson(d) {
   if (PERSON.affirmations) d.affirmations = clone(PERSON.affirmations);
   if (PERSON.readsSpicy !== undefined) d.reads.spicy = !!PERSON.readsSpicy;
   if (PERSON.custom) d.custom = clone(PERSON.custom);
+  if (PERSON.noTeam) { d.games = []; d.events = []; d.practice = { weekday: -1, start: "19:00", end: "21:00", location: "" }; d.profile.team = ""; }
   return d;
 }
 function migrate(d) {
@@ -1638,7 +1678,7 @@ function pickWoHTML(s) {
   return `${sheetTitle(s === t ? "Change today's workout" : "Change " + fmtShort(s))}
   <div class="small muted" style="margin-bottom:12px">Pick what fits your day. Points are the same no matter which workout you do.</div>
   ${locs.length > 1 ? `<div class="small" style="font-weight:800;margin-bottom:6px">Where are you training?</div><div class="row" style="gap:8px;margin-bottom:14px">${locs.map(k => `<button class="chip ${lc === k ? "on" : ""}" style="flex:1" data-act="pwLoc" data-date="${s}" data-v="${k}">${lc === k ? "✓ " : ""}${esc(LOCS[k] || k)}</button>`).join("")}</div>` : ""}
-  <button class="pw-opt ${l.custom && l.custom.length ? "on" : ""}" style="border-style:dashed" data-act="sheet" data-k="buildwo" data-a="${s}"><span><b>🛠️ Build my own</b><span class="small muted">${l.custom && l.custom.length ? "My Pick: " + l.custom.length + " exercises • tap to edit" : "Hand-pick exercises you've done before"}</span></span><i>${l.custom && l.custom.length ? "✓" : "›"}</i></button>
+  <button class="pw-opt ${l.custom && l.custom.length ? "on" : ""}" style="border-style:dashed" data-act="sheet" data-k="buildwo" data-a="${s}"><span><b>🛠️ Build my own</b><span class="small muted">${l.custom && l.custom.length ? "My Pick: " + l.custom.length + (l.custom.length === 1 ? " exercise" : " exercises") + " • tap to edit" : "Hand-pick exercises you've done before"}</span></span><i>${l.custom && l.custom.length ? "✓" : "›"}</i></button>
   <div class="small" style="font-weight:800;margin:14px 0 6px">Or pick a full workout</div>
   ${opts.map(k => { const T = TPL[k] || {}, on = cur === k && !(l.custom && l.custom.length); return `<button class="pw-opt ${on ? "on" : ""}" data-act="pwPick" data-date="${s}" data-v="${k}"><span><b>${esc(T.focus || k)}</b><span class="small muted">${T.min ? T.min + " min" : ""}${k === plan ? " • your plan for this day" : ""}</span></span><i>${on ? "✓" : ""}</i></button>`; }).join("")}
   ${l.pick || (l.custom && l.custom.length) ? `<button class="btn block" style="margin-top:12px" data-act="pwReset" data-date="${s}">Back to my plan</button>` : ""}
@@ -1805,9 +1845,9 @@ function buildSession(s, mvd) {
   if (mvd) { warm = warm.slice(0, 3); main = main.slice(0, 3).map(m => Object.assign({}, m, { sets: Math.min(2, m.sets) })); core = core.slice(0, 1); cool = cool.slice(0, 3); }
   const tips = T.tips || TIPS[info.type] || TIPS.FLEX, tip = tips[pd(s).getDate() % tips.length];
   const wins = myWindows(), lg = S.logs[s];
-  if (wins.length) { const tm = (lg && lg.slot ? "Trained: " + lg.slot : wins.length > 2 ? "Pick today's window" : wins.join(" or ")) + (loc ? " • " + LOCS[loc] : ""); return { date: s, info, ph, key, focus: myPick && myPick.length ? "My Pick: " + myPick.length + " exercises" : T.focus + abTag, min: mvd ? 15 : myPick && myPick.length ? Math.max(20, myPick.length * 7 + 10) : T.min, warm, main, core, cool, tub: T.tub, tip, time: tm, note: myPick && myPick.length ? "Your hand-picked session. Same videos, sets, and rest timer." : T.note + lightNote + (lg && /after kids|8 to 10/i.test(lg.slot || "") ? " Late session: finish 60 min before bed and skip caffeine." : ""), run: !!T.run && !(myPick && myPick.length), mine: !!(myPick && myPick.length) }; }
+  if (wins.length) { const tm = (lg && lg.slot ? "Trained: " + lg.slot : wins.length > 2 ? "Pick today's window" : wins.join(" or ")) + (loc ? " • " + LOCS[loc] : ""); return { date: s, info, ph, key, focus: myPick && myPick.length ? "My Pick: " + myPick.length + (myPick.length === 1 ? " exercise" : " exercises") : T.focus + abTag, min: mvd ? 15 : myPick && myPick.length ? Math.max(20, myPick.length * 7 + 10) : T.min, warm, main, core, cool, tub: T.tub, tip, time: tm, note: myPick && myPick.length ? "Your hand-picked session. Same videos, sets, and rest timer." : T.note + lightNote + (lg && /after kids|8 to 10/i.test(lg.slot || "") ? " Late session: finish 60 min before bed and skip caffeine." : ""), run: !!T.run && !(myPick && myPick.length), mine: !!(myPick && myPick.length) }; }
   const wt = (C().times && C().times.workout) || "05:00", wh = +wt.split(":")[0], time = info.midday ? "12:00 PM (sleep in)" : ((wh % 12) || 12) + ":" + wt.split(":")[1] + (wh < 12 ? " AM" : " PM");
-  return { date: s, info, ph, key, focus: myPick && myPick.length ? "My Pick: " + myPick.length + " exercises" : T.focus + abTag, min: mvd ? 15 : myPick && myPick.length ? Math.max(20, myPick.length * 7 + 10) : T.min, warm, main, core, cool, tub: T.tub, tip, time, note: myPick && myPick.length ? "Your hand-picked session. Same videos, sets, and rest timer." : T.note + lightNote, run: !!T.run && !(myPick && myPick.length), mine: !!(myPick && myPick.length) };
+  return { date: s, info, ph, key, focus: myPick && myPick.length ? "My Pick: " + myPick.length + (myPick.length === 1 ? " exercise" : " exercises") : T.focus + abTag, min: mvd ? 15 : myPick && myPick.length ? Math.max(20, myPick.length * 7 + 10) : T.min, warm, main, core, cool, tub: T.tub, tip, time, note: myPick && myPick.length ? "Your hand-picked session. Same videos, sets, and rest timer." : T.note + lightNote, run: !!T.run && !(myPick && myPick.length), mine: !!(myPick && myPick.length) };
 }
 
 /* ---------------------------- STATS ---------------------------- */
@@ -1929,7 +1969,8 @@ function runIsWorkout(s) { return false; }
 const CARDIO_DAILY_FROM = "2026-11-30";
 function cardioCredit(s, depth) { if (!cardioQual(s) || runIsWorkout(s)) return false; if (s >= CARDIO_DAILY_FROM) return true; if ((depth || 0) > 60) return true; return !cardioCredit(addDays(s, -1), (depth || 0) + 1); }
 const DEFAULT_PRIZE = "The first-ever Game Shape T-shirt and matching beanie";
-function seasonOf(d) {
+function seasonOf(d, lg) {
+  if ((lg || LEAGUE) === "bro") return { id: "B1", n: 1, start: "2026-12-21", end: "2027-02-28", bro: true };
   if (d < "2027-03-01") return { id: "S1", n: 1, start: "2026-11-30", end: "2027-02-28" };
   const [y, m] = d.split("-").map(Number), k = Math.floor(((y - 2027) * 12 + (m - 3)) / 3);   // 3-month blocks from Mar 2027
   const sm0 = 2 + k * 3, sy = 2027 + Math.floor(sm0 / 12), sm = (sm0 % 12) + 1, start = sy + "-" + pad(sm) + "-01";
@@ -2178,11 +2219,15 @@ function medalLineHTML() {
   const w = weekHits(weekStart(t)), nextK = ["bronze", "silver", "gold"].find(k => w.hits < TIERS[k].min), dleft = 6 - ((dow(t) + 6) % 7), pct = Math.min(100, Math.round(w.hits / WK_MAX * 100));
   return `<button class="card line-card" data-tab="progress">${medalSVG(nextK || "gold", 30)}<span style="flex:1;min-width:0"><b>Medal chase: ${w.hits}/${WK_MAX}</b><small>${nextK ? `${TIERS[nextK].min - w.hits} more for ${TIERS[nextK].name}${dleft ? ", " + dleft + " day" + (dleft === 1 ? "" : "s") + " left" : ", last day"}` : "Gold locked. Keep stacking."}</small><i class="line-bar"><i style="width:${pct}%"></i></i></span><span class="scr-go">›</span></button>`;
 }
+function leagueSeg() {
+  if (PERSON) return "";
+  return `<div class="seg lg-seg">${[["crew", "🏀 Crew"], ["bro", "⚔️ vs Nick"]].map(([k, n]) => `<button class="${LEAGUE === k ? "on" : ""}" data-act="setLeague" data-v="${k}">${n}</button>`).join("")}</div>`;
+}
 function rivalsMiniHTML() {
   const { pre, list } = standingsList(), t = todayStr();
   const rows = list.map(p => { const td = p.today && p.today.date === t ? p.today : null, c = esc(p.accent || "#ff8200");
     return `<span class="rm-row" data-act="sheet" data-k="player" data-a="${esc(p.id)}"><i class="dot" style="background:${c}"></i><b>${esc(p.id === PID ? myName() : p.name)}</b><span class="rm-dots">${RV_KEYS.map(([k]) => `<i class="${td && td.checks && td.checks[k] ? "on" : ""}" style="--c:${c}"></i>`).join("")}</span><em>${td ? td.pts : 0}</em></span>`; }).join("");
-  return `<button class="card rivals-mini" data-tab="progress"><span class="row between" style="align-items:center"><b class="brand">Live scoreboard</b>${livePill()}</span>${rows}<span class="small muted">${pre ? "Everyone shows 0 until Opening Day. " : ""}Tap a name to see his day • Tap here for standings ›</span></button>`;
+  return leagueSeg() + `<button class="card rivals-mini" data-tab="progress"><span class="row between" style="align-items:center"><b class="brand">${isBro() ? (PERSON ? "You vs Brett" : "You vs Nick") : "Live scoreboard"}</b>${livePill()}</span>${rows}<span class="small muted">${pre ? "Everyone shows 0 until Opening Day. " : ""}Tap a name to see his day • Tap here for standings ›</span></button>`;
 }
 function weekCardHTML() {
   const t = todayStr(), sz = seasonOf(t);
@@ -2298,7 +2343,7 @@ function seasonHTML(compact) {
     <li>Full workout ${PTS.workout} (the biggest daily points), quick 15-min ${PTS.quick}. On a run day, a 1+ mile run is the workout and the miles still pay</li><li>Water (same for everyone): 64 oz checks the box for 20, 80 oz 40, 100 oz ${PTS.water}</li><li>Run or bike (optional): ${PTS.cardioMi} per mile, even when your workout is a run, up to 5 miles = ${PTS.cardioCap}, every day</li>
     <li>Reading 1 per minute (${PTS.readCap} max a day)</li><li>Practice ${PTS.practice}, game played ${PTS.gamePlay}, at the game but couldn't play ${PTS.gameWatch}</li><li>Protein: ${protTiersTxt()}</li><li>Sleep: 7 hrs ${PTS.sleepBest}, 6 or 8 hrs ${PTS.sleepMid}, 9+ hrs ${PTS.sleepLong}, 5 hrs ${PTS.sleepLow}, under 5 hrs 0</li><li>Affirmations ${PTS.affirm} a day</li><li><b>All In:</b> sleep 6 to 9 hrs + water goal + workout + 50 g protein + 10 min reading in one day = All In badge and +${PTS.allIn}</li>
     <li>Buy a book: 2 points for every $1 you paid, the day you buy it. Season-end Book Test: +${PTS.quiz} per book read and passed</li><li>Weekly medals: Gold ${TIERS.gold.min}+ hits, Silver ${TIERS.silver.min}+, Bronze ${TIERS.bronze.min}+, Poop under ${TIERS.bronze.min} (5 goals a day, ${WK_MAX} a week)</li><li>Golden Tropics Badge: best medal record each month (then most points) wins +${PTS.golden}</li><li>Every goal is YOUR target, so a beginner day and a hard day count the same</li></ul></details>`;
-  return `<div class="card"><h2 class="brand" style="margin:0">Season ${sz.n} Standings</h2><div class="row between" style="margin:6px 0 0;gap:8px;align-items:center"><div class="small muted">${head}</div>${livePill()}</div>${LIVE.feed.length ? `<div class="rv-feed">${LIVE.feed.slice(0, 4).map(f => `<div><b style="color:${esc(f.accent || "#ff8200")}">${esc(f.name)}</b> ${esc(f.msg)}${f.pts ? ` <b>+${f.pts}</b>` : ""}<span class="ago" data-at="${f.at}">${agoTxt(f.at)}</span></div>`).join("")}</div>` : ""}<button class="btn primary block" style="margin-top:12px" data-act="sheet" data-k="rules">How to win: points, medals, and streaks</button>${pre ? `<div class="small muted" style="margin-top:6px">Points start counting ${fmtD(sz.start)}. Everyone shows 0 until then. Practice taps before then do not count.</div>` : ""}${prize}</div>`
+  return leagueSeg() + `<div class="card"><h2 class="brand" style="margin:0">Season ${sz.n} Standings</h2><div class="row between" style="margin:6px 0 0;gap:8px;align-items:center"><div class="small muted">${head}</div>${livePill()}</div>${LIVE.feed.length ? `<div class="rv-feed">${LIVE.feed.slice(0, 4).map(f => `<div><b style="color:${esc(f.accent || "#ff8200")}">${esc(f.name)}</b> ${esc(f.msg)}${f.pts ? ` <b>+${f.pts}</b>` : ""}<span class="ago" data-at="${f.at}">${agoTxt(f.at)}</span></div>`).join("")}</div>` : ""}<button class="btn primary block" style="margin-top:12px" data-act="sheet" data-k="rules">How to win: points, medals, and streaks</button>${pre ? `<div class="small muted" style="margin-top:6px">Points start counting ${fmtD(sz.start)}. Everyone shows 0 until then. Practice taps before then do not count.</div>` : ""}${prize}</div>`
     + cards + allInCardHTML(true) + mine + `<div class="card">${guide.replace(/^<details[^>]*>/, "<details open>")}</div>`;
 }
 
@@ -2321,18 +2366,28 @@ function myWeekScore(ws) {
 }
 const SB = { week: null, players: null, err: false, last: 0, season: null, standings: null, prize: DEFAULT_PRIZE, goldens: {} };
 let sbTimer = null;
-function syncScore(force) {
-  if (location.protocol === "file:" || window.__GS_ASK || window.__GS_GONE) return;
+function withLeague(lg, fn) { const was = LEAGUE; LEAGUE = lg; try { return fn(); } finally { LEAGUE = was; } }
+function scorePayload() {
   const ws = weekStart(todayStr()), me = myWeekScore(ws), sz = seasonOf(todayStr());
-  if (!force && Date.now() - SB.last < 20000 && SB.week === ws) return;
-  SB.last = Date.now();
   const st = todayStr() >= sz.start ? seasonStats(sz) : null;
   const season = Object.assign(st ? { id: sz.id, points: st.points - (st.tot.badges || 0), tot: st.tot, badges: st.badges, miles: st.miles, books: st.booksPassed, allInDays: st.allInDays } : { id: sz.id, points: 0, tot: {}, badges: [], miles: 0, books: 0, allInDays: 0 }, myExtras());
   season.shelf = myShelfSnap();
   try { season.home = myHomeSnap(); } catch (e) {}
-  fetch("/.netlify/functions/scoreboard", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: PID, name: myName(), accent: ACCENT, week: ws, score: me.score, stats: me.stats, season }) })
-    .then(r => r.ok ? r.json() : Promise.reject()).then(d => applyBoard(d, ws, sz.id))
-    .catch(() => { SB.err = true; liveAge(); });
+  return { ws, sz, body: { id: PID, name: myName(), accent: ACCENT, week: ws, score: me.score, stats: me.stats, season } };
+}
+function syncScore(force) {
+  if (location.protocol === "file:" || window.__GS_ASK || window.__GS_GONE) return;
+  const ws = weekStart(todayStr());
+  if (!force && Date.now() - SB.last < 20000 && SB.week === ws) return;
+  SB.last = Date.now();
+  // Brett plays in both leagues: one score, posted to the crew season and to the Nick season. Only the league on screen updates the board.
+  const leagues = PERSON ? [LEAGUE] : ["crew", "bro"];
+  leagues.forEach(lg => {
+    const pl = withLeague(lg, scorePayload);
+    fetch("/.netlify/functions/scoreboard", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(pl.body) })
+      .then(r => r.ok ? r.json() : Promise.reject()).then(d => { if (lg === LEAGUE) applyBoard(d, pl.ws, pl.sz.id); })
+      .catch(() => { if (lg === LEAGUE) { SB.err = true; liveAge(); } });
+  });
 }
 function queueScore() { clearTimeout(sbTimer); sbTimer = setTimeout(() => syncScore(true), 1200); }
 
@@ -2863,7 +2918,7 @@ function maybeWelcome() {
 }
 function showWelcome(launch, then) {
   const w = document.createElement("div"); w.className = "welcome";
-  w.innerHTML = `${badgeHTML(true)}<h2>Welcome to the Game Shape Community, ${esc(ME.fullName || myName())}</h2><p>${launch ? "Season 1 starts " + fmtD(seasonOf(todayStr()).start) + ". Let's show you how to play and how to win." : "You're all set up. Your plan, your badge, your season."}</p><p style="font-weight:800;color:var(--orange)">It's a grind, but it's all for the mind.</p><button class="btn primary" id="wGo">Let's go</button>${launch ? `<button class="btn block" id="wRestore" style="margin-top:12px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)">Already playing? Restore your backup</button>` : ""}<div style="margin-top:10px;font-size:12px;opacity:.7">Your badge lives on your profile in More.</div>`;
+  w.innerHTML = brand(`${badgeHTML(true)}<h2>Welcome to the Game Shape Community, ${esc(ME.fullName || myName())}</h2><p>${launch ? "Season 1 starts " + fmtD(seasonOf(todayStr()).start) + ". Let's show you how to play and how to win." : "You're all set up. Your plan, your badge, your season."}</p><p style="font-weight:800;color:var(--orange)">It's a grind, but it's all for the mind.</p><button class="btn primary" id="wGo">Let's go</button>${launch ? `<button class="btn block" id="wRestore" style="margin-top:12px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)">Already playing? Restore your backup</button>` : ""}<div style="margin-top:10px;font-size:12px;opacity:.7">Your badge lives on your profile in More.</div>`);
   document.body.appendChild(w);
   for (let i = 0; i < 70; i++) { const c = document.createElement("i"); c.className = "confetti"; c.style.cssText = `left:${Math.random() * 100}vw;background:${[ACCENT, "#ff8200", "#ffffff", "#0e5a2e"][i % 4]};animation-duration:${2.2 + Math.random() * 2.2}s;animation-delay:${Math.random() * .8}s`; document.body.appendChild(c); setTimeout(() => c.remove(), 5500); }
   const wr = w.querySelector("#wRestore"); if (wr) wr.onclick = () => { window.__tapGuard = Date.now(); w.remove(); document.querySelectorAll("i.confetti").forEach(c => c.remove()); $("importFile").click(); };   // v3.6.1: new phone or new home screen icon, skip the check-in
@@ -3706,7 +3761,7 @@ function renderSheet() {
   else if (kind === "result") o = arg;
   const locked = (kind === "tour") || (kind === "setup" && arg === "first") || !!UI.wnPending;
   $("sheet").querySelector(".sheet-panel").classList.toggle("tall", kind === "tour");
-  $("sheetBody").innerHTML = (locked ? "" : `<button class="sheet-x" data-act="closeSheet" aria-label="Close">&times;</button>`) + o;
+  $("sheetBody").innerHTML = (locked ? "" : `<button class="sheet-x" data-act="closeSheet" aria-label="Close">&times;</button>`) + brand(o);
   if (kind === "tour") tourAfter();
 }
 function feedbackHTML() {
@@ -3748,7 +3803,7 @@ function render() {
   const nd = new Date(); $("hdrDate").textContent = nd.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
   const ta = TAB_ART[UI.tab];
   const html = `<div class="art" style="${ta[1]}">${ART[ta[0]]}</div>` + ({ today: renderToday, train: renderTrain, fuel: renderFuel, reads: renderReads, recover: renderRecover, progress: renderProgress })[UI.tab]() + `<div class="signoff"><img src="gs-mark.png" alt=""><span>Train. Fuel. Read. Recover. <b class="ball">BALL</b> out your Life.</span></div>`;
-  const newTab = UI.lastTab !== UI.tab; patchView($("view"), html, !newTab); UI.lastTab = UI.tab; hdrH(); if (typeof slimSync === "function") slimSync(newTab ? false : null);
+  const newTab = UI.lastTab !== UI.tab; patchView($("view"), brand(html), !newTab); UI.lastTab = UI.tab; hdrH(); if (typeof slimSync === "function") slimSync(newTab ? false : null);
   document.querySelectorAll("#tabbar button").forEach(b => b.classList.toggle("on", b.dataset.tab === UI.tab));
   setTimeout(revealCards, 0); cartPillSync();
   const st = $("scTotal"); if (st && +st.dataset.from !== +st.dataset.to) { countUp(st, +st.dataset.from, +st.dataset.to); } UI.scPrev = st ? +st.dataset.to : UI.scPrev;
@@ -3839,6 +3894,7 @@ const ACT = {
   bwTog: el => { const B = UI.bw, id = el.dataset.id, i = B.ids.indexOf(id); if (i >= 0) B.ids.splice(i, 1); else B.ids.push(id); const y = document.querySelector(".sheet-panel") ? document.querySelector(".sheet-panel").scrollTop : 0; renderSheet(); const p = document.querySelector(".sheet-panel"); if (p) p.scrollTop = y; },
   bwClear: () => { UI.bw.ids = []; renderSheet(); },
   bwSave: () => { const B = UI.bw, l = L(B.date); l.custom = B.ids.slice(); delete l.pick; UI.bw = null; invalidate(); save(); buzz(); render(); queueScore(); openSheet("pickwo", B.date); toast("Your workout is set"); },
+  setLeague: el => { const v = el.dataset.v === "bro" ? "bro" : "crew"; if (v === LEAGUE) return; LEAGUE = v; try { localStorage.setItem("gs_league", v); } catch (e) {} SB.standings = null; SB.season = null; SB.players = null; SB.goldens = {}; LIVE.prev = null; LIVE.feed = []; LIVE.sig = ""; LIVE.at = 0; render(); pollBoard(); toast(v === "bro" ? "Showing your 1-on-1 vs Nick" : "Showing the crew"); },
   ikReload: () => { IK.items = null; IK.err = ""; renderSheet(); },
   ikView: el => { const i = +el.dataset.i; IK.open = IK.open === i ? null : i; renderSheet(); },
   ikCopy: el => { const x = (IK.items || [])[+el.dataset.i]; if (!x) return; const t = JSON.stringify(x.profile); try { navigator.clipboard.writeText(t).then(() => toast("Copied. Paste it to Claude."), () => toast("Tap View all, then select and copy")); } catch (e) { toast("Tap View all, then select and copy"); } },
@@ -4630,7 +4686,7 @@ function wnSinceHTML(seen) {
   return `<div class="small muted" style="margin:4px 0 8px">${vs.length} updates since you last opened the app:</div>` + vs.slice(0, 4).map(blk).join("") + (vs.length > 4 ? `<details class="wn-more"><summary>${vs.length - 4} earlier update${vs.length - 4 === 1 ? "" : "s"}</summary>${vs.slice(4).map(blk).join("")}</details>` : "");
 }
 /* Quiet updates: no "What's new" card, and left out of the list when the next big update announces itself. */
-const QUIET_VERSIONS = ["3.10.0", "3.10.1", "3.10.2", "3.10.3", "3.11.0", "3.11.1", "3.12.0", "3.12.1", "3.12.2", "3.12.3", "3.13.1"];
+const QUIET_VERSIONS = ["3.10.0", "3.10.1", "3.10.2", "3.10.3", "3.11.0", "3.11.1", "3.12.0", "3.12.1", "3.12.2", "3.12.3", "3.13.1", "3.15.0"];
 function showWhatsNew() {
   const seen = S.meta.seenVersion; if (seen === APP_VERSION) return;
   if (Object.keys(CHANGELOG).filter(v => !seen || cmpVer(v, seen) > 0).every(v => QUIET_VERSIONS.includes(v))) { S.meta.seenVersion = APP_VERSION; UI.wnPending = null; save(); return false; }

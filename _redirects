@@ -7,3 +7,6 @@
 /will    /index.html  200
 /will/   /index.html  200
 /will/*  /:splat      200
+/nick    /index.html  200
+/nick/   /index.html  200
+/nick/*  /:splat      200

@@ -2,6 +2,64 @@
    Each person's data saves on their own phone under their own storage key, so nobody's logs mix.
    To add a person: add an entry below, add "/<id>/*  /index.html  200" to _redirects, and copy manifest-mark.json to manifest-<id>.json. */
 window.GS_PROFILES = {
+  nick: {
+    id: "nick",
+    fullName: "Nick N.",
+    league: "bro",                  // 1-on-1 with Brett only. Never sees Mark or Will, and they never see him.
+    noTeam: true,                   // not on Brett's team: no Easley Pres games or Tuesday practice
+    badgeImg: "nick-badge.jpg",
+    theme: { accent: "#4cc9f0" },   // from intake: Ice blue
+    profile: { name: "Nick", sport: "Fitness", team: "", age: 40, heightIn: 72, weight: 215, waist: null, goalWeight: 200,
+      protein: 180, waterBase: 100, waterCourtExtra: 0, calTrain: 2400, calCourt: 2400, fiber: 34 },
+    programStart: "2026-12-14",     // 10+ years training: starts in Week 2 (3 sets) on Dec 21, not Week 1
+    supplements: [
+      { id: "creatine", name: "Creatine", dose: "5 g", time: "06:00", note: "Daily, any time. In water or a shake." },
+      { id: "mag", name: "Magnesium Glycinate", dose: "Per your label", time: "21:00", note: "With the wind-down. Helps sleep." },
+      { id: "vitd", name: "Vitamin D", dose: "25 mcg", time: "12:00", note: "With lunch (take with food)." },
+      { id: "vitk", name: "Vitamin K", dose: "200 mcg", time: "12:00", note: "With your vitamin D." }
+    ],
+    appointments: [],
+    readsSpicy: false,
+    affirmations: [
+      "I'm building a body that lasts.",
+      "My kids get the best version of me.",
+      "Strong, lean, and healthy at 40 and beyond."
+    ],
+    custom: {
+      times: { wake: "05:15", workout: "05:30", hottub: "06:30", breakfast: "06:30", lunch: "12:00", windDown: "21:00", read: "21:20", bed: "22:00" },
+      features: { hotTub: false },
+      hide: { hottub: true },
+      waterWakeOz: 16,
+      wind: [
+        { id: "wd_tv", time: "21:00", label: "Phone on the charger, out of the bedroom" },
+        { id: "wd_stretch", time: "21:05", label: "Stretch 10 min: calves, hips, low back" },
+        { id: "wd_breath", time: "21:15", label: "Breathing 5 min" },
+        { id: "wd_read", time: "21:20", label: "Read 15 min" },
+        { id: "bed", time: "22:00", label: "In bed. Lights out by 10:15" }
+      ],
+      identity: [
+        "Built to last, not just to look good.",
+        "Beat Brett today.",
+        "Feet first. Then everything else.",
+        "Strong at 40, stronger at 50.",
+        "Less phone, more family.",
+        "Every rep is a deposit.",
+        "Never miss twice."
+      ]
+    },
+    onboard: false,
+    windowsDefault: ["Before work (5:30 AM)", "Lunch", "After work"],
+    maxWindows: 3,
+    noMidday: true,
+    // Built from his intake (Dec 20): full gym at work, 3 sets of 8 to 12, supersets, plyos, BFR, single-leg.
+    // Avoid: back squats (low back), lateral cutting (ankles), weighted pull-ups (elbow), heavy loaded back flexion.
+    weekPlan: { 0: "N_SUNDAY", 1: "N_LOWER", 2: "N_PILATES", 3: "N_UPPER", 4: "N_WALK", 5: "N_ATHLETE", 6: "N_ENGINE" },
+    heavyLegs: ["N_LOWER", "N_ATHLETE"],
+    preCourtSwap: "N_UPPER",
+    practiceTpl: "N_PILATES",
+    restTpl: "N_WALK",
+    restDays: []
+  },
   will: {
     id: "will",
     fullName: "Will Y.",
