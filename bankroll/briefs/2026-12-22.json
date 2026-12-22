@@ -1,0 +1,181 @@
+{
+ "date": "2026-12-22",
+ "edition": "weekday",
+ "asOf": "2026-12-22T06:30:00-05:00",
+ "snapshot": [
+  {
+   "name": "S&P 500",
+   "value": "7,349.16",
+   "changePct": 0.66,
+   "asOf": "Mon Dec 21 close",
+   "source": "Eurasia Business News",
+   "url": "https://eurasiabusinessnews.com/2026/12/22/stock-market-today-december-21-2026-dow-sp-500-and-nasdaq-extend-rally-to-four-straight-gains/"
+  },
+  {
+   "name": "Nasdaq",
+   "value": "25,017.28",
+   "changePct": 0.52,
+   "asOf": "Mon Dec 21 close",
+   "source": "Eurasia Business News",
+   "url": "https://eurasiabusinessnews.com/2026/12/22/stock-market-today-december-21-2026-dow-sp-500-and-nasdaq-extend-rally-to-four-straight-gains/"
+  },
+  {
+   "name": "Dow",
+   "value": "49,799.83",
+   "changePct": 0.45,
+   "asOf": "Mon Dec 21 close",
+   "source": "Eurasia Business News",
+   "url": "https://eurasiabusinessnews.com/2026/12/22/stock-market-today-december-21-2026-dow-sp-500-and-nasdaq-extend-rally-to-four-straight-gains/"
+  },
+  {
+   "name": "Russell 2000",
+   "value": "2,695.66",
+   "changePct": 0.32,
+   "asOf": "Mon Dec 21 close",
+   "source": "Eurasia Business News",
+   "url": "https://eurasiabusinessnews.com/2026/12/22/stock-market-today-december-21-2026-dow-sp-500-and-nasdaq-extend-rally-to-four-straight-gains/"
+  },
+  {
+   "name": "10-yr Treasury",
+   "value": "5.01%",
+   "changePct": null,
+   "asOf": "Tue Dec 22, about 4 AM ET",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-22-dow-sp-500-nasdaq-chip-stocks-090406995.html"
+  },
+  {
+   "name": "Oil (U.S. crude)",
+   "value": "$82.18",
+   "changePct": 0.62,
+   "asOf": "Tue Dec 22, about 4 AM ET",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-22-dow-sp-500-nasdaq-chip-stocks-090406995.html"
+  },
+  {
+   "name": "Gold (futures)",
+   "value": "$3,614.80",
+   "changePct": -0.58,
+   "asOf": "Tue Dec 22, about 4 AM ET",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-22-dow-sp-500-nasdaq-chip-stocks-090406995.html"
+  },
+  {
+   "name": "Bitcoin",
+   "value": "$45,529",
+   "changePct": 0.52,
+   "asOf": "Tue Dec 22, about 4 AM ET",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-22-dow-sp-500-nasdaq-chip-stocks-090406995.html"
+  }
+ ],
+ "brief": [
+  "Four up days in a row. The S&P 500 rose 0.66% Monday to 7,349, with the Dow up 0.45% and the Nasdaq up 0.52%.",
+  "Chip stocks are sliding before the open. Congress has now passed limits on AI chip sales to China, and Nvidia, Micron and AMD were down about 4% to 5% early Tuesday.",
+  "Rates crossed a line. The 10-year Treasury yield sat near 5.01% early Tuesday, after closing Monday around 5.02%. That keeps mortgage and car loan rates high.",
+  "Data today: December consumer confidence at 10 AM ET. Wednesday brings the November PCE inflation report (the Fed's favorite price gauge) and a final look at third-quarter growth.",
+  "Holiday hours: U.S. stock markets close at 1 PM ET Thursday, Dec. 24, and stay closed Friday, Dec. 25. Plan any money moves around that."
+ ],
+ "topStories": [
+  {
+   "headline": "Congress sends AI chip export limits to the president",
+   "line": "The House passed the export control bill unanimously Monday, a day after the Senate. It aims to make it harder for China to get advanced U.S. AI chips, and chipmaker shares fell early Tuesday on the news.",
+   "source": "TipRanks",
+   "url": "https://www.tipranks.com/news/stock-market-today-dec-22-futures-waver-as-house-advances-bill-to-curb-chinas-ai-chip-access"
+  },
+  {
+   "headline": "Stocks stretch winning streak to four days",
+   "line": "Big tech names like Apple, Microsoft and Broadcom helped lift the market Monday. Gains stayed modest as bond yields climbed and newly public Anthropic fell nearly 10% on its first day in the Nasdaq-100 index.",
+   "source": "Eurasia Business News",
+   "url": "https://eurasiabusinessnews.com/2026/12/22/stock-market-today-december-21-2026-dow-sp-500-and-nasdaq-extend-rally-to-four-straight-gains/"
+  },
+  {
+   "headline": "Oil climbs on shipping worries",
+   "line": "U.S. crude rose above $82 a barrel early Tuesday as worries about tanker traffic through the Strait of Hormuz, a key Middle East shipping lane, pushed prices up. Higher oil can show up at the gas pump within weeks.",
+   "source": "TipRanks",
+   "url": "https://www.tipranks.com/news/stock-market-today-dec-22-futures-waver-as-house-advances-bill-to-curb-chinas-ai-chip-access"
+  }
+ ],
+ "trends": [
+  {
+   "title": "The 10-year yield tops 5%",
+   "what": "A bond yield is the yearly return you earn for lending money to the government or a company. The 10-year Treasury yield closed Monday around 5.02% and was near 5.01% early Tuesday, as traders bet on more Fed rate hikes.",
+   "why": "This yield helps set mortgage, car loan and business loan rates. On the bright side, savers can earn solid interest in Treasury bills, CDs and high-yield savings accounts without stock market risk.",
+   "risk": "If Wednesday's inflation report runs hot, yields could climb further, which tends to weigh on both stock prices and the value of bonds you already own.",
+   "links": [
+    {
+     "source": "Eurasia Business News",
+     "url": "https://eurasiabusinessnews.com/2026/12/22/stock-market-today-december-21-2026-dow-sp-500-and-nasdaq-extend-rally-to-four-straight-gains/"
+    },
+    {
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-22-dow-sp-500-nasdaq-chip-stocks-090406995.html"
+    }
+   ]
+  },
+  {
+   "title": "Chip stocks meet Washington",
+   "what": "With the export bill headed to the president, chip shares pulled back early Tuesday. Nasdaq-100 futures were down about 1.15% at 5:44 AM ET while Dow futures were flat.",
+   "why": "Many index funds (funds that own a whole list of stocks, like the S&P 500) hold a big share in a few tech giants. A rough day for chips can hit your 401(k) even if you never bought a chip stock directly.",
+   "risk": "Holiday weeks have fewer traders, so news can move prices more than usual in either direction.",
+   "links": [
+    {
+     "source": "TipRanks",
+     "url": "https://www.tipranks.com/news/stock-market-today-dec-22-futures-waver-as-house-advances-bill-to-curb-chinas-ai-chip-access"
+    },
+    {
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-22-dow-sp-500-nasdaq-chip-stocks-090406995.html"
+    }
+   ]
+  }
+ ],
+ "lessonId": "lifeins",
+ "kidsTip": {
+  "title": "Kid with a job? Look at a custodial Roth IRA",
+  "line": "If your child earns money from a W-2 job or self-employment like babysitting or mowing lawns, an adult can open a custodial Roth IRA for them. They can put in up to $7,500 for 2026 or their total earned income, whichever is less. Under Roth rules, the money can grow for decades and later come out tax-free. Keep simple records of what they earned.",
+  "links": [
+   {
+    "source": "NerdWallet",
+    "url": "https://www.nerdwallet.com/retirement/learn/why-your-kid-needs-a-roth-ira"
+   }
+  ]
+ },
+ "business": {
+  "headline": "Small employer? Retirement plan tax credits can cover startup costs",
+  "line": "Under the SECURE 2.0 law, a qualifying small business can get startup tax credits of up to $5,000 a year for three years for a new retirement plan, plus up to $1,000 per worker for employer contributions early on. Some states, including California, Oregon and Hawaii, require even tiny employers to offer a plan, so check your state's rules.",
+  "source": "CPA Practice Advisor",
+  "url": "https://www.cpapracticeadvisor.com/2026/12/16/4-year-end-tax-strategies-your-small-business-clients-are-likely-overlooking/196195/"
+ },
+ "trumpAccounts": {
+  "lastChecked": "2026-12-05",
+  "facts": [
+   "Trump Accounts are a new type of IRA for kids under 18, created by the 2025 tax law. Contributions began July 4, 2026.",
+   "U.S. citizen kids born Jan 1, 2025 through Dec 31, 2028 with a valid Social Security number can get a one-time $1,000 deposit from the Treasury.",
+   "Kids born before 2025 can still have an account. They just don't get the $1,000.",
+   "Family and others can put in up to $5,000 a year per child. An employer can add up to $2,500 of that. The $1,000 Treasury deposit doesn't count toward the limit.",
+   "Money is invested in low-cost funds that track U.S. stock indexes.",
+   "Michael and Susan Dell pledged $250 for many kids 10 and under born before 2025.",
+   "Sign up with IRS Form 4547, online through your IRS account or with your tax return.",
+   "Scam warning: only use irs.gov or trumpaccounts.gov. Never pay anyone to open one."
+  ],
+  "links": [
+   {
+    "source": "IRS: Trump Accounts",
+    "url": "https://irs.gov/TrumpAccounts"
+   },
+   {
+    "source": "IRS: Form 4547 instructions",
+    "url": "https://www.irs.gov/instructions/i4547"
+   },
+   {
+    "source": "IRS guidance (Dec 2025)",
+    "url": "https://irs.gov/newsroom/treasury-irs-issue-guidance-on-trump-accounts-established-under-the-working-families-tax-cuts-notice-announces-upcoming-regulations"
+   },
+   {
+    "source": "Axios",
+    "url": "https://www.axios.com/2025/12/02/trump-accounts-form-michael-susan-dell"
+   }
+  ]
+ },
+ "disclaimer": "Education, not financial advice."
+}

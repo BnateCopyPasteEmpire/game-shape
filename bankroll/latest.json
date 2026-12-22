@@ -1,162 +1,150 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "edition": "weekday",
- "asOf": "2026-12-21T06:30:00-05:00",
+ "asOf": "2026-12-22T06:30:00-05:00",
  "snapshot": [
   {
    "name": "S&P 500",
-   "value": "7,301.33",
-   "changePct": 1.46,
-   "asOf": "Fri Dec 18 close",
-   "source": "TipRanks",
-   "url": "https://www.tipranks.com/news/stock-market-today-dec-21-holiday-shortened-week-kicks-off-with-pce-data-ahead"
+   "value": "7,349.16",
+   "changePct": 0.66,
+   "asOf": "Mon Dec 21 close",
+   "source": "Eurasia Business News",
+   "url": "https://eurasiabusinessnews.com/2026/12/22/stock-market-today-december-21-2026-dow-sp-500-and-nasdaq-extend-rally-to-four-straight-gains/"
   },
   {
    "name": "Nasdaq",
-   "value": "24,888",
-   "changePct": 1.9,
-   "asOf": "Fri Dec 18 close",
-   "source": "Kiplinger",
-   "url": "https://kiplinger.com/investing/stocks/nasdaq-rises-again-while-micron-gets-mauled-stock-market-today"
+   "value": "25,017.28",
+   "changePct": 0.52,
+   "asOf": "Mon Dec 21 close",
+   "source": "Eurasia Business News",
+   "url": "https://eurasiabusinessnews.com/2026/12/22/stock-market-today-december-21-2026-dow-sp-500-and-nasdaq-extend-rally-to-four-straight-gains/"
   },
   {
    "name": "Dow",
-   "value": "49,574.63",
-   "changePct": 1.23,
-   "asOf": "Fri Dec 18 close",
-   "source": "TipRanks",
-   "url": "https://www.tipranks.com/news/stock-market-today-dec-21-holiday-shortened-week-kicks-off-with-pce-data-ahead"
+   "value": "49,799.83",
+   "changePct": 0.45,
+   "asOf": "Mon Dec 21 close",
+   "source": "Eurasia Business News",
+   "url": "https://eurasiabusinessnews.com/2026/12/22/stock-market-today-december-21-2026-dow-sp-500-and-nasdaq-extend-rally-to-four-straight-gains/"
   },
   {
    "name": "Russell 2000",
-   "value": "2,687.17",
-   "changePct": 0.72,
-   "asOf": "Fri Dec 18 close",
-   "source": "ad-hoc-news",
-   "url": "https://www.ad-hoc-news.de/boerse/news/marktberichte/russell-2000-closes-0-72-prozent-higher-at-2-687-17-on-friday/70687670"
+   "value": "2,695.66",
+   "changePct": 0.32,
+   "asOf": "Mon Dec 21 close",
+   "source": "Eurasia Business News",
+   "url": "https://eurasiabusinessnews.com/2026/12/22/stock-market-today-december-21-2026-dow-sp-500-and-nasdaq-extend-rally-to-four-straight-gains/"
   },
   {
    "name": "10-yr Treasury",
-   "value": "4.98%",
+   "value": "5.01%",
    "changePct": null,
-   "asOf": "Fri Dec 18 close",
+   "asOf": "Tue Dec 22, about 4 AM ET",
    "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/article/holiday-lights-after-all-wall-street-eyes-odds-of-santa-claus-rally-amid-recent-ai-trade-shakiness-182942624.html"
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-22-dow-sp-500-nasdaq-chip-stocks-090406995.html"
   },
   {
    "name": "Oil (U.S. crude)",
-   "value": "$81.24",
-   "changePct": -0.01,
-   "asOf": "Mon Dec 21, 5:30 AM ET",
-   "source": "TipRanks",
-   "url": "https://www.tipranks.com/news/stock-market-today-dec-21-holiday-shortened-week-kicks-off-with-pce-data-ahead"
+   "value": "$82.18",
+   "changePct": 0.62,
+   "asOf": "Tue Dec 22, about 4 AM ET",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-22-dow-sp-500-nasdaq-chip-stocks-090406995.html"
   },
   {
    "name": "Gold (futures)",
-   "value": "$3,677.90",
-   "changePct": -1.5,
-   "asOf": "Fri Dec 18 settle",
-   "source": "Reuters via Nation Thailand",
-   "url": "https://www.nationthailand.com/business/trading-investment/40074806"
+   "value": "$3,614.80",
+   "changePct": -0.58,
+   "asOf": "Tue Dec 22, about 4 AM ET",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-22-dow-sp-500-nasdaq-chip-stocks-090406995.html"
   },
   {
    "name": "Bitcoin",
-   "value": "$45,364",
-   "changePct": -2.5,
-   "asOf": "Mon Dec 21, about 4 AM ET (24 hr)",
-   "source": "CoinGecko",
-   "url": "https://www.coingecko.com/en/coins/bitcoin"
+   "value": "$45,529",
+   "changePct": 0.52,
+   "asOf": "Tue Dec 22, about 4 AM ET",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-22-dow-sp-500-nasdaq-chip-stocks-090406995.html"
   }
  ],
  "brief": [
-  "Futures point higher this morning. As of 5:30 AM ET, S&P 500 futures were up about 0.4% and Nasdaq-100 futures about 0.7%, after a week where the S&P rose 3.3%.",
-  "Washington: the Senate passed a package of AI chip export limits on China early Sunday. The House is expected to take it up today, so chip stocks are in focus.",
-  "Rates stay high. The 10-year Treasury yield ended Friday near 4.98%, up from 4.88% a week earlier. That keeps mortgage and car loan rates elevated.",
-  "Big data day is Wednesday: the November PCE inflation report (the Fed's favorite price gauge), a final look at third-quarter growth (GDP), and new home sales.",
-  "Holiday hours: U.S. stock markets close early Thursday, Dec. 24, and are closed Friday, Dec. 25. Bitcoin slipped about 2.5% overnight to near $45,400."
+  "Four up days in a row. The S&P 500 rose 0.66% Monday to 7,349, with the Dow up 0.45% and the Nasdaq up 0.52%.",
+  "Chip stocks are sliding before the open. Congress has now passed limits on AI chip sales to China, and Nvidia, Micron and AMD were down about 4% to 5% early Tuesday.",
+  "Rates crossed a line. The 10-year Treasury yield sat near 5.01% early Tuesday, after closing Monday around 5.02%. That keeps mortgage and car loan rates high.",
+  "Data today: December consumer confidence at 10 AM ET. Wednesday brings the November PCE inflation report (the Fed's favorite price gauge) and a final look at third-quarter growth.",
+  "Holiday hours: U.S. stock markets close at 1 PM ET Thursday, Dec. 24, and stay closed Friday, Dec. 25. Plan any money moves around that."
  ],
  "topStories": [
   {
-   "headline": "Senate passes AI chip export limits; House vote next",
-   "line": "The package would give Congress a say over advanced chip sales abroad, require companies to track chips to fight smuggling, and push allies to limit chipmaking equipment sales to China. It passed by unanimous consent early Sunday.",
-   "source": "FXStreet (citing Reuters)",
-   "url": "https://www.fxstreet.com/news/senate-approves-ai-chip-export-control-laws-amid-nvidia-scandal-202612210004"
+   "headline": "Congress sends AI chip export limits to the president",
+   "line": "The House passed the export control bill unanimously Monday, a day after the Senate. It aims to make it harder for China to get advanced U.S. AI chips, and chipmaker shares fell early Tuesday on the news.",
+   "source": "TipRanks",
+   "url": "https://www.tipranks.com/news/stock-market-today-dec-22-futures-waver-as-house-advances-bill-to-curb-chinas-ai-chip-access"
   },
   {
-   "headline": "December turns positive after three down months",
-   "line": "A three-day rally pushed the S&P 500 into the green for December. Since 1950, the index has ended December higher every time it fell in September, October and November, though past patterns are not a promise.",
-   "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/article/holiday-lights-after-all-wall-street-eyes-odds-of-santa-claus-rally-amid-recent-ai-trade-shakiness-182942624.html"
+   "headline": "Stocks stretch winning streak to four days",
+   "line": "Big tech names like Apple, Microsoft and Broadcom helped lift the market Monday. Gains stayed modest as bond yields climbed and newly public Anthropic fell nearly 10% on its first day in the Nasdaq-100 index.",
+   "source": "Eurasia Business News",
+   "url": "https://eurasiabusinessnews.com/2026/12/22/stock-market-today-december-21-2026-dow-sp-500-and-nasdaq-extend-rally-to-four-straight-gains/"
   },
   {
-   "headline": "Gold falls as rate-hike bets build",
-   "line": "Gold futures settled 1.5% lower Friday at $3,677.90 an ounce, and spot gold was down more than 2% for the week. A stronger dollar and higher bond yields made the metal, which pays no interest, less attractive.",
-   "source": "Reuters via Nation Thailand",
-   "url": "https://www.nationthailand.com/business/trading-investment/40074806"
+   "headline": "Oil climbs on shipping worries",
+   "line": "U.S. crude rose above $82 a barrel early Tuesday as worries about tanker traffic through the Strait of Hormuz, a key Middle East shipping lane, pushed prices up. Higher oil can show up at the gas pump within weeks.",
+   "source": "TipRanks",
+   "url": "https://www.tipranks.com/news/stock-market-today-dec-22-futures-waver-as-house-advances-bill-to-curb-chinas-ai-chip-access"
   }
  ],
  "trends": [
   {
-   "title": "Bond yields knocking on 5%",
-   "what": "A bond yield is the yearly return you earn for lending money to the government or a company. The 10-year Treasury yield climbed from 4.88% to 4.98% last week as the Fed, the European Central Bank and the Bank of Japan all raised rates in December.",
-   "why": "The 10-year yield helps set mortgage and loan rates. It also means savers can earn solid interest in Treasury bills, CDs and high-yield savings accounts without taking stock market risk.",
-   "risk": "If Wednesday's inflation report comes in hot, yields could push above 5%, which tends to pressure both stock and existing bond prices.",
+   "title": "The 10-year yield tops 5%",
+   "what": "A bond yield is the yearly return you earn for lending money to the government or a company. The 10-year Treasury yield closed Monday around 5.02% and was near 5.01% early Tuesday, as traders bet on more Fed rate hikes.",
+   "why": "This yield helps set mortgage, car loan and business loan rates. On the bright side, savers can earn solid interest in Treasury bills, CDs and high-yield savings accounts without stock market risk.",
+   "risk": "If Wednesday's inflation report runs hot, yields could climb further, which tends to weigh on both stock prices and the value of bonds you already own.",
    "links": [
     {
-     "source": "FXStreet",
-     "url": "https://www.fxstreet.com/analysis/the-year-end-rally-faces-a-reality-check-202612210617"
+     "source": "Eurasia Business News",
+     "url": "https://eurasiabusinessnews.com/2026/12/22/stock-market-today-december-21-2026-dow-sp-500-and-nasdaq-extend-rally-to-four-straight-gains/"
     },
     {
      "source": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/article/holiday-lights-after-all-wall-street-eyes-odds-of-santa-claus-rally-amid-recent-ai-trade-shakiness-182942624.html"
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-22-dow-sp-500-nasdaq-chip-stocks-090406995.html"
     }
    ]
   },
   {
-   "title": "The AI trade gets bumpier",
-   "what": "Chip stocks have swung hard. Nvidia gained about 7% last week, while memory maker Micron fell about 6.5% after warning about weaker consumer spending and data center demand. New export rules on China add another unknown.",
-   "why": "Many index funds (funds that own a whole list of stocks, like the S&P 500) now hold a big share in a handful of tech giants. UBS suggested investors check whether they are too concentrated in U.S. tech and consider spreading money across other sectors and bonds.",
-   "risk": "Concentration cuts both ways: a few big names can lift the whole market, or drag it down fast in a thin holiday week.",
+   "title": "Chip stocks meet Washington",
+   "what": "With the export bill headed to the president, chip shares pulled back early Tuesday. Nasdaq-100 futures were down about 1.15% at 5:44 AM ET while Dow futures were flat.",
+   "why": "Many index funds (funds that own a whole list of stocks, like the S&P 500) hold a big share in a few tech giants. A rough day for chips can hit your 401(k) even if you never bought a chip stock directly.",
+   "risk": "Holiday weeks have fewer traders, so news can move prices more than usual in either direction.",
    "links": [
     {
-     "source": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/article/holiday-lights-after-all-wall-street-eyes-odds-of-santa-claus-rally-amid-recent-ai-trade-shakiness-182942624.html"
+     "source": "TipRanks",
+     "url": "https://www.tipranks.com/news/stock-market-today-dec-22-futures-waver-as-house-advances-bill-to-curb-chinas-ai-chip-access"
     },
     {
-     "source": "FXStreet (citing Reuters)",
-     "url": "https://www.fxstreet.com/news/senate-approves-ai-chip-export-control-laws-amid-nvidia-scandal-202612210004"
-    }
-   ]
-  },
-  {
-   "title": "Wednesday's inflation check",
-   "what": "The November PCE price index, the inflation measure the Fed watches most, lands Wednesday. Forecasts call for headline prices flat for the month and core PCE (leaving out food and energy) up 0.2%.",
-   "why": "A cooler number could ease worries about more Fed rate hikes in 2027. A hotter one could keep borrowing costs high for credit cards, car loans and business lines of credit.",
-   "risk": "Forecasts are only estimates, and a surprise in a low-volume holiday week can move markets more than usual.",
-   "links": [
-    {
-     "source": "Trading Economics",
-     "url": "https://tradingeconomics.com/articles/12182026183700.htm"
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-22-dow-sp-500-nasdaq-chip-stocks-090406995.html"
     }
    ]
   }
  ],
- "lessonId": "credit",
+ "lessonId": "lifeins",
  "kidsTip": {
-  "title": "529 deadline: Dec. 31 in most states",
-  "line": "A 529 plan is a tax-advantaged account for school costs. More than 30 states (plus D.C.) give a state tax deduction or credit for contributions, and most require the money to go in by Dec. 31 to count for this year. A handful of states give you until the April tax deadline, and some only reward their own state's plan. Check your state's 529 plan rules this week, and ask grandparents if they want to chip in as a holiday gift.",
+  "title": "Kid with a job? Look at a custodial Roth IRA",
+  "line": "If your child earns money from a W-2 job or self-employment like babysitting or mowing lawns, an adult can open a custodial Roth IRA for them. They can put in up to $7,500 for 2026 or their total earned income, whichever is less. Under Roth rules, the money can grow for decades and later come out tax-free. Keep simple records of what they earned.",
   "links": [
    {
-    "source": "Saving for College",
-    "url": "https://www.savingforcollege.com/article/states-where-you-can-can-claim-a-prior-year-529-plan-tax-deduction"
+    "source": "NerdWallet",
+    "url": "https://www.nerdwallet.com/retirement/learn/why-your-kid-needs-a-roth-ira"
    }
   ]
  },
  "business": {
-  "headline": "Side business? Your last 2026 estimated tax payment is due Jan. 15",
-  "line": "If you expect to owe $1,000 or more in federal tax that isn't covered by paycheck withholding, the fourth-quarter payment for Sept. 1 to Dec. 31 income is due Jan. 15, 2027. Paying at least 90% of this year's tax, or 100% of last year's (110% for higher earners), generally avoids a penalty.",
-  "source": "Kiplinger",
-  "url": "https://www.kiplinger.com/taxes/tax-deadline/602538/when-estimated-tax-payments-due"
+  "headline": "Small employer? Retirement plan tax credits can cover startup costs",
+  "line": "Under the SECURE 2.0 law, a qualifying small business can get startup tax credits of up to $5,000 a year for three years for a new retirement plan, plus up to $1,000 per worker for employer contributions early on. Some states, including California, Oregon and Hawaii, require even tiny employers to offer a plan, so check your state's rules.",
+  "source": "CPA Practice Advisor",
+  "url": "https://www.cpapracticeadvisor.com/2026/12/16/4-year-end-tax-strategies-your-small-business-clients-are-likely-overlooking/196195/"
  },
  "trumpAccounts": {
   "lastChecked": "2026-12-05",
