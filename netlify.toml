@@ -1,0 +1,3 @@
+# Data only. Never build or deploy this branch.
+[build]
+  ignore = "exit 0"
