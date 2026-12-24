@@ -1,150 +1,142 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "edition": "weekday",
- "asOf": "2026-12-23T06:30:00-05:00",
+ "asOf": "2026-12-24T06:30:00-05:00",
  "snapshot": [
   {
    "name": "S&P 500",
-   "value": "7,318.07",
-   "changePct": -0.42,
-   "asOf": "Tue Dec 22 close",
-   "source": "AP via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212427266.html"
+   "value": "7,378.44",
+   "changePct": 0.82,
+   "asOf": "Wed Dec 23 close",
+   "source": "Reuters via MarketScreener",
+   "url": "https://www.marketscreener.com/news/wall-street-gains-oil-dips-after-us-inflation-report-ce7959dad18cff27"
   },
   {
    "name": "Nasdaq",
-   "value": "24,745.98",
-   "changePct": -1.08,
-   "asOf": "Tue Dec 22 close",
-   "source": "AP via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212427266.html"
+   "value": "25,028.96",
+   "changePct": 1.14,
+   "asOf": "Wed Dec 23 close",
+   "source": "Reuters via MarketScreener",
+   "url": "https://www.marketscreener.com/news/wall-street-gains-oil-dips-after-us-inflation-report-ce7959dad18cff27"
   },
   {
    "name": "Dow",
-   "value": "49,781.23",
-   "changePct": -0.04,
-   "asOf": "Tue Dec 22 close",
-   "source": "AP via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212427266.html"
-  },
-  {
-   "name": "Russell 2000",
-   "value": "2,676.87",
-   "changePct": -0.7,
-   "asOf": "Tue Dec 22 close",
-   "source": "AP via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212427266.html"
+   "value": "50,106.46",
+   "changePct": 0.65,
+   "asOf": "Wed Dec 23 close",
+   "source": "Reuters via MarketScreener",
+   "url": "https://www.marketscreener.com/news/wall-street-gains-oil-dips-after-us-inflation-report-ce7959dad18cff27"
   },
   {
    "name": "10-yr Treasury",
-   "value": "5.01%",
+   "value": "5.02%",
    "changePct": null,
-   "asOf": "Wed Dec 23, about 4 AM ET",
-   "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-23-dow-sp-500-nasdaq-090642629.html"
+   "asOf": "Wed Dec 23 close",
+   "source": "Reuters via MarketScreener",
+   "url": "https://www.marketscreener.com/news/wall-street-gains-oil-dips-after-us-inflation-report-ce7959dad18cff27"
   },
   {
    "name": "Oil (U.S. crude)",
-   "value": "$82.28",
-   "changePct": -2.44,
-   "asOf": "Wed Dec 23, about 4 AM ET",
-   "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-23-dow-sp-500-nasdaq-090642629.html"
+   "value": "$81.36",
+   "changePct": -3.5,
+   "asOf": "Wed Dec 23, 4 PM ET",
+   "source": "TheStreet",
+   "url": "https://pro.thestreet.com/stock-market-today/2026-12-23"
   },
   {
-   "name": "Gold (futures)",
-   "value": "$3,622.70",
-   "changePct": 0.43,
-   "asOf": "Wed Dec 23, about 4 AM ET",
-   "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-23-dow-sp-500-nasdaq-090642629.html"
+   "name": "Gold (spot)",
+   "value": "$3,620.59",
+   "changePct": 0.64,
+   "asOf": "Wed Dec 23 close",
+   "source": "Reuters via MarketScreener",
+   "url": "https://www.marketscreener.com/news/wall-street-gains-oil-dips-after-us-inflation-report-ce7959dad18cff27"
   },
   {
    "name": "Bitcoin",
-   "value": "$47,266",
-   "changePct": 4.29,
-   "asOf": "Wed Dec 23, about 4 AM ET",
-   "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-23-dow-sp-500-nasdaq-090642629.html"
+   "value": "about $48,000",
+   "changePct": 2.0,
+   "asOf": "Thu Dec 24, about 5:20 AM ET",
+   "source": "Newsquawk",
+   "url": "https://newsquawk.com/headlines/daily-us-opening-news---24th-december-2026"
   }
  ],
  "brief": [
-  "Streak over. The S&P 500 fell 0.42% Tuesday to 7,318 and the Nasdaq dropped 1.08%, ending a four-day win streak. The Dow was nearly flat.",
-  "Chips took the hit. A key chip stock index fell about 4.6% after the House passed AI chip export limits, and a ratings firm trimmed Nvidia's credit rating one notch.",
-  "Shoppers got gloomier. The Conference Board's consumer confidence index fell 10.2 points to 92.2 in December, with worries about jobs, rates and prices.",
-  "Big data day today: the November PCE inflation report (the Fed's favorite price gauge), a final look at third-quarter growth, and weekly jobless claims. Headline PCE is expected near 3.7%.",
-  "Holiday hours: U.S. stock markets close at 1 PM ET Thursday, Dec. 24, and stay closed Friday, Dec. 25. Banks are closed Friday too, so plan bill payments and transfers early."
+  "Bounce back. The S&P 500 rose 0.82% Wednesday to 7,378 and the Nasdaq gained 1.14%. The Dow added 0.65% and closed back above 50,000.",
+  "Inflation stayed sticky. Core PCE (the Fed's favorite price gauge, minus food and energy) rose 3.4% from a year earlier in November, the highest since 2023. Headline PCE was about 3.8%.",
+  "Jobs look solid. Weekly jobless claims fell to 181,000, tied for the lowest since 1969, and third-quarter growth held at a 4.3% annual rate.",
+  "Trade calm, cheaper oil. The U.S. and China extended their trade truce six months to July 10, 2027, and U.S. crude fell about 3.5% as Iran worries eased a bit.",
+  "Holiday hours: U.S. stocks close at 1 PM ET today and stay closed Friday for Christmas. Banks are closed Friday too. Trading resumes Monday, Dec. 28."
  ],
  "topStories": [
   {
-   "headline": "Chip export bill ends Wall Street's winning streak",
-   "line": "Chipmakers slid Tuesday after the House passed limits on selling advanced chips and chipmaking tools to China. The president has since signaled he may want a narrower version, and chip stocks steadied early Wednesday.",
-   "source": "Reuters via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-steady-inflation-105125903.html"
+   "headline": "Core inflation hits its highest level since 2023",
+   "line": "Prices excluding food and energy rose 3.4% over the past year in November, while overall monthly price growth slowed. Stocks rallied anyway, and the 10-year Treasury yield stayed just above 5%.",
+   "source": "TheStreet",
+   "url": "https://pro.thestreet.com/stock-market-today/2026-12-23"
   },
   {
-   "headline": "Consumer confidence drops sharply in December",
-   "line": "The Conference Board's index fell to 92.2 from 102.4 in November. People pointed to stock losses, higher rates, sticky inflation and a softer job market, though cheaper gas helped a bit.",
-   "source": "The Conference Board",
-   "url": "https://www.prnewswire.com/news-releases/us-consumer-confidence-retreated-in-december-302973651.html"
+   "headline": "U.S. and China extend trade truce by six months",
+   "line": "The deal pushes the truce out to July 10, 2027, removing a January deadline that worried markets. Separately, a bill limiting AI chip sales to China awaits the president's decision.",
+   "source": "Newsquawk",
+   "url": "https://newsquawk.com/headlines/daily-us-opening-news---24th-december-2026"
   },
   {
-   "headline": "Oil swings on Middle East shipping fears",
-   "line": "U.S. crude settled up about 3.6% Tuesday at $84.34 a barrel as attacks on tankers near the Strait of Hormuz, a key oil shipping lane, worried traders. It gave back some of that gain early Wednesday.",
-   "source": "Eurasia Business News",
-   "url": "https://eurasiabusinessnews.com/2026/12/23/stock-market-today-december-22-2026-chip-export-curbs-and-nvidia-downgrade-end-wall-streets-winning-streak/"
+   "headline": "Oil drops as Iran tensions cool slightly",
+   "line": "Crude fell more than 3% Wednesday after the president said there was no immediate plan for military action against Iran. Oil is still sharply higher for 2026, which keeps gas and shipping costs in focus.",
+   "source": "Reuters via MarketScreener",
+   "url": "https://www.marketscreener.com/news/wall-street-gains-oil-dips-after-us-inflation-report-ce7959dad18cff27"
   }
  ],
  "trends": [
   {
-   "title": "Markets expect a Fed rate hike in January",
-   "what": "The Fed raises its key rate to cool inflation. Futures markets put roughly an 83% chance on a hike at the January meeting, per CME FedWatch data cited this morning, and the 10-year Treasury yield sits near 5.01%.",
-   "why": "Higher rates mean pricier credit cards, car loans, mortgages and business lines of credit. They also mean savers can earn more in high-yield savings, CDs and Treasury bills.",
-   "risk": "Today's PCE inflation report could shift those odds either way. A hot number tends to push yields up and pressure both stocks and existing bonds.",
+   "title": "Sticky inflation keeps rate hikes on the table",
+   "what": "Core PCE at 3.4% is well above the Fed's 2% goal. Markets have been pricing a possible rate hike at the January meeting, and the 10-year Treasury yield (the interest rate the government pays to borrow for 10 years) sits near 5.02%.",
+   "why": "Higher rates make credit cards, car loans, mortgages and business credit lines cost more. They also let savers earn more in high-yield savings, CDs and Treasury bills.",
+   "risk": "Bonds are on track for their first losing year since 2022. When rates rise, the price of bonds you already own falls.",
    "links": [
     {
-     "source": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-23-dow-sp-500-nasdaq-090642629.html"
+     "source": "TheStreet",
+     "url": "https://pro.thestreet.com/stock-market-today/2026-12-23"
     },
     {
-     "source": "Reuters via Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-steady-inflation-105125903.html"
+     "source": "Reuters via MarketScreener",
+     "url": "https://www.marketscreener.com/news/wall-street-gains-oil-dips-after-us-inflation-report-ce7959dad18cff27"
     }
    ]
   },
   {
-   "title": "Chip stocks and Washington",
-   "what": "Congress passed limits on selling advanced AI chips to China, and the president told the Wall Street Journal he prefers a narrower rule. A chip stock index fell about 4.6% Tuesday, and the tech sector lost about 2.1%.",
-   "why": "Index funds (funds that own a whole list of stocks, like the S&P 500) hold a big share in a handful of tech giants. A rough day for chips can show up in your 401(k) even if you never bought a chip stock.",
-   "risk": "Policy news can flip fast, and thin holiday trading can make moves bigger than usual in either direction.",
+   "title": "Chips swing on Washington headlines",
+   "what": "Chip stocks bounced Wednesday after Tuesday's drop. Nvidia rose 4.4% on a report of a large chip order, while a bill limiting chip sales to China waits on the president, who has until Jan. 1 to act.",
+   "why": "An S&P 500 index fund (one fund that owns all 500 stocks) puts a big share of its money in a few tech giants. Chip news can move your 401(k) even if you never picked a chip stock.",
+   "risk": "Chip stocks have had 33 daily moves of more than 5% this year, the most since 2002. Thin holiday trading can make swings bigger.",
    "links": [
     {
-     "source": "Eurasia Business News",
-     "url": "https://eurasiabusinessnews.com/2026/12/23/stock-market-today-december-22-2026-chip-export-curbs-and-nvidia-downgrade-end-wall-streets-winning-streak/"
+     "source": "TheStreet",
+     "url": "https://pro.thestreet.com/stock-market-today/2026-12-23"
     },
     {
-     "source": "Reuters via Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-steady-inflation-105125903.html"
+     "source": "Newsquawk",
+     "url": "https://newsquawk.com/headlines/daily-us-opening-news---24th-december-2026"
     }
    ]
   }
  ],
- "lessonId": "will",
+ "lessonId": "sidebiz",
  "kidsTip": {
-  "title": "Last call for a 529 state tax break",
-  "line": "A 529 plan is a tax-advantaged account for school costs. In most states, a contribution must be made by Dec. 31, 2026 to count toward this year's state tax deduction or credit. A few states, including Georgia, Indiana, Iowa, Kansas, Mississippi, Oklahoma, South Carolina and Wisconsin, give you until April 2027. Search your state's name plus \"529 plan\" to find your own plan's rules, and give yourself a few days for the deposit to post.",
+  "title": "Where to park holiday cash gifts for kids",
+  "line": "If your kids get cash this week, consider a custodial account (UGMA/UTMA, an account an adult manages until the child comes of age) or a youth high-yield savings account. Know the rules: money in a custodial account legally belongs to the child, and for 2026 a child's investment income above $1,350 can be taxed. Custodial age rules vary by state, so check yours.",
   "links": [
    {
-    "source": "Saving for College",
-    "url": "https://www.savingforcollege.com/article/529-plan-contribution-deadlines"
+    "source": "Kiplinger",
+    "url": "https://kiplinger.com/retirement/financial-gifts-to-spoil-your-grandkids-this-holiday-season"
    }
   ]
  },
  "business": {
-  "headline": "Year-end checklist: W-9s now, 1099s by Jan. 31",
-  "line": "Make sure you have a Form W-9 on file for every contractor you paid $2,000 or more in 2026, so 1099-NEC forms can go out by Jan. 31, 2027. Your fourth-quarter estimated tax payment is due Jan. 15, 2027. Confirm figures with a tax pro before big equipment buys.",
-  "source": "1-800Accountant",
-  "url": "https://1800accountant.com/blog/small-business-year-end-finance-checklist"
+  "headline": "Buying equipment for a 2026 write-off? It has to be in use by Dec. 31",
+  "line": "Qualifying equipment can be fully deducted this year, but generally only if it is placed in service, not just ordered, by Dec. 31. Also note 1099-NEC forms for 2026 are due Feb. 1, 2027, and generally only for contractors paid $2,000 or more. Check with a tax pro first.",
+  "source": "1-800Accountant via Stacker",
+  "url": "https://stacker.com/stories/small-business/7-year-end-strategies-small-businesses-are-using-prep-tax-season"
  },
  "trumpAccounts": {
   "lastChecked": "2026-12-05",

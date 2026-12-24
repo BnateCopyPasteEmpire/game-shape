@@ -1,0 +1,173 @@
+{
+ "date": "2026-12-24",
+ "edition": "weekday",
+ "asOf": "2026-12-24T06:30:00-05:00",
+ "snapshot": [
+  {
+   "name": "S&P 500",
+   "value": "7,378.44",
+   "changePct": 0.82,
+   "asOf": "Wed Dec 23 close",
+   "source": "Reuters via MarketScreener",
+   "url": "https://www.marketscreener.com/news/wall-street-gains-oil-dips-after-us-inflation-report-ce7959dad18cff27"
+  },
+  {
+   "name": "Nasdaq",
+   "value": "25,028.96",
+   "changePct": 1.14,
+   "asOf": "Wed Dec 23 close",
+   "source": "Reuters via MarketScreener",
+   "url": "https://www.marketscreener.com/news/wall-street-gains-oil-dips-after-us-inflation-report-ce7959dad18cff27"
+  },
+  {
+   "name": "Dow",
+   "value": "50,106.46",
+   "changePct": 0.65,
+   "asOf": "Wed Dec 23 close",
+   "source": "Reuters via MarketScreener",
+   "url": "https://www.marketscreener.com/news/wall-street-gains-oil-dips-after-us-inflation-report-ce7959dad18cff27"
+  },
+  {
+   "name": "10-yr Treasury",
+   "value": "5.02%",
+   "changePct": null,
+   "asOf": "Wed Dec 23 close",
+   "source": "Reuters via MarketScreener",
+   "url": "https://www.marketscreener.com/news/wall-street-gains-oil-dips-after-us-inflation-report-ce7959dad18cff27"
+  },
+  {
+   "name": "Oil (U.S. crude)",
+   "value": "$81.36",
+   "changePct": -3.5,
+   "asOf": "Wed Dec 23, 4 PM ET",
+   "source": "TheStreet",
+   "url": "https://pro.thestreet.com/stock-market-today/2026-12-23"
+  },
+  {
+   "name": "Gold (spot)",
+   "value": "$3,620.59",
+   "changePct": 0.64,
+   "asOf": "Wed Dec 23 close",
+   "source": "Reuters via MarketScreener",
+   "url": "https://www.marketscreener.com/news/wall-street-gains-oil-dips-after-us-inflation-report-ce7959dad18cff27"
+  },
+  {
+   "name": "Bitcoin",
+   "value": "about $48,000",
+   "changePct": 2.0,
+   "asOf": "Thu Dec 24, about 5:20 AM ET",
+   "source": "Newsquawk",
+   "url": "https://newsquawk.com/headlines/daily-us-opening-news---24th-december-2026"
+  }
+ ],
+ "brief": [
+  "Bounce back. The S&P 500 rose 0.82% Wednesday to 7,378 and the Nasdaq gained 1.14%. The Dow added 0.65% and closed back above 50,000.",
+  "Inflation stayed sticky. Core PCE (the Fed's favorite price gauge, minus food and energy) rose 3.4% from a year earlier in November, the highest since 2023. Headline PCE was about 3.8%.",
+  "Jobs look solid. Weekly jobless claims fell to 181,000, tied for the lowest since 1969, and third-quarter growth held at a 4.3% annual rate.",
+  "Trade calm, cheaper oil. The U.S. and China extended their trade truce six months to July 10, 2027, and U.S. crude fell about 3.5% as Iran worries eased a bit.",
+  "Holiday hours: U.S. stocks close at 1 PM ET today and stay closed Friday for Christmas. Banks are closed Friday too. Trading resumes Monday, Dec. 28."
+ ],
+ "topStories": [
+  {
+   "headline": "Core inflation hits its highest level since 2023",
+   "line": "Prices excluding food and energy rose 3.4% over the past year in November, while overall monthly price growth slowed. Stocks rallied anyway, and the 10-year Treasury yield stayed just above 5%.",
+   "source": "TheStreet",
+   "url": "https://pro.thestreet.com/stock-market-today/2026-12-23"
+  },
+  {
+   "headline": "U.S. and China extend trade truce by six months",
+   "line": "The deal pushes the truce out to July 10, 2027, removing a January deadline that worried markets. Separately, a bill limiting AI chip sales to China awaits the president's decision.",
+   "source": "Newsquawk",
+   "url": "https://newsquawk.com/headlines/daily-us-opening-news---24th-december-2026"
+  },
+  {
+   "headline": "Oil drops as Iran tensions cool slightly",
+   "line": "Crude fell more than 3% Wednesday after the president said there was no immediate plan for military action against Iran. Oil is still sharply higher for 2026, which keeps gas and shipping costs in focus.",
+   "source": "Reuters via MarketScreener",
+   "url": "https://www.marketscreener.com/news/wall-street-gains-oil-dips-after-us-inflation-report-ce7959dad18cff27"
+  }
+ ],
+ "trends": [
+  {
+   "title": "Sticky inflation keeps rate hikes on the table",
+   "what": "Core PCE at 3.4% is well above the Fed's 2% goal. Markets have been pricing a possible rate hike at the January meeting, and the 10-year Treasury yield (the interest rate the government pays to borrow for 10 years) sits near 5.02%.",
+   "why": "Higher rates make credit cards, car loans, mortgages and business credit lines cost more. They also let savers earn more in high-yield savings, CDs and Treasury bills.",
+   "risk": "Bonds are on track for their first losing year since 2022. When rates rise, the price of bonds you already own falls.",
+   "links": [
+    {
+     "source": "TheStreet",
+     "url": "https://pro.thestreet.com/stock-market-today/2026-12-23"
+    },
+    {
+     "source": "Reuters via MarketScreener",
+     "url": "https://www.marketscreener.com/news/wall-street-gains-oil-dips-after-us-inflation-report-ce7959dad18cff27"
+    }
+   ]
+  },
+  {
+   "title": "Chips swing on Washington headlines",
+   "what": "Chip stocks bounced Wednesday after Tuesday's drop. Nvidia rose 4.4% on a report of a large chip order, while a bill limiting chip sales to China waits on the president, who has until Jan. 1 to act.",
+   "why": "An S&P 500 index fund (one fund that owns all 500 stocks) puts a big share of its money in a few tech giants. Chip news can move your 401(k) even if you never picked a chip stock.",
+   "risk": "Chip stocks have had 33 daily moves of more than 5% this year, the most since 2002. Thin holiday trading can make swings bigger.",
+   "links": [
+    {
+     "source": "TheStreet",
+     "url": "https://pro.thestreet.com/stock-market-today/2026-12-23"
+    },
+    {
+     "source": "Newsquawk",
+     "url": "https://newsquawk.com/headlines/daily-us-opening-news---24th-december-2026"
+    }
+   ]
+  }
+ ],
+ "lessonId": "sidebiz",
+ "kidsTip": {
+  "title": "Where to park holiday cash gifts for kids",
+  "line": "If your kids get cash this week, consider a custodial account (UGMA/UTMA, an account an adult manages until the child comes of age) or a youth high-yield savings account. Know the rules: money in a custodial account legally belongs to the child, and for 2026 a child's investment income above $1,350 can be taxed. Custodial age rules vary by state, so check yours.",
+  "links": [
+   {
+    "source": "Kiplinger",
+    "url": "https://kiplinger.com/retirement/financial-gifts-to-spoil-your-grandkids-this-holiday-season"
+   }
+  ]
+ },
+ "business": {
+  "headline": "Buying equipment for a 2026 write-off? It has to be in use by Dec. 31",
+  "line": "Qualifying equipment can be fully deducted this year, but generally only if it is placed in service, not just ordered, by Dec. 31. Also note 1099-NEC forms for 2026 are due Feb. 1, 2027, and generally only for contractors paid $2,000 or more. Check with a tax pro first.",
+  "source": "1-800Accountant via Stacker",
+  "url": "https://stacker.com/stories/small-business/7-year-end-strategies-small-businesses-are-using-prep-tax-season"
+ },
+ "trumpAccounts": {
+  "lastChecked": "2026-12-05",
+  "facts": [
+   "Trump Accounts are a new type of IRA for kids under 18, created by the 2025 tax law. Contributions began July 4, 2026.",
+   "U.S. citizen kids born Jan 1, 2025 through Dec 31, 2028 with a valid Social Security number can get a one-time $1,000 deposit from the Treasury.",
+   "Kids born before 2025 can still have an account. They just don't get the $1,000.",
+   "Family and others can put in up to $5,000 a year per child. An employer can add up to $2,500 of that. The $1,000 Treasury deposit doesn't count toward the limit.",
+   "Money is invested in low-cost funds that track U.S. stock indexes.",
+   "Michael and Susan Dell pledged $250 for many kids 10 and under born before 2025.",
+   "Sign up with IRS Form 4547, online through your IRS account or with your tax return.",
+   "Scam warning: only use irs.gov or trumpaccounts.gov. Never pay anyone to open one."
+  ],
+  "links": [
+   {
+    "source": "IRS: Trump Accounts",
+    "url": "https://irs.gov/TrumpAccounts"
+   },
+   {
+    "source": "IRS: Form 4547 instructions",
+    "url": "https://www.irs.gov/instructions/i4547"
+   },
+   {
+    "source": "IRS guidance (Dec 2025)",
+    "url": "https://irs.gov/newsroom/treasury-irs-issue-guidance-on-trump-accounts-established-under-the-working-families-tax-cuts-notice-announces-upcoming-regulations"
+   },
+   {
+    "source": "Axios",
+    "url": "https://www.axios.com/2025/12/02/trump-accounts-form-michael-susan-dell"
+   }
+  ]
+ },
+ "disclaimer": "Education, not financial advice."
+}
