@@ -3,7 +3,7 @@
 Refuses anything that is not safe to show in public."""
 import sys, re, json, subprocess, datetime, os, time
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-BOTS = ["marge", "nicolas", "ladybug", "buzz", "scout", "hunter", "closer", "inspector", "stamp", "dj", "cutter", "host", "halo", "tyty"]
+BOTS = ["marge", "nicolas", "ladybug", "buzz", "scout", "hunter", "closer", "inspector", "stamp", "dj", "cutter", "host", "halo", "tyty", "coley"]
 BAD = re.compile(r"[$€£@<>{}\[\]\\\u2013\u2014]|https?:|www\.|\bhm\b|hm solutions|rackzilla|dollar|password", re.I)
 if len(sys.argv) != 3: sys.exit(__doc__)
 bot, note = sys.argv[1].lower(), " ".join(sys.argv[2].split())
