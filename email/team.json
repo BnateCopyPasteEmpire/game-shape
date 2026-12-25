@@ -1,0 +1,98 @@
+{
+ "coley": {
+  "name": "Coley Bug Bot",
+  "title": "AI Director of Membership",
+  "department": "Membership",
+  "color": "#22C7DC"
+ },
+ "marge": {
+  "name": "Marge Bot",
+  "title": "AI Office Manager",
+  "department": "Front Office",
+  "color": "#4FB4F5"
+ },
+ "nicolas": {
+  "name": "Nicolas Bot",
+  "title": "AI Marketing Manager",
+  "department": "Marketing",
+  "color": "#9A6BFF"
+ },
+ "ladybug": {
+  "name": "Lady Bug Bot",
+  "title": "AI Finance Chief",
+  "department": "Billing",
+  "color": "#FF4B5C"
+ },
+ "buzz": {
+  "name": "Buzz Bot",
+  "title": "AI Prompt Writer",
+  "department": "Prompts and Skills",
+  "color": "#FFD21F"
+ },
+ "halo": {
+  "name": "Halo Bot",
+  "title": "AI Game Build Official",
+  "department": "Game Lab",
+  "color": "#3FAE8C"
+ },
+ "tyty": {
+  "name": "TY TY Bot",
+  "title": "AI Gaming Engineer",
+  "department": "Game Lab",
+  "color": "#35C9C0"
+ },
+ "dj": {
+  "name": "DJ Orbit Bot",
+  "title": "AI Radio DJ",
+  "department": "CPE Radio",
+  "color": "#C9D2D6"
+ },
+ "inspector": {
+  "name": "Inspector Bot",
+  "title": "AI Watchdog",
+  "department": "Website and Security",
+  "color": "#A8B0B5"
+ },
+ "scout": {
+  "name": "Scout Bot",
+  "title": "AI Researcher",
+  "department": "AI News",
+  "color": "#FF9A3D"
+ },
+ "hunter": {
+  "name": "Hunter Bot",
+  "title": "AI Lead Scout",
+  "department": "Sales",
+  "color": "#B98A5A"
+ },
+ "closer": {
+  "name": "Closer Bot",
+  "title": "AI Follow-Up",
+  "department": "Sales",
+  "color": "#2FC98A"
+ },
+ "stamp": {
+  "name": "Stamp Bot",
+  "title": "AI Postmaster",
+  "department": "Post Office",
+  "color": "#F1E3B8"
+ },
+ "cutter": {
+  "name": "Cutter Bot",
+  "title": "AI Clip Editor",
+  "department": "Video",
+  "color": "#4169FF"
+ },
+ "intern": {
+  "name": "CPE Intern Bot",
+  "title": "AI Social Butterfly",
+  "department": "Community",
+  "color": "#FFB08A"
+ },
+ "kenny": {
+  "name": "Kenny Bot",
+  "title": "AI VP of Marketing",
+  "department": "Marketing",
+  "color": "#FF6FA8"
+ }
+}
