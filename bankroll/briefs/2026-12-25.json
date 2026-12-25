@@ -1,0 +1,185 @@
+{
+ "date": "2026-12-25",
+ "edition": "weekday",
+ "asOf": "2026-12-25T06:30:00-05:00",
+ "snapshot": [
+  {
+   "name": "S&P 500",
+   "value": "7,431.10",
+   "changePct": 0.71,
+   "asOf": "Thu Dec 24 close (early 1 PM ET close)",
+   "source": "Reuters via Business Recorder",
+   "url": "https://www.brecorder.com/news/40455269/wall-street-ends-higher-on-christmas-eve-on-trade-optimism"
+  },
+  {
+   "name": "Nasdaq",
+   "value": "25,187.15",
+   "changePct": 0.63,
+   "asOf": "Thu Dec 24 close (early 1 PM ET close)",
+   "source": "Reuters via Business Recorder",
+   "url": "https://www.brecorder.com/news/40455269/wall-street-ends-higher-on-christmas-eve-on-trade-optimism"
+  },
+  {
+   "name": "Dow",
+   "value": "50,538.62",
+   "changePct": 0.86,
+   "asOf": "Thu Dec 24 close (early 1 PM ET close)",
+   "source": "Reuters via Business Recorder",
+   "url": "https://www.brecorder.com/news/40455269/wall-street-ends-higher-on-christmas-eve-on-trade-optimism"
+  },
+  {
+   "name": "Russell 2000",
+   "value": "2,701.40",
+   "changePct": 0.47,
+   "asOf": "Thu Dec 24 close (early 1 PM ET close)",
+   "source": "HDFC Sky",
+   "url": "https://hdfcsky.com/news/dow-surges-432-points-as-us-china-trade-truce-extension-fuels-christmas-eve-market-rally"
+  },
+  {
+   "name": "10-yr Treasury",
+   "value": "about 5.03%",
+   "changePct": null,
+   "asOf": "Thu Dec 24, holiday session",
+   "source": "HDFC Sky",
+   "url": "https://hdfcsky.com/news/dow-surges-432-points-as-us-china-trade-truce-extension-fuels-christmas-eve-market-rally"
+  },
+  {
+   "name": "Oil (U.S. crude)",
+   "value": "about $80.88",
+   "changePct": -0.5,
+   "asOf": "Thu Dec 24, holiday session",
+   "source": "HDFC Sky",
+   "url": "https://hdfcsky.com/news/dow-surges-432-points-as-us-china-trade-truce-extension-fuels-christmas-eve-market-rally"
+  },
+  {
+   "name": "Gold",
+   "value": "about $3,654",
+   "changePct": 1.0,
+   "asOf": "Thu Dec 24, holiday session",
+   "source": "HDFC Sky",
+   "url": "https://hdfcsky.com/news/dow-surges-432-points-as-us-china-trade-truce-extension-fuels-christmas-eve-market-rally"
+  },
+  {
+   "name": "Bitcoin",
+   "value": "about $49,120",
+   "changePct": 4.57,
+   "asOf": "Thu Dec 24, 7 PM ET (24 hr)",
+   "source": "KuCoin daily report",
+   "url": "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-25-2026"
+  }
+ ],
+ "brief": [
+  "Merry Christmas. Stocks rose in Thursday's short session: the S&P 500 gained 0.71% to 7,431, the Dow 0.86% to 50,539, and the Nasdaq 0.63%.",
+  "Trade calm helped. The six-month U.S.-China trade truce extension, now running to July 10, 2027, plus gains in big tech names lifted the market.",
+  "Chip bill watch. Reports Thursday said the president plans to sign a bill tightening AI chip sales to China, after hinting at a veto earlier in the week. China is weighing rare earth curbs in response.",
+  "Rates stay high. The 10-year Treasury yield sits near 5.03%, futures price about an 85% chance of a Fed rate hike in January, and 30-year mortgage rates are above 7%.",
+  "Holiday hours: U.S. stock markets and most banks are closed today. Trading resumes Monday, Dec. 28, and transfers started today may post a day later."
+ ],
+ "topStories": [
+  {
+   "headline": "Stocks end Christmas Eve higher on trade hopes",
+   "line": "Big tech names like Meta and Alphabet led a broad gain in light holiday trading, helped by the extended U.S.-China trade truce. Markets are shut today for Christmas.",
+   "source": "Reuters via Business Recorder",
+   "url": "https://www.brecorder.com/news/40455269/wall-street-ends-higher-on-christmas-eve-on-trade-optimism"
+  },
+  {
+   "headline": "Chip export bill puts trade truce to the test",
+   "line": "Congress passed a bill tightening licenses for advanced chip exports to China, and the president has until the end of the year to act. China has signaled it could limit rare earth exports, minerals used in phones, cars and electronics, in response.",
+   "source": "Axios",
+   "url": "https://axios.com/2026/12/23/trump-china-chips-veto"
+  },
+  {
+   "headline": "Mortgage rates are still above 7% heading into 2027",
+   "line": "The average 30-year fixed rate was about 7.23% in Mortgage Research Center data reviewed Dec. 22, with the 15-year near 6.4%. Shopping several lenders can still lower what you pay.",
+   "source": "Fortune",
+   "url": "https://fortune.com/article/current-mortgage-rates-12-23-2026/"
+  }
+ ],
+ "trends": [
+  {
+   "title": "Washington headlines move tech-heavy funds",
+   "what": "The trade truce extension lifted stocks, while the chip export bill weighed on chipmakers. The Philadelphia Semiconductor Index, a basket of chip stocks, lost more than 3% for the week through Wednesday.",
+   "why": "An S&P 500 index fund (one fund that owns all 500 big U.S. stocks) puts a large share of its money in a few tech giants. Trade and chip news can move a 401(k) even if you never picked a tech stock.",
+   "risk": "Thin holiday trading can make swings bigger, and a decision on the chip bill is due within a week.",
+   "links": [
+    {
+     "source": "Reuters via Business Recorder",
+     "url": "https://www.brecorder.com/news/40455269/wall-street-ends-higher-on-christmas-eve-on-trade-optimism"
+    },
+    {
+     "source": "Axios",
+     "url": "https://axios.com/2026/12/23/trump-china-chips-veto"
+    },
+    {
+     "source": "Reuters via Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/us-china-trade-truce-lends-044137650.html"
+    }
+   ]
+  },
+  {
+   "title": "Higher-for-longer rates into the new year",
+   "what": "With core inflation at 3.4%, futures priced roughly an 85% chance of another Fed rate hike in January. The 10-year Treasury yield, the rate the government pays to borrow for 10 years, is hovering near 5%.",
+   "why": "Rising rates make credit cards, car loans, mortgages and business credit lines cost more. They also let savers earn more in high-yield savings accounts, CDs and Treasury bills.",
+   "risk": "When rates rise, the price of bonds you already own falls, and variable-rate debt gets more expensive quickly.",
+   "links": [
+    {
+     "source": "HDFC Sky",
+     "url": "https://hdfcsky.com/news/dow-surges-432-points-as-us-china-trade-truce-extension-fuels-christmas-eve-market-rally"
+    },
+    {
+     "source": "Fortune",
+     "url": "https://fortune.com/article/current-mortgage-rates-12-23-2026/"
+    }
+   ]
+  }
+ ],
+ "lessonId": "networth",
+ "kidsTip": {
+  "title": "Holiday cash for kids? A 529 may also cut your state taxes",
+  "line": "A 529 plan is a tax-advantaged account for education costs. Over 30 states plus D.C. give a state income tax deduction or credit for contributing, and most require the money to land by Dec. 31 to count for this year. A few states, such as Georgia, Iowa and Wisconsin, allow until the spring tax deadline. Rules differ, so check your own state's plan before you give.",
+  "links": [
+   {
+    "source": "Saving for College",
+    "url": "https://www.savingforcollege.com/article/states-where-you-can-can-claim-a-prior-year-529-plan-tax-deduction"
+   }
+  ]
+ },
+ "business": {
+  "headline": "A one-week, year-end checklist for small businesses",
+  "line": "Use the quiet week to log every receipt, chase overdue invoices, collect a W-9 from each contractor, finish your mileage log, and run a year-end profit and loss and cash flow report. Then set a cash reserve target for 2027 and book time with your tax pro.",
+  "source": "ERGO NEXT via Stacker",
+  "url": "https://krdo.com/stacker-small-business/2026/12/15/end-of-the-year-business-checklist-7-tasks-to-do-now/"
+ },
+ "trumpAccounts": {
+  "lastChecked": "2026-12-05",
+  "facts": [
+   "Trump Accounts are a new type of IRA for kids under 18, created by the 2025 tax law. Contributions began July 4, 2026.",
+   "U.S. citizen kids born Jan 1, 2025 through Dec 31, 2028 with a valid Social Security number can get a one-time $1,000 deposit from the Treasury.",
+   "Kids born before 2025 can still have an account. They just don't get the $1,000.",
+   "Family and others can put in up to $5,000 a year per child. An employer can add up to $2,500 of that. The $1,000 Treasury deposit doesn't count toward the limit.",
+   "Money is invested in low-cost funds that track U.S. stock indexes.",
+   "Michael and Susan Dell pledged $250 for many kids 10 and under born before 2025.",
+   "Sign up with IRS Form 4547, online through your IRS account or with your tax return.",
+   "Scam warning: only use irs.gov or trumpaccounts.gov. Never pay anyone to open one."
+  ],
+  "links": [
+   {
+    "source": "IRS: Trump Accounts",
+    "url": "https://irs.gov/TrumpAccounts"
+   },
+   {
+    "source": "IRS: Form 4547 instructions",
+    "url": "https://www.irs.gov/instructions/i4547"
+   },
+   {
+    "source": "IRS guidance (Dec 2025)",
+    "url": "https://irs.gov/newsroom/treasury-irs-issue-guidance-on-trump-accounts-established-under-the-working-families-tax-cuts-notice-announces-upcoming-regulations"
+   },
+   {
+    "source": "Axios",
+    "url": "https://www.axios.com/2025/12/02/trump-accounts-form-michael-susan-dell"
+   }
+  ]
+ },
+ "disclaimer": "Education, not financial advice."
+}
