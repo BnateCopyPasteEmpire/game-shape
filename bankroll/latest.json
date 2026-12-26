@@ -1,154 +1,166 @@
 {
- "date": "2026-12-25",
- "edition": "weekday",
- "asOf": "2026-12-25T06:30:00-05:00",
+ "date": "2026-12-26",
+ "edition": "weekend",
+ "asOf": "2026-12-26T06:30:00-05:00",
  "snapshot": [
   {
    "name": "S&P 500",
-   "value": "7,431.10",
+   "value": "7,430.93",
    "changePct": 0.71,
-   "asOf": "Thu Dec 24 close (early 1 PM ET close)",
-   "source": "Reuters via Business Recorder",
-   "url": "https://www.brecorder.com/news/40455269/wall-street-ends-higher-on-christmas-eve-on-trade-optimism"
+   "asOf": "Thu Dec 24 close (early 1 PM ET close); week +1.8%",
+   "source": "AP",
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-thursday-12242026-nid24122026/"
   },
   {
    "name": "Nasdaq",
    "value": "25,187.15",
    "changePct": 0.63,
-   "asOf": "Thu Dec 24 close (early 1 PM ET close)",
-   "source": "Reuters via Business Recorder",
-   "url": "https://www.brecorder.com/news/40455269/wall-street-ends-higher-on-christmas-eve-on-trade-optimism"
+   "asOf": "Thu Dec 24 close (early 1 PM ET close); week +1.2%",
+   "source": "AP",
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-thursday-12242026-nid24122026/"
   },
   {
    "name": "Dow",
-   "value": "50,538.62",
+   "value": "50,539.15",
    "changePct": 0.86,
-   "asOf": "Thu Dec 24 close (early 1 PM ET close)",
-   "source": "Reuters via Business Recorder",
-   "url": "https://www.brecorder.com/news/40455269/wall-street-ends-higher-on-christmas-eve-on-trade-optimism"
+   "asOf": "Thu Dec 24 close (early 1 PM ET close); week +1.9%",
+   "source": "AP",
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-thursday-12242026-nid24122026/"
   },
   {
    "name": "Russell 2000",
    "value": "2,701.40",
    "changePct": 0.47,
-   "asOf": "Thu Dec 24 close (early 1 PM ET close)",
-   "source": "HDFC Sky",
-   "url": "https://hdfcsky.com/news/dow-surges-432-points-as-us-china-trade-truce-extension-fuels-christmas-eve-market-rally"
+   "asOf": "Thu Dec 24 close (early 1 PM ET close); week +0.5%",
+   "source": "AP",
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-thursday-12242026-nid24122026/"
   },
   {
    "name": "10-yr Treasury",
-   "value": "about 5.03%",
+   "value": "5.03%",
    "changePct": null,
    "asOf": "Thu Dec 24, holiday session",
-   "source": "HDFC Sky",
-   "url": "https://hdfcsky.com/news/dow-surges-432-points-as-us-china-trade-truce-extension-fuels-christmas-eve-market-rally"
+   "source": "AP",
+   "url": "https://koreatimes.co.kr/world/20261225/us-stocks-rise-to-the-finish-of-a-second-straight-winning-week"
   },
   {
-   "name": "Oil (U.S. crude)",
-   "value": "about $80.88",
-   "changePct": -0.5,
+   "name": "Oil (Brent crude)",
+   "value": "$87.87",
+   "changePct": -0.7,
    "asOf": "Thu Dec 24, holiday session",
-   "source": "HDFC Sky",
-   "url": "https://hdfcsky.com/news/dow-surges-432-points-as-us-china-trade-truce-extension-fuels-christmas-eve-market-rally"
+   "source": "AP",
+   "url": "https://koreatimes.co.kr/world/20261225/us-stocks-rise-to-the-finish-of-a-second-straight-winning-week"
   },
   {
    "name": "Gold",
-   "value": "about $3,654",
-   "changePct": 1.0,
-   "asOf": "Thu Dec 24, holiday session",
-   "source": "HDFC Sky",
-   "url": "https://hdfcsky.com/news/dow-surges-432-points-as-us-china-trade-truce-extension-fuels-christmas-eve-market-rally"
+   "value": "about $3,637",
+   "changePct": 1.56,
+   "asOf": "Thu Dec 24, 9:25 AM ET (vs. day before)",
+   "source": "Fortune",
+   "url": "https://fortune.com/article/current-price-of-gold-12-24-2026/"
   },
   {
    "name": "Bitcoin",
-   "value": "about $49,120",
-   "changePct": 4.57,
-   "asOf": "Thu Dec 24, 7 PM ET (24 hr)",
-   "source": "KuCoin daily report",
-   "url": "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-25-2026"
+   "value": "about $49,278",
+   "changePct": -0.2,
+   "asOf": "Fri Dec 25, about 11 PM ET (24 hr, CoinGecko)",
+   "source": "CryptoTicker",
+   "url": "https://cryptoticker.io/en/crypto-market-december-26-2026/"
   }
  ],
  "brief": [
-  "Merry Christmas. Stocks rose in Thursday's short session: the S&P 500 gained 0.71% to 7,431, the Dow 0.86% to 50,539, and the Nasdaq 0.63%.",
-  "Trade calm helped. The six-month U.S.-China trade truce extension, now running to July 10, 2027, plus gains in big tech names lifted the market.",
-  "Chip bill watch. Reports Thursday said the president plans to sign a bill tightening AI chip sales to China, after hinting at a veto earlier in the week. China is weighing rare earth curbs in response.",
-  "Rates stay high. The 10-year Treasury yield sits near 5.03%, futures price about an 85% chance of a Fed rate hike in January, and 30-year mortgage rates are above 7%.",
-  "Holiday hours: U.S. stock markets and most banks are closed today. Trading resumes Monday, Dec. 28, and transfers started today may post a day later."
+  "Weekend read. Stocks logged a second straight winning week: the S&P 500 rose 1.8%, the Dow 1.9%, the Nasdaq 1.2% and the small-company Russell 2000 0.5%.",
+  "Year so far: the S&P 500 is up about 8.6% for 2026 with four trading days left. That is a reminder that a year with scary drops can still end higher.",
+  "Chip bill: the president said Thursday he will sign a bill tightening AI chip exports to China, and China vowed countermeasures. Chip stocks fell 4.4% for the week while most other stocks rose.",
+  "Rates stay high. The 10-year Treasury yield is 5.03%, and markets mostly expect a Fed rate hike in January. Good for savers, costly for borrowers.",
+  "Next week: markets are open Monday to Thursday and closed Friday, Jan. 1, for New Year's Day. Dec. 31 is the last day for most 2026 tax moves."
  ],
  "topStories": [
   {
-   "headline": "Stocks end Christmas Eve higher on trade hopes",
-   "line": "Big tech names like Meta and Alphabet led a broad gain in light holiday trading, helped by the extended U.S.-China trade truce. Markets are shut today for Christmas.",
-   "source": "Reuters via Business Recorder",
-   "url": "https://www.brecorder.com/news/40455269/wall-street-ends-higher-on-christmas-eve-on-trade-optimism"
+   "headline": "Stocks finish a second straight winning week",
+   "line": "A trade truce with China and gains in big tech names lifted most stocks in a quiet, holiday-shortened week. The S&P 500 is back within 5% of its record high after a sharp drop earlier this month.",
+   "source": "AP via The Korea Times",
+   "url": "https://koreatimes.co.kr/world/20261225/us-stocks-rise-to-the-finish-of-a-second-straight-winning-week"
   },
   {
-   "headline": "Chip export bill puts trade truce to the test",
-   "line": "Congress passed a bill tightening licenses for advanced chip exports to China, and the president has until the end of the year to act. China has signaled it could limit rare earth exports, minerals used in phones, cars and electronics, in response.",
-   "source": "Axios",
-   "url": "https://axios.com/2026/12/23/trump-china-chips-veto"
+   "headline": "President says he will sign the China chip export bill",
+   "line": "The bill requires tracking of the most advanced chips and raises penalties for illegal exports. Beijing said it will respond, and a decision is due by Jan. 1.",
+   "source": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know"
   },
   {
-   "headline": "Mortgage rates are still above 7% heading into 2027",
-   "line": "The average 30-year fixed rate was about 7.23% in Mortgage Research Center data reviewed Dec. 22, with the 15-year near 6.4%. Shopping several lenders can still lower what you pay.",
-   "source": "Fortune",
-   "url": "https://fortune.com/article/current-mortgage-rates-12-23-2026/"
+   "headline": "Bitcoin hovers near $49,000 after a rough year",
+   "line": "Bitcoin is down nearly 45% for 2026. Crypto can swing hard both ways, so size any holding to money you can afford to lose.",
+   "source": "AP via The Korea Times",
+   "url": "https://koreatimes.co.kr/world/20261225/us-stocks-rise-to-the-finish-of-a-second-straight-winning-week"
   }
  ],
  "trends": [
   {
-   "title": "Washington headlines move tech-heavy funds",
-   "what": "The trade truce extension lifted stocks, while the chip export bill weighed on chipmakers. The Philadelphia Semiconductor Index, a basket of chip stocks, lost more than 3% for the week through Wednesday.",
-   "why": "An S&P 500 index fund (one fund that owns all 500 big U.S. stocks) puts a large share of its money in a few tech giants. Trade and chip news can move a 401(k) even if you never picked a tech stock.",
-   "risk": "Thin holiday trading can make swings bigger, and a decision on the chip bill is due within a week.",
+   "title": "Chip stocks and the rest of the market split apart",
+   "what": "The Philadelphia Semiconductor Index, a basket of chip stocks, fell 4.4% this week on export bill worries, while the S&P 500 rose 1.8%.",
+   "why": "Many popular tech funds hold a lot of chip stocks. If your 401(k) or IRA leans on one sector, one law or headline can move a big piece of your money.",
+   "risk": "China has promised countermeasures, such as limits on rare earth minerals, which could hit chipmakers and other manufacturers.",
    "links": [
     {
-     "source": "Reuters via Business Recorder",
-     "url": "https://www.brecorder.com/news/40455269/wall-street-ends-higher-on-christmas-eve-on-trade-optimism"
+     "source": "Reuters via The Spokesman-Review",
+     "url": "https://www.spokesman.com/stories/2026/dec/24/wall-street-ends-higher-on-christmas-eve-on-trade-/"
     },
     {
-     "source": "Axios",
-     "url": "https://axios.com/2026/12/23/trump-china-chips-veto"
-    },
-    {
-     "source": "Reuters via Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/us-china-trade-truce-lends-044137650.html"
+     "source": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know"
     }
    ]
   },
   {
-   "title": "Higher-for-longer rates into the new year",
-   "what": "With core inflation at 3.4%, futures priced roughly an 85% chance of another Fed rate hike in January. The 10-year Treasury yield, the rate the government pays to borrow for 10 years, is hovering near 5%.",
-   "why": "Rising rates make credit cards, car loans, mortgages and business credit lines cost more. They also let savers earn more in high-yield savings accounts, CDs and Treasury bills.",
-   "risk": "When rates rise, the price of bonds you already own falls, and variable-rate debt gets more expensive quickly.",
+   "title": "Higher-for-longer rates into 2027",
+   "what": "The 10-year Treasury yield, the rate the government pays to borrow for 10 years, is 5.03%. Futures markets mostly price a quarter-point Fed rate hike in January.",
+   "why": "High rates keep mortgages, car loans and credit cards pricey, but let savers earn more in high-yield savings accounts, CDs and Treasury bills.",
+   "risk": "Bond prices fall when rates rise, and variable-rate debt like credit cards and business credit lines gets more expensive fast.",
    "links": [
     {
-     "source": "HDFC Sky",
-     "url": "https://hdfcsky.com/news/dow-surges-432-points-as-us-china-trade-truce-extension-fuels-christmas-eve-market-rally"
+     "source": "AP via The Korea Times",
+     "url": "https://koreatimes.co.kr/world/20261225/us-stocks-rise-to-the-finish-of-a-second-straight-winning-week"
     },
     {
-     "source": "Fortune",
-     "url": "https://fortune.com/article/current-mortgage-rates-12-23-2026/"
+     "source": "Reuters via The Spokesman-Review",
+     "url": "https://www.spokesman.com/stories/2026/dec/24/wall-street-ends-higher-on-christmas-eve-on-trade-/"
+    }
+   ]
+  },
+  {
+   "title": "A quiet final week of 2026",
+   "what": "The last week of the year brings only light data: home prices Tuesday and weekly jobless claims Thursday. Trading volume Thursday was a little over half the recent average.",
+   "why": "Thin trading can make small news move prices more than usual. It is a good week to review your accounts, not to react to daily swings.",
+   "risk": "Low volume can exaggerate moves in either direction right before the new year.",
+   "links": [
+    {
+     "source": "eOption weekly calendar",
+     "url": "https://www.eoption.com/weekly-event-calendar-12-27-2026-12-31-2026/"
+    },
+    {
+     "source": "Reuters via The Spokesman-Review",
+     "url": "https://www.spokesman.com/stories/2026/dec/24/wall-street-ends-higher-on-christmas-eve-on-trade-/"
     }
    ]
   }
  ],
- "lessonId": "networth",
+ "lessonId": "stock",
  "kidsTip": {
-  "title": "Holiday cash for kids? A 529 may also cut your state taxes",
-  "line": "A 529 plan is a tax-advantaged account for education costs. Over 30 states plus D.C. give a state income tax deduction or credit for contributing, and most require the money to land by Dec. 31 to count for this year. A few states, such as Georgia, Iowa and Wisconsin, allow until the spring tax deadline. Rules differ, so check your own state's plan before you give.",
+  "title": "Holiday cash for kids? Give it a job",
+  "line": "For younger kids, a high-yield youth savings account (federally insured, often paying about 4%) keeps gift money safe and growing. For long-term money, a custodial account (UGMA or UTMA) can hold fractional shares of index funds for as little as $1. The child takes control at an age your state sets, usually 18 to 21, so check your own state's rule.",
   "links": [
    {
-    "source": "Saving for College",
-    "url": "https://www.savingforcollege.com/article/states-where-you-can-can-claim-a-prior-year-529-plan-tax-deduction"
+    "source": "Kiplinger",
+    "url": "https://kiplinger.com/retirement/financial-gifts-to-spoil-your-grandkids-this-holiday-season"
    }
   ]
  },
  "business": {
-  "headline": "A one-week, year-end checklist for small businesses",
-  "line": "Use the quiet week to log every receipt, chase overdue invoices, collect a W-9 from each contractor, finish your mileage log, and run a year-end profit and loss and cash flow report. Then set a cash reserve target for 2027 and book time with your tax pro.",
-  "source": "ERGO NEXT via Stacker",
-  "url": "https://krdo.com/stacker-small-business/2026/12/15/end-of-the-year-business-checklist-7-tasks-to-do-now/"
+  "headline": "Five days left for 2026 business tax moves",
+  "line": "Equipment generally must be in service by Dec. 31 to deduct it this year. For 2026 payments, many 1099-NEC and 1099-MISC forms are needed only for contractors paid $2,000 or more, up from $600, so collect W-9s now. Weigh every deduction against the cash you need and check with a tax pro.",
+  "source": "Business Observer",
+  "url": "https://www.businessobserverfl.com/news/2026/dec/03/year-end-tax-prep-businesses/"
  },
  "trumpAccounts": {
   "lastChecked": "2026-12-05",
