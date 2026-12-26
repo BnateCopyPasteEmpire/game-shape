@@ -752,6 +752,7 @@ button.scr-t{background:none;border:0;padding:4px 0;text-align:left;color:inheri
 .scr-t{flex:1;min-width:0}.scr-t b{display:block;font-size:15px}.scr-t small{color:var(--ink-2);font-size:12px}
 .scr-top em{font-style:normal;font-weight:900;color:var(--orange-ink);white-space:nowrap}
 .scr-ctl{margin-top:8px}.scr-ctl .chip{min-height:40px;padding:0 10px}
+.aff-list{margin:2px 0 0;padding-left:22px;font-size:15px;line-height:1.45}.aff-list li{margin:6px 0;font-weight:600}
 .scr.water{border-left:4px solid rgba(var(--epc-teal-rgb),.85)}
 .wg-link{display:block;margin:8px 0 0;padding:4px 0;background:none;border:0;color:var(--ink-2);font-size:13px;font-weight:700;text-decoration:underline}
 .wg-edit{display:flex;align-items:center;gap:8px;margin-top:10px}
@@ -1010,8 +1011,9 @@ const IDENTITY = [
 
 
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
-const APP_VERSION = "3.16.1";
+const APP_VERSION = "3.16.2";
 const CHANGELOG = {
+  "3.16.2": ["Tap Affirmations on Today to read them right there, then check them off. Thanks, Mark."],
   "3.16.1": ["Brett vs Nick season runs through Mar 31."],
   "3.16.0": ["New water points starting today (Dec 20): 64 oz = 15 and still checks the box for All In, 80 oz = 30, 100 oz = 50. Same for everyone. Earlier days keep the points they earned."],
   "3.15.1": ["Nick: no basketball practice anywhere in his app or intro. Reset link for previews."],
@@ -2234,7 +2236,11 @@ function scorecardHTML(s) {
       `<div class="wbar pbar"><i style="width:${pc}%"></i>${PROT_TIERS.map(([t]) => `<b style="left:${Math.round(t / PTS.proteinTopG * 100)}%"></b>`).join("")}</div><div class="small muted" style="margin-top:4px">${protTiersTxt()}</div><div class="row" style="gap:6px;margin-top:8px"><button class="chip sc-minus" style="flex:1" data-act="addP" data-v="-10" aria-label="Take off 10 g" ${g ? "" : "disabled"}>−10</button><button class="chip" style="flex:1" data-act="addP" data-v="10">+10</button><button class="chip" style="flex:1" data-act="addP" data-v="20">+20</button><button class="chip" style="flex:1" data-act="addP" data-v="35">+35</button></div><button class="prot-tip" data-act="protTips">💡 Protein advice: make 125 g easy →</button>`); })()}
   ${row(c.read, "Read: " + (l.reading || 0) + " min", "up to +" + PTS.readCap, "1 pt a minute. 10+ min counts for your medal", `<div class="row" style="gap:6px"><button class="chip" style="flex:1" data-act="read" data-v="10">+10 min</button><button class="chip" style="flex:1" data-act="read" data-v="20">+20 min</button><button class="chip" style="flex:1" data-act="read" data-v="35">+35 min</button></div>${l.reading > 0 ? `<div class="row" style="gap:6px;margin-top:6px"><button class="chip" style="flex:1" data-act="readUndo" data-v="10">Undo 10 min</button><button class="chip" style="flex:1" data-act="readUndo" data-v="all">Clear today</button></div>` : ""}`)}
   ${row(cdt, "Run or bike (optional)", cdt ? "+" + p.run : "+" + PTS.cardioMi + "/mi", (cdt ? "Counted today. " : ycd ? "Counted yesterday, points back tomorrow. " : "") + "Optional. Not needed for All In. Run or bike: " + PTS.cardioMi + " points per mile, up to 5 miles = " + PTS.cardioCap + ". Counts even when your workout is a run", `<div class="row" style="gap:6px"><div class="seg" style="width:auto"><button class="${mode === "run" ? "on" : ""}" data-act="cardioMode" data-v="run">Run</button><button class="${mode === "bike" ? "on" : ""}" data-act="cardioMode" data-v="bike">Bike</button></div><input id="runMi" type="text" inputmode="decimal" autocomplete="off" placeholder="Miles" value="${esc(UI.runMi || "")}" oninput="UI.runMi=this.value" style="flex:1;min-height:44px"><button class="chip" data-act="runAdd">Add</button></div>${l.miles || l.bike ? `<div class="small muted" style="margin-top:4px">${l.miles ? l.miles + " mi run " : ""}${l.bike ? l.bike + " mi bike" : ""} <button class="small" style="text-decoration:underline" data-act="runClear">undo</button></div>` : ""}`)}
-  ${row(c.affirm, "Affirmations", oldDay ? "All In" : "+" + PTS.affirm, oldDay ? "Today: needed for All In. Starting tomorrow: +" + PTS.affirm + " points, not needed for All In" : "Read them, then tap the circle. Not needed for All In", "")}
+  ${(() => { /* v3.16.2 (Mark's idea): tap Affirmations to read them right here */
+    const open = !!UI.affOpen, list = S.affirmations || [];
+    const ctl = open ? `<ol class="aff-list">${list.length ? list.map(a => `<li>${esc(a)}</li>`).join("") : `<li class="muted" style="list-style:none">No affirmations yet. Tap Edit to add yours.</li>`}</ol><div class="row" style="gap:6px;margin-top:8px"><button class="chip ${c.affirm ? "on" : ""}" style="flex:2" data-act="affCheck">${c.affirm ? "✓ Read today" : "I read them +" + affirmPts(s)}</button><button class="chip" style="flex:1" data-tab="recover">Edit</button></div>` : "";
+    return row(c.affirm, "Affirmations", oldDay ? "All In" : "+" + PTS.affirm, open ? "Read them out loud, then check them off" : "Tap to read them here. Not needed for All In", ctl)
+      .replace('<button class="scr-t" data-tab="recover"><b>Affirmations <span class="scr-go">›</span>', `<button class="scr-t" data-act="affToggle" aria-expanded="${open}"><b>Affirmations <span class="scr-go">${open ? "▾" : "›"}</span>`); })()}
   <div class="allin-bar ${c.allIn ? "on" : ""}"><b>${c.allIn ? "ALL IN today! +" + PTS.allIn : "All In: " + nAll + " of " + AL.length}</b><span>${c.allIn ? "Every box checked." : oldDay ? "Today: sleep, water, workout, protein 50 g, read 10+ min, affirmations = +" + PTS.allIn + ". New rules start tomorrow" : "Sleep, water, workout, protein 50 g, read 10+ min = +" + PTS.allIn + ". Run or bike and affirmations are extra"}</span></div></div>`;
 }
 function medalLineHTML() {
@@ -3914,6 +3920,7 @@ const ACT = {
   rtPlay: () => { if (RT.run) rtStop(); else { RT.run = true; RT.h = setInterval(rtTick, 1000); try { snd("small"); } catch (e) {} } renderSheet(); },
   rtNext: () => { const r = ST_ROUTINES.find(x => x.id === RT.id), was = RT.run; rtStop(); if (RT.i + 1 >= r.steps.length) { RT.done = true; const l = L(todayStr()); if (r.id === "bed15") l.checks.wd_stretch = true; save(); try { snd("mid"); } catch (e) {} renderSheet(); render(); return; } RT.i++; RT.left = r.steps[RT.i][1]; if (was) { RT.run = true; RT.h = setInterval(rtTick, 1000); } renderSheet(); },
   rtPrev: () => { const r = ST_ROUTINES.find(x => x.id === RT.id), was = RT.run; rtStop(); RT.i = Math.max(0, RT.i - 1); RT.left = r.steps[RT.i][1]; if (was) { RT.run = true; RT.h = setInterval(rtTick, 1000); } renderSheet(); },
+  affToggle: () => { UI.affOpen = !UI.affOpen; render(); },
   affCheck: () => { const l = L(todayStr()); l.checks.affirm = !l.checks.affirm; save(); if (l.checks.affirm) toast("Nice. Mind right."); rerenderAll(); },
   buyNo: () => { SSN().pendingBuy = null; save(); closeSheet(); },
   buyBook: el => { const id = el.dataset.id; if (SSN().bought[id]) return closeSheet(); SSN().pendingBuy = null; save(); openSheet("result", buyPriceHTML(id)); setTimeout(() => { const i = $("buyPrice"); if (i) i.focus(); }, 300); },
@@ -4734,7 +4741,7 @@ function wnSinceHTML(seen) {
   return `<div class="small muted" style="margin:4px 0 8px">${vs.length} updates since you last opened the app:</div>` + vs.slice(0, 4).map(blk).join("") + (vs.length > 4 ? `<details class="wn-more"><summary>${vs.length - 4} earlier update${vs.length - 4 === 1 ? "" : "s"}</summary>${vs.slice(4).map(blk).join("")}</details>` : "");
 }
 /* Quiet updates: no "What's new" card, and left out of the list when the next big update announces itself. */
-const QUIET_VERSIONS = ["3.10.0", "3.10.1", "3.10.2", "3.10.3", "3.11.0", "3.11.1", "3.12.0", "3.12.1", "3.12.2", "3.12.3", "3.13.1", "3.15.0", "3.15.1", "3.16.1"];
+const QUIET_VERSIONS = ["3.10.0", "3.10.1", "3.10.2", "3.10.3", "3.11.0", "3.11.1", "3.12.0", "3.12.1", "3.12.2", "3.12.3", "3.13.1", "3.15.0", "3.15.1", "3.16.1", "3.16.2"];
 function showWhatsNew() {
   const seen = S.meta.seenVersion; if (seen === APP_VERSION) return;
   if (Object.keys(CHANGELOG).filter(v => !seen || cmpVer(v, seen) > 0).every(v => QUIET_VERSIONS.includes(v))) { S.meta.seenVersion = APP_VERSION; UI.wnPending = null; save(); return false; }
