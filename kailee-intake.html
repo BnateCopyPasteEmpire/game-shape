@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Game Shape: Kailee's Intake</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icon-16.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="apple-touch-icon" sizes="167x167" href="icon-167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icon-152.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Kailee's Game Shape intake. About 10 minutes, and your app gets built around your answers.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Game Shape">
+<meta property="og:title" content="Game Shape: Build Your Plan">
+<meta property="og:description" content="Kailee's Game Shape intake. About 10 minutes, and your app gets built around your answers.">
+<meta property="og:url" content="https://game-shape-os1.netlify.app/kailee-intake.html">
+<meta property="og:image" content="https://game-shape-os1.netlify.app/og-intake.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Game Shape logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Game Shape: Build Your Plan">
+<meta name="twitter:description" content="Kailee's Game Shape intake. About 10 minutes, and your app gets built around your answers.">
+<meta name="twitter:image" content="https://game-shape-os1.netlify.app/og-intake.png?v=2">
+<style>
+/* BRAND tokens: identical to the app so every Game Shape page looks like one product */
+:root{--bg:#fff;--surface:#f7f8f6;--line:#e6e9e4;--ink:#0d1210;--ink-2:#55605a;--dim:#9aa39e;--green:#013919;--green-2:#0e5a2e;--green-tint:#e8f1eb;--orange:#ff8200;--orange-ink:#b85c00;--orange-tint:#fff1e2;--shadow:0 1px 2px rgba(1,57,25,.04),0 8px 24px rgba(1,57,25,.06);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;line-height:1.4;overflow-x:hidden}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:calc(var(--st) + 12px) 16px 10px;border-bottom:1px solid var(--line)}
+.topbar .row{display:flex;align-items:center;justify-content:space-between}
+.topbar img{height:20px}
+.cpe{text-align:right;line-height:1.15}
+.topbar .cpe-logo{height:28px;width:auto;display:block;margin-left:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.cpe-date{font-size:11px;font-weight:700;color:var(--ink-2);margin-top:3px;white-space:nowrap}
+.topbar .row{align-items:flex-start}
+.topbar .cnt{display:block;margin-top:10px;font-size:12px;font-weight:800;color:var(--ink-2);letter-spacing:.4px}
+.prog{height:6px;border-radius:3px;background:var(--surface);margin-top:10px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--orange);border-radius:3px;transition:width .3s}
+main{position:relative;max-width:640px;margin:0 auto;padding:16px 16px calc(var(--sb) + 110px)}
+.art{position:absolute;pointer-events:none;z-index:0}
+.step,.hero,.finish{display:none;position:relative;z-index:1}
+.step.on,.hero.on,.finish.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateX(16px)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 16px;box-shadow:var(--shadow)}
+.card h2{margin:4px 0 4px;font-size:24px;font-weight:800;letter-spacing:-.5px}
+.eyebrow{font-size:12px;font-weight:800;color:var(--orange-ink);text-transform:uppercase;letter-spacing:.6px}
+.coach{margin:0 0 6px;padding:10px 12px;background:var(--green-tint);border-left:4px solid var(--green);border-radius:10px;font-size:14px;color:var(--green);font-weight:600}
+.hint{color:var(--ink-2);font-size:13px;margin:8px 0 4px}
+label{display:block;font-size:13px;color:var(--ink-2);font-weight:700;margin:14px 0 6px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;width:100%;min-height:48px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-offset:0}
+textarea{min-height:80px;resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.g3 input[type=time]{padding:12px 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:700}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;margin:0}
+.chips label:has(input:focus-visible){outline:3px solid var(--orange);outline-offset:2px}
+.chips label:has(input:checked){background:var(--green);color:#fff;border-color:var(--green)}
+.hero{text-align:center;padding:28px 8px 8px}
+.hero .icon{width:104px;height:104px;border-radius:24px;box-shadow:0 14px 36px rgba(1,57,25,.25)}
+.hero .wm{display:block;height:30px;margin:18px auto 14px}
+.hero h1{font-size:28px;line-height:1.15;letter-spacing:-.6px;margin:0 0 10px}
+.hero p{color:var(--ink-2);margin:0 0 16px;font-size:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--green);color:#fff;font-size:13px;font-weight:800}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.facts{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.facts span{font-size:13px;font-weight:700;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.finish{text-align:center;padding-top:10px}
+.burst{position:relative;display:inline-block}
+.burst:before{content:"";position:absolute;left:50%;top:50%;width:240px;height:240px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,130,0,.25),rgba(255,130,0,0) 65%)}
+.burst img{position:relative;width:110px;height:110px;border-radius:26px;box-shadow:0 14px 36px rgba(1,57,25,.25)}
+.finish h1{font-size:30px;margin:18px 0 6px;letter-spacing:-.6px}
+.finish p{color:var(--ink-2);margin:0 0 18px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:14px;font:inherit;font-weight:800;border:0;cursor:pointer;text-decoration:none;margin-top:10px}
+.primary{background:var(--orange);color:var(--ink);box-shadow:0 6px 16px rgba(255,130,0,.25)}
+.green{background:var(--green);color:#fff}
+.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+details{text-align:left;margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+details textarea{min-height:200px;font-family:ui-monospace,Menlo,monospace;font-size:12px;margin-top:8px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 16px calc(var(--sb) + 12px);background:rgba(255,255,255,.96);border-top:1px solid var(--line);display:flex;gap:10px}
+.bar button{flex:1;min-height:54px;border-radius:14px;font:inherit;font-weight:800;border:0;cursor:pointer}
+.bar .back{flex:0 0 34%;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.bar .next{background:var(--orange);color:var(--ink)}
+.toast{position:fixed;left:50%;top:calc(var(--st) + 16px);transform:translateX(-50%);background:var(--green);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;display:none;z-index:50}
+.wm-bg{position:fixed;right:-80px;bottom:calc(var(--sb) + 64px);width:380px;max-width:90vw;opacity:.07;z-index:0;pointer-events:none;user-select:none}
+.signoff{display:flex;align-items:center;justify-content:center;gap:8px;margin:22px 0 6px;color:#9aa39e;font-size:12px;font-weight:700;letter-spacing:.3px;position:relative;z-index:1}
+.signoff img{width:22px;height:22px;flex:none}
+.signoff{flex-wrap:wrap;text-align:center}
+.signoff .ball{color:var(--orange-ink);font-weight:900;letter-spacing:.5px}
+.step .eyebrow{display:flex;align-items:center;gap:7px}
+.step .eyebrow:before{content:"";width:16px;height:16px;background:url(gs-mark.png) center/contain no-repeat}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.chips.scale{display:flex;flex-wrap:nowrap;gap:4px}.chips.scale label{flex:1 1 0;min-width:0;justify-content:center;padding:0;font-size:13px}
+.card{overflow:hidden}
+.sent{margin-top:12px;padding:12px;border-radius:12px;background:var(--green-tint);color:var(--green);font-weight:700;font-size:14px}
+.sent.err{background:var(--orange-tint);color:var(--orange-ink)}
+.why{margin:12px 0 0;padding:12px;border-radius:12px;background:var(--surface);font-size:14px;color:var(--ink-2)}.why b{color:var(--ink)}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 4px;text-align:left}.pillars div{padding:10px 12px;border-radius:12px;background:var(--surface);font-size:13px;font-weight:700}.pillars b{display:block;font-size:18px}
+main{overflow-x:clip}html,body{overscroll-behavior-x:none}
+
+main .g2{align-items:end}
+.hero .icon{width:84px;height:84px}
+.hero{padding-top:14px}
+.opt{font-weight:600;color:var(--ink-2)}
+.lab{display:block;font-size:13px;color:var(--ink-2);font-weight:700;margin:18px 0 6px}
+.field:first-of-type label,.field:first-of-type .lab{margin-top:14px}
+.big{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;margin-top:14px;border-radius:14px;border:2px solid var(--green);background:#fff;color:var(--green);font:inherit;font-weight:800;cursor:pointer}
+.big[aria-pressed=true]{background:var(--green);color:#fff}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0 0;padding:5px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-align:center;font-size:14px;font-weight:800}
+.sw span{padding:10px 6px;border-radius:10px;color:var(--ink-2)}.sw span.on{background:var(--green);color:#fff}
+.nudge{margin-top:14px;padding:12px;border-radius:12px;background:var(--orange-tint);color:var(--orange-ink);font-weight:700;font-size:14px}
+.nudge:empty{display:none}
+.pv{background:var(--orange);color:var(--ink);font-size:13px;font-weight:800;text-align:center;padding:8px 12px}
+.pv select{width:auto;min-height:36px;padding:4px 8px;margin-left:8px;font-size:13px;background:#fff}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="pv" id="pv" hidden>Preview: nothing saves or sends <select id="jump" aria-label="Jump to step"></select></div>
+<img class="wm-bg" src="gs-mark.png" alt="" aria-hidden="true">
+<header class="topbar"><div class="row"><img src="wordmark-on-light.png" alt="Game Shape"><div class="cpe"><img class="cpe-logo" src="cpe-logo.png?v=2" alt="Copy Paste Empire"><div class="cpe-date" id="hdrDate"></div></div></div><span class="cnt" id="cnt" aria-live="polite">Welcome</span><div class="prog"><i id="prog"></i></div></header>
+<main>
+<div class="art" style="top:-10px;right:-80px;width:320px"><svg viewBox="0 0 400 400" fill="none" stroke="#013919" stroke-width="3" opacity=".06"><circle cx="200" cy="400" r="60"/><path d="M40 0v120a160 160 0 0 0 320 0V0"/><rect x="140" y="0" width="120" height="150"/><circle cx="200" cy="150" r="60"/><path d="M175 30h50"/><circle cx="200" cy="45" r="10"/></svg></div>
+<div class="art" style="bottom:120px;left:-50px;width:420px;opacity:.07"><svg viewBox="0 0 400 200"><path d="M6 196C90 104 230 40 396 8C262 58 148 118 6 196Z" fill="#ff8200"/></svg></div>
+
+<section class="hero on">
+  <img class="icon" src="icon-512.png" alt="">
+  <img class="wm" src="wordmark-on-light.png" alt="Game Shape">
+  <h1>Kailee, let's build yours.</h1>
+  <p>Game Shape is one app for your workouts, food, water, sleep, and recovery. Your answers build your own version, around what you have at home now and the gym you're joining next. They go to Brett, who builds it.</p>
+  <div class="pillars"><div><b>🏠</b>Home workouts now</div><div><b>🏋️</b>Full gym when you join</div><div><b>🥗</b>Food + water</div><div><b>😴</b>Sleep + recovery</div></div>
+  <div class="facts"><span>About 10 min</span><span>Saves as you go</span><span>Skip anything</span></div>
+</section>
+<form id="f" autocomplete="off" onsubmit="return false"></form>
+<section class="finish">
+  <div class="burst"><img src="icon-512.png" alt=""></div>
+  <h1 id="doneH">That's it, Kailee.</h1>
+  <p>Tap Send and your answers go to Brett. He'll build your app from here and text you the link.</p>
+  <button class="btn primary" id="send" type="button">Send to Brett</button>
+  <div id="sentMsg" role="status"></div>
+  <button class="btn sec" id="edit" type="button">Go back and edit</button>
+  <button class="btn sec" id="copy" type="button">Copy my answers</button>
+  <details><summary>Show my answers</summary><textarea id="json" readonly aria-label="Your answers"></textarea></details>
+</section>
+<div class="signoff"><img src="gs-mark.png" alt=""><span>Train. Fuel. Read. Recover.</span></div>
+</main>
+<div class="bar"><button class="back" id="back" type="button">Back</button><button class="next" id="next" type="button">Let's go</button></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+/* Kailee's intake (profileSchema 2). Saves to /.netlify/functions/intake; Brett reads it in More > Intakes.
+   Solo portal: league "solo", no rival. Add ?preview=1 to click through without saving or sending. */
+const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+// Field builders: [type, name, label, options/placeholder, extra]
+const T = (name, label, ph = "", o = {}) => ({ k: "text", name, label, ph, ...o });
+const N = (name, label, ph = "", o = {}) => ({ k: "num", name, label, ph, ...o });
+const A = (name, label, ph = "", o = {}) => ({ k: "area", name, label, ph, ...o });
+const S = (name, label, opts, o = {}) => ({ k: "sel", name, label, opts, ...o });
+const C = (name, label, opts, o = {}) => ({ k: "chips", name, label, opts, ...o });
+const R = (name, label, n, hint) => ({ k: "scale", name, label, n, hint });
+const row = (...f) => ({ k: "row", f });
+const H = html => ({ k: "html", html });
+
+const GOALS = ["Lose fat / lean out", "Build muscle / tone", "Glutes + legs", "Flat, strong core", "Get stronger", "More energy", "Better cardio", "Flexibility + mobility", "Less stress, better sleep", "Just be consistent"];
+const GYM = ["Dumbbells", "Barbells + squat rack", "Smith machine", "Cable machine", "Hip thrust / glute machine", "Leg press", "Leg curl / extension", "Lat pulldown + rows", "Chest + shoulder machines", "Kettlebells", "Stair climber", "Treadmill", "Bike", "Rower", "Elliptical", "Pool", "Sauna / hot tub"];
+const STEPS_DEF = [
+  { h: "About you", c: "Just a starting point. Skip any number you'd rather not share.", f: [
+    row(T("name", "First name", "", { v: "Kailee" }), N("age", "Age")),
+    row(N("heightFt", "Height (ft)"), N("heightIn", "Height (in)")),
+    row(N("weight", "Weight", "lb", { opt: 1 }), N("goalWeight", "Goal weight", "lb", { opt: 1 })),
+    row(S("phone", "Your phone", ["iPhone", "Android"]), S("tracker", "Watch or tracker", ["None", "Apple Watch", "Garmin", "Fitbit", "Oura", "Whoop", "Other"])),
+    R("shape", "How in shape do you feel right now?", 10, "1 = starting over, 10 = best shape of my life") ] },
+  { h: "What you want", c: "Your plan follows your top two goals, so pick the ones that really matter.", f: [
+    row(S("goal1", "#1 goal", GOALS), S("goal2", "#2 goal", GOALS)),
+    C("focusMuscles", "Areas you want to work on most", ["Glutes", "Legs", "Core / abs", "Back + posture", "Arms", "Shoulders", "Chest", "Full body", "Flexibility"]),
+    A("winDef", "Three months from now, what would make you say this worked?", "Stronger, clothes fit better, working out 4 days a week without thinking about it"),
+    A("whyText", "Why now?", "Anything that's driving this", { opt: 1 }),
+    row(T("eventName", "Big event", "Trip, race, wedding", { opt: 1 }), { k: "date", name: "eventDate", label: "Date", opt: 1 }) ] },
+  { h: "Your real week", c: "The best plan is the one that fits your actual days.", f: [
+    row({ k: "time", name: "wake", label: "Usual wake-up" }, { k: "time", name: "bedtime", label: "Usual bedtime" }),
+    T("workHours", "Work or school schedule", "Mon to Fri, 8 to 5, mostly sitting"),
+    row(S("daysWanted", "Days a week to train", ["2", "3", "4", "5", "6"]), S("workoutMin", "Minutes you really have", ["15", "20", "30", "45", "60", "75+"])),
+    S("workoutWhen", "Best time to work out", ["Early morning", "Mid-morning", "Lunch", "Afternoon", "Evening", "It changes"]),
+    C("blockedDays", "Days you usually can't train", DAYS),
+    A("evenings", "Anything else that takes up your week?", "Kids, classes, second job, travel", { opt: 1 }) ] },
+  { h: "Your workouts now", c: "Be honest. We build from where you really are, not where you think you should be.", f: [
+    row(S("statusNow", "Right now I work out", ["Not at all", "On and off", "1 to 2x a week", "3 to 4x a week", "5+ days a week"]), S("trainingAge", "Lifting experience", ["Never really", "Less than a year", "1 to 3 years", "3+ years"])),
+    C("workoutTypes", "What do you usually do?", ["Weights", "Bodyweight", "YouTube / app workouts", "Walking", "Running", "Pilates", "Yoga", "Barre", "HIIT / circuits", "Cycling / spin", "Dance", "Swimming", "Sports", "Classes"]),
+    A("typicalWorkout", "Walk me through a typical workout", "20 min walk, then squats, lunges, glute bridges, and abs with 10 lb dumbbells"),
+    A("currentWeek", "What does a normal week look like?", "Mon + Wed lift, Sat long walk, the rest is hit or miss", { opt: 1 }),
+    A("weightsNow", "Weights you use now, if you know them", "Squats 25 lb, shoulder press 10 lb, hip thrust 45 lb", { opt: 1 }),
+    row(A("favLifts", "Exercises you love", "", { opt: 1 }), A("hateLifts", "Exercises you hate", "", { opt: 1 })) ] },
+  { h: "What you have at home", c: "This is the big one. Every home workout gets built only from what you check here.", f: [
+    C("homeWeights", "Weights", ["Dumbbells", "Adjustable dumbbells", "Kettlebells", "Barbell + plates", "Medicine ball", "Ankle weights", "Weighted vest"], { eq: 1 }),
+    row(T("dbList", "Dumbbell sizes (lb)", "5, 10, 15"), T("kbList", "Kettlebell sizes (lb)", "20, 35")),
+    C("homeGear", "Bands, benches + small gear", ["Mini bands / booty bands", "Long bands with handles", "Bench", "Pull-up bar", "TRX / straps", "Step or box", "Stability ball", "Pilates ring / ball", "Sliders", "Jump rope", "Yoga mat", "Foam roller", "Massage gun"], { eq: 1 }),
+    C("homeCardio", "Machines + cardio", ["Treadmill", "Walking pad", "Exercise bike", "Outdoor bike", "Elliptical", "Rower", "Stair stepper", "Home gym machine", "Pool", "Hot tub"], { eq: 1 }),
+    C("homeNone", "No equipment?", ["Nothing yet, just my body"], { eq: 1 }),
+    S("homeSpace", "How much room do you have?", ["A mat's worth", "Part of a room", "A full room or garage", "Plenty, plus outside"]),
+    C("homeLimits", "Anything to work around?", ["Neighbors below, no jumping", "Low ceiling", "Need to keep it quiet", "Kids or pets around", "No, I'm good"]),
+    A("homeOther", "Anything else at home, or that you plan to buy?", "", { opt: 1 }) ],
+    need: () => ["homeWeights", "homeGear", "homeCardio", "homeNone"].some(g => F.querySelector(`[data-group="${g}"] input:checked`)) ? "" : "Check what you have at home, or tap \"Nothing yet, just my body.\" It's the one answer your workouts can't do without. Tap Next again to skip it anyway." },
+  { h: "When you join a gym", c: "Your app starts in Home mode. The day you join, you switch to Full Gym and your workouts change with you.", f: [
+    H('<div class="sw" aria-hidden="true"><span class="on">🏠 Home</span><span>🏋️ Full Gym</span></div>'),
+    row(S("gymStatus", "Joining a gym?", ["Joining in the next month", "Joining in 1 to 2 months", "Already joined", "Still deciding"]), T("gymName", "Which gym?", "If you know", { opt: 1 })),
+    H('<button type="button" class="big" id="allGym" aria-pressed="false">🏋️ Full gym: give me everything</button>'),
+    C("gymWant", "If you had every piece of equipment, what would you use?", GYM),
+    A("dreamWeek", "Picture your perfect week at that gym. What are you doing?", "2 leg and glute days, 1 upper body day, a class on Saturday, sauna after"),
+    C("gymClasses", "Classes you'd try", ["Yoga", "Pilates / reformer", "Spin", "Barre", "HIIT", "Lifting class", "Dance", "Boxing", "Water aerobics", "No classes"]),
+    S("gymComfort", "How do you feel in a gym?", ["Right at home", "Fine, once I have a plan", "A little nervous", "Brand new to it"]),
+    A("gymLearn", "Anything you want to learn, or that makes you nervous?", "How to squat with a barbell, using the cable machine", { opt: 1 }) ] },
+  { h: "Your body", c: "This keeps you safe. Share what matters for training and skip the rest.", f: [
+    C("trouble", "Areas that bother you", ["Neck", "Shoulders", "Wrists", "Upper back", "Low back", "Hips", "Pelvic floor", "Knees", "Calves / shins", "Ankles", "Feet", "None"]),
+    A("injuryNotes", "What's going on there, and what makes it worse?", "Right knee aches on stairs. Low back gets tight if I sit all day.", { opt: 1 }),
+    T("painNow", "Anything hurting right now (pain, not soreness)?", "No"),
+    A("surgeries", "Past injuries or surgeries", "", { opt: 1 }),
+    C("considerations", "Anything that should change how hard you train?", ["Pregnant", "Had a baby in the past year", "Energy changes with my cycle", "Asthma", "Heart or blood pressure", "Dizzy or faint with exercise", "A medication", "Doctor gave me limits", "I'd rather talk about it", "None"], { opt: 1 }),
+    A("conditions", "Details, only if you want to share", "", { opt: 1 }),
+    H('<p class="hint">If exercise gives you chest pain or makes you faint, or your doctor has set limits, check with them before you start.</p>') ] },
+  { h: "Food, sleep + recovery", c: "No crazy diet. Real food you already like, and better sleep.", f: [
+    S("foodMode", "How should the app handle food?", ["Just protein and water, no calorie counting", "Protein, water, and a calorie target", "Meal ideas only", "Leave food out for now"]),
+    row(S("dietStyle", "How you eat", ["Eat everything", "Mostly whole foods", "High protein", "Low carb", "Pescatarian", "Vegetarian", "Vegan", "Gluten free", "Dairy free"]), S("cooking", "Cooking", ["10 min or less", "20 to 30 min is fine", "I love to cook", "Someone else cooks"])),
+    T("noFoods", "Allergies or foods you won't eat"),
+    C("proteins", "Proteins you like", ["Chicken", "Beef", "Turkey", "Pork", "Fish", "Shrimp", "Eggs", "Greek yogurt", "Cottage cheese", "Tofu / beans", "Protein shakes"]),
+    A("typicalFood", "What do you eat on a normal day?", "Coffee, salad at lunch, pasta or chicken for dinner, something sweet at night"),
+    row(N("water", "Water (oz a day, guess)"), N("coffee", "Coffee (cups a day)")),
+    T("supplements", "Vitamins or supplements", "Multivitamin, creatine 5 g", { opt: 1 }),
+    row(N("sleepNow", "Sleep most nights (hrs)", "7"), S("sleepQuality", "Sleep quality", ["Great", "OK", "Not great"])),
+    C("winddown", "What helps you wind down?", ["Reading", "Stretching", "Bath", "Breathing / meditation", "Prayer / devotional", "Journaling", "Skincare", "No screens"]) ] },
+  { h: "Make it yours", c: "Last one. This is your own space, not a competition.", f: [
+    C("features", "What do you want in your app?", ["Workouts", "Food + water", "Sleep + recovery", "Reading + book list", "Money lessons", "Daily affirmations", "Progress charts", "Points + streaks"]),
+    S("tone", "How should it talk to you?", ["Supportive and encouraging", "Straight to the point", "Push me hard"]),
+    A("pastQuit", "What has made you fall off before?", "Got busy, got bored, no plan"),
+    C("brettSees", "Brett can see your progress so he can keep your plan right. What are you OK with him seeing?", ["Workouts I finish", "Points + streaks", "Water, protein + sleep", "Weight + measurements", "Aches + pains", "Nothing yet, ask me first"]),
+    A("affirmations", "A few lines you'd want to read on a hard morning", "One per line", { opt: 1 }),
+    C("accent", "App color", ["Orange", "Green", "Ice blue", "Purple", "Pink", "Red", "Gold"], { one: 1 }),
+    A("anythingElse", "Anything else Brett should know?", "", { opt: 1 }) ] },
+];
+const TOTAL = STEPS_DEF.length, DONE = TOTAL + 1;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const lab = f => esc(f.label) + (f.opt ? ' <span class="opt">(optional)</span>' : "");
+function draw(f) {
+  if (f.k === "html") return f.html;
+  if (f.k === "row") return `<div class="g2">${f.f.map(x => `<div>${draw(x)}</div>`).join("")}</div>`;
+  const id = "q_" + f.name, L = `<label for="${id}">${lab(f)}</label>`;
+  if (f.k === "area") return L + `<textarea id="${id}" name="${f.name}" placeholder="${esc(f.ph)}"></textarea>`;
+  if (f.k === "sel") return L + `<select id="${id}" name="${f.name}"><option value="">Pick one</option>${f.opts.map(o => `<option>${esc(o)}</option>`).join("")}</select>`;
+  if (f.k === "chips" || f.k === "scale") {
+    const one = f.k === "scale" || f.one, opts = f.k === "scale" ? Array.from({ length: f.n }, (_, i) => i + 1) : f.opts;
+    return `<div role="${one ? "radiogroup" : "group"}" aria-labelledby="${id}"><span class="lab" id="${id}">${lab(f)}</span>${f.hint ? `<div class="hint" style="margin-top:0">${esc(f.hint)}</div>` : ""}<div class="chips${f.k === "scale" ? " scale" : ""}" ${one ? "data-radio" : "data-group"}="${f.name}">${opts.map(o => `<label><input type="${one ? "radio" : "checkbox"}" ${one ? `name="${f.name}"` : ""} value="${esc(o)}">${esc(o)}</label>`).join("")}</div></div>`;
+  }
+  const type = { num: "number", time: "time", date: "date" }[f.k] || "text";
+  return L + `<input id="${id}" name="${f.name}" type="${type}"${f.k === "num" ? ' inputmode="decimal" min="0"' : ""}${f.v ? ` value="${esc(f.v)}"` : ""}${f.ph ? ` placeholder="${esc(f.ph)}"` : ""}>`;
+}
+const F = document.getElementById("f"), DK = "gameShapeKaileeIntake1";
+F.innerHTML = STEPS_DEF.map((s, i) => `<div class="card step"><div class="eyebrow">Step ${i + 1} of ${TOTAL}</div><h2 tabindex="-1">${esc(s.h)}</h2><p class="coach">${esc(s.c)}</p>${s.f.map(draw).join("")}<div class="nudge" role="alert"></div></div>`).join("");
+const PREVIEW = new URLSearchParams(location.search).has("preview");
+const store = { get: k => { if (PREVIEW) return null; try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { if (PREVIEW) return; try { localStorage.setItem(k, v); } catch (e) {} } };
+const FIELDS = "input[name]:not([type=radio]),select[name],textarea[name]";
+function collect() {
+  const o = {};
+  F.querySelectorAll(FIELDS).forEach(el => o[el.name] = el.value.trim());
+  F.querySelectorAll("[data-radio]").forEach(g => { const c = g.querySelector("input:checked"); o[g.dataset.radio] = c ? c.value : ""; });
+  F.querySelectorAll("[data-group]").forEach(g => o[g.dataset.group] = [...g.querySelectorAll("input:checked")].map(i => i.value));
+  return o;
+}
+function restore(o) {
+  F.querySelectorAll(FIELDS).forEach(el => { if (o[el.name] != null) el.value = o[el.name]; });
+  F.querySelectorAll("[data-radio]").forEach(g => g.querySelectorAll("input").forEach(i => i.checked = String(o[g.dataset.radio]) === i.value));
+  F.querySelectorAll("[data-group]").forEach(g => g.querySelectorAll("input").forEach(i => i.checked = (o[g.dataset.group] || []).includes(i.value)));
+}
+try { const d = store.get(DK); if (d) restore(JSON.parse(d)); } catch (e) {}
+// "Full gym" button: checks every gym item at once, tap again to clear
+const allBtn = document.getElementById("allGym"), gymBoxes = [...F.querySelectorAll('[data-group="gymWant"] input')];
+const syncAll = () => { const all = gymBoxes.every(b => b.checked); allBtn.setAttribute("aria-pressed", all); allBtn.textContent = all ? "✓ Full gym: everything" : "🏋️ Full gym: give me everything"; };
+const save = () => { store.set(DK, JSON.stringify(collect())); syncAll(); SENT = false; };
+let SENT = false;
+allBtn.addEventListener("click", () => { const on = !gymBoxes.every(b => b.checked); gymBoxes.forEach(b => b.checked = on); save(); });
+// "None" style answers clear the others in their group, and the other way around
+const SOLO = ["None", "No, I'm good", "No classes", "Nothing yet, ask me first"];
+F.addEventListener("change", e => {
+  const g = e.target.closest("[data-group]");
+  if (g && e.target.checked) { const solo = SOLO.includes(e.target.value); g.querySelectorAll("input").forEach(i => { if (i !== e.target && (solo || SOLO.includes(i.value))) i.checked = false; }); }
+  if (g && e.target.checked && ["homeWeights", "homeGear", "homeCardio"].includes(g.dataset.group)) F.querySelector('[data-group="homeNone"] input').checked = false;
+  if (g && e.target.checked && g.dataset.group === "homeNone") F.querySelectorAll('[data-group="homeWeights"] input,[data-group="homeGear"] input,[data-group="homeCardio"] input').forEach(i => i.checked = false);
+  save();
+});
+F.addEventListener("input", save); syncAll();
+function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.style.display = "block"; setTimeout(() => t.style.display = "none", 2600); }
+// App equipment keys (EQUIP_OPTS in index.html), so her Home mode can be built straight from this
+const KEYS = { "Dumbbells": "db", "Adjustable dumbbells": "db", "Kettlebells": "kb", "Barbell + plates": "barbell", "Medicine ball": "mb", "Mini bands / booty bands": "bands", "Long bands with handles": "bands", "Bench": "bench", "Pull-up bar": "pullup", "Foam roller": "roller", "Treadmill": "treadmill", "Walking pad": "treadmill", "Exercise bike": "bike", "Outdoor bike": "bike" };
+const COLORS = { "Orange": "#ff8200", "Green": "#3ecf7a", "Ice blue": "#4cc9f0", "Purple": "#a78bfa", "Pink": "#ff6fa8", "Red": "#ff3b5c", "Gold": "#facc15" };
+function build() {
+  const r = collect(), n = x => x === "" || x == null || isNaN(+x) ? null : +x, lines = s => (s || "").split("\n").map(x => x.trim()).filter(Boolean);
+  const home = [...r.homeWeights, ...r.homeGear, ...r.homeCardio], nums = s => (s.match(/\d+(\.\d+)?/g) || []).map(Number);
+  const db = nums(r.dbList), kb = nums(r.kbList);
+  return {
+    profileSchema: 2, id: "kailee", league: "solo", rival: null, createdAt: new Date().toISOString().slice(0, 10),
+    person: { name: r.name || "Kailee", age: n(r.age), heightIn: r.heightFt ? n(r.heightFt) * 12 + (n(r.heightIn) || 0) : null, weight: n(r.weight), goalWeight: n(r.goalWeight), phone: r.phone, tracker: r.tracker, shapeSelf: n(r.shape) },
+    goals: { first: r.goal1, second: r.goal2, focusMuscles: r.focusMuscles, trainingFor: r.winDef, why: r.whyText, event: r.eventName ? { name: r.eventName, date: r.eventDate || null } : null },
+    schedule: { wake: r.wake, bedtime: r.bedtime, work: r.workHours, daysWanted: n(r.daysWanted), workoutMin: r.workoutMin, workoutWhen: r.workoutWhen, blockedDays: r.blockedDays, other: r.evenings },
+    training: { statusNow: r.statusNow, trainingAge: r.trainingAge, types: r.workoutTypes, typicalWorkout: r.typicalWorkout, currentWeek: r.currentWeek, weightsNow: r.weightsNow, favorites: r.favLifts, hates: r.hateLifts },
+    equipment: { mode: "home", home, homeKeys: [...new Set(home.map(x => KEYS[x]).filter(Boolean))], bodyweightOnly: r.homeNone.length > 0, dumbbells: db, maxDB: db.length ? Math.max(...db) : null, kettlebells: kb, maxKB: kb.length ? Math.max(...kb) : null, space: r.homeSpace, limits: r.homeLimits, notes: r.homeOther },
+    gym: { status: r.gymStatus, name: r.gymName, wants: r.gymWant, wantsEverything: gymBoxes.every(b => b.checked), dreamWeek: r.dreamWeek, classes: r.gymClasses, comfort: r.gymComfort, wantToLearn: r.gymLearn },
+    health: { troubleAreas: r.trouble, injuryNotes: r.injuryNotes, painNow: r.painNow, surgeries: r.surgeries, considerations: r.considerations, conditions: r.conditions },
+    nutrition: { mode: r.foodMode, style: r.dietStyle, cooking: r.cooking, noFoods: r.noFoods, proteins: r.proteins, typicalDay: r.typicalFood, water: n(r.water), coffee: n(r.coffee), supplements: r.supplements },
+    recovery: { sleepNow: n(r.sleepNow), sleepQuality: r.sleepQuality, winddown: r.winddown },
+    motivation: { pastQuit: r.pastQuit, tone: r.tone, affirmations: lines(r.affirmations), anythingElse: r.anythingElse },
+    portal: { features: r.features, brettCanSee: r.brettSees, seesOthers: false },
+    theme: { accent: COLORS[r.accent] || null, name: r.accent },
+  };
+}
+const STEPS = [document.querySelector(".hero"), ...document.querySelectorAll(".step"), document.querySelector(".finish")];
+let cur = Math.max(0, Math.min(+(store.get(DK + "_step") || 0) || 0, TOTAL)), nudged = false;
+function show(i) {
+  cur = Math.max(0, Math.min(DONE, i)); nudged = false;
+  F.querySelectorAll(".nudge").forEach(x => x.textContent = "");
+  STEPS.forEach((s, k) => s.classList.toggle("on", k === cur));
+  document.getElementById("prog").style.width = Math.min(100, Math.round(cur / TOTAL * 100)) + "%";
+  document.getElementById("cnt").textContent = cur === 0 ? "Welcome" : cur === DONE ? "Done" : "Step " + cur + " of " + TOTAL;
+  document.getElementById("back").style.visibility = cur === 0 ? "hidden" : "visible";
+  document.querySelector(".bar").style.display = cur === DONE ? "none" : "flex";
+  document.getElementById("next").textContent = cur === 0 ? "Let's go" : cur === TOTAL ? "Finish" : "Next";
+  document.getElementById("jump").value = cur;
+  store.set(DK + "_step", Math.min(cur, TOTAL));
+  window.scrollTo(0, 0);
+  if (cur === DONE) { const d = build(); document.getElementById("json").value = JSON.stringify(d, null, 1); document.getElementById("doneH").textContent = "That's it, " + d.person.name + "."; document.getElementById("sentMsg").innerHTML = SENT ? OKMSG : ""; }
+  else if (cur) STEPS[cur].querySelector("h2").focus({ preventScroll: true });
+}
+const OKMSG = '<div class="sent">✅ Sent to Brett. Need to change something? Edit it and send again.</div>';
+const sendBtn = document.getElementById("send");
+function send() {
+  const out = document.getElementById("sentMsg"), data = build();
+  if (PREVIEW) { out.innerHTML = '<div class="sent">Preview only, nothing was sent. On Kailee\'s link this goes to Brett.</div>'; return; }
+  out.innerHTML = '<div class="sent">Sending...</div>'; sendBtn.disabled = true;
+  fetch("/.netlify/functions/intake", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: "kailee", name: data.person.name, profile: data }) })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(() => { SENT = true; out.innerHTML = OKMSG; sendBtn.textContent = "Send again"; })
+    .catch(() => { out.innerHTML = '<div class="sent err">That didn\'t send. Check your signal and tap Send again, or tap Copy my answers and text them to Brett.</div>'; })
+    .finally(() => { sendBtn.disabled = false; });
+}
+sendBtn.addEventListener("click", send);
+document.getElementById("next").addEventListener("click", () => {
+  const d = STEPS_DEF[cur - 1], msg = d && d.need && !nudged ? d.need() : "";
+  if (msg) { nudged = true; const b = STEPS[cur].querySelector(".nudge"); b.textContent = msg; b.scrollIntoView({ block: "center" }); return; }
+  show(cur + 1);
+});
+document.getElementById("back").addEventListener("click", () => show(cur - 1));
+document.getElementById("edit").addEventListener("click", () => show(1));
+document.getElementById("copy").addEventListener("click", () => {
+  const fail = () => toast("Open Show my answers, then Select All and Copy"), ok = () => toast("Copied. Paste it in a text to Brett.");
+  try { navigator.clipboard.writeText(document.getElementById("json").value).then(ok, fail); } catch (e) { fail(); }
+});
+document.getElementById("hdrDate").textContent = new Date().toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+const J = document.getElementById("jump");
+J.innerHTML = ["Welcome", ...STEPS_DEF.map((s, i) => (i + 1) + ". " + s.h), "Finish"].map((t, i) => `<option value="${i}">${esc(t)}</option>`).join("");
+J.addEventListener("change", () => show(+J.value));
+if (PREVIEW) document.getElementById("pv").hidden = false;
+show(cur);
+</script>
+</body>
+</html>
