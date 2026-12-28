@@ -3,41 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#fdf0f4">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Game Shape: Kailee's Intake</title>
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="icon-16.png">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
-<link rel="apple-touch-icon" sizes="167x167" href="icon-167.png">
-<link rel="apple-touch-icon" sizes="152x152" href="icon-152.png">
+<link rel="apple-touch-icon" href="kailee-icon-180.png">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Kailee's Game Shape intake. About 10 minutes, and your app gets built around your answers.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Game Shape">
-<meta property="og:title" content="Game Shape: Build Your Plan">
+<meta property="og:title" content="Game Shape: Built for Kailee">
 <meta property="og:description" content="Kailee's Game Shape intake. About 10 minutes, and your app gets built around your answers.">
 <meta property="og:url" content="https://game-shape-os1.netlify.app/kailee-intake.html">
-<meta property="og:image" content="https://game-shape-os1.netlify.app/og-intake.png?v=2">
+<meta property="og:image" content="https://game-shape-os1.netlify.app/og-kailee.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Game Shape logo">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Game Shape: Build Your Plan">
+<meta name="twitter:title" content="Game Shape: Built for Kailee">
 <meta name="twitter:description" content="Kailee's Game Shape intake. About 10 minutes, and your app gets built around your answers.">
-<meta name="twitter:image" content="https://game-shape-os1.netlify.app/og-intake.png?v=2">
+<meta name="twitter:image" content="https://game-shape-os1.netlify.app/og-kailee.png">
+<link rel="icon" type="image/png" href="kailee-icon-180.png">
 <style>
 /* BRAND tokens: identical to the app so every Game Shape page looks like one product */
-:root{--bg:#fff;--surface:#f7f8f6;--line:#e6e9e4;--ink:#0d1210;--ink-2:#55605a;--dim:#9aa39e;--green:#013919;--green-2:#0e5a2e;--green-tint:#e8f1eb;--orange:#ff8200;--orange-ink:#b85c00;--orange-tint:#fff1e2;--shadow:0 1px 2px rgba(1,57,25,.04),0 8px 24px rgba(1,57,25,.06);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+:root{--bg:#fff;--surface:#f7f8f6;--line:#e6e9e4;--ink:#0d1210;--ink-2:#55605a;--dim:#9aa39e;--green:#6b2140;--green-2:#6b2140;--green-tint:#fdf0f4;--orange:#f29ab3;--orange-ink:#a02f57;--orange-tint:#fdf0f4;--shadow:0 1px 2px rgba(60,20,40,.04),0 8px 24px rgba(60,20,40,.06);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;line-height:1.4;overflow-x:hidden}
 .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:calc(var(--st) + 12px) 16px 10px;border-bottom:1px solid var(--line)}
 .topbar .row{display:flex;align-items:center;justify-content:space-between}
-.topbar img{height:20px}
-.cpe{text-align:right;line-height:1.15}
-.topbar .cpe-logo{height:28px;width:auto;display:block;margin-left:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .cpe-date{font-size:11px;font-weight:700;color:var(--ink-2);margin-top:3px;white-space:nowrap}
 .topbar .row{align-items:flex-start}
 .topbar .cnt{display:block;margin-top:10px;font-size:12px;font-weight:800;color:var(--ink-2);letter-spacing:.4px}
@@ -67,7 +59,7 @@ textarea{min-height:80px;resize:vertical}
 .chips label:has(input:focus-visible){outline:3px solid var(--orange);outline-offset:2px}
 .chips label:has(input:checked){background:var(--green);color:#fff;border-color:var(--green)}
 .hero{text-align:center;padding:28px 8px 8px}
-.hero .icon{width:104px;height:104px;border-radius:24px;box-shadow:0 14px 36px rgba(1,57,25,.25)}
+.hero .icon{width:104px;height:104px;border-radius:24px;box-shadow:0 14px 36px rgba(60,20,40,.25)}
 .hero .wm{display:block;height:30px;margin:18px auto 14px}
 .hero h1{font-size:28px;line-height:1.15;letter-spacing:-.6px;margin:0 0 10px}
 .hero p{color:var(--ink-2);margin:0 0 16px;font-size:16px}
@@ -76,13 +68,10 @@ textarea{min-height:80px;resize:vertical}
 .facts{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
 .facts span{font-size:13px;font-weight:700;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .finish{text-align:center;padding-top:10px}
-.burst{position:relative;display:inline-block}
-.burst:before{content:"";position:absolute;left:50%;top:50%;width:240px;height:240px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,130,0,.25),rgba(255,130,0,0) 65%)}
-.burst img{position:relative;width:110px;height:110px;border-radius:26px;box-shadow:0 14px 36px rgba(1,57,25,.25)}
 .finish h1{font-size:30px;margin:18px 0 6px;letter-spacing:-.6px}
 .finish p{color:var(--ink-2);margin:0 0 18px}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:14px;font:inherit;font-weight:800;border:0;cursor:pointer;text-decoration:none;margin-top:10px}
-.primary{background:var(--orange);color:var(--ink);box-shadow:0 6px 16px rgba(255,130,0,.25)}
+.primary{background:var(--orange);color:var(--ink);box-shadow:0 6px 16px rgba(60,20,40,.14)}
 .green{background:var(--green);color:#fff}
 .sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
 details{text-align:left;margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
@@ -92,13 +81,8 @@ details textarea{min-height:200px;font-family:ui-monospace,Menlo,monospace;font-
 .bar .back{flex:0 0 34%;background:#fff;border:1px solid var(--line);color:var(--ink)}
 .bar .next{background:var(--orange);color:var(--ink)}
 .toast{position:fixed;left:50%;top:calc(var(--st) + 16px);transform:translateX(-50%);background:var(--green);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;display:none;z-index:50}
-.wm-bg{position:fixed;right:-80px;bottom:calc(var(--sb) + 64px);width:380px;max-width:90vw;opacity:.07;z-index:0;pointer-events:none;user-select:none}
 .signoff{display:flex;align-items:center;justify-content:center;gap:8px;margin:22px 0 6px;color:#9aa39e;font-size:12px;font-weight:700;letter-spacing:.3px;position:relative;z-index:1}
-.signoff img{width:22px;height:22px;flex:none}
-.signoff{flex-wrap:wrap;text-align:center}
-.signoff .ball{color:var(--orange-ink);font-weight:900;letter-spacing:.5px}
 .step .eyebrow{display:flex;align-items:center;gap:7px}
-.step .eyebrow:before{content:"";width:16px;height:16px;background:url(gs-mark.png) center/contain no-repeat}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .chips.scale{display:flex;flex-wrap:nowrap;gap:4px}.chips.scale label{flex:1 1 0;min-width:0;justify-content:center;padding:0;font-size:13px}
 .card{overflow:hidden}
@@ -123,27 +107,56 @@ main .g2{align-items:end}
 .pv{background:var(--orange);color:var(--ink);font-size:13px;font-weight:800;text-align:center;padding:8px 12px}
 .pv select{width:auto;min-height:36px;padding:4px 8px;margin-left:8px;font-size:13px;background:#fff}
 button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+html,body,button,input,select,textarea{font-family:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:linear-gradient(180deg,var(--green-tint),#fff 520px) no-repeat #fff}
+.topbar .row{align-items:center}.cpe-date{margin:0}
+.topbar{border-bottom:0}.prog{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.wm2{position:relative;display:block;width:122px;aspect-ratio:1600/264}.wm2.lg{width:180px;margin:14px auto}
+.wm2 i,.ico i{position:absolute;inset:0;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.wm2 i:first-child{--m:url(kailee-wm-g.png);background:var(--orange-ink)}.wm2 i:last-child{--m:url(kailee-wm-s.png);background:var(--green)}
+.ico{position:relative;width:88px;height:88px;margin:0 auto;border-radius:28px;background:var(--green);box-shadow:0 14px 34px rgba(60,20,40,.22)}
+.ico i{inset:14%}.ico i:first-child{--m:url(kailee-gs-g.png);background:var(--orange)}.ico i:last-child{--m:url(kailee-gs-s.png);background:#fff}
+.blob{position:fixed;border-radius:50%;background:var(--orange);filter:blur(70px);opacity:.2;pointer-events:none;z-index:0}
+.b1{width:260px;height:260px;right:-110px;top:120px}.b2{width:240px;height:240px;left:-120px;bottom:60px}
+.flow{position:fixed;left:0;right:0;bottom:70px;width:100%;max-width:720px;margin:0 auto;z-index:0;pointer-events:none;stroke:var(--orange);stroke-width:1.5;opacity:.35}
+.card{border-radius:26px}.chips label{border-radius:999px;padding:0 16px}.chips.scale label{padding:0;border-radius:12px}
+.coach{border-left:0;border-radius:16px}.btn,.bar button,.big{border-radius:999px}
+.primary,.bar .next{color:var(--green);background:var(--orange)}
+input,select,textarea{border-radius:16px}
+.pillars div{background:#fff;border:1px solid var(--line);border-radius:18px}
+.vibes{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:4px}
+.vibes label{position:relative;display:flex;align-items:center;gap:8px;margin:0;min-height:44px;padding:0 14px 0 8px;border:2px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+.vibes label:has(input:checked){border-color:var(--a)}.vibes label:has(input:focus-visible){outline:3px solid var(--orange);outline-offset:2px}
+.vibes input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+.vibes i{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%)}
+.signoff{display:block;position:relative;z-index:1;text-align:center;margin:22px 0 6px;font-size:12px;font-weight:700;color:var(--ink-2);line-height:1.6}
+.pv{background:var(--ink);color:#fff}.pv select{color:var(--ink)}
+.topbar .cpebox,.cpebox{width:156px;height:auto;display:block;border-radius:10px;background:#000;padding:4px 6px}
+.cpebox.lg{width:200px;border-radius:12px;margin:8px auto 0}
+.signoff a{display:block;margin-top:14px;color:inherit;text-decoration:none}
+.row2{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px}.topbar .cnt{margin:0}
+@media(max-width:340px){.topbar .cpebox{width:130px}.wm2{width:110px}}
 </style>
 </head>
 <body>
 <div class="pv" id="pv" hidden>Preview: nothing saves or sends <select id="jump" aria-label="Jump to step"></select></div>
-<img class="wm-bg" src="gs-mark.png" alt="" aria-hidden="true">
-<header class="topbar"><div class="row"><img src="wordmark-on-light.png" alt="Game Shape"><div class="cpe"><img class="cpe-logo" src="cpe-logo.png?v=2" alt="Copy Paste Empire"><div class="cpe-date" id="hdrDate"></div></div></div><span class="cnt" id="cnt" aria-live="polite">Welcome</span><div class="prog"><i id="prog"></i></div></header>
+<header class="topbar"><div class="row"><span class="wm2" role="img" aria-label="Game Shape"><i></i><i></i></span><img class="cpebox" src="cpe-main.png" width="480" height="101" alt="Copy Paste Empire"></div><div class="row2"><span class="cnt" id="cnt" aria-live="polite">Welcome</span><span class="cpe-date" id="hdrDate"></span></div><div class="prog"><i id="prog"></i></div></header>
 <main>
-<div class="art" style="top:-10px;right:-80px;width:320px"><svg viewBox="0 0 400 400" fill="none" stroke="#013919" stroke-width="3" opacity=".06"><circle cx="200" cy="400" r="60"/><path d="M40 0v120a160 160 0 0 0 320 0V0"/><rect x="140" y="0" width="120" height="150"/><circle cx="200" cy="150" r="60"/><path d="M175 30h50"/><circle cx="200" cy="45" r="10"/></svg></div>
-<div class="art" style="bottom:120px;left:-50px;width:420px;opacity:.07"><svg viewBox="0 0 400 200"><path d="M6 196C90 104 230 40 396 8C262 58 148 118 6 196Z" fill="#ff8200"/></svg></div>
+<div class="blob b1"></div><div class="blob b2"></div>
+<svg class="flow" viewBox="0 0 400 300" fill="none" aria-hidden="true"><path d="M-20 210C70 120 130 260 220 170S340 60 430 120"/><path d="M-20 235C70 145 130 285 220 195S340 85 430 145"/><path d="M-20 260C70 170 130 310 220 220S340 110 430 170"/></svg>
 
 <section class="hero on">
-  <img class="icon" src="icon-512.png" alt="">
-  <img class="wm" src="wordmark-on-light.png" alt="Game Shape">
+  <div class="ico" aria-hidden="true"><i></i><i></i></div>
+  <span class="wm2 lg" role="img" aria-label="Game Shape"><i></i><i></i></span>
   <h1>Kailee, let's build yours.</h1>
   <p>Game Shape is one app for your workouts, food, water, sleep, and recovery. Your answers build your own version, around what you have at home now and the gym you're joining next. They go to Brett, who builds it.</p>
   <div class="pillars"><div><b>🏠</b>Home workouts now</div><div><b>🏋️</b>Full gym when you join</div><div><b>🥗</b>Food + water</div><div><b>😴</b>Sleep + recovery</div></div>
+  <div role="radiogroup" aria-labelledby="vibeL"><span class="lab" id="vibeL" style="text-align:center">Pick your look. It changes right now.</span><div class="vibes" id="vibes"></div></div>
   <div class="facts"><span>About 10 min</span><span>Saves as you go</span><span>Skip anything</span></div>
 </section>
 <form id="f" autocomplete="off" onsubmit="return false"></form>
 <section class="finish">
-  <div class="burst"><img src="icon-512.png" alt=""></div>
+  <div class="ico" aria-hidden="true"><i></i><i></i></div>
   <h1 id="doneH">That's it, Kailee.</h1>
   <p>Tap Send and your answers go to Brett. He'll build your app from here and text you the link.</p>
   <button class="btn primary" id="send" type="button">Send to Brett</button>
@@ -152,7 +165,7 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
   <button class="btn sec" id="copy" type="button">Copy my answers</button>
   <details><summary>Show my answers</summary><textarea id="json" readonly aria-label="Your answers"></textarea></details>
 </section>
-<div class="signoff"><img src="gs-mark.png" alt=""><span>Train. Fuel. Read. Recover.</span></div>
+<div class="signoff">Strong. Fueled. Rested. Yours.<a href="https://copypasteempire.com" target="_blank" rel="noopener">Built by<img class="cpebox lg" src="cpe-main.png" width="480" height="101" alt="Copy Paste Empire"></a></div>
 </main>
 <div class="bar"><button class="back" id="back" type="button">Back</button><button class="next" id="next" type="button">Let's go</button></div>
 <div class="toast" id="toast" role="status"></div>
@@ -170,7 +183,7 @@ const R = (name, label, n, hint) => ({ k: "scale", name, label, n, hint });
 const row = (...f) => ({ k: "row", f });
 const H = html => ({ k: "html", html });
 
-const GOALS = ["Lose fat / lean out", "Build muscle / tone", "Glutes + legs", "Flat, strong core", "Get stronger", "More energy", "Better cardio", "Flexibility + mobility", "Less stress, better sleep", "Just be consistent"];
+const GOALS = ["Feel strong + confident", "Lose fat / lean out", "Build muscle / tone", "Glutes + legs", "Flat, strong core", "Get stronger", "More energy", "Better cardio", "Flexibility + mobility", "Less stress, better sleep", "Just be consistent"];
 const GYM = ["Dumbbells", "Barbells + squat rack", "Smith machine", "Cable machine", "Hip thrust / glute machine", "Leg press", "Leg curl / extension", "Lat pulldown + rows", "Chest + shoulder machines", "Kettlebells", "Stair climber", "Treadmill", "Bike", "Rower", "Elliptical", "Pool", "Sauna / hot tub"];
 const STEPS_DEF = [
   { h: "About you", c: "Just a starting point. Skip any number you'd rather not share.", f: [
@@ -217,6 +230,7 @@ const STEPS_DEF = [
     A("dreamWeek", "Picture your perfect week at that gym. What are you doing?", "2 leg and glute days, 1 upper body day, a class on Saturday, sauna after"),
     C("gymClasses", "Classes you'd try", ["Yoga", "Pilates / reformer", "Spin", "Barre", "HIIT", "Lifting class", "Dance", "Boxing", "Water aerobics", "No classes"]),
     S("gymComfort", "How do you feel in a gym?", ["Right at home", "Fine, once I have a plan", "A little nervous", "Brand new to it"]),
+    C("gymFeel", "What would make it feel good to go?", ["Women-only area or classes", "Quieter hours", "Going with a friend", "A set plan in my hand", "A trainer to start me off"]),
     A("gymLearn", "Anything you want to learn, or that makes you nervous?", "How to squat with a barbell, using the cable machine", { opt: 1 }) ] },
   { h: "Your body", c: "This keeps you safe. Share what matters for training and skip the rest.", f: [
     C("trouble", "Areas that bother you", ["Neck", "Shoulders", "Wrists", "Upper back", "Low back", "Hips", "Pelvic floor", "Knees", "Calves / shins", "Ankles", "Feet", "None"]),
@@ -224,6 +238,7 @@ const STEPS_DEF = [
     T("painNow", "Anything hurting right now (pain, not soreness)?", "No"),
     A("surgeries", "Past injuries or surgeries", "", { opt: 1 }),
     C("considerations", "Anything that should change how hard you train?", ["Pregnant", "Had a baby in the past year", "Energy changes with my cycle", "Asthma", "Heart or blood pressure", "Dizzy or faint with exercise", "A medication", "Doctor gave me limits", "I'd rather talk about it", "None"], { opt: 1 }),
+    S("lowEnergy", "Lighter workouts on low-energy days?", ["Yes, let me tap for one when I need it", "Yes, plan around my cycle", "No, keep it steady"], { opt: 1 }),
     A("conditions", "Details, only if you want to share", "", { opt: 1 }),
     H('<p class="hint">If exercise gives you chest pain or makes you faint, or your doctor has set limits, check with them before you start.</p>') ] },
   { h: "Food, sleep + recovery", c: "No crazy diet. Real food you already like, and better sleep.", f: [
@@ -242,7 +257,6 @@ const STEPS_DEF = [
     A("pastQuit", "What has made you fall off before?", "Got busy, got bored, no plan"),
     C("brettSees", "Brett can see your progress so he can keep your plan right. What are you OK with him seeing?", ["Workouts I finish", "Points + streaks", "Water, protein + sleep", "Weight + measurements", "Aches + pains", "Nothing yet, ask me first"]),
     A("affirmations", "A few lines you'd want to read on a hard morning", "One per line", { opt: 1 }),
-    C("accent", "App color", ["Orange", "Green", "Ice blue", "Purple", "Pink", "Red", "Gold"], { one: 1 }),
     A("anythingElse", "Anything else Brett should know?", "", { opt: 1 }) ] },
 ];
 const TOTAL = STEPS_DEF.length, DONE = TOTAL + 1;
@@ -298,7 +312,15 @@ F.addEventListener("input", save); syncAll();
 function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.style.display = "block"; setTimeout(() => t.style.display = "none", 2600); }
 // App equipment keys (EQUIP_OPTS in index.html), so her Home mode can be built straight from this
 const KEYS = { "Dumbbells": "db", "Adjustable dumbbells": "db", "Kettlebells": "kb", "Barbell + plates": "barbell", "Medicine ball": "mb", "Mini bands / booty bands": "bands", "Long bands with handles": "bands", "Bench": "bench", "Pull-up bar": "pullup", "Foam roller": "roller", "Treadmill": "treadmill", "Walking pad": "treadmill", "Exercise bike": "bike", "Outdoor bike": "bike" };
-const COLORS = { "Orange": "#ff8200", "Green": "#3ecf7a", "Ice blue": "#4cc9f0", "Purple": "#a78bfa", "Pink": "#ff6fa8", "Red": "#ff3b5c", "Gold": "#facc15" };
+// Looks she can pick on the welcome screen: [name, deep, accent, accent text, tint]
+const VIBES = [["Blush", "#6b2140", "#f29ab3", "#a02f57", "#fdf0f4"], ["Lavender", "#3d2c66", "#bfaaf0", "#6446ab", "#f4f0fd"], ["Sage", "#2f4a3c", "#afcda6", "#476540", "#eff5ed"], ["Ocean", "#123e57", "#8accdf", "#1c6480", "#ebf5f9"], ["Black + gold", "#1c1c1e", "#dfbe8e", "#7a572a", "#f8f3ea"]];
+let vibe = 0;
+function setVibe(i, keep) {
+  vibe = VIBES[i] ? i : 0; const v = VIBES[vibe], st = document.documentElement.style;
+  [["--green", v[1]], ["--green-2", v[1]], ["--orange", v[2]], ["--orange-ink", v[3]], ["--green-tint", v[4]], ["--orange-tint", v[4]]].forEach(x => st.setProperty(x[0], x[1]));
+  document.querySelectorAll("#vibes input").forEach((el, k) => el.checked = k === vibe);
+  if (keep) { store.set(DK + "_vibe", vibe); SENT = false; }
+}
 function build() {
   const r = collect(), n = x => x === "" || x == null || isNaN(+x) ? null : +x, lines = s => (s || "").split("\n").map(x => x.trim()).filter(Boolean);
   const home = [...r.homeWeights, ...r.homeGear, ...r.homeCardio], nums = s => (s.match(/\d+(\.\d+)?/g) || []).map(Number);
@@ -310,15 +332,18 @@ function build() {
     schedule: { wake: r.wake, bedtime: r.bedtime, work: r.workHours, daysWanted: n(r.daysWanted), workoutMin: r.workoutMin, workoutWhen: r.workoutWhen, blockedDays: r.blockedDays, other: r.evenings },
     training: { statusNow: r.statusNow, trainingAge: r.trainingAge, types: r.workoutTypes, typicalWorkout: r.typicalWorkout, currentWeek: r.currentWeek, weightsNow: r.weightsNow, favorites: r.favLifts, hates: r.hateLifts },
     equipment: { mode: "home", home, homeKeys: [...new Set(home.map(x => KEYS[x]).filter(Boolean))], bodyweightOnly: r.homeNone.length > 0, dumbbells: db, maxDB: db.length ? Math.max(...db) : null, kettlebells: kb, maxKB: kb.length ? Math.max(...kb) : null, space: r.homeSpace, limits: r.homeLimits, notes: r.homeOther },
-    gym: { status: r.gymStatus, name: r.gymName, wants: r.gymWant, wantsEverything: gymBoxes.every(b => b.checked), dreamWeek: r.dreamWeek, classes: r.gymClasses, comfort: r.gymComfort, wantToLearn: r.gymLearn },
-    health: { troubleAreas: r.trouble, injuryNotes: r.injuryNotes, painNow: r.painNow, surgeries: r.surgeries, considerations: r.considerations, conditions: r.conditions },
+    gym: { status: r.gymStatus, name: r.gymName, wants: r.gymWant, wantsEverything: gymBoxes.every(b => b.checked), dreamWeek: r.dreamWeek, classes: r.gymClasses, comfort: r.gymComfort, feelGood: r.gymFeel, wantToLearn: r.gymLearn },
+    health: { troubleAreas: r.trouble, injuryNotes: r.injuryNotes, painNow: r.painNow, surgeries: r.surgeries, considerations: r.considerations, lowEnergyDays: r.lowEnergy, conditions: r.conditions },
     nutrition: { mode: r.foodMode, style: r.dietStyle, cooking: r.cooking, noFoods: r.noFoods, proteins: r.proteins, typicalDay: r.typicalFood, water: n(r.water), coffee: n(r.coffee), supplements: r.supplements },
     recovery: { sleepNow: n(r.sleepNow), sleepQuality: r.sleepQuality, winddown: r.winddown },
     motivation: { pastQuit: r.pastQuit, tone: r.tone, affirmations: lines(r.affirmations), anythingElse: r.anythingElse },
     portal: { features: r.features, brettCanSee: r.brettSees, seesOthers: false },
-    theme: { accent: COLORS[r.accent] || null, name: r.accent },
+    theme: { name: VIBES[vibe][0], deep: VIBES[vibe][1], accent: VIBES[vibe][2] },
   };
 }
+document.getElementById("vibes").innerHTML = VIBES.map((v, i) => `<label style="--a:${v[1]};--b:${v[2]}"><input type="radio" name="vibe" value="${i}"><i></i>${v[0]}</label>`).join("");
+document.getElementById("vibes").addEventListener("change", e => setVibe(+e.target.value, true));
+setVibe(+(store.get(DK + "_vibe") || 0) || 0);
 const STEPS = [document.querySelector(".hero"), ...document.querySelectorAll(".step"), document.querySelector(".finish")];
 let cur = Math.max(0, Math.min(+(store.get(DK + "_step") || 0) || 0, TOTAL)), nudged = false;
 function show(i) {
