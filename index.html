@@ -755,6 +755,7 @@ button.scr-t{background:none;border:0;padding:4px 0;text-align:left;color:inheri
 .ex-sw{flex:none;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;font:700 12px/1 inherit;padding:7px 10px;min-height:32px;cursor:pointer}.rx .ex-sw{display:block;margin:6px 0 0 auto}
 .mw-row{display:flex;gap:6px;align-items:stretch;margin:6px 0}.mw-row .chip{flex:none}
 .wo-own{display:block;width:100%;margin-top:8px;background:none;border:1px dashed var(--line);border-radius:12px;padding:9px 10px;color:var(--ink-2);font:600 13px/1.3 inherit;cursor:pointer}
+.pr-line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}.pr-line .chip{flex:none}
 .aff-list{margin:2px 0 0;padding-left:22px;font-size:15px;line-height:1.45}.aff-list li{margin:6px 0;font-weight:600}
 .scr.water{border-left:4px solid rgba(var(--epc-teal-rgb),.85)}
 .wg-link{display:block;margin:8px 0 0;padding:4px 0;background:none;border:0;color:var(--ink-2);font-size:13px;font-weight:700;text-decoration:underline}
@@ -1014,8 +1015,9 @@ const IDENTITY = [
 
 
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
-const APP_VERSION = "3.17.0";
+const APP_VERSION = "3.17.1";
 const CHANGELOG = {
+  "3.17.1": ["Practice moved to Wed Dec 30. Anyone on the crew can now move a week's practice: tap Move on Today."],
   "3.17.0": ["Suggested by our very own EPC Tropics: simpler workouts. Warm-ups are now 4 moves and cool-downs 3, with one tap to check off the whole block. Want the long version? Tap Full.", "Suggested by our very own EPC Tropics: Swap any move. Tap ⇄ Swap on an exercise for moves that hit the same muscles with your equipment, or remove it for today.", "Suggested by our very own EPC Tropics: make it your own. + Add exercise to any workout, then 💾 Save as mine. Your saved workouts show up under Change, and you can set one for the same day every week.", "Training at home? Check your equipment once and every move fits what you have."],
   "3.16.2": ["Tap Affirmations on Today to read them right there, then check them off. Thanks, Mark."],
   "3.16.1": ["Brett vs Nick season runs through Mar 31."],
@@ -1621,8 +1623,17 @@ let weekCache = {};
 function invalidate() { weekCache = {}; }
 /* Team-wide cancelled practices (set by Brett). Applies to every phone; that day becomes a normal training day. */
 const TEAM_PRACTICE_OFF = ["2026-12-15"];
+/* v3.17.1: shared practice moves. Anyone on the crew (Brett, Mark, Will) can move one week's practice to another day, or call it off.
+   Saved on the server, so every crew phone follows. Never applies to noTeam apps (Nick). Key = the regular practice date. */
+const PRACTICE_MOVES_SEED = { "2026-12-29": { to: "2026-12-30", by: "Brett" } };
+let PMOVES = (() => { try { return Object.assign({}, PRACTICE_MOVES_SEED, JSON.parse(localStorage.getItem("gs_pmoves") || "{}")); } catch (e) { return Object.assign({}, PRACTICE_MOVES_SEED); } })();
+const teamPractice = () => !(PERSON && PERSON.noTeam) && S && S.practice && S.practice.weekday >= 0;
+const pMoveFrom = s => teamPractice() && PMOVES[s] ? PMOVES[s] : null;        // the regular practice on s was moved
+const pMoveTo = s => teamPractice() ? Object.keys(PMOVES).find(k => PMOVES[k] && PMOVES[k].to === s && k !== s && dow(k) === S.practice.weekday) : null;  // a practice was moved onto s
+function practiceOrigin(s) { if (teamPractice() && dow(s) === S.practice.weekday) return s; const k = pMoveTo(s); if (k) return k; const ws = weekStart(s); for (let i = 0; i < 7; i++) { const d = addDays(ws, i); if (dow(d) === S.practice.weekday) return d; } return s; }
+function pullMoves() { if (PERSON && PERSON.noTeam) return; fetch("/.netlify/functions/practice", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => { if (!d || !d.moves) return; const m = Object.assign({}, PRACTICE_MOVES_SEED, d.moves); const ch = JSON.stringify(m) !== JSON.stringify(PMOVES); PMOVES = m; try { localStorage.setItem("gs_pmoves", JSON.stringify(d.moves)); } catch (e) {} if (ch) { invalidate(); render(); } }).catch(() => {}); }
 function courtOn(s) {
-  const ev = [], off = TEAM_PRACTICE_OFF.includes(s);
+  const ev = [], off = TEAM_PRACTICE_OFF.includes(s) || !!pMoveFrom(s);
   (S.events || []).forEach(e => {
     if (e.date !== s || e.cancelled || (off && e.type !== "game" && e.intensity !== "high") || e.skipMe || e.affectsTraining === false || e.intensity === "low") return;
     const st = e.start || "18:00";
@@ -1630,6 +1641,8 @@ function courtOn(s) {
   });
   if (!off && S.practice.weekday >= 0 && dow(s) === S.practice.weekday && !S.practiceSkips.includes(s))
     ev.push({ type: "practice", kind: "practice", date: s, start: S.practice.start, end: S.practice.end, label: "Practice", gym: S.practice.location });
+  if (pMoveTo(s) && !ev.some(e => e.kind === "practice") && !S.practiceSkips.includes(s))
+    ev.push({ type: "practice", kind: "practice", date: s, start: S.practice.start || "19:00", end: S.practice.end || "21:00", label: "Practice (moved)", gym: S.practice.location, moved: true });
   return ev.sort((a, b) => toMin(a.start) - toMin(b.start));
 }
 function baseType(s) {
@@ -1736,6 +1749,21 @@ function buildWoHTML(s) {
   ${done.length ? `<div class="bw-h">You've done these</div>${done.map(row).join("")}` : ""}
   ${more.length ? `<div class="bw-h">More from your workouts</div>${more.map(row).join("")}` : ""}
   <div class="bw-bar"><button class="btn" data-act="bwClear">Clear</button><button class="btn primary" style="flex:2" data-act="bwSave" ${B.ids.length ? "" : "disabled"}>${B.ids.length ? "Use these " + B.ids.length : "Pick at least 1"}</button></div>`;
+}
+function movePrHTML(s) {
+  const from = practiceOrigin(s || todayStr()), mv = PMOVES[from], cur = mv ? mv.to : from, ws = weekStart(from), t = todayStr();
+  const days = Array.from({ length: 7 }, (_, i) => addDays(ws, i)).filter(d => d >= t || d === cur);
+  return `${sheetTitle("Move practice")}<div class="small muted" style="margin-bottom:10px">Week of ${fmtShort(ws)}. Normally ${DOW[S.practice.weekday]} at ${fmtT(S.practice.start || "19:00")}. Pick the new day and everyone on the crew gets it.${mv && mv.by ? ` Last changed by ${esc(mv.by)}.` : ""}</div>
+  ${days.map(d => `<button class="pw-opt ${d === cur ? "on" : ""}" data-act="movePr" data-from="${from}" data-v="${d}"><span><b>${DOW[dow(d)]}, ${fmtShort(d)}${d === from ? " (normal day)" : ""}</b><span class="small muted">${fmtT(S.practice.start || "19:00")}</span></span><i>${d === cur ? "✓" : "›"}</i></button>`).join("")}
+  <button class="btn block ${cur === "" ? "primary" : ""}" style="margin-top:10px" data-act="movePr" data-from="${from}" data-v="">${cur === "" ? "✓ No practice this week" : "No practice this week"}</button>
+  <div class="small muted" style="margin-top:8px">Workouts around it adjust on their own (no heavy legs the day before or the day of).</div>`;
+}
+function practiceLineHTML(s) {
+  if (!teamPractice()) return "";
+  const from = practiceOrigin(s), mv = PMOVES[from], d = mv ? mv.to : from;
+  if (d && d < s) return "";
+  const txt = d === "" ? "No practice this week" : `${d === s ? "Today" : d === addDays(s, 1) ? "Tomorrow" : DOW[dow(d)] + ", " + fmtShort(d)} at ${fmtT(S.practice.start || "19:00")}${mv ? " (moved)" : ""}`;
+  return `<div class="card pr-line"><span>🏀 <b>Practice this week:</b> ${txt}</span><button class="chip sm" data-act="sheet" data-k="movepr" data-a="${s}">Move</button></div>`;
 }
 function swapExHTML(arg) {
   const [d, slot, cur] = String(arg).split("|"), l = getL(d), ex = LIB[cur] || {}, ch = swapChoices(cur, d), orig = slot !== cur || (l.swaps && l.swaps[slot]);
@@ -3131,6 +3159,7 @@ function renderToday() {
   const done = l.done || l.mvdDone, tl = todayLoc(s);
   out += `<div class="card wo-mini"><div class="row between" style="align-items:flex-start;gap:10px"><button class="wo-mini-t" data-tab="train"><span class="eyebrow">${esc(sess.time)} • ${sess.min} min${tl ? " • " + esc(LOCS[tl] || "") : ""}</span><b>${esc(sess.focus)} <span class="scr-go">›</span></b></button><button class="chip sm" style="flex:none" data-act="sheet" data-k="pickwo" data-a="${s}">${l.pick || (l.custom && l.custom.length) ? "✓ Picked" : "🔁 Change"}</button></div>
   <div class="row" style="margin-top:10px;gap:8px">${done ? `<button class="btn block" data-act="openWO" data-date="${s}">✓ Done. View session</button>` : `<button class="btn primary" style="flex:2" data-act="openWO" data-date="${s}">Start workout</button><button class="btn" style="flex:1" data-act="openWO" data-date="${s}" data-mvd="1">15 min</button>`}</div>${done ? "" : `<button class="wo-own" data-act="sheet" data-k="pickwo" data-a="${s}">Not feeling it? Change it, build your own, or swap any move</button>`}</div>`;
+  out += practiceLineHTML(s);
   out += scorecardHTML(s);
   out += medalLineHTML();
   if (testOpen() && booksReady().length) out += `<div class="card" style="border:2px solid var(--orange)"><h2 class="brand" style="margin:0">Book Test Week</h2><div class="small muted" style="margin:4px 0 8px">Pass a 3-question test on each book you read for +${PTS.quiz} each. Ends ${fmtD(testWindow().close)}.</div>${booksReady().map(id => { const b = bookById(id); return b ? `<button class="chip" style="display:block;width:100%;text-align:left;margin:5px 0" data-act="quizOpen" data-id="${esc(id)}">${esc(b.title)} <b style="float:right">Take test ›</b></button>` : ""; }).join("")}</div>`;
@@ -3858,6 +3887,7 @@ function renderSheet() {
   } else if (kind === "intakes") { o = back + intakesHTML();
   } else if (kind === "pickwo") { o = back + pickWoHTML(arg);
   } else if (kind === "buildwo") { o = back + buildWoHTML(arg);
+  } else if (kind === "movepr") { o = back + movePrHTML(arg);
   } else if (kind === "swapex") { o = back + swapExHTML(arg);
   } else if (kind === "addex") { o = back + addExHTML(arg);
   } else if (kind === "savewo") { o = back + saveWoHTML(arg);
@@ -4009,6 +4039,10 @@ const ACT = {
   pwPick: el => { const d = el.dataset.date, l = L(d), info = dayInfo(d); delete l.pick; delete l.custom; delete l.customName; const plan = baseTpl(planKey(info)); if (el.dataset.v !== plan) l.pick = el.dataset.v; invalidate(); save(); buzz(); renderSheet(); render(); queueScore(); },
   pwLoc: el => { const l = L(el.dataset.date); l.loc = el.dataset.v; invalidate(); save(); renderSheet(); render(); queueScore(); },
   eqAsk: el => { S.meta.eqAsk = "3.17"; save(); if (el.dataset.v === "1") openSheet("setup"); else render(); },
+  movePr: el => { const from = el.dataset.from, to = el.dataset.v; if (to === from) delete PMOVES[from]; else PMOVES[from] = { to, by: (S.profile && (S.profile.nickname || S.profile.name)) || (ME && ME.name) || "Crew", at: new Date().toISOString() };
+    try { const keep = Object.assign({}, PMOVES); Object.keys(PRACTICE_MOVES_SEED).forEach(k => { if (JSON.stringify(keep[k]) === JSON.stringify(PRACTICE_MOVES_SEED[k])) delete keep[k]; }); localStorage.setItem("gs_pmoves", JSON.stringify(keep)); } catch (e) {}
+    fetch("/.netlify/functions/practice", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ from, to, by: (PMOVES[from] || {}).by || "" }) }).then(r => r.ok ? r.json() : Promise.reject()).then(d => { if (d && d.moves) { PMOVES = Object.assign({}, PRACTICE_MOVES_SEED, d.moves); try { localStorage.setItem("gs_pmoves", JSON.stringify(d.moves)); } catch (e) {} } }).catch(() => toast("Saved on this phone. Will sync when you're online."));
+    invalidate(); save(); buzz(); closeSheet(); render(); queueScore(); toast(to === "" ? "No practice this week. The crew will see it." : "Practice moved to " + DOW[dow(to)] + ". The crew will see it."); },
   stretchLen: el => { S.meta.fullStretch = el.dataset.v === "1"; save(); if (UI.wo) renderWO(); render(); toast(S.meta.fullStretch ? "Full stretch routine on" : "Short stretch routine on"); },
   blockDone: el => { const l = L(el.dataset.date), p = el.dataset.p, n = +el.dataset.n, all = Array.from({ length: n }, (_, i) => !!l.checks[p + i]).every(Boolean); for (let i = 0; i < n; i++) l.checks[p + i] = !all; if (!all) buzz(); save(); if (UI.wo) renderWO(); render(); },
   swapPick: el => { const d = el.dataset.date, l = L(d), sl = el.dataset.slot, v = el.dataset.v; l.swaps = l.swaps || {}; if (v) l.swaps[sl] = v; else delete l.swaps[sl]; if (!Object.keys(l.swaps).length) delete l.swaps; invalidate(); save(); buzz(); closeSheet(); if (UI.wo) renderWO(); render(); queueScore(); toast(v ? "Swapped to " + LIB[v].name : "Back to the original"); },
@@ -4755,7 +4789,7 @@ function scheduleHTML() {
     o += `<div class="evrow ${e.cancelled ? "cx" : ""}"><button class="evi" data-act="sheet" data-k="game" data-a="${e.id}"><span class="t">${fmtShort(e.date)}<br><span class="small muted">${DOW[dow(e.date)]}</span></span><span class="lbl"><b>${esc(e.title)}</b><div class="small muted">${e.start ? fmtT(e.start) : "All day"}${e.location ? " at " + esc(e.location) : ""}</div><div class="bp"><span class="cat" style="${e.intensity === "high" ? "background:var(--orange-tint);color:var(--orange-ink)" : ""}">${TYPE_LABEL[e.type] || "Game"}</span>${e.cancelled ? '<span class="tg spice">Cancelled</span>' : ""}${e.source && e.source.feedId ? '<span class="tg">Synced</span>' : ""}</div></span></button><button class="btn sm" data-act="calOne" data-id="${e.id}">Add</button></div>`;
   });
   if (past) o += `<div class="small muted" style="margin-top:8px">${past} past event${past === 1 ? "" : "s"} hidden.</div>`;
-  o += `<div class="card" style="background:var(--card2);margin-top:14px"><b>Weekly practice</b><div class="grid2"><div><label class="f">Day</label><select data-in="prac" data-k="weekday"><option value="-1" ${S.practice.weekday < 0 ? "selected" : ""}>None</option>${DOW.map((d, i) => `<option value="${i}" ${S.practice.weekday === i ? "selected" : ""}>${d}</option>`).join("")}</select></div><div><label class="f">Start</label><input type="time" value="${S.practice.start}" data-in="prac" data-k="start"></div></div><label class="f">End</label><input type="time" value="${S.practice.end}" data-in="prac" data-k="end"><label class="f">Skip practice on a date</label><div class="row"><input type="date" id="skipD"><button class="btn sm" data-act="skipAdd">Skip</button></div>${S.practiceSkips.map(d => `<div class="row between small" style="padding:6px 0">${fmtD(d)}<button class="btn sm" data-act="skipDel" data-d="${d}">Undo</button></div>`).join("")}</div>`;
+  o += `<div class="card" style="background:var(--card2);margin-top:14px"><b>Weekly practice</b><div class="grid2"><div><label class="f">Day</label><select data-in="prac" data-k="weekday"><option value="-1" ${S.practice.weekday < 0 ? "selected" : ""}>None</option>${DOW.map((d, i) => `<option value="${i}" ${S.practice.weekday === i ? "selected" : ""}>${d}</option>`).join("")}</select></div><div><label class="f">Start</label><input type="time" value="${S.practice.start}" data-in="prac" data-k="start"></div></div><label class="f">End</label><input type="time" value="${S.practice.end}" data-in="prac" data-k="end">${teamPractice() ? `<button class="btn block" style="margin:10px 0 4px" data-act="sheet" data-k="movepr" data-a="${todayStr()}">Move this week's practice (crew)</button>` : ""}<label class="f">Skip practice on a date</label><div class="row"><input type="date" id="skipD"><button class="btn sm" data-act="skipAdd">Skip</button></div>${S.practiceSkips.map(d => `<div class="row between small" style="padding:6px 0">${fmtD(d)}<button class="btn sm" data-act="skipDel" data-d="${d}">Undo</button></div>`).join("")}</div>`;
   if ((S.feeds || []).length) o += `<h3 class="sh3">Synced calendars</h3>` + S.feeds.map(f => `<div class="evrow"><span class="lbl" style="flex:1"><b>${esc(f.name)}</b><div class="small muted">${f.autoSync ? "Auto-sync on" : "Paused"} • last synced ${f.lastSync ? new Date(f.lastSync).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "never"}</div></span><button class="btn sm" data-act="feedSync">Sync</button><button class="btn sm" data-act="feedPause" data-id="${f.id}">${f.autoSync ? "Pause" : "Resume"}</button><button class="btn sm danger" data-act="feedDel" data-id="${f.id}">${UI.feedDelArm === f.id ? "Tap: keep events" : "Remove"}</button></div>${UI.feedDelArm === f.id ? `<button class="btn sm danger block" data-act="feedDelAll" data-id="${f.id}">Remove and delete its events</button>` : ""}`).join("");
   if ((S.imports || []).length) o += `<h3 class="sh3">Recent imports</h3>` + S.imports.slice(0, 6).map(im => `<div class="row between small" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>${fmtShort(im.date)} • ${esc(im.label || im.kind)} (${im.count})</span><button class="btn sm" data-act="undoImport" data-id="${im.id}">Undo</button></div>`).join("");
   o += `<div class="card" style="background:var(--card2);margin-top:14px"><b>Game-day protocol</b><ol class="list small"><li>Water: ${waterGoal(todayStr())} oz total. 16 oz on waking.</li><li>AM: 15-min activation only${C().features.hotTub ? ", hot tub 10 min" : ", foam roll 5 min"}.</li><li>Real meal 3 to 4 hrs before: chicken, rice, veg.</li><li>Snack 60 to 90 min before: banana + jerky or yogurt.</li><li>Electrolyte drink 60 min before.</li><li>Extra 5 min calf + ankle warmup.</li><li>After: 40 g protein + 20 oz water, shower, 5 min stretch.</li><li>Lights out by 10:15.${C().features.hotTub ? " No hot tub after 9:30 PM." : ""}</li><li>Late game? Tomorrow auto-moves to a midday session.</li></ol></div>`;
@@ -4814,7 +4848,7 @@ function wnSinceHTML(seen) {
   return `<div class="small muted" style="margin:4px 0 8px">${vs.length} updates since you last opened the app:</div>` + vs.slice(0, 4).map(blk).join("") + (vs.length > 4 ? `<details class="wn-more"><summary>${vs.length - 4} earlier update${vs.length - 4 === 1 ? "" : "s"}</summary>${vs.slice(4).map(blk).join("")}</details>` : "");
 }
 /* Quiet updates: no "What's new" card, and left out of the list when the next big update announces itself. */
-const QUIET_VERSIONS = ["3.10.0", "3.10.1", "3.10.2", "3.10.3", "3.11.0", "3.11.1", "3.12.0", "3.12.1", "3.12.2", "3.12.3", "3.13.1", "3.15.0", "3.15.1", "3.16.1", "3.16.2"];
+const QUIET_VERSIONS = ["3.10.0", "3.10.1", "3.10.2", "3.10.3", "3.11.0", "3.11.1", "3.12.0", "3.12.1", "3.12.2", "3.12.3", "3.13.1", "3.15.0", "3.15.1", "3.16.1", "3.16.2", "3.17.1"];
 function showWhatsNew() {
   const seen = S.meta.seenVersion; if (seen === APP_VERSION) return;
   if (Object.keys(CHANGELOG).filter(v => !seen || cmpVer(v, seen) > 0).every(v => QUIET_VERSIONS.includes(v))) { S.meta.seenVersion = APP_VERSION; UI.wnPending = null; save(); return false; }
@@ -4852,6 +4886,8 @@ ACT.doUpdate = () => applyUpdate();
 if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("controllerchange", () => { if (window.__gsUpdating && !window.__gsReloaded) { window.__gsReloaded = true; location.reload(); } });
 setInterval(() => checkUpdate(false), 30 * 60 * 1000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) checkUpdate(false); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) pullMoves(); });
+setTimeout(pullMoves, 800);
 
 /* Daily splash: GS icon on white, first open of the day only. */
 (function splash() {
