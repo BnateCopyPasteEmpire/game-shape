@@ -1,170 +1,178 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "edition": "weekday",
- "asOf": "2026-12-28T06:30:00-05:00",
+ "asOf": "2026-12-29T06:30:00-05:00",
  "snapshot": [
   {
    "name": "S&P 500",
-   "value": "7,430.93",
-   "changePct": 0.71,
-   "asOf": "Thu Dec 24 close (early close; markets shut Dec 25); 2026 so far +8.6%",
-   "source": "AP",
-   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-thursday-12242026-nid24122026/"
+   "value": "7,418.97",
+   "changePct": -0.16,
+   "asOf": "Mon Dec 28 close; 2026 so far +8.4%",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html"
   },
   {
    "name": "Nasdaq",
-   "value": "25,187.15",
-   "changePct": 0.63,
-   "asOf": "Thu Dec 24 close (early close); 2026 so far +8.4%",
-   "source": "AP",
-   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-thursday-12242026-nid24122026/"
+   "value": "25,090.63",
+   "changePct": -0.38,
+   "asOf": "Mon Dec 28 close; 2026 so far +8%",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html"
   },
   {
    "name": "Dow",
-   "value": "50,539.15",
-   "changePct": 0.86,
-   "asOf": "Thu Dec 24 close (early close); 2026 so far +5.2%",
-   "source": "AP",
-   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-thursday-12242026-nid24122026/"
+   "value": "50,481.92",
+   "changePct": -0.11,
+   "asOf": "Mon Dec 28 close; 2026 so far +5%",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html"
   },
   {
    "name": "Russell 2000",
-   "value": "2,701.40",
-   "changePct": 0.47,
-   "asOf": "Thu Dec 24 close (early close); 2026 so far +8.8%",
-   "source": "AP",
-   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-thursday-12242026-nid24122026/"
-  },
-  {
-   "name": "S&P 500 futures",
-   "value": "down 34 points",
-   "changePct": -0.45,
-   "asOf": "Mon Dec 28, 5:22 AM ET, before the open",
-   "source": "Reuters via Investing.com",
-   "url": "https://www.investing.com/news/economy-news/us-stock-futures-fall-as-cuba-strikes-looming-chip-curbs-sap-risk-appetite-5104335"
+   "value": "2,692.19",
+   "changePct": -0.34,
+   "asOf": "Mon Dec 28 close; 2026 so far +8.5%",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html"
   },
   {
    "name": "10-yr Treasury",
-   "value": "5.025%",
+   "value": "5.03%",
    "changePct": null,
-   "asOf": "Mon Dec 28, early morning",
-   "source": "Reuters via Investing.com",
-   "url": "https://www.investing.com/news/economy-news/us-stock-futures-fall-as-cuba-strikes-looming-chip-curbs-sap-risk-appetite-5104335"
+   "asOf": "Tue Dec 29, early Asian trading (down from 5.04%)",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-advance-despite-losses-041735155.html"
   },
   {
    "name": "Oil (Brent crude)",
-   "value": "$88.23",
-   "changePct": 0.1,
-   "asOf": "Mon Dec 28, early trading (AP rounds the gain to less than 0.1%)",
-   "source": "AP via ABC News",
-   "url": "https://abcnews.com/US/wireStory/asian-shares-us-futures-slip-oil-prices-rise-139204695"
+   "value": "$88.98",
+   "changePct": 1.1,
+   "asOf": "Tue Dec 29, early Asian trading",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-advance-despite-losses-041735155.html"
+  },
+  {
+   "name": "Oil (U.S. crude)",
+   "value": "$80.82",
+   "changePct": 1.2,
+   "asOf": "Tue Dec 29, early Asian trading",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-advance-despite-losses-041735155.html"
   },
   {
    "name": "Gold",
-   "value": "$3,611.80",
-   "changePct": -0.66,
-   "asOf": "Kitco bid, Sun Dec 27, 11:55 PM ET",
-   "source": "Kitco",
-   "url": "https://www.kitco.com/charts/gold?EdNo=222"
+   "value": "$3,595.36",
+   "changePct": 0.05,
+   "asOf": "Tue Dec 29, early morning (per ounce)",
+   "source": "Trading Economics",
+   "url": "https://tradingeconomics.com/commodity/gold"
   },
   {
    "name": "Bitcoin",
-   "value": "about $48,300",
-   "changePct": null,
-   "asOf": "Mon Dec 28, about 12:08 AM ET (CoinGecko price)",
+   "value": "about $49,190",
+   "changePct": 1.2,
+   "asOf": "Tue Dec 29, 2:42 AM ET (CoinGecko price, 24-hour change)",
    "source": "The Crypto Times",
-   "url": "https://www.cryptotimes.io/2026/12/28/bitcoin-price-quantum-exposed-supply-falls-1-77m-btc/"
+   "url": "https://www.cryptotimes.io/2026/12/29/crypto-market-today-btc-reclaims-49k-etf-inflows-return-zec-leads-gains/"
   }
  ],
  "brief": [
-  "Stock futures point lower for the last trading week of 2026. S&P 500 futures were down about 0.45% and Nasdaq 100 futures about 0.9% early Monday after U.S. strikes on Cuba and new chip curbs.",
-  "The president said the U.S. struck military targets in Havana, including a naval shipyard, over a drone and missile program. Oil edged up, gold slipped and the dollar rose.",
-  "The China AI chip bill will become law without the president's signature. Chip and AI stocks such as Nvidia, Intel and Micron fell 2% to 3.5% in early premarket trading.",
-  "Short week: Fed meeting notes (minutes) come out Wednesday at 2 PM ET. Stock markets are closed Friday, Jan. 1, and bond markets close early on New Year's Eve.",
-  "Money to-do: Dec. 31 is the last day for 2026 401(k) contributions and most FSA spending. If you are self-employed, your last 2026 estimated tax payment is due Jan. 15, 2027."
+  "Stocks slipped Monday to start the last trading week of 2026. The S&P 500 fell 0.2% and the Nasdaq 0.4%, but the S&P is still up about 8.4% for the year.",
+  "Cruise lines and airlines fell after U.S. strikes on Cuba's drone and missile program. Cuba cut its remaining diplomatic ties with the U.S. on Tuesday.",
+  "Chip stocks stayed under pressure ahead of new U.S. limits on selling advanced chips to China, which take effect Friday. Asian markets bounced back Tuesday.",
+  "Wednesday at 2 PM ET: notes (minutes) from the Fed's December meeting, when it raised rates. Markets expect another hike in late January. Stock markets close Friday for New Year's Day.",
+  "Money to-do: in most states, Dec. 31 is the last day to put money in a 529 college plan and claim a 2026 state tax break. A few states give you until April."
  ],
  "topStories": [
   {
-   "headline": "U.S. strikes Cuba, markets turn cautious",
-   "line": "The president said U.S. forces hit a military facility and shipyard in Havana tied to attack drones. Stock futures slipped and investors moved toward the dollar.",
-   "source": "AP via ABC News",
-   "url": "https://abcnews.com/US/wireStory/asian-shares-us-futures-slip-oil-prices-rise-139204695"
+   "headline": "Cuba strikes hit travel stocks",
+   "line": "Cruise lines fell as much as 3.6% after the U.S. strikes on Havana. On Tuesday Cuba ordered U.S. diplomats out and cut its last diplomatic ties.",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-advance-despite-losses-041735155.html"
   },
   {
-   "headline": "China chip curbs to become law without a signature",
-   "line": "Congress passed the bill with no opposition. It tightens sales of advanced AI chips and chipmaking tools to China, and China is weighing limits on rare earth exports in response.",
-   "source": "Reuters via Investing.com",
-   "url": "https://www.investing.com/news/economy-news/us-stock-futures-fall-as-cuba-strikes-looming-chip-curbs-sap-risk-appetite-5104335"
+   "headline": "Big tech drags the market lower",
+   "line": "Meta, Alphabet, Oracle and Micron fell Monday as chip curbs on China near. Discount retailers like Dollar Tree and Target rose.",
+   "source": "AP via WPTF",
+   "url": "https://www.wptf.com/2026/12/28/the-closing-bell-7/"
   },
   {
-   "headline": "Asian stocks fall as chip worries spread",
-   "line": "South Korea's main index dropped 2.1% and Hong Kong's about 1.4% on Monday. Oil stayed well above its roughly $72 level from before the February strikes on Iran.",
-   "source": "AP via Click2Houston",
-   "url": "https://www.click2houston.com/business/2026/12/28/asian-shares-and-us-futures-slip-while-oil-prices-rise-as-a-tumultuous-year-winds-down/"
+   "headline": "All eyes on Wednesday's Fed minutes",
+   "line": "The Fed raised rates twice in 2026 as core inflation ran at 3.4%, well above its 2% goal. Investors want clues on how many more hikes are coming in 2027.",
+   "source": "Reuters via Yahoo Finance",
+   "url": "https://finance.yahoo.com/economy/policy/articles/investors-eye-fed-minutes-close-012835991.html"
   }
  ],
  "trends": [
   {
-   "title": "Chip stocks face a policy test",
-   "what": "New limits on selling advanced chips to China take effect soon. Big chip and AI names fell before the open, and Asian chip-heavy markets dropped.",
-   "why": "Many popular tech funds and index funds hold a large share of chip and AI companies. A single law can move a big piece of a retirement account that leans on tech.",
-   "risk": "China may answer with limits on rare earth minerals, which factories use in electronics and cars. That could hit more than chipmakers.",
+   "title": "Rate hikes are back on the table",
+   "what": "The Fed raised rates twice this year. Traders now expect at least two more hikes in 2027, starting as soon as late January.",
+   "why": "Higher Fed rates usually mean higher rates on credit cards, car loans and business lines of credit. They also mean better rates on savings accounts and CDs.",
+   "risk": "Plans can change fast. Weak jobs data (employers cut 6,000 jobs in November) could push the Fed to slow down.",
    "links": [
     {
-     "source": "Reuters via Investing.com",
-     "url": "https://www.investing.com/news/economy-news/us-stock-futures-fall-as-cuba-strikes-looming-chip-curbs-sap-risk-appetite-5104335"
+     "source": "Reuters via Yahoo Finance",
+     "url": "https://finance.yahoo.com/economy/policy/articles/investors-eye-fed-minutes-close-012835991.html"
     },
     {
-     "source": "AP via ABC News",
-     "url": "https://abcnews.com/US/wireStory/asian-shares-us-futures-slip-oil-prices-rise-139204695"
+     "source": "AP via Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-advance-despite-losses-041735155.html"
     }
    ]
   },
   {
-   "title": "Borrowing costs stay high",
-   "what": "The 10-year Treasury yield, the rate the government pays to borrow for 10 years, is about 5%. Recent inflation reports kept bets alive for more Fed rate hikes.",
-   "why": "That yield helps set mortgage and business loan rates. The upside: savers can earn 4% or more in top high-yield savings accounts, versus a 0.43% national average.",
-   "risk": "Bond fund prices fall when rates rise. Rate plans can change fast if inflation cools or the economy slows.",
+   "title": "Tech stocks lead the swings",
+   "what": "Tech fell hardest in the fall on worries about AI data center spending, then led last week's rebound. It led Monday's dip again.",
+   "why": "Big tech makes up a large slice of popular index funds, funds that simply hold every stock in an index like the S&P 500. So tech moves can swing a whole retirement account.",
+   "risk": "New chip limits on China and heavy AI spending are still open questions. A fund that leans on a few big names can drop faster than the broad market.",
    "links": [
     {
-     "source": "Reuters via Investing.com",
-     "url": "https://www.investing.com/news/economy-news/us-stock-futures-fall-as-cuba-strikes-looming-chip-curbs-sap-risk-appetite-5104335"
+     "source": "Reuters via Yahoo Finance",
+     "url": "https://finance.yahoo.com/economy/policy/articles/investors-eye-fed-minutes-close-012835991.html"
     },
     {
-     "source": "NerdWallet",
-     "url": "https://www.nerdwallet.com/banking/best/high-yield-online-savings-accounts"
+     "source": "AP via WPTF",
+     "url": "https://www.wptf.com/2026/12/28/the-closing-bell-7/"
     }
    ]
   },
   {
-   "title": "Geopolitics keeps oil elevated",
-   "what": "Brent crude, the global oil benchmark, is near $88 a barrel, up from about $72 before the February strikes on Iran. The Cuba strikes added a new headline to watch.",
+   "title": "Oil stays high on conflict news",
+   "what": "Brent crude, the global oil price benchmark, rose about 1% early Tuesday to near $89 a barrel. It was about $72 before the February strikes on Iran.",
    "why": "Oil feeds into gas, shipping and heating costs for families and small businesses, and it has helped keep inflation high.",
-   "risk": "Oil can swing hard on conflict news in either direction. Energy-only funds can move much more than the broad market.",
+   "risk": "Oil can swing hard in either direction on headlines. Energy-only funds can move far more than the broad market.",
    "links": [
     {
-     "source": "AP via ABC News",
-     "url": "https://abcnews.com/US/wireStory/asian-shares-us-futures-slip-oil-prices-rise-139204695"
+     "source": "AP via Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-advance-despite-losses-041735155.html"
+    },
+    {
+     "source": "AP via WPTF",
+     "url": "https://www.wptf.com/2026/12/28/the-closing-bell-7/"
     }
    ]
   }
  ],
- "lessonId": "sp-vs-total",
+ "lessonId": "expense",
  "kidsTip": {
-  "title": "Park the family emergency fund where it earns more",
-  "line": "An emergency fund is cash set aside for surprise bills like car repairs or a lost paycheck. A high-yield savings account keeps that money easy to reach while earning interest. Top online accounts pay around 4.6% right now, versus a 0.43% national average. Check that the bank is FDIC insured (up to $250,000 per depositor) and read the fine print on promo rates.",
+  "title": "529 deadline: check your state before Dec. 31",
+  "line": "A 529 plan is an investment account for school costs that grows tax-free when used for education. Over 30 states give a state income tax deduction or credit for putting money in. Most require the money in by Dec. 31 to count for 2026. Georgia, Indiana, Kansas, Mississippi, Oklahoma, South Carolina and Wisconsin allow until April 15, 2027, and Iowa until April 30. The tax break usually applies only to your own state's plan, so look it up by your state's name.",
   "links": [
    {
-    "source": "NerdWallet",
-    "url": "https://www.nerdwallet.com/banking/best/high-yield-online-savings-accounts"
+    "source": "Saving for College",
+    "url": "https://www.savingforcollege.com/article/529-plan-contribution-deadlines?"
+   },
+   {
+    "source": "NerdWallet: 529 plans by state",
+    "url": "https://www.nerdwallet.com/investing/learn/529-plans-by-state"
    }
   ]
  },
  "business": {
-  "headline": "Self-employed? Mark Jan. 15 on the calendar",
-  "line": "Your last 2026 estimated tax payment is due Jan. 15, 2027. You generally owe estimates if you expect to owe $1,000 or more after withholding. Paying at least 90% of this year's tax, or 100% of last year's (110% for higher earners), usually avoids a penalty. Pay through IRS Direct Pay or EFTPS, and check your state's own due dates.",
-  "source": "Kiplinger",
-  "url": "https://www.kiplinger.com/taxes/tax-deadline/602538/when-estimated-tax-payments-due"
+  "headline": "Three days left for year-end tax moves",
+  "line": "If you run a cash-basis business (you count income when paid and costs when you pay them), paying bills before Dec. 31 can lower your 2026 taxable profit. Equipment must be in use by Dec. 31 to be written off this year. A SEP IRA or Solo 401(k) can cut taxes too. Check your rules with a tax pro first.",
+  "source": "H&R Block",
+  "url": "https://www.hrblock.com/tax-center/newsroom/small-business/five-year-end-tax-planning/"
  },
  "trumpAccounts": {
   "lastChecked": "2026-12-05",

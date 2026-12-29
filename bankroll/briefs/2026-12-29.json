@@ -1,0 +1,209 @@
+{
+ "date": "2026-12-29",
+ "edition": "weekday",
+ "asOf": "2026-12-29T06:30:00-05:00",
+ "snapshot": [
+  {
+   "name": "S&P 500",
+   "value": "7,418.97",
+   "changePct": -0.16,
+   "asOf": "Mon Dec 28 close; 2026 so far +8.4%",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html"
+  },
+  {
+   "name": "Nasdaq",
+   "value": "25,090.63",
+   "changePct": -0.38,
+   "asOf": "Mon Dec 28 close; 2026 so far +8%",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html"
+  },
+  {
+   "name": "Dow",
+   "value": "50,481.92",
+   "changePct": -0.11,
+   "asOf": "Mon Dec 28 close; 2026 so far +5%",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html"
+  },
+  {
+   "name": "Russell 2000",
+   "value": "2,692.19",
+   "changePct": -0.34,
+   "asOf": "Mon Dec 28 close; 2026 so far +8.5%",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html"
+  },
+  {
+   "name": "10-yr Treasury",
+   "value": "5.03%",
+   "changePct": null,
+   "asOf": "Tue Dec 29, early Asian trading (down from 5.04%)",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-advance-despite-losses-041735155.html"
+  },
+  {
+   "name": "Oil (Brent crude)",
+   "value": "$88.98",
+   "changePct": 1.1,
+   "asOf": "Tue Dec 29, early Asian trading",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-advance-despite-losses-041735155.html"
+  },
+  {
+   "name": "Oil (U.S. crude)",
+   "value": "$80.82",
+   "changePct": 1.2,
+   "asOf": "Tue Dec 29, early Asian trading",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-advance-despite-losses-041735155.html"
+  },
+  {
+   "name": "Gold",
+   "value": "$3,595.36",
+   "changePct": 0.05,
+   "asOf": "Tue Dec 29, early morning (per ounce)",
+   "source": "Trading Economics",
+   "url": "https://tradingeconomics.com/commodity/gold"
+  },
+  {
+   "name": "Bitcoin",
+   "value": "about $49,190",
+   "changePct": 1.2,
+   "asOf": "Tue Dec 29, 2:42 AM ET (CoinGecko price, 24-hour change)",
+   "source": "The Crypto Times",
+   "url": "https://www.cryptotimes.io/2026/12/29/crypto-market-today-btc-reclaims-49k-etf-inflows-return-zec-leads-gains/"
+  }
+ ],
+ "brief": [
+  "Stocks slipped Monday to start the last trading week of 2026. The S&P 500 fell 0.2% and the Nasdaq 0.4%, but the S&P is still up about 8.4% for the year.",
+  "Cruise lines and airlines fell after U.S. strikes on Cuba's drone and missile program. Cuba cut its remaining diplomatic ties with the U.S. on Tuesday.",
+  "Chip stocks stayed under pressure ahead of new U.S. limits on selling advanced chips to China, which take effect Friday. Asian markets bounced back Tuesday.",
+  "Wednesday at 2 PM ET: notes (minutes) from the Fed's December meeting, when it raised rates. Markets expect another hike in late January. Stock markets close Friday for New Year's Day.",
+  "Money to-do: in most states, Dec. 31 is the last day to put money in a 529 college plan and claim a 2026 state tax break. A few states give you until April."
+ ],
+ "topStories": [
+  {
+   "headline": "Cuba strikes hit travel stocks",
+   "line": "Cruise lines fell as much as 3.6% after the U.S. strikes on Havana. On Tuesday Cuba ordered U.S. diplomats out and cut its last diplomatic ties.",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-advance-despite-losses-041735155.html"
+  },
+  {
+   "headline": "Big tech drags the market lower",
+   "line": "Meta, Alphabet, Oracle and Micron fell Monday as chip curbs on China near. Discount retailers like Dollar Tree and Target rose.",
+   "source": "AP via WPTF",
+   "url": "https://www.wptf.com/2026/12/28/the-closing-bell-7/"
+  },
+  {
+   "headline": "All eyes on Wednesday's Fed minutes",
+   "line": "The Fed raised rates twice in 2026 as core inflation ran at 3.4%, well above its 2% goal. Investors want clues on how many more hikes are coming in 2027.",
+   "source": "Reuters via Yahoo Finance",
+   "url": "https://finance.yahoo.com/economy/policy/articles/investors-eye-fed-minutes-close-012835991.html"
+  }
+ ],
+ "trends": [
+  {
+   "title": "Rate hikes are back on the table",
+   "what": "The Fed raised rates twice this year. Traders now expect at least two more hikes in 2027, starting as soon as late January.",
+   "why": "Higher Fed rates usually mean higher rates on credit cards, car loans and business lines of credit. They also mean better rates on savings accounts and CDs.",
+   "risk": "Plans can change fast. Weak jobs data (employers cut 6,000 jobs in November) could push the Fed to slow down.",
+   "links": [
+    {
+     "source": "Reuters via Yahoo Finance",
+     "url": "https://finance.yahoo.com/economy/policy/articles/investors-eye-fed-minutes-close-012835991.html"
+    },
+    {
+     "source": "AP via Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-advance-despite-losses-041735155.html"
+    }
+   ]
+  },
+  {
+   "title": "Tech stocks lead the swings",
+   "what": "Tech fell hardest in the fall on worries about AI data center spending, then led last week's rebound. It led Monday's dip again.",
+   "why": "Big tech makes up a large slice of popular index funds, funds that simply hold every stock in an index like the S&P 500. So tech moves can swing a whole retirement account.",
+   "risk": "New chip limits on China and heavy AI spending are still open questions. A fund that leans on a few big names can drop faster than the broad market.",
+   "links": [
+    {
+     "source": "Reuters via Yahoo Finance",
+     "url": "https://finance.yahoo.com/economy/policy/articles/investors-eye-fed-minutes-close-012835991.html"
+    },
+    {
+     "source": "AP via WPTF",
+     "url": "https://www.wptf.com/2026/12/28/the-closing-bell-7/"
+    }
+   ]
+  },
+  {
+   "title": "Oil stays high on conflict news",
+   "what": "Brent crude, the global oil price benchmark, rose about 1% early Tuesday to near $89 a barrel. It was about $72 before the February strikes on Iran.",
+   "why": "Oil feeds into gas, shipping and heating costs for families and small businesses, and it has helped keep inflation high.",
+   "risk": "Oil can swing hard in either direction on headlines. Energy-only funds can move far more than the broad market.",
+   "links": [
+    {
+     "source": "AP via Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-advance-despite-losses-041735155.html"
+    },
+    {
+     "source": "AP via WPTF",
+     "url": "https://www.wptf.com/2026/12/28/the-closing-bell-7/"
+    }
+   ]
+  }
+ ],
+ "lessonId": "expense",
+ "kidsTip": {
+  "title": "529 deadline: check your state before Dec. 31",
+  "line": "A 529 plan is an investment account for school costs that grows tax-free when used for education. Over 30 states give a state income tax deduction or credit for putting money in. Most require the money in by Dec. 31 to count for 2026. Georgia, Indiana, Kansas, Mississippi, Oklahoma, South Carolina and Wisconsin allow until April 15, 2027, and Iowa until April 30. The tax break usually applies only to your own state's plan, so look it up by your state's name.",
+  "links": [
+   {
+    "source": "Saving for College",
+    "url": "https://www.savingforcollege.com/article/529-plan-contribution-deadlines?"
+   },
+   {
+    "source": "NerdWallet: 529 plans by state",
+    "url": "https://www.nerdwallet.com/investing/learn/529-plans-by-state"
+   }
+  ]
+ },
+ "business": {
+  "headline": "Three days left for year-end tax moves",
+  "line": "If you run a cash-basis business (you count income when paid and costs when you pay them), paying bills before Dec. 31 can lower your 2026 taxable profit. Equipment must be in use by Dec. 31 to be written off this year. A SEP IRA or Solo 401(k) can cut taxes too. Check your rules with a tax pro first.",
+  "source": "H&R Block",
+  "url": "https://www.hrblock.com/tax-center/newsroom/small-business/five-year-end-tax-planning/"
+ },
+ "trumpAccounts": {
+  "lastChecked": "2026-12-05",
+  "facts": [
+   "Trump Accounts are a new type of IRA for kids under 18, created by the 2025 tax law. Contributions began July 4, 2026.",
+   "U.S. citizen kids born Jan 1, 2025 through Dec 31, 2028 with a valid Social Security number can get a one-time $1,000 deposit from the Treasury.",
+   "Kids born before 2025 can still have an account. They just don't get the $1,000.",
+   "Family and others can put in up to $5,000 a year per child. An employer can add up to $2,500 of that. The $1,000 Treasury deposit doesn't count toward the limit.",
+   "Money is invested in low-cost funds that track U.S. stock indexes.",
+   "Michael and Susan Dell pledged $250 for many kids 10 and under born before 2025.",
+   "Sign up with IRS Form 4547, online through your IRS account or with your tax return.",
+   "Scam warning: only use irs.gov or trumpaccounts.gov. Never pay anyone to open one."
+  ],
+  "links": [
+   {
+    "source": "IRS: Trump Accounts",
+    "url": "https://irs.gov/TrumpAccounts"
+   },
+   {
+    "source": "IRS: Form 4547 instructions",
+    "url": "https://www.irs.gov/instructions/i4547"
+   },
+   {
+    "source": "IRS guidance (Dec 2025)",
+    "url": "https://irs.gov/newsroom/treasury-irs-issue-guidance-on-trump-accounts-established-under-the-working-families-tax-cuts-notice-announces-upcoming-regulations"
+   },
+   {
+    "source": "Axios",
+    "url": "https://www.axios.com/2025/12/02/trump-accounts-form-michael-susan-dell"
+   }
+  ]
+ },
+ "disclaimer": "Education, not financial advice."
+}
