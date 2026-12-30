@@ -1,178 +1,178 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "edition": "weekday",
- "asOf": "2026-12-29T06:30:00-05:00",
+ "asOf": "2026-12-30T06:30:00-05:00",
  "snapshot": [
   {
    "name": "S&P 500",
-   "value": "7,418.97",
-   "changePct": -0.16,
-   "asOf": "Mon Dec 28 close; 2026 so far +8.4%",
+   "value": "7,393.40",
+   "changePct": -0.34,
+   "asOf": "Tue Dec 29 close; 2026 so far +8%",
    "source": "AP via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html"
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-213323473.html"
   },
   {
    "name": "Nasdaq",
-   "value": "25,090.63",
-   "changePct": -0.38,
-   "asOf": "Mon Dec 28 close; 2026 so far +8%",
+   "value": "24,936.33",
+   "changePct": -0.61,
+   "asOf": "Tue Dec 29 close; 2026 so far +7.3%",
    "source": "AP via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html"
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-213323473.html"
   },
   {
    "name": "Dow",
-   "value": "50,481.92",
-   "changePct": -0.11,
-   "asOf": "Mon Dec 28 close; 2026 so far +5%",
+   "value": "50,455.94",
+   "changePct": -0.05,
+   "asOf": "Tue Dec 29 close; 2026 so far +5%",
    "source": "AP via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html"
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-213323473.html"
   },
   {
    "name": "Russell 2000",
-   "value": "2,692.19",
-   "changePct": -0.34,
-   "asOf": "Mon Dec 28 close; 2026 so far +8.5%",
+   "value": "2,686.33",
+   "changePct": -0.22,
+   "asOf": "Tue Dec 29 close; 2026 so far +8.2%",
    "source": "AP via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html"
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-213323473.html"
   },
   {
    "name": "10-yr Treasury",
-   "value": "5.03%",
+   "value": "5.06%",
    "changePct": null,
-   "asOf": "Tue Dec 29, early Asian trading (down from 5.04%)",
-   "source": "AP via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-advance-despite-losses-041735155.html"
+   "asOf": "Tue Dec 29 trading, highest since early December",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html"
   },
   {
    "name": "Oil (Brent crude)",
-   "value": "$88.98",
-   "changePct": 1.1,
-   "asOf": "Tue Dec 29, early Asian trading",
-   "source": "AP via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-advance-despite-losses-041735155.html"
+   "value": "$87.54",
+   "changePct": -2.0,
+   "asOf": "Wed Dec 30, about 5:20 AM ET (per barrel)",
+   "source": "Reuters via AOL",
+   "url": "https://www.aol.com/articles/asia-shares-stumble-dollar-steady-013048000.html"
   },
   {
    "name": "Oil (U.S. crude)",
-   "value": "$80.82",
-   "changePct": 1.2,
-   "asOf": "Tue Dec 29, early Asian trading",
-   "source": "AP via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-advance-despite-losses-041735155.html"
+   "value": "$77.43",
+   "changePct": null,
+   "asOf": "Wed Dec 30, about 5:20 AM ET (down more than 1%)",
+   "source": "Reuters via AOL",
+   "url": "https://www.aol.com/articles/asia-shares-stumble-dollar-steady-013048000.html"
   },
   {
    "name": "Gold",
-   "value": "$3,595.36",
-   "changePct": 0.05,
-   "asOf": "Tue Dec 29, early morning (per ounce)",
-   "source": "Trading Economics",
-   "url": "https://tradingeconomics.com/commodity/gold"
+   "value": "$3,548.20",
+   "changePct": 0.2,
+   "asOf": "Wed Dec 30, about 5:20 AM ET (spot, per ounce)",
+   "source": "Reuters via AOL",
+   "url": "https://www.aol.com/articles/asia-shares-stumble-dollar-steady-013048000.html"
   },
   {
    "name": "Bitcoin",
-   "value": "about $49,190",
-   "changePct": 1.2,
-   "asOf": "Tue Dec 29, 2:42 AM ET (CoinGecko price, 24-hour change)",
+   "value": "about $48,744",
+   "changePct": 0.47,
+   "asOf": "Wed Dec 30, 1:10 AM ET (CoinGecko price, 24-hour change)",
    "source": "The Crypto Times",
-   "url": "https://www.cryptotimes.io/2026/12/29/crypto-market-today-btc-reclaims-49k-etf-inflows-return-zec-leads-gains/"
+   "url": "https://www.cryptotimes.io/2026/12/30/bitcoin-price-today-50k-resistance-holds-amid-mixed-etf-flows-and-neutral-technicals/"
   }
  ],
  "brief": [
-  "Stocks slipped Monday to start the last trading week of 2026. The S&P 500 fell 0.2% and the Nasdaq 0.4%, but the S&P is still up about 8.4% for the year.",
-  "Cruise lines and airlines fell after U.S. strikes on Cuba's drone and missile program. Cuba cut its remaining diplomatic ties with the U.S. on Tuesday.",
-  "Chip stocks stayed under pressure ahead of new U.S. limits on selling advanced chips to China, which take effect Friday. Asian markets bounced back Tuesday.",
-  "Wednesday at 2 PM ET: notes (minutes) from the Fed's December meeting, when it raised rates. Markets expect another hike in late January. Stock markets close Friday for New Year's Day.",
-  "Money to-do: in most states, Dec. 31 is the last day to put money in a 529 college plan and claim a 2026 state tax break. A few states give you until April."
+  "Stocks slipped again Tuesday. The S&P 500 fell 0.3% and the Nasdaq 0.6%, led by chip stocks. The S&P is still up about 8% for 2026.",
+  "The 10-year Treasury yield sits near 5.06%. It is on track to end a year above 5% for the first time since 2001, which keeps mortgage and loan rates high.",
+  "Today: notes (minutes) from the Fed's December meeting, when it raised rates. Traders expect at least two more hikes in 2027.",
+  "Oil fell about 2% early Wednesday, with Brent near $87.50 a barrel. Gold held near $3,548 an ounce and bitcoin near $48,700.",
+  "Money to-do: tomorrow, Dec. 31, is the last day for many 2026 tax moves. If you paid a contractor $2,000 or more this year, start gathering their info for a 1099."
  ],
  "topStories": [
   {
-   "headline": "Cuba strikes hit travel stocks",
-   "line": "Cruise lines fell as much as 3.6% after the U.S. strikes on Havana. On Tuesday Cuba ordered U.S. diplomats out and cut its last diplomatic ties.",
+   "headline": "Chip stocks lead another down day",
+   "line": "Micron fell about 4.8% and Nvidia over 1% as a U.S. law limiting China's access to advanced chips takes effect Friday. Travel stocks also slipped after this week's Cuba strike.",
    "source": "AP via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-advance-despite-losses-041735155.html"
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-mixed-pullback-major-051001747.html"
   },
   {
-   "headline": "Big tech drags the market lower",
-   "line": "Meta, Alphabet, Oracle and Micron fell Monday as chip curbs on China near. Discount retailers like Dollar Tree and Target rose.",
-   "source": "AP via WPTF",
-   "url": "https://www.wptf.com/2026/12/28/the-closing-bell-7/"
+   "headline": "10-year yield set for highest year-end since 2001",
+   "line": "The 10-year yield started 2026 near 4.16% and has climbed past 5%. Reasons cited: U.S. debt above $40 trillion and Fed rate hikes.",
+   "source": "CoinDesk",
+   "url": "https://www.coindesk.com/markets/2026/12/29/u-s-10-year-yield-is-on-track-to-end-the-year-above-5-for-the-first-time-since-2001"
   },
   {
-   "headline": "All eyes on Wednesday's Fed minutes",
-   "line": "The Fed raised rates twice in 2026 as core inflation ran at 3.4%, well above its 2% goal. Investors want clues on how many more hikes are coming in 2027.",
-   "source": "Reuters via Yahoo Finance",
-   "url": "https://finance.yahoo.com/economy/policy/articles/investors-eye-fed-minutes-close-012835991.html"
+   "headline": "Fed minutes due as dollar nears 22-month high",
+   "line": "The dollar is up more than 8% this year. Money markets have priced in at least two more Fed rate hikes next year, and today's minutes may show how many officials agree.",
+   "source": "Reuters via AOL",
+   "url": "https://www.aol.com/articles/asia-shares-stumble-dollar-steady-013048000.html"
   }
  ],
  "trends": [
   {
-   "title": "Rate hikes are back on the table",
-   "what": "The Fed raised rates twice this year. Traders now expect at least two more hikes in 2027, starting as soon as late January.",
-   "why": "Higher Fed rates usually mean higher rates on credit cards, car loans and business lines of credit. They also mean better rates on savings accounts and CDs.",
-   "risk": "Plans can change fast. Weak jobs data (employers cut 6,000 jobs in November) could push the Fed to slow down.",
+   "title": "Bond yields above 5%",
+   "what": "A yield is the yearly interest a bond pays, shown as a percent. The 10-year Treasury yield is near 5.06%, up about 0.9 points this year.",
+   "why": "Mortgage rates and many business loans follow this rate. It also means safer savings options like Treasury bills and CDs pay more than they did a year ago.",
+   "risk": "Bond prices fall when yields rise, so bond funds can lose value in the short run. Rates can also drop fast if the economy weakens.",
    "links": [
     {
-     "source": "Reuters via Yahoo Finance",
-     "url": "https://finance.yahoo.com/economy/policy/articles/investors-eye-fed-minutes-close-012835991.html"
+     "source": "CoinDesk",
+     "url": "https://www.coindesk.com/markets/2026/12/29/u-s-10-year-yield-is-on-track-to-end-the-year-above-5-for-the-first-time-since-2001"
     },
     {
-     "source": "AP via Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-advance-despite-losses-041735155.html"
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html"
     }
    ]
   },
   {
-   "title": "Tech stocks lead the swings",
-   "what": "Tech fell hardest in the fall on worries about AI data center spending, then led last week's rebound. It led Monday's dip again.",
-   "why": "Big tech makes up a large slice of popular index funds, funds that simply hold every stock in an index like the S&P 500. So tech moves can swing a whole retirement account.",
-   "risk": "New chip limits on China and heavy AI spending are still open questions. A fund that leans on a few big names can drop faster than the broad market.",
+   "title": "Cybersecurity stocks surge on AI fears",
+   "what": "A Goldman Sachs basket of U.S. cybersecurity stocks is up about 101% this year and 18% this month. The rally picked up in early December after a federal warning to speed up stronger encryption.",
+   "why": "Companies of all sizes are spending more to guard against AI-powered hacking. For small businesses, that also means security tools and insurance may cost more.",
+   "risk": "Stocks that double in a year can fall hard on any letdown. A fund focused on one industry swings far more than a broad index fund.",
    "links": [
     {
-     "source": "Reuters via Yahoo Finance",
-     "url": "https://finance.yahoo.com/economy/policy/articles/investors-eye-fed-minutes-close-012835991.html"
+     "source": "Reuters via AOL",
+     "url": "https://www.aol.com/articles/asia-shares-stumble-dollar-steady-013048000.html"
     },
     {
-     "source": "AP via WPTF",
-     "url": "https://www.wptf.com/2026/12/28/the-closing-bell-7/"
+     "source": "Proactive via Yahoo Finance",
+     "url": "https://finance.yahoo.com/technology/ai/articles/cybersecurity-stocks-surge-warning-over-174900540.html"
     }
    ]
   },
   {
-   "title": "Oil stays high on conflict news",
-   "what": "Brent crude, the global oil price benchmark, rose about 1% early Tuesday to near $89 a barrel. It was about $72 before the February strikes on Iran.",
-   "why": "Oil feeds into gas, shipping and heating costs for families and small businesses, and it has helped keep inflation high.",
-   "risk": "Oil can swing hard in either direction on headlines. Energy-only funds can move far more than the broad market.",
+   "title": "A strong dollar",
+   "what": "The U.S. dollar is up more than 8% against other major currencies in 2026 and sits near a 22-month high.",
+   "why": "A strong dollar makes foreign trips and imported goods cheaper for U.S. buyers. It can hurt U.S. companies that sell overseas.",
+   "risk": "Currency moves reverse without warning. Businesses that buy or sell abroad should price in that swing.",
    "links": [
     {
-     "source": "AP via Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-advance-despite-losses-041735155.html"
+     "source": "Reuters via AOL",
+     "url": "https://www.aol.com/articles/asia-shares-stumble-dollar-steady-013048000.html"
     },
     {
-     "source": "AP via WPTF",
-     "url": "https://www.wptf.com/2026/12/28/the-closing-bell-7/"
+     "source": "AP via Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-mixed-pullback-major-051001747.html"
     }
    ]
   }
  ],
- "lessonId": "expense",
+ "lessonId": "dca",
  "kidsTip": {
-  "title": "529 deadline: check your state before Dec. 31",
-  "line": "A 529 plan is an investment account for school costs that grows tax-free when used for education. Over 30 states give a state income tax deduction or credit for putting money in. Most require the money in by Dec. 31 to count for 2026. Georgia, Indiana, Kansas, Mississippi, Oklahoma, South Carolina and Wisconsin allow until April 15, 2027, and Iowa until April 30. The tax break usually applies only to your own state's plan, so look it up by your state's name.",
+  "title": "Kid had a job this year? Look at a custodial Roth IRA",
+  "line": "If your child earned money in 2026 from a W-2 job or work like babysitting or mowing lawns, they may be able to put that money in a Roth IRA. A parent opens and runs it as the custodian (the adult in charge) until the child takes over, usually at 18 or 21 depending on the state. The limit is the child's earned income or $7,500 for 2026, whichever is lower. Money grows tax-free for retirement. Ask your brokerage about the deadline for 2026 deposits.",
   "links": [
    {
-    "source": "Saving for College",
-    "url": "https://www.savingforcollege.com/article/529-plan-contribution-deadlines?"
+    "source": "Schwab: Roth IRA for kids",
+    "url": "https://www.schwab.com/learn/story/roth-ira-for-kids"
    },
    {
-    "source": "NerdWallet: 529 plans by state",
-    "url": "https://www.nerdwallet.com/investing/learn/529-plans-by-state"
+    "source": "Fidelity: Roth IRA for Kids",
+    "url": "https://fidelity.com/retirement-ira/roth-ira-kids"
    }
   ]
  },
  "business": {
-  "headline": "Three days left for year-end tax moves",
-  "line": "If you run a cash-basis business (you count income when paid and costs when you pay them), paying bills before Dec. 31 can lower your 2026 taxable profit. Equipment must be in use by Dec. 31 to be written off this year. A SEP IRA or Solo 401(k) can cut taxes too. Check your rules with a tax pro first.",
-  "source": "H&R Block",
-  "url": "https://www.hrblock.com/tax-center/newsroom/small-business/five-year-end-tax-planning/"
+  "headline": "The 1099 threshold rose to $2,000",
+  "line": "Starting with 2026 payments, you generally file Form 1099-NEC only for a contractor you paid $2,000 or more, up from $600. Forms go to the IRS and the worker by the end of January. Collect each contractor's W-9 (their name and tax ID form) now. Some states kept the $600 rule, so check yours.",
+  "source": "IRS: 2026 Form 1099-NEC instructions",
+  "url": "https://www.irs.gov/pub/irs-prior/i1099mec--2026.pdf"
  },
  "trumpAccounts": {
   "lastChecked": "2026-12-05",

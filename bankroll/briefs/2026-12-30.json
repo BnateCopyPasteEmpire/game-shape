@@ -1,0 +1,209 @@
+{
+ "date": "2026-12-30",
+ "edition": "weekday",
+ "asOf": "2026-12-30T06:30:00-05:00",
+ "snapshot": [
+  {
+   "name": "S&P 500",
+   "value": "7,393.40",
+   "changePct": -0.34,
+   "asOf": "Tue Dec 29 close; 2026 so far +8%",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-213323473.html"
+  },
+  {
+   "name": "Nasdaq",
+   "value": "24,936.33",
+   "changePct": -0.61,
+   "asOf": "Tue Dec 29 close; 2026 so far +7.3%",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-213323473.html"
+  },
+  {
+   "name": "Dow",
+   "value": "50,455.94",
+   "changePct": -0.05,
+   "asOf": "Tue Dec 29 close; 2026 so far +5%",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-213323473.html"
+  },
+  {
+   "name": "Russell 2000",
+   "value": "2,686.33",
+   "changePct": -0.22,
+   "asOf": "Tue Dec 29 close; 2026 so far +8.2%",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-213323473.html"
+  },
+  {
+   "name": "10-yr Treasury",
+   "value": "5.06%",
+   "changePct": null,
+   "asOf": "Tue Dec 29 trading, highest since early December",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html"
+  },
+  {
+   "name": "Oil (Brent crude)",
+   "value": "$87.54",
+   "changePct": -2.0,
+   "asOf": "Wed Dec 30, about 5:20 AM ET (per barrel)",
+   "source": "Reuters via AOL",
+   "url": "https://www.aol.com/articles/asia-shares-stumble-dollar-steady-013048000.html"
+  },
+  {
+   "name": "Oil (U.S. crude)",
+   "value": "$77.43",
+   "changePct": null,
+   "asOf": "Wed Dec 30, about 5:20 AM ET (down more than 1%)",
+   "source": "Reuters via AOL",
+   "url": "https://www.aol.com/articles/asia-shares-stumble-dollar-steady-013048000.html"
+  },
+  {
+   "name": "Gold",
+   "value": "$3,548.20",
+   "changePct": 0.2,
+   "asOf": "Wed Dec 30, about 5:20 AM ET (spot, per ounce)",
+   "source": "Reuters via AOL",
+   "url": "https://www.aol.com/articles/asia-shares-stumble-dollar-steady-013048000.html"
+  },
+  {
+   "name": "Bitcoin",
+   "value": "about $48,744",
+   "changePct": 0.47,
+   "asOf": "Wed Dec 30, 1:10 AM ET (CoinGecko price, 24-hour change)",
+   "source": "The Crypto Times",
+   "url": "https://www.cryptotimes.io/2026/12/30/bitcoin-price-today-50k-resistance-holds-amid-mixed-etf-flows-and-neutral-technicals/"
+  }
+ ],
+ "brief": [
+  "Stocks slipped again Tuesday. The S&P 500 fell 0.3% and the Nasdaq 0.6%, led by chip stocks. The S&P is still up about 8% for 2026.",
+  "The 10-year Treasury yield sits near 5.06%. It is on track to end a year above 5% for the first time since 2001, which keeps mortgage and loan rates high.",
+  "Today: notes (minutes) from the Fed's December meeting, when it raised rates. Traders expect at least two more hikes in 2027.",
+  "Oil fell about 2% early Wednesday, with Brent near $87.50 a barrel. Gold held near $3,548 an ounce and bitcoin near $48,700.",
+  "Money to-do: tomorrow, Dec. 31, is the last day for many 2026 tax moves. If you paid a contractor $2,000 or more this year, start gathering their info for a 1099."
+ ],
+ "topStories": [
+  {
+   "headline": "Chip stocks lead another down day",
+   "line": "Micron fell about 4.8% and Nvidia over 1% as a U.S. law limiting China's access to advanced chips takes effect Friday. Travel stocks also slipped after this week's Cuba strike.",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-mixed-pullback-major-051001747.html"
+  },
+  {
+   "headline": "10-year yield set for highest year-end since 2001",
+   "line": "The 10-year yield started 2026 near 4.16% and has climbed past 5%. Reasons cited: U.S. debt above $40 trillion and Fed rate hikes.",
+   "source": "CoinDesk",
+   "url": "https://www.coindesk.com/markets/2026/12/29/u-s-10-year-yield-is-on-track-to-end-the-year-above-5-for-the-first-time-since-2001"
+  },
+  {
+   "headline": "Fed minutes due as dollar nears 22-month high",
+   "line": "The dollar is up more than 8% this year. Money markets have priced in at least two more Fed rate hikes next year, and today's minutes may show how many officials agree.",
+   "source": "Reuters via AOL",
+   "url": "https://www.aol.com/articles/asia-shares-stumble-dollar-steady-013048000.html"
+  }
+ ],
+ "trends": [
+  {
+   "title": "Bond yields above 5%",
+   "what": "A yield is the yearly interest a bond pays, shown as a percent. The 10-year Treasury yield is near 5.06%, up about 0.9 points this year.",
+   "why": "Mortgage rates and many business loans follow this rate. It also means safer savings options like Treasury bills and CDs pay more than they did a year ago.",
+   "risk": "Bond prices fall when yields rise, so bond funds can lose value in the short run. Rates can also drop fast if the economy weakens.",
+   "links": [
+    {
+     "source": "CoinDesk",
+     "url": "https://www.coindesk.com/markets/2026/12/29/u-s-10-year-yield-is-on-track-to-end-the-year-above-5-for-the-first-time-since-2001"
+    },
+    {
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html"
+    }
+   ]
+  },
+  {
+   "title": "Cybersecurity stocks surge on AI fears",
+   "what": "A Goldman Sachs basket of U.S. cybersecurity stocks is up about 101% this year and 18% this month. The rally picked up in early December after a federal warning to speed up stronger encryption.",
+   "why": "Companies of all sizes are spending more to guard against AI-powered hacking. For small businesses, that also means security tools and insurance may cost more.",
+   "risk": "Stocks that double in a year can fall hard on any letdown. A fund focused on one industry swings far more than a broad index fund.",
+   "links": [
+    {
+     "source": "Reuters via AOL",
+     "url": "https://www.aol.com/articles/asia-shares-stumble-dollar-steady-013048000.html"
+    },
+    {
+     "source": "Proactive via Yahoo Finance",
+     "url": "https://finance.yahoo.com/technology/ai/articles/cybersecurity-stocks-surge-warning-over-174900540.html"
+    }
+   ]
+  },
+  {
+   "title": "A strong dollar",
+   "what": "The U.S. dollar is up more than 8% against other major currencies in 2026 and sits near a 22-month high.",
+   "why": "A strong dollar makes foreign trips and imported goods cheaper for U.S. buyers. It can hurt U.S. companies that sell overseas.",
+   "risk": "Currency moves reverse without warning. Businesses that buy or sell abroad should price in that swing.",
+   "links": [
+    {
+     "source": "Reuters via AOL",
+     "url": "https://www.aol.com/articles/asia-shares-stumble-dollar-steady-013048000.html"
+    },
+    {
+     "source": "AP via Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-mixed-pullback-major-051001747.html"
+    }
+   ]
+  }
+ ],
+ "lessonId": "dca",
+ "kidsTip": {
+  "title": "Kid had a job this year? Look at a custodial Roth IRA",
+  "line": "If your child earned money in 2026 from a W-2 job or work like babysitting or mowing lawns, they may be able to put that money in a Roth IRA. A parent opens and runs it as the custodian (the adult in charge) until the child takes over, usually at 18 or 21 depending on the state. The limit is the child's earned income or $7,500 for 2026, whichever is lower. Money grows tax-free for retirement. Ask your brokerage about the deadline for 2026 deposits.",
+  "links": [
+   {
+    "source": "Schwab: Roth IRA for kids",
+    "url": "https://www.schwab.com/learn/story/roth-ira-for-kids"
+   },
+   {
+    "source": "Fidelity: Roth IRA for Kids",
+    "url": "https://fidelity.com/retirement-ira/roth-ira-kids"
+   }
+  ]
+ },
+ "business": {
+  "headline": "The 1099 threshold rose to $2,000",
+  "line": "Starting with 2026 payments, you generally file Form 1099-NEC only for a contractor you paid $2,000 or more, up from $600. Forms go to the IRS and the worker by the end of January. Collect each contractor's W-9 (their name and tax ID form) now. Some states kept the $600 rule, so check yours.",
+  "source": "IRS: 2026 Form 1099-NEC instructions",
+  "url": "https://www.irs.gov/pub/irs-prior/i1099mec--2026.pdf"
+ },
+ "trumpAccounts": {
+  "lastChecked": "2026-12-05",
+  "facts": [
+   "Trump Accounts are a new type of IRA for kids under 18, created by the 2025 tax law. Contributions began July 4, 2026.",
+   "U.S. citizen kids born Jan 1, 2025 through Dec 31, 2028 with a valid Social Security number can get a one-time $1,000 deposit from the Treasury.",
+   "Kids born before 2025 can still have an account. They just don't get the $1,000.",
+   "Family and others can put in up to $5,000 a year per child. An employer can add up to $2,500 of that. The $1,000 Treasury deposit doesn't count toward the limit.",
+   "Money is invested in low-cost funds that track U.S. stock indexes.",
+   "Michael and Susan Dell pledged $250 for many kids 10 and under born before 2025.",
+   "Sign up with IRS Form 4547, online through your IRS account or with your tax return.",
+   "Scam warning: only use irs.gov or trumpaccounts.gov. Never pay anyone to open one."
+  ],
+  "links": [
+   {
+    "source": "IRS: Trump Accounts",
+    "url": "https://irs.gov/TrumpAccounts"
+   },
+   {
+    "source": "IRS: Form 4547 instructions",
+    "url": "https://www.irs.gov/instructions/i4547"
+   },
+   {
+    "source": "IRS guidance (Dec 2025)",
+    "url": "https://irs.gov/newsroom/treasury-irs-issue-guidance-on-trump-accounts-established-under-the-working-families-tax-cuts-notice-announces-upcoming-regulations"
+   },
+   {
+    "source": "Axios",
+    "url": "https://www.axios.com/2025/12/02/trump-accounts-form-michael-susan-dell"
+   }
+  ]
+ },
+ "disclaimer": "Education, not financial advice."
+}
