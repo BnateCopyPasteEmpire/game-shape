@@ -1,178 +1,166 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "edition": "weekday",
- "asOf": "2026-12-30T06:30:00-05:00",
+ "asOf": "2026-12-31T06:30:00-05:00",
  "snapshot": [
   {
    "name": "S&P 500",
-   "value": "7,393.40",
-   "changePct": -0.34,
-   "asOf": "Tue Dec 29 close; 2026 so far +8%",
-   "source": "AP via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-213323473.html"
+   "value": "7,331.44",
+   "changePct": -0.84,
+   "asOf": "Wed Dec 30 close; 2026 so far about +7.1%",
+   "source": "AP via KSAT",
+   "url": "https://www.ksat.com/business/2026/12/31/tokyo-and-some-other-asian-markets-are-closed-for-a-holiday-while-those-that-are-open-trade-mixed/"
   },
   {
    "name": "Nasdaq",
-   "value": "24,936.33",
-   "changePct": -0.61,
-   "asOf": "Tue Dec 29 close; 2026 so far +7.3%",
-   "source": "AP via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-213323473.html"
+   "value": "24,729.82",
+   "changePct": -0.83,
+   "asOf": "Wed Dec 30 close",
+   "source": "AP via KSAT",
+   "url": "https://www.ksat.com/business/2026/12/31/tokyo-and-some-other-asian-markets-are-closed-for-a-holiday-while-those-that-are-open-trade-mixed/"
   },
   {
    "name": "Dow",
-   "value": "50,455.94",
-   "changePct": -0.05,
-   "asOf": "Tue Dec 29 close; 2026 so far +5%",
-   "source": "AP via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-213323473.html"
+   "value": "49,962.51",
+   "changePct": -0.98,
+   "asOf": "Wed Dec 30 close",
+   "source": "AP via KSAT",
+   "url": "https://www.ksat.com/business/2026/12/31/tokyo-and-some-other-asian-markets-are-closed-for-a-holiday-while-those-that-are-open-trade-mixed/"
   },
   {
    "name": "Russell 2000",
-   "value": "2,686.33",
-   "changePct": -0.22,
-   "asOf": "Tue Dec 29 close; 2026 so far +8.2%",
-   "source": "AP via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-213323473.html"
+   "value": "2,645.17",
+   "changePct": -1.53,
+   "asOf": "Wed Dec 30 close",
+   "source": "Eurasia Business News",
+   "url": "https://eurasiabusinessnews.com/2026/12/31/stock-market-today-december-30-2026-wall-street-falls-for-a-third-day-after-hawkish-fed-minutes/"
   },
   {
    "name": "10-yr Treasury",
-   "value": "5.06%",
+   "value": "5.07%",
    "changePct": null,
-   "asOf": "Tue Dec 29 trading, highest since early December",
-   "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html"
+   "asOf": "Thu Dec 31, early Asian trading (steady)",
+   "source": "AP via KSAT",
+   "url": "https://www.ksat.com/business/2026/12/31/tokyo-and-some-other-asian-markets-are-closed-for-a-holiday-while-those-that-are-open-trade-mixed/"
   },
   {
    "name": "Oil (Brent crude)",
-   "value": "$87.54",
-   "changePct": -2.0,
-   "asOf": "Wed Dec 30, about 5:20 AM ET (per barrel)",
-   "source": "Reuters via AOL",
-   "url": "https://www.aol.com/articles/asia-shares-stumble-dollar-steady-013048000.html"
+   "value": "$88.83",
+   "changePct": 5.35,
+   "asOf": "Thu Dec 31, about 4 AM ET (per barrel)",
+   "source": "Euronews",
+   "url": "https://www.euronews.com/2026/12/31/oil-prices-jump-more-than-5-as-crude-heads-for-biggest-annual-gain-in-five-years"
   },
   {
    "name": "Oil (U.S. crude)",
-   "value": "$77.43",
-   "changePct": null,
-   "asOf": "Wed Dec 30, about 5:20 AM ET (down more than 1%)",
-   "source": "Reuters via AOL",
-   "url": "https://www.aol.com/articles/asia-shares-stumble-dollar-steady-013048000.html"
+   "value": "$80.58",
+   "changePct": 5.5,
+   "asOf": "Thu Dec 31, about 4 AM ET (per barrel)",
+   "source": "Euronews",
+   "url": "https://www.euronews.com/2026/12/31/oil-prices-jump-more-than-5-as-crude-heads-for-biggest-annual-gain-in-five-years"
   },
   {
    "name": "Gold",
-   "value": "$3,548.20",
-   "changePct": 0.2,
-   "asOf": "Wed Dec 30, about 5:20 AM ET (spot, per ounce)",
-   "source": "Reuters via AOL",
-   "url": "https://www.aol.com/articles/asia-shares-stumble-dollar-steady-013048000.html"
+   "value": "$3,522.00",
+   "changePct": -0.57,
+   "asOf": "Wed Dec 30, 4:38 PM ET (spot, per ounce)",
+   "source": "Eurasia Business News (Kitco data)",
+   "url": "https://eurasiabusinessnews.com/2026/12/31/stock-market-today-december-30-2026-wall-street-falls-for-a-third-day-after-hawkish-fed-minutes/"
   },
   {
    "name": "Bitcoin",
-   "value": "about $48,744",
-   "changePct": 0.47,
-   "asOf": "Wed Dec 30, 1:10 AM ET (CoinGecko price, 24-hour change)",
-   "source": "The Crypto Times",
-   "url": "https://www.cryptotimes.io/2026/12/30/bitcoin-price-today-50k-resistance-holds-amid-mixed-etf-flows-and-neutral-technicals/"
+   "value": "about $51,510",
+   "changePct": 5.5,
+   "asOf": "Wed Dec 30, about 8:30 PM ET",
+   "source": "Bloomberg via Swissinfo",
+   "url": "https://www.swissinfo.ch/eng/asian-stocks-drop-in-thin-trading,-oil-advances:-markets-wrap/92616744"
   }
  ],
  "brief": [
-  "Stocks slipped again Tuesday. The S&P 500 fell 0.3% and the Nasdaq 0.6%, led by chip stocks. The S&P is still up about 8% for 2026.",
-  "The 10-year Treasury yield sits near 5.06%. It is on track to end a year above 5% for the first time since 2001, which keeps mortgage and loan rates high.",
-  "Today: notes (minutes) from the Fed's December meeting, when it raised rates. Traders expect at least two more hikes in 2027.",
-  "Oil fell about 2% early Wednesday, with Brent near $87.50 a barrel. Gold held near $3,548 an ounce and bitcoin near $48,700.",
-  "Money to-do: tomorrow, Dec. 31, is the last day for many 2026 tax moves. If you paid a contractor $2,000 or more this year, start gathering their info for a 1099."
+  "Stocks fell a third straight day Wednesday. The S&P 500 lost 0.8% and the Dow about 1%. Smaller companies in the Russell 2000 fell 1.5%.",
+  "The Fed's meeting notes (minutes) showed almost all officials expect more rate hikes. That keeps loan, card and mortgage rates high into 2027.",
+  "Oil jumped more than 5% early Thursday after a report that the U.S. may resume strikes on Iran. Brent is up about 46% in 2026.",
+  "Today is the last trading day of 2026. U.S. stock and bond markets are closed Friday, Jan. 1, for New Year's Day.",
+  "Money to-do: today is the last day for many 2026 moves. Money put in a Trump Account counts only for the year it goes in, so 2026 gifts must land today."
  ],
  "topStories": [
   {
-   "headline": "Chip stocks lead another down day",
-   "line": "Micron fell about 4.8% and Nvidia over 1% as a U.S. law limiting China's access to advanced chips takes effect Friday. Travel stocks also slipped after this week's Cuba strike.",
-   "source": "AP via Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-mixed-pullback-major-051001747.html"
+   "headline": "Fed minutes point to more rate hikes",
+   "line": "Notes from the Fed's December meeting, where it raised rates to 4% to 4.25%, showed nearly all officials see more hikes ahead. Stocks slid after the release.",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
   },
   {
-   "headline": "10-year yield set for highest year-end since 2001",
-   "line": "The 10-year yield started 2026 near 4.16% and has climbed past 5%. Reasons cited: U.S. debt above $40 trillion and Fed rate hikes.",
-   "source": "CoinDesk",
-   "url": "https://www.coindesk.com/markets/2026/12/29/u-s-10-year-yield-is-on-track-to-end-the-year-above-5-for-the-first-time-since-2001"
+   "headline": "Oil heads for its best year since 2021",
+   "line": "Crude rose more than 5% Thursday on a report of possible new U.S. strikes on Iran. Brent is up about 46% this year and U.S. crude about 40%.",
+   "source": "Euronews",
+   "url": "https://www.euronews.com/2026/12/31/oil-prices-jump-more-than-5-as-crude-heads-for-biggest-annual-gain-in-five-years"
   },
   {
-   "headline": "Fed minutes due as dollar nears 22-month high",
-   "line": "The dollar is up more than 8% this year. Money markets have priced in at least two more Fed rate hikes next year, and today's minutes may show how many officials agree.",
-   "source": "Reuters via AOL",
-   "url": "https://www.aol.com/articles/asia-shares-stumble-dollar-steady-013048000.html"
+   "headline": "Chip stocks drag ahead of a new China rule",
+   "line": "Chipmakers fell before a U.S. law limiting China's access to advanced chips takes effect Friday. Nvidia is down about 27% in 2026.",
+   "source": "AP via KSAT",
+   "url": "https://www.ksat.com/business/2026/12/31/tokyo-and-some-other-asian-markets-are-closed-for-a-holiday-while-those-that-are-open-trade-mixed/"
   }
  ],
  "trends": [
   {
-   "title": "Bond yields above 5%",
-   "what": "A yield is the yearly interest a bond pays, shown as a percent. The 10-year Treasury yield is near 5.06%, up about 0.9 points this year.",
-   "why": "Mortgage rates and many business loans follow this rate. It also means safer savings options like Treasury bills and CDs pay more than they did a year ago.",
-   "risk": "Bond prices fall when yields rise, so bond funds can lose value in the short run. Rates can also drop fast if the economy weakens.",
+   "title": "Rate hikes headed into 2027",
+   "what": "The Fed raised its key rate twice in 2026. Its officials expect two to three more hikes in 2027, and traders put strong odds on one in late January.",
+   "why": "Credit card, car loan and business loan rates follow the Fed. Savers can still earn more on high-yield savings, CDs and Treasury bills.",
+   "risk": "Plans can change fast. A weak jobs report on Jan. 8 or a soft inflation report on Jan. 13 could change the outlook.",
    "links": [
-    {
-     "source": "CoinDesk",
-     "url": "https://www.coindesk.com/markets/2026/12/29/u-s-10-year-yield-is-on-track-to-end-the-year-above-5-for-the-first-time-since-2001"
-    },
     {
      "source": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html"
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
+    },
+    {
+     "source": "investingLive",
+     "url": "https://investinglive.com/central-banks/fed-minutes-preview-three-things-to-watch-as-markets-bet-on-a-january-rate-hike/"
     }
    ]
   },
   {
-   "title": "Cybersecurity stocks surge on AI fears",
-   "what": "A Goldman Sachs basket of U.S. cybersecurity stocks is up about 101% this year and 18% this month. The rally picked up in early December after a federal warning to speed up stronger encryption.",
-   "why": "Companies of all sizes are spending more to guard against AI-powered hacking. For small businesses, that also means security tools and insurance may cost more.",
-   "risk": "Stocks that double in a year can fall hard on any letdown. A fund focused on one industry swings far more than a broad index fund.",
+   "title": "Energy's big year",
+   "what": "Oil prices are on track for their biggest yearly gain in five years, driven by the conflict involving Iran and limits on ship traffic near the Gulf.",
+   "why": "Higher oil feeds into gas, shipping and heating costs. Small businesses that drive a lot or ship goods feel it first.",
+   "risk": "Oil can drop as fast as it rose if tensions ease. A fund focused on one industry, like energy, swings far more than a broad index fund that holds many industries.",
    "links": [
     {
-     "source": "Reuters via AOL",
-     "url": "https://www.aol.com/articles/asia-shares-stumble-dollar-steady-013048000.html"
+     "source": "Euronews",
+     "url": "https://www.euronews.com/2026/12/31/oil-prices-jump-more-than-5-as-crude-heads-for-biggest-annual-gain-in-five-years"
     },
     {
-     "source": "Proactive via Yahoo Finance",
-     "url": "https://finance.yahoo.com/technology/ai/articles/cybersecurity-stocks-surge-warning-over-174900540.html"
-    }
-   ]
-  },
-  {
-   "title": "A strong dollar",
-   "what": "The U.S. dollar is up more than 8% against other major currencies in 2026 and sits near a 22-month high.",
-   "why": "A strong dollar makes foreign trips and imported goods cheaper for U.S. buyers. It can hurt U.S. companies that sell overseas.",
-   "risk": "Currency moves reverse without warning. Businesses that buy or sell abroad should price in that swing.",
-   "links": [
-    {
-     "source": "Reuters via AOL",
-     "url": "https://www.aol.com/articles/asia-shares-stumble-dollar-steady-013048000.html"
-    },
-    {
-     "source": "AP via Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-mixed-pullback-major-051001747.html"
+     "source": "Bloomberg via Swissinfo",
+     "url": "https://www.swissinfo.ch/eng/asian-stocks-drop-in-thin-trading,-oil-advances:-markets-wrap/92616744"
     }
    ]
   }
  ],
- "lessonId": "dca",
+ "lessonId": "compound",
  "kidsTip": {
-  "title": "Kid had a job this year? Look at a custodial Roth IRA",
-  "line": "If your child earned money in 2026 from a W-2 job or work like babysitting or mowing lawns, they may be able to put that money in a Roth IRA. A parent opens and runs it as the custodian (the adult in charge) until the child takes over, usually at 18 or 21 depending on the state. The limit is the child's earned income or $7,500 for 2026, whichever is lower. Money grows tax-free for retirement. Ask your brokerage about the deadline for 2026 deposits.",
+  "title": "Trump Account gifts for 2026 must go in today",
+  "line": "Unlike a regular IRA, a contribution to a Trump Account counts only for the year it is made. A deposit in January can't be counted for 2026. Family, friends and employers can put in up to $5,000 a year per child. If your child's account isn't claimed yet, a parent or guardian claims it in the official Trump Accounts app.",
   "links": [
    {
-    "source": "Schwab: Roth IRA for kids",
-    "url": "https://www.schwab.com/learn/story/roth-ira-for-kids"
+    "source": "Iowa State CALT: Understanding Trump Accounts",
+    "url": "https://www.calt.iastate.edu/post/understanding-trump-accounts"
    },
    {
-    "source": "Fidelity: Roth IRA for Kids",
-    "url": "https://fidelity.com/retirement-ira/roth-ira-kids"
+    "source": "U.S. Treasury: 10 million accounts claimed",
+    "url": "https://content.govdelivery.com/accounts/USTREAS/bulletins/4376590"
+   },
+   {
+    "source": "IRS: Trump Accounts",
+    "url": "https://irs.gov/trumpaccounts"
    }
   ]
  },
  "business": {
-  "headline": "The 1099 threshold rose to $2,000",
-  "line": "Starting with 2026 payments, you generally file Form 1099-NEC only for a contractor you paid $2,000 or more, up from $600. Forms go to the IRS and the worker by the end of January. Collect each contractor's W-9 (their name and tax ID form) now. Some states kept the $600 rule, so check yours.",
-  "source": "IRS: 2026 Form 1099-NEC instructions",
-  "url": "https://www.irs.gov/pub/irs-prior/i1099mec--2026.pdf"
+  "headline": "2027 business mileage rate: 76.5 cents a mile",
+  "line": "Starting Jan. 1, the IRS standard rate for business driving rises to 76.5 cents a mile. Start a fresh mileage log tomorrow with date, miles and purpose. Owned vehicles must use the standard rate in their first business year to keep that option later.",
+  "source": "IRS",
+  "url": "https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-765-cents-per-mile-for-2027"
  },
  "trumpAccounts": {
   "lastChecked": "2026-12-05",

@@ -1,0 +1,197 @@
+{
+ "date": "2026-12-31",
+ "edition": "weekday",
+ "asOf": "2026-12-31T06:30:00-05:00",
+ "snapshot": [
+  {
+   "name": "S&P 500",
+   "value": "7,331.44",
+   "changePct": -0.84,
+   "asOf": "Wed Dec 30 close; 2026 so far about +7.1%",
+   "source": "AP via KSAT",
+   "url": "https://www.ksat.com/business/2026/12/31/tokyo-and-some-other-asian-markets-are-closed-for-a-holiday-while-those-that-are-open-trade-mixed/"
+  },
+  {
+   "name": "Nasdaq",
+   "value": "24,729.82",
+   "changePct": -0.83,
+   "asOf": "Wed Dec 30 close",
+   "source": "AP via KSAT",
+   "url": "https://www.ksat.com/business/2026/12/31/tokyo-and-some-other-asian-markets-are-closed-for-a-holiday-while-those-that-are-open-trade-mixed/"
+  },
+  {
+   "name": "Dow",
+   "value": "49,962.51",
+   "changePct": -0.98,
+   "asOf": "Wed Dec 30 close",
+   "source": "AP via KSAT",
+   "url": "https://www.ksat.com/business/2026/12/31/tokyo-and-some-other-asian-markets-are-closed-for-a-holiday-while-those-that-are-open-trade-mixed/"
+  },
+  {
+   "name": "Russell 2000",
+   "value": "2,645.17",
+   "changePct": -1.53,
+   "asOf": "Wed Dec 30 close",
+   "source": "Eurasia Business News",
+   "url": "https://eurasiabusinessnews.com/2026/12/31/stock-market-today-december-30-2026-wall-street-falls-for-a-third-day-after-hawkish-fed-minutes/"
+  },
+  {
+   "name": "10-yr Treasury",
+   "value": "5.07%",
+   "changePct": null,
+   "asOf": "Thu Dec 31, early Asian trading (steady)",
+   "source": "AP via KSAT",
+   "url": "https://www.ksat.com/business/2026/12/31/tokyo-and-some-other-asian-markets-are-closed-for-a-holiday-while-those-that-are-open-trade-mixed/"
+  },
+  {
+   "name": "Oil (Brent crude)",
+   "value": "$88.83",
+   "changePct": 5.35,
+   "asOf": "Thu Dec 31, about 4 AM ET (per barrel)",
+   "source": "Euronews",
+   "url": "https://www.euronews.com/2026/12/31/oil-prices-jump-more-than-5-as-crude-heads-for-biggest-annual-gain-in-five-years"
+  },
+  {
+   "name": "Oil (U.S. crude)",
+   "value": "$80.58",
+   "changePct": 5.5,
+   "asOf": "Thu Dec 31, about 4 AM ET (per barrel)",
+   "source": "Euronews",
+   "url": "https://www.euronews.com/2026/12/31/oil-prices-jump-more-than-5-as-crude-heads-for-biggest-annual-gain-in-five-years"
+  },
+  {
+   "name": "Gold",
+   "value": "$3,522.00",
+   "changePct": -0.57,
+   "asOf": "Wed Dec 30, 4:38 PM ET (spot, per ounce)",
+   "source": "Eurasia Business News (Kitco data)",
+   "url": "https://eurasiabusinessnews.com/2026/12/31/stock-market-today-december-30-2026-wall-street-falls-for-a-third-day-after-hawkish-fed-minutes/"
+  },
+  {
+   "name": "Bitcoin",
+   "value": "about $51,510",
+   "changePct": 5.5,
+   "asOf": "Wed Dec 30, about 8:30 PM ET",
+   "source": "Bloomberg via Swissinfo",
+   "url": "https://www.swissinfo.ch/eng/asian-stocks-drop-in-thin-trading,-oil-advances:-markets-wrap/92616744"
+  }
+ ],
+ "brief": [
+  "Stocks fell a third straight day Wednesday. The S&P 500 lost 0.8% and the Dow about 1%. Smaller companies in the Russell 2000 fell 1.5%.",
+  "The Fed's meeting notes (minutes) showed almost all officials expect more rate hikes. That keeps loan, card and mortgage rates high into 2027.",
+  "Oil jumped more than 5% early Thursday after a report that the U.S. may resume strikes on Iran. Brent is up about 46% in 2026.",
+  "Today is the last trading day of 2026. U.S. stock and bond markets are closed Friday, Jan. 1, for New Year's Day.",
+  "Money to-do: today is the last day for many 2026 moves. Money put in a Trump Account counts only for the year it goes in, so 2026 gifts must land today."
+ ],
+ "topStories": [
+  {
+   "headline": "Fed minutes point to more rate hikes",
+   "line": "Notes from the Fed's December meeting, where it raised rates to 4% to 4.25%, showed nearly all officials see more hikes ahead. Stocks slid after the release.",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
+  },
+  {
+   "headline": "Oil heads for its best year since 2021",
+   "line": "Crude rose more than 5% Thursday on a report of possible new U.S. strikes on Iran. Brent is up about 46% this year and U.S. crude about 40%.",
+   "source": "Euronews",
+   "url": "https://www.euronews.com/2026/12/31/oil-prices-jump-more-than-5-as-crude-heads-for-biggest-annual-gain-in-five-years"
+  },
+  {
+   "headline": "Chip stocks drag ahead of a new China rule",
+   "line": "Chipmakers fell before a U.S. law limiting China's access to advanced chips takes effect Friday. Nvidia is down about 27% in 2026.",
+   "source": "AP via KSAT",
+   "url": "https://www.ksat.com/business/2026/12/31/tokyo-and-some-other-asian-markets-are-closed-for-a-holiday-while-those-that-are-open-trade-mixed/"
+  }
+ ],
+ "trends": [
+  {
+   "title": "Rate hikes headed into 2027",
+   "what": "The Fed raised its key rate twice in 2026. Its officials expect two to three more hikes in 2027, and traders put strong odds on one in late January.",
+   "why": "Credit card, car loan and business loan rates follow the Fed. Savers can still earn more on high-yield savings, CDs and Treasury bills.",
+   "risk": "Plans can change fast. A weak jobs report on Jan. 8 or a soft inflation report on Jan. 13 could change the outlook.",
+   "links": [
+    {
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
+    },
+    {
+     "source": "investingLive",
+     "url": "https://investinglive.com/central-banks/fed-minutes-preview-three-things-to-watch-as-markets-bet-on-a-january-rate-hike/"
+    }
+   ]
+  },
+  {
+   "title": "Energy's big year",
+   "what": "Oil prices are on track for their biggest yearly gain in five years, driven by the conflict involving Iran and limits on ship traffic near the Gulf.",
+   "why": "Higher oil feeds into gas, shipping and heating costs. Small businesses that drive a lot or ship goods feel it first.",
+   "risk": "Oil can drop as fast as it rose if tensions ease. A fund focused on one industry, like energy, swings far more than a broad index fund that holds many industries.",
+   "links": [
+    {
+     "source": "Euronews",
+     "url": "https://www.euronews.com/2026/12/31/oil-prices-jump-more-than-5-as-crude-heads-for-biggest-annual-gain-in-five-years"
+    },
+    {
+     "source": "Bloomberg via Swissinfo",
+     "url": "https://www.swissinfo.ch/eng/asian-stocks-drop-in-thin-trading,-oil-advances:-markets-wrap/92616744"
+    }
+   ]
+  }
+ ],
+ "lessonId": "compound",
+ "kidsTip": {
+  "title": "Trump Account gifts for 2026 must go in today",
+  "line": "Unlike a regular IRA, a contribution to a Trump Account counts only for the year it is made. A deposit in January can't be counted for 2026. Family, friends and employers can put in up to $5,000 a year per child. If your child's account isn't claimed yet, a parent or guardian claims it in the official Trump Accounts app.",
+  "links": [
+   {
+    "source": "Iowa State CALT: Understanding Trump Accounts",
+    "url": "https://www.calt.iastate.edu/post/understanding-trump-accounts"
+   },
+   {
+    "source": "U.S. Treasury: 10 million accounts claimed",
+    "url": "https://content.govdelivery.com/accounts/USTREAS/bulletins/4376590"
+   },
+   {
+    "source": "IRS: Trump Accounts",
+    "url": "https://irs.gov/trumpaccounts"
+   }
+  ]
+ },
+ "business": {
+  "headline": "2027 business mileage rate: 76.5 cents a mile",
+  "line": "Starting Jan. 1, the IRS standard rate for business driving rises to 76.5 cents a mile. Start a fresh mileage log tomorrow with date, miles and purpose. Owned vehicles must use the standard rate in their first business year to keep that option later.",
+  "source": "IRS",
+  "url": "https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-765-cents-per-mile-for-2027"
+ },
+ "trumpAccounts": {
+  "lastChecked": "2026-12-05",
+  "facts": [
+   "Trump Accounts are a new type of IRA for kids under 18, created by the 2025 tax law. Contributions began July 4, 2026.",
+   "U.S. citizen kids born Jan 1, 2025 through Dec 31, 2028 with a valid Social Security number can get a one-time $1,000 deposit from the Treasury.",
+   "Kids born before 2025 can still have an account. They just don't get the $1,000.",
+   "Family and others can put in up to $5,000 a year per child. An employer can add up to $2,500 of that. The $1,000 Treasury deposit doesn't count toward the limit.",
+   "Money is invested in low-cost funds that track U.S. stock indexes.",
+   "Michael and Susan Dell pledged $250 for many kids 10 and under born before 2025.",
+   "Sign up with IRS Form 4547, online through your IRS account or with your tax return.",
+   "Scam warning: only use irs.gov or trumpaccounts.gov. Never pay anyone to open one."
+  ],
+  "links": [
+   {
+    "source": "IRS: Trump Accounts",
+    "url": "https://irs.gov/TrumpAccounts"
+   },
+   {
+    "source": "IRS: Form 4547 instructions",
+    "url": "https://www.irs.gov/instructions/i4547"
+   },
+   {
+    "source": "IRS guidance (Dec 2025)",
+    "url": "https://irs.gov/newsroom/treasury-irs-issue-guidance-on-trump-accounts-established-under-the-working-families-tax-cuts-notice-announces-upcoming-regulations"
+   },
+   {
+    "source": "Axios",
+    "url": "https://www.axios.com/2025/12/02/trump-accounts-form-michael-susan-dell"
+   }
+  ]
+ },
+ "disclaimer": "Education, not financial advice."
+}
