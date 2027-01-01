@@ -25,7 +25,7 @@ if(q.get("me")==="brett"){ls.setItem("gs_owner","brett");return;}
 var own=ls.getItem("gs_owner");if(own&&own!=="brett"&&ok(own)){window.__GS_GONE=1;location.replace("/"+own+"/");return;}if(own)return;
 var r=null;try{r=JSON.parse(ls.getItem("gameShape_v1")||"null")}catch(e){}var days=r&&r.logs?Object.keys(r.logs).length:0;if(days>3)return;
 var o=[];for(var i=0;i<ls.length;i++){var m=/^gameShape_([a-z0-9-]+)_v1$/.exec(ls.key(i)||"");if(m)o.push(m[1]);}
-if(o.length===1){window.__GS_GONE=1;ls.setItem("gs_owner",o[0]);location.replace("/"+o[0]+"/");return;}
+if(o.length===1){var h=/^p[a-z0-9]{8}$/.test(o[0])?"league":o[0];window.__GS_GONE=1;ls.setItem("gs_owner",h);location.replace("/"+h+"/");return;}
 window.__GS_ASK=1;}catch(e){}})();</script>
 <link rel="manifest" href="manifest.json" id="mfLink">
 <script>if(window.__GS_PID){document.getElementById("mfLink").href="manifest-"+window.__GS_PID+".json";}</script>
@@ -83,6 +83,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-o
 .tr-btns{display:flex;gap:8px;align-items:center}
 .iconbtn.fl-launch{padding:0;overflow:hidden;background:transparent;border:none;box-shadow:0 4px 14px rgba(240,170,0,.28)}
 .iconbtn.fl-launch img{width:100%;height:100%;display:block}
+html.joiner .fl-launch{display:none!important}
 .menu .mi img{width:26px;height:26px;border-radius:7px;display:block}
 @font-face{font-family:"BRFont";src:url(fonts/montserrat-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 .brf{position:fixed;inset:0;z-index:10001;overflow:hidden;background:radial-gradient(circle at 50% 42%,#0f3a1d 0,#06140b 55%,#030a06 100%);display:grid;place-items:center;opacity:0;transition:opacity .18s ease}
@@ -1000,6 +1001,7 @@ button.scr-t{background:none;border:0;padding:4px 0;text-align:left;color:inheri
 <div id="updateBar" class="hidden"></div>
 <script src="schedule-lib.js"></script>
 <script src="profiles.js"></script>
+<script src="join-profile.js"></script>
 <input type="file" id="importFile" accept="application/json,.json" class="hidden">
 
 <script>
@@ -1058,8 +1060,9 @@ const IDENTITY = [
 
 
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
-const APP_VERSION = "3.18.0";
+const APP_VERSION = "3.19.0";
 const CHANGELOG = {
+  "3.19.0": ["League join link: invited friends answer a few questions on their own phone and get their own plan on the same board."],
   "3.18.0": ["One league: Brett, Mark, Will, Nick, and more to come. Season 2 starts Monday, January 4 and runs through March 31. Everybody starts at 0.", "Season 1 closes at the end of Friday, January 1. Saturday and Sunday are a test run on the new points. Nothing counts until Monday.", "A perfect day is 300 now. A full workout is 60 and the 15-min is 30. Water is 50 oz = 15, 70 oz = 30, 100 oz = 50. Practice, a game, a run and a bike all share one 50-point cardio spot. Everything else stays the same.", "Most points in the month takes the Golden Game Shape Badge. Medals and badges are worth 0 points now. So are books you buy or finish.", "New trophy room with 12 trophies to chase. Tap More, then Trophy room.", "Weekly medals are Gold, Silver and Bronze. The poop is gone.", "Your cart is now a Game Shape cart. Copy the list or save it as a PDF and shop anywhere.", "Care and stretch routines cover any sore spot or old injury."],
   "3.17.1": ["Practice moved to Wed Dec 30. Anyone on the crew can now move a week's practice: tap Move on Today."],
   "3.17.0": ["Suggested by our very own EPC Tropics: simpler workouts. Warm-ups are now 4 moves and cool-downs 3, with one tap to check off the whole block. Want the long version? Tap Full.", "Suggested by our very own EPC Tropics: Swap any move. Tap ⇄ Swap on an exercise for moves that hit the same muscles with your equipment, or remove it for today.", "Suggested by our very own EPC Tropics: make it your own. + Add exercise to any workout, then 💾 Save as mine. Your saved workouts show up under Change, and you can set one for the same day every week.", "Training at home? Check your equipment once and every move fits what you have."],
@@ -1573,6 +1576,18 @@ const RED_FLAGS = [
 /* ---------------------------- STORAGE ---------------------------- */
 const PERSON = window.GS_PERSON || null, PID = PERSON ? PERSON.id : "brett";
 const ME = PERSON || window.GS_SELF || null;
+const isJoiner = !!(PERSON && PERSON.joined);   // came in through the league join link (join-profile.js)
+if (isJoiner && PERSON.tpl) Object.assign(TPL, PERSON.tpl);
+if (isJoiner) document.documentElement.classList.add("joiner");
+/* Joiners read the same food guides without Brett's own notes (his iron, his calves). */
+if (isJoiner) {
+  const tidy = t => t.replace(/,? (?:with )?creatine/g, "").replace("Sore calves?", "Sore legs?").replace("Calves cramp", "Legs cramp");
+  TIPS.LEG_DAY = TIPS.LEG_DAY.map(tidy); TIPS.PRE_COURT = TIPS.PRE_COURT.map(tidy);
+  BREAKFASTS.forEach(m => { m.d = tidy(m.d); });
+  const sup = PLAYBOOK.findIndex(p => p.n.indexOf("Supplements") === 0); if (sup >= 0) PLAYBOOK.splice(sup, 1);
+  PLAYBOOK.forEach(p => { p.items = p.items.filter(x => x.indexOf("Creatine") !== 0).map(tidy); });
+  DRINKS.forEach(d => { if (d[0] === "Coffee") d[1] = "Fine before 1:00 PM."; else if (d[0] === "Sugary drinks") d[1] = "Out. Water or sparkling water instead."; });
+}
 /* One league (v3.18.0). Season 2 starts Monday, January 4, 2027: Brett, Mark, Will and Nick, same rules for everybody.
    Inside the code, "bro" = Season 2 rules and board, "crew" = Season 1 (Brett, Mark, Will, old rules, ends January 1).
    New points start January 2 as a test run, the season counts from January 4. Both flip by themselves. Nick has no Season 1, so he gets the new screens right away. */
@@ -1580,8 +1595,8 @@ const S2_START = "2027-01-04", NEW_FROM = "2027-01-02", isNick = !!(PERSON && PE
 let LEAGUE = null;   // set only inside withLeague()
 const curLeague = () => LEAGUE || (isNick || todayStr() >= NEW_FROM ? "bro" : "crew");
 const isBro = () => curLeague() === "bro";
-const isNew = s => isBro() && (s || todayStr()) >= NEW_FROM;   // which point values a day gets
-const testRun = () => { const t = todayStr(); return t >= NEW_FROM && t < S2_START; };
+const isNew = s => isBro() && (isJoiner || (s || todayStr()) >= NEW_FROM);   // which point values a day gets
+const testRun = () => { const t = todayStr(); return (isJoiner || t >= NEW_FROM) && t < S2_START; };
 const SPARTAN_IMG = "month-badge.webp";   // v3.18.0: the monthly Golden Game Shape Badge. Brett is sending the real art
 function brand(h) {
   if (!h) return h;
@@ -1599,7 +1614,7 @@ const KEY = PID === "brett" ? "gameShape_v1" : "gameShape_" + PID + "_v1", SCHEM
   if (!PERSON) return;
   try {
     const q = new URLSearchParams(location.search), ls0 = localStorage, FRESH = "1220b";
-    const auto = PERSON.league === "bro" && ls0.getItem("gs_fresh_" + PID) !== FRESH && !!ls0.getItem(KEY);   // Brett's preview from before Dec 20 evening: wipe once
+    const auto = PERSON.league === "bro" && !PERSON.joined && ls0.getItem("gs_fresh_" + PID) !== FRESH && !!ls0.getItem(KEY);   // Brett's preview from before Dec 20 evening: wipe once
     if (PERSON.league === "bro") ls0.setItem("gs_fresh_" + PID, FRESH);
     if (q.get("reset") !== "1" && !auto) return;
     const ls = localStorage, moved = ls.getItem("gameShape_v1_moved_" + PID);
@@ -1626,6 +1641,7 @@ function fresh() {
 }
 function applyPerson(d) {
   if (!PERSON) return d;
+  if (PERSON.joined) d.profile = {};   // nothing of anybody else's (weight, age, team)
   Object.assign(d.profile, clone(PERSON.profile || {}));
   if (PERSON.programStart) d.programStart = PERSON.programStart;
   if (PERSON.supplements) d.supplements = clone(PERSON.supplements);
@@ -1634,6 +1650,25 @@ function applyPerson(d) {
   if (PERSON.readsSpicy !== undefined) d.reads.spicy = !!PERSON.readsSpicy;
   if (PERSON.custom) d.custom = clone(PERSON.custom);
   if (PERSON.noTeam) { d.games = []; d.events = []; d.practice = { weekday: -1, start: "19:00", end: "21:00", location: "" }; d.profile.team = ""; }
+  if (PERSON.joined) applyJoin(d);
+  return d;
+}
+/* What a joiner answered: the sore spots back off for 3 workouts, and no startup prompts that are already answered. */
+function applyJoin(d) {
+  const t = todayStr(), track = AREAS.map(a => a[0]), issues = {};
+  (PERSON.aches || []).forEach(k => { issues[k === "wrist" ? "arm" : k] = { r: 4, note: "" }; });
+  d.pain = d.pain || {};
+  Object.keys(d.pain).forEach(k => { if (d.pain[k].join) delete d.pain[k]; });
+  Object.keys(issues).forEach(k => { if (track.includes(k) && !d.pain[k]) d.pain[k] = { left: 3, level: 4, since: t, join: 1 }; });
+  d.meta.health = { date: t, hurt: Object.keys(issues).length > 0, issues };
+  d.meta.eqAsk = "3.17"; d.meta.lastBackup = d.meta.lastBackup || t; d.meta.joinRev = PERSON.rev;
+}
+/* They changed their answers on /join: rebuild the plan, keep what they logged and anything they added. */
+function rejoin(d) {
+  if (!isJoiner || d.meta.joinRev === PERSON.rev) return d;
+  const keep = { events: d.events, games: d.games, affirmations: d.affirmations };
+  applyPerson(d);
+  Object.keys(keep).forEach(k => { if (keep[k] !== undefined) d[k] = keep[k]; });
   return d;
 }
 function migrate(d) {
@@ -1645,7 +1680,7 @@ function migrate(d) {
   d.schemaVersion = SCHEMA;
   return d;
 }
-function load() { try { const r = localStorage.getItem(KEY); if (r) return migrate(JSON.parse(r)); } catch (e) {} return applyPerson(fresh()); }
+function load() { try { const r = localStorage.getItem(KEY); if (r) return rejoin(migrate(JSON.parse(r))); } catch (e) {} return applyPerson(fresh()); }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); if (typeof queueScore === "function") queueScore(); if (typeof trophySoon === "function") trophySoon(); } catch (e) { toast("Could not save. Export a backup."); } }
 
 /* ---------------------------- DATES (local, no UTC drift) ---------------------------- */
@@ -1693,6 +1728,8 @@ function courtOn(s) {
     ev.push({ type: "practice", kind: "practice", date: s, start: S.practice.start, end: S.practice.end, label: "Practice", gym: S.practice.location });
   if (pMoveTo(s) && !ev.some(e => e.kind === "practice") && !S.practiceSkips.includes(s))
     ev.push({ type: "practice", kind: "practice", date: s, start: S.practice.start || "19:00", end: S.practice.end || "21:00", label: "Practice (moved)", gym: S.practice.location, moved: true });
+  if (isJoiner && (PERSON.sportDays || []).includes(dow(s)) && !(S.practiceSkips || []).includes(s))
+    ev.push({ type: "practice", kind: "practice", date: s, start: PERSON.sportTime, end: fromMin(toMin(PERSON.sportTime) + 90), label: PERSON.sportName, gym: "" });
   return ev.sort((a, b) => toMin(a.start) - toMin(b.start));
 }
 function baseType(s) {
@@ -1872,6 +1909,11 @@ function playerHTML(id) {
   <div class="card"><div class="row between"><b>This week</b><span class="small muted">🔥 ${h.streak || 0}-day streak</span></div><div style="margin-top:8px">${days}</div></div>`;
 }
 function planKey(info) {
+  if (isJoiner && (info.type === "GAME_DAY" || info.type === "PRACTICE_DAY")) {
+    if (PERSON.health) return "J_WALK";
+    const own = PERSON.liftOnSport && PERSON.weekPlan[dow(info.date)];
+    return own && own !== "J_REST" ? own : "J_SPORT";
+  }
   if (info.date >= COURT_FROM && (info.type === "GAME_DAY" || info.type === "PRACTICE_DAY")) return info.type === "GAME_DAY" ? "COURT_GAME" : "COURT_PRACTICE";
   if (PERSON && PERSON.weekPlan) {
     if (info.type === "GAME_DAY") return PERSON.gameTpl || "GAME_DAY";
@@ -1905,6 +1947,7 @@ function hiReps(ex) {
 }
 /* Where you train changes the exercises. Each machine move has ordered backups; the first one not already in the session is used. */
 const LOCS = { home: "Home", brett: "Brett's Gym", ymca: "YMCA" };
+if (isJoiner) { LOCS.ymca = "Gym"; delete LOCS.brett; }
 /* Equipment: what each place has, what each move needs (any one item in a group), and muscle-matched backups in order. */
 const EQUIP_OPTS = [["db", "Dumbbells"], ["kb", "Kettlebells"], ["bench", "Bench"], ["pullup", "Pull-up bar"], ["bands", "Resistance bands"], ["barbell", "Barbell + rack"], ["smith", "Smith machine"], ["legmachine", "Leg curl / extension"], ["cable", "Cable machine"], ["mb", "Medicine ball"], ["treadmill", "Treadmill"], ["bike", "Bike"], ["roller", "Foam roller"]];
 const DB_OPTS = [10, 15, 20, 25, 30, 35, 40, 50, 60];
@@ -1987,6 +2030,7 @@ function buildSession(s, mvd) {
     if (id === "AGIL") { const a = ph.agil === 0 ? ["sl_balance"] : ph.agil === 1 ? ["lat_shuffle", "hurdle_step"] : ["first_step", "bench_jump"]; a.forEach(x => slots.push([x, null])); return; }
     slots.push([id, fixed]);
   });
+  if (isJoiner && PERSON.mainCount && T.byLoc && !(myPick && myPick.length)) slots = slots.slice(0, PERSON.mainCount);
   let main = slots.map(([id, fixed]) => {
     const r = resolveEx(id, ph.wk), ex = LIB[r.id];
     let sets = fixed || ph.sets; if (!fixed && info.moderate) sets = Math.max(2, sets - 1);
@@ -1996,7 +2040,7 @@ function buildSession(s, mvd) {
   const loc = todayLoc(s); if (loc) main = locSwap(main, loc); if (loc === "ymca" && !PERSON) main = ymcaUp(main, info);
   const lgM = S.logs[s]; main = applyMine(main, lgM); ((lgM && lgM.adds) || []).forEach(id => { if (LIB[id] && !main.some(m => m.id === id)) main.push({ id, ex: hiReps(LIB[id]), sets: (main[0] || {}).sets || ph.sets, added: true }); });
   const su9 = C().setup || {}, lightNote = loc === "home" && (su9.equip || []).includes("db") && +su9.maxDB > 0 && +su9.maxDB < 30 && !(PERSON && PERSON.highReps) ? " Light dumbbells at home: 3 sec lowering, pause at the bottom, and take sets to 1 or 2 reps from failure." : "";
-  let warm = T.warm.slice(), core = T.core.map(id => ({ id, ex: LIB[id], sets: T.coreSets || Math.min(2, ph.sets) })), cool = T.cool.slice();
+  let warm = T.warm.slice(), core = (isJoiner && T.byLoc ? T.core.slice(0, PERSON.coreCount) : T.core).map(id => ({ id, ex: LIB[id], sets: T.coreSets || Math.min(2, ph.sets) })), cool = T.cool.slice();
   if (myPick && myPick.length) { const W = TPL[woOptions().find(k => TPL[k] && (TPL[k].warm || []).length > 2 && (TPL[k].cool || []).length > 2)] || {}; if (warm.length < 3) warm = (W.warm || warm).slice(); if (cool.length < 3) cool = (W.cool || cool).slice(); }
   core = applyMine(core, lgM);
   if (!mvd && !fullStretch()) { warm = shortList(warm, 4); cool = shortList(cool, 3); }
@@ -2158,13 +2202,14 @@ function courtPts(s) {
   return PTS.practice;
 }
 /* EPC Tropics jersey logo: shows up (medium, with a pop) anywhere basketball comes up: game and practice cards, the schedule, court days in Train. */
-const tropicsHTML = (w) => `<div class="tropics-pop" style="max-width:${w || 220}px"><img src="epc-tropics.jpg?v=282" alt="EPC Tropics"></div>`;
+const tropicsHTML = (w) => isJoiner ? "" : `<div class="tropics-pop" style="max-width:${w || 220}px"><img src="epc-tropics.jpg?v=282" alt="EPC Tropics"></div>`;
 function courtCardHTML(s) {
   const ev = courtOn(s); if (!ev.length) return "";
   const l = getL(s), game = ev.find(e => e.kind === "game" || e.type === "game"), done = !!(l.checks && l.checks.court), v = l.court || (done ? (game ? "played" : "practice") : "");
-  const opts = game ? [["played", "I played", PTS.gamePlay], ["watched", "At the game, couldn't play", PTS.gameWatch]] : [["practice", "I went to practice", PTS.practice]];
-  return `<div class="card">${tropicsHTML(200)}<div class="row between"><h2 style="margin:0">${game ? "Game day" : "Practice day"}</h2><span class="small muted">${esc((game || ev[0]).label)} ${fmtT((game || ev[0]).start)}</span></div>
-  <div class="small muted" style="margin:4px 0 8px">Attendance and playing is key. Check in after.</div>
+  const opts = isJoiner ? [["practice", "I played or practiced", PTS.practice], ["watched", "Went, didn't play", PTS.gameWatch]]
+    : game ? [["played", "I played", PTS.gamePlay], ["watched", "At the game, couldn't play", PTS.gameWatch]] : [["practice", "I went to practice", PTS.practice]];
+  return `<div class="card">${tropicsHTML(200)}<div class="row between"><h2 style="margin:0">${isJoiner ? "Sport day" : game ? "Game day" : "Practice day"}</h2><span class="small muted">${esc((game || ev[0]).label)} ${fmtT((game || ev[0]).start)}</span></div>
+  <div class="small muted" style="margin:4px 0 8px">${isJoiner ? "Played today? Check in after." : "Attendance and playing is key. Check in after."}</div>
   ${opts.map(([k, n, p]) => `<button class="chip ${v === k ? "on" : ""}" style="display:flex;justify-content:space-between;align-items:center;width:100%;margin:6px 0" data-act="courtSet" data-v="${k}"><span>${v === k ? "✓ " : ""}${n}</span><b>+${p}</b></button>`).join("")}</div>`;
 }
 function dayChecks(s) {
@@ -2501,9 +2546,9 @@ function scorecard100HTML(s) {
   const l = getL(s), p = dayPoints100(s), tot = sumPts(p), c = dayChecks(s), cd = p.court + p.run, h = sleepOf(l), g = protG(l), w = l.water || 0, court = courtOn(s), mode = UI.cardio || "run", mi = Math.round(cardioMi(s) * 10) / 10, ck = l.checks || {};
   const row = (k, tab, title, got, max, ok, sub, ctrl, cls) => `<div class="scr ${ok ? "ok" : ""} ${cls || ""}"><div class="scr-top"><button class="scr-ck" data-act="scTick" data-k="${k}" aria-label="${ok ? "Undo" : "Check"} ${esc(title)}">${ok ? "✓" : ""}</button><button class="scr-t" ${k === "affirm" ? `data-act="affToggle" aria-expanded="${!!UI.affOpen}"` : `data-tab="${tab}"`}><b>${title} <span class="scr-go">${k === "affirm" && UI.affOpen ? "▾" : "›"}</span></b>${sub ? `<small>${sub}</small>` : ""}</button><em>${got}<span class="of">/${max}</span></em></div>${ctrl ? `<div class="scr-ctl">${ctrl}</div>` : ""}</div>`;
   const chips = a => `<div class="row" style="gap:6px">${a}</div>`, played = l.court === "played" || l.court === "practice" || (ck.court && !l.court);
-  const courtRow = court.length ? (() => { const game = court.some(e => e.kind === "game" || e.type === "game"), opts = game ? [["played", "Played", PTS.gamePlay], ["watched", "Went, didn't play", PTS.gameWatch]] : [["practice", "Went to practice", PTS.practice]]; return `<div class="small muted" style="margin:0 0 4px">${esc(court[0].label)}</div>` + chips(opts.map(([k, n, v]) => `<button class="chip ${l.court === k ? "on" : ""}" style="flex:1" data-act="courtSet" data-v="${k}">${l.court === k ? "✓ " : ""}${n} +${v}</button>`).join("")) + `<div style="height:8px"></div>`; })() : "";
+  const courtRow = isJoiner && PERSON.plays ? `<div class="small muted" style="margin:0 0 4px">Game or practice today?</div>` + chips([["practice", "Played", PTS.practice], ["watched", "Went, didn't play", PTS.gameWatch]].map(([k, n, v]) => `<button class="chip ${l.court === k ? "on" : ""}" style="flex:1" data-act="courtSet" data-v="${k}">${l.court === k ? "✓ " : ""}${n} +${v}</button>`).join("")) + `<div style="height:8px"></div>` : court.length ? (() => { const game = court.some(e => e.kind === "game" || e.type === "game"), opts = game ? [["played", "Played", PTS.gamePlay], ["watched", "Went, didn't play", PTS.gameWatch]] : [["practice", "Went to practice", PTS.practice]]; return `<div class="small muted" style="margin:0 0 4px">${esc(court[0].label)}</div>` + chips(opts.map(([k, n, v]) => `<button class="chip ${l.court === k ? "on" : ""}" style="flex:1" data-act="courtSet" data-v="${k}">${l.court === k ? "✓ " : ""}${n} +${v}</button>`).join("")) + `<div style="height:8px"></div>`; })() : "";
   const nx = waterTiers(s).slice().reverse().find(([oz]) => w < oz), pn = protNext(g), list = S.affirmations || [], AL = allinFor(s), nAll = AL.filter(([k]) => c[k]).length;
-  const cardSub = p.court && played ? (mi ? "Practice or a game fills this. Your " + mi + " mi are logged, no extra points" : "Practice or a game fills this for the day") : "10 points a mile, run or bike, up to 5 miles" + (PERSON && PERSON.noTeam ? "" : ". Or practice or a game: 50");
+  const cardSub = p.court && played ? (mi ? "Practice or a game fills this. Your " + mi + " mi are logged, no extra points" : "Practice or a game fills this for the day") : "10 points a mile, run or bike, up to 5 miles" + (isJoiner && PERSON.plays ? ". Or a game or practice: 50" : PERSON && PERSON.noTeam ? "" : ". Or practice or a game: 50");
   UI.scPrev = UI.scPrev == null ? tot : UI.scPrev;
   return `<div class="card scorecard s100"><div class="row between" style="align-items:flex-end"><div><h2 class="brand" style="margin:0">Today's scorecard</h2><div class="small muted">A perfect day is ${PERFECT}.</div></div><div style="text-align:right"><div class="sc-total" id="scTotal" data-from="${UI.scPrev}" data-to="${tot}">${tot}</div><div class="small muted">points today</div></div></div>
   <i class="line-bar" style="margin:8px 0 10px"><i style="width:${Math.min(100, Math.round(tot / PERFECT * 100))}%"></i></i>
@@ -2554,9 +2599,9 @@ function season100HTML() {
 /* ---- the rules, in one page. Also Nick's tour. ---- */
 const row100 = (a, b, c) => `<div class="row between small" style="padding:8px 0;border-bottom:1px solid var(--line);gap:10px"><span><b>${a}</b>${c ? `<div class="muted" style="font-size:12px">${c}</div>` : ""}</span><b class="brand">${b}</b></div>`;
 function pts100HTML() {
-  const team = !(PERSON && PERSON.noTeam);
+  const team = !(PERSON && PERSON.noTeam) || !!(isJoiner && PERSON.plays);
   return row100("Workout", 60, "The 15-min version is 30. On an easy day, the walk or stretch counts.")
-    + row100("Cardio", 50, "Run or bike, 10 points a mile, up to 5 miles." + (team ? " Or practice or a game you played: 50. One or the other, they don't stack. Went but didn't play: 30." : " For the guys on the team, practice or a game is their 50 for the day. It doesn't stack with miles.")) + row100("Water", 50, "50 oz: 15. 70 oz: 30. 100 oz: 50.")
+    + row100("Cardio", 50, "Run or bike, 10 points a mile, up to 5 miles." + (team ? " Or practice or a game you played: 50. One or the other, they don't stack. Went but didn't play: 30." : isJoiner ? "" : " For the guys on the team, practice or a game is their 50 for the day. It doesn't stack with miles.")) + row100("Water", 50, "50 oz: 15. 70 oz: 30. 100 oz: 50.")
     + row100("Reading", 35, "1 point a minute, up to 35.") + row100("Sleep", 25, "7 hours: 25. 6 or 8: 20. 9 and up: 15. 5: 5.") + row100("Protein", 15, "50 g: 5. 100 g: 10. 125 g: 15.") + row100("Affirmations", 15, "Read them, check them off.") + row100("All In", 50, "All five in one day: 6 to 9 hours of sleep, 50 oz of water, a workout, 50 g of protein, 10 minutes of reading.") + `<div class="row between" style="padding:10px 0 0"><b>A perfect day</b><b class="brand" style="font-size:20px">${PERFECT}</b></div>`;
 }
 function month100TxtHTML() { return `<ul class="list small"><li>Points add up all month.</li><li>Every day counts. A new month starts everybody fresh.</li><li>Most points in the month takes the Golden Game Shape Badge. If it's tied, they all get it. Trophies and weekly medals don't decide it.</li></ul>`; }
@@ -2602,7 +2647,7 @@ function season2HTML() {
 const CHAMP_ID = "mark";
 /* The winner show is for the crew only: a first-time visitor on the main link never gets it (Brett, Jan 1). */
 const S2_CREW = ["brett", "mark", "will", "nick"];
-const s2Due = () => S2_CREW.includes(PID) && (!!PERSON || !window.__GS_ASK) && !S.meta.s2seen2 && todayStr() <= "2027-01-31";
+const s2Due = () => (S2_CREW.includes(PID) || isJoiner) && (!!PERSON || !window.__GS_ASK) && !S.meta.s2seen2 && todayStr() <= (isJoiner ? "2027-03-31" : "2027-01-31");
 /* Music for the show and the walkthrough: Brett's song "New Year New Me", cut so the hook hits as the name lands.
    It plays on the first open only (S.meta.s2song2). Replays are silent (Brett, Jan 1). */
 const SND = { a: null, on: false, muted: false, t: 0 };
@@ -2621,7 +2666,7 @@ function champGate(done) {
   document.querySelectorAll(".champ").forEach(e => e.remove());
   UI.s2busy = true; sndEl();
   const w = document.createElement("div"); w.className = "champ ch-gate"; w.setAttribute("role", "dialog"); w.setAttribute("aria-label", "Season 1 results");
-  w.innerHTML = `<div class="ch-rays"></div><div class="ch-in"><div class="ch-s1">SEASON 1</div><div class="ch-ey">The results are in</div><button class="ch-go ch-open">Tap to see who won</button><button class="ch-mute">Watch with no sound</button></div>`;
+  w.innerHTML = `<div class="ch-rays"></div><div class="ch-in">${isJoiner ? `<div class="ch-ey" style="color:#ff8200;font-size:18px;margin-bottom:14px">Welcome to the league, ${esc(PERSON.firstName)}</div>` : ""}<div class="ch-s1">SEASON 1</div><div class="ch-ey">The results are in</div><button class="ch-go ch-open">Tap to see who won</button><button class="ch-mute">Watch with no sound</button></div>`;
   let gone = false;
   w.onclick = e => { e.stopPropagation(); if (gone) return; gone = true; SND.muted = !!e.target.closest(".ch-mute"); window.__tapGuard = Date.now() + 350; champShow(done, true); };
   document.body.appendChild(w);
@@ -2695,7 +2740,7 @@ function champShow(done, music) {
 }
 /* The walkthrough: written for somebody who has never opened the app. Nick gets the same one, then his 3 questions. */
 function s2Pages() {
-  const t = todayStr(), team = !(PERSON && PERSON.noTeam);
+  const t = todayStr(), team = !(PERSON && PERSON.noTeam) || !!(isJoiner && PERSON.plays);
   const hd = (h, sub) => `<div class="show-hd"><div class="eyebrow">Season 2</div><h2>${h}</h2><div class="muted">${sub}</div></div>`;
   const ico = k => { if (k === "more") return `<b style="font-size:18px">⠿</b>`; const e = document.querySelector('#tabbar [data-tab="' + k + '"] svg'); return e ? e.outerHTML : tabIco(k); };
   const tab = (k, n, rows) => `<div class="at-tab"><div class="at-hd"><span class="at-ico">${ico(k)}</span><b>${n}</b></div>${rows.map(([a, b]) => `<div class="at-row"><span>${a}</span>${b ? `<em>${b}</em>` : ""}</div>`).join("")}</div>`;
@@ -2706,7 +2751,7 @@ function s2Pages() {
   const medals = `<div style="display:flex;gap:14px;justify-content:center;margin-top:8px">${["gold", "silver", "bronze"].map(k => `<div style="text-align:center">${medalSVG(k, 40)}<div class="small"><b>${MED100[k].toLocaleString()}+</b></div></div>`).join("")}</div>`;
   const cups = `<div class="rm" style="margin:0;border-radius:18px"><div class="rm-shelf"><div class="rm-items">${TROPHIES.slice(0, 3).map(([id]) => `<div class="rm-it on">${trophySVG(id, 92, true)}</div>`).join("")}</div><i class="rm-plank"></i></div><div class="rm-tags">${TROPHIES.slice(0, 3).map(([, n]) => `<div class="on"><b>${n}</b></div>`).join("")}</div><div class="rm-past">Past season winners</div></div>`;
   return [
-    hd("One league now", "Brett, Mark, Will, Nick, and more to come.") + `<div style="text-align:center;margin:0 0 12px"><img src="${MONTH_BADGE}" alt="Golden Game Shape Badge" style="width:96px;height:96px"></div>` + path + `<div class="small" style="text-align:center;margin-top:10px">Season 2 is January, February and March. Most points wins it.</div>`,
+    hd("One league now", isJoiner ? "Brett, Mark, Will, Nick, and now you." : "Brett, Mark, Will, Nick, and more to come.") + `<div style="text-align:center;margin:0 0 12px"><img src="${MONTH_BADGE}" alt="Golden Game Shape Badge" style="width:96px;height:96px"></div>` + path + `<div class="small" style="text-align:center;margin-top:10px">Season 2 is January, February and March. Most points wins it.</div>`,
     hd("A perfect day is 300", "Same points for everybody.") + pts100HTML(),
     hd("Log it on Today", "Open the app and scroll to Today's scorecard.") + tab("today", "Today's scorecard", [["Sleep", "Tap your hours"], ["Water", "+8, +16, +20, 100"], ["Workout", "Full or 15-min"], ["Run or bike", "Miles, then Add"]].concat(team ? [["Practice or a game", "Tap it that day"]] : []).concat([["Protein", "+10, +20, +35 g"], ["Reading", "+10, +20, +35 min"], ["Affirmations", "Read, then check"]])) + `<div class="small muted">Your points add up at the top and reach the crew board on their own.</div>`,
     hd("Train and Fuel", "Your workout and your food.") + tab("train", "Train", [["Pick where you're training today", ""], ["Tap Start workout, then tap each set", ""], ["Short on time? Tap 15 min", ""], ["Something hurts? Swap the move", ""]]) + tab("fuel", "Fuel", [["Buttons for water and protein", ""], ["Meal ideas from breakfast to dinner", ""], ["+ Add puts a meal in your Game Shape cart", ""], ["Copy the list or save a PDF to shop", ""]]),
@@ -2932,7 +2977,7 @@ function scorePayload() {
   return { ws, sz, body: { id: PID, name: myName(), accent: ACCENT, week: ws, score: me.score, stats: me.stats, season } };
 }
 function syncScore(force) {
-  if (location.protocol === "file:" || window.__GS_ASK || window.__GS_GONE) return;
+  if (location.protocol === "file:" || window.__GS_ASK || window.__GS_GONE || (PERSON && PERSON.preview)) return;
   const ws = weekStart(todayStr());
   if (!force && Date.now() - SB.last < 20000 && SB.week === ws) return;
   SB.last = Date.now();
@@ -3154,7 +3199,7 @@ function hcName(k) { return (HC_AREAS.find(a => a[0] === k) || [k, k])[1]; }
 function hcLines() { const h = HC(); return h.hurt === false ? ["No injuries or nagging issues"] : Object.keys(h.issues).map(k => hcName(k) + ": " + (h.issues[k].r || "?") + "/10" + (h.issues[k].note ? " (" + h.issues[k].note + ")" : "")); }
 function healthBlock(n) {
   const h = HC();
-  return `<h3 class="sh3" style="margin-top:16px">${n ? n + ". " : ""}Any injuries, soreness, or nagging issues?</h3><div class="small muted" style="margin:-2px 0 8px">Small or big. Brett builds around them so they get better, not worse.</div>
+  return `<h3 class="sh3" style="margin-top:16px">${n ? n + ". " : ""}Any injuries, soreness, or nagging issues?</h3><div class="small muted" style="margin:-2px 0 8px">Small or big. ${isJoiner ? "The app" : "Brett"} builds around them so they get better, not worse.</div>
   <div class="row" style="gap:8px"><button class="chip ${h.hurt === false ? "on" : ""}" style="flex:1" data-act="hcHurt" data-v="0">${h.hurt === false ? "✓ " : ""}Nope, all good</button><button class="chip ${h.hurt === true ? "on" : ""}" style="flex:1" data-act="hcHurt" data-v="1">${h.hurt === true ? "✓ " : ""}Yes, I have something</button></div>
   ${h.hurt ? `<div class="small" style="margin:12px 0 6px"><b>Where?</b> Tap all that apply.</div><div class="row wrap" style="gap:6px">${HC_AREAS.map(([k, nm]) => `<button class="chip ${h.issues[k] ? "on" : ""}" data-act="hcArea" data-v="${k}">${h.issues[k] ? "✓ " : ""}${nm}</button>`).join("")}</div>
   ${Object.keys(h.issues).map(k => { const it = h.issues[k]; return `<div class="card" style="background:var(--card2);margin-top:10px;padding:12px"><b>${esc(hcName(k))}</b><label class="f" style="margin-top:6px">What is it?</label><input maxlength="80" placeholder="Example: sore after games, old sprain, tight in the morning" value="${esc(it.note || "")}" data-in="hcNote" data-k="${k}"><label class="f">How bad right now? <b>${it.r ? it.r + "/10" : ""}</b></label><div class="hc-scale">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<button class="${it.r === v ? "on" : ""} ${v >= 7 ? "hi" : v >= 4 ? "md" : ""}" data-act="hcRate" data-k="${k}" data-v="${v}" aria-label="${v} out of 10">${v}</button>`).join("")}</div><div class="row between small muted" style="margin-top:3px"><span>1 barely notice</span><span>10 can't play</span></div></div>`; }).join("")}
@@ -3234,7 +3279,7 @@ function needsSetup() { const su = C().setup; return !!(ME && ME.onboard && (!su
 function maybeSetup() { if (!needsSetup() || S.meta.setupAsk === todayStr()) return; S.meta.setupAsk = todayStr(); save(); openSheet("setup", "first"); }
 /* Send the answers to Brett so he can see what everyone has and fine-tune their plan. */
 function sendSetup(su) {
-  if (location.protocol === "file:") return;
+  if (location.protocol === "file:" || isJoiner) return;
   const body = { id: PID, name: myName(), version: APP_VERSION, setup: { windows: su.windows, locs: su.locs || [], home: su.home || null, equip: su.equip || [], maxDB: su.maxDB || null, notes: su.notes || "", gym: !!su.gym, gymDays: su.gymDays || [], offDays: su.offDays || [], miss: su.missSome ? (su.miss || []) : [] }, health: S.meta.health ? { hurt: S.meta.health.hurt, issues: Object.entries(S.meta.health.issues || {}).map(([k, it]) => ({ area: hcName(k), note: it.note || "", r: it.r || 0 })) } : null };
   fetch("/.netlify/functions/crew", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(r => { if (r.ok) toast("Sent to Brett"); }).catch(() => {});
 }
@@ -3346,6 +3391,23 @@ function loadCrew(cb) {
     .then(d => { CREW.people = d.people || []; CREW.err = ""; }).catch(e => { CREW.err = e === 401 ? "Wrong PIN." : "Could not load. Check your connection."; })
     .finally(() => { CREW.loading = false; if (cb) cb(); });
 }
+/* People who came in through the join link. Brett can take one off the board for good (admin PIN). */
+const JOINED = { list: null, err: "", loading: false };
+function loadJoined(cb) {
+  if (JOINED.loading || location.protocol === "file:") return;
+  JOINED.loading = true;
+  fetch("/.netlify/functions/scoreboard?season=" + seasonOf(todayStr(), "bro").id, { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject())
+    .then(d => { JOINED.list = (d.standings || []).filter(p => /^p[a-z0-9]{8}$/.test(p.id)); JOINED.err = ""; })
+    .catch(() => { JOINED.list = []; JOINED.err = "Couldn't load the list. Close this and try again."; })
+    .finally(() => { JOINED.loading = false; if (cb) cb(); });
+}
+function joinedCardHTML() {
+  if (!JOINED.list) loadJoined(() => { if (UI.sheet && UI.sheet.kind === "crew") renderSheet(); });
+  const list = JOINED.list;
+  return `<div class="card" style="margin-top:14px"><b>Came in on your join link</b><div class="small muted" style="margin:4px 0 6px">Remove takes a person off the board and keeps them off. What's on their own phone stays.</div>` +
+    (JOINED.err ? `<div class="small muted">${esc(JOINED.err)}</div>` : !list ? `<div class="small muted">Loading...</div>` : !list.length ? `<div class="small muted">Nobody yet.</div>` :
+      list.map(p => `<div class="row between" style="gap:8px;margin-top:8px;align-items:center"><span><b style="color:${/^#[0-9a-f]{6}$/i.test(p.accent) ? p.accent : "inherit"}">●</b> ${esc(p.name)}</span><button class="btn sm danger" data-act="kickJoiner" data-id="${esc(p.id)}" data-n="${esc(p.name)}">Remove</button></div>`).join("")) + `</div>`;
+}
 function crewNew() { return (CREW.people || []).filter(p => !S.meta.crewSeen || p.updated > S.meta.crewSeen); }
 function crewHTML() {
   if (!R().adminPin) return `${sheetTitle("Crew check-ins")}<div class="small muted">See what Mark, Will, and everyone else picked for workout times, places, and home equipment. Enter your admin PIN.</div><div class="row" style="margin-top:10px"><input id="crewPin" type="password" inputmode="numeric" placeholder="PIN"><button class="btn sm" data-act="crewUnlock">Unlock</button></div>`;
@@ -3361,7 +3423,7 @@ function crewHTML() {
     ${p.health ? `<div class="small" style="margin-top:4px"><b>Injuries / soreness:</b> ${!p.health.hurt ? "None" : (p.health.issues || []).map(i => `<span style="color:${i.r >= 7 ? "var(--bad,#c0392b)" : i.r >= 4 ? "var(--warn)" : "inherit"};font-weight:700">${esc(i.area)} ${i.r}/10</span>${i.note ? " (" + esc(i.note) + ")" : ""}`).join(", ")}</div>` : ""}
     ${(su.miss || []).length ? `<div class="small"><b>Missing:</b> ${su.miss.map(k => fmtD(k.split("|")[0]) + (k.endsWith("|g") ? " game" : " practice")).join(", ")}</div>` : ""}
     ${su.notes ? `<div class="small"><b>Notes:</b> ${esc(su.notes)}</div>` : ""}</div>`; }).join("") : `<div class="muted">No check-ins yet.</div>`)
-    + `<button class="btn primary block" style="margin-top:10px" data-act="crewCopy">Copy for Claude</button><div class="small muted" style="margin-top:6px">Paste it into your Game Shape chat to fine-tune their plans in the next update.</div><div class="card" style="margin-top:14px"><b>Reset a player</b><div class="small muted" style="margin:4px 0 10px">Clears their scoreboard and check-in on the server, like they never opened it. Use it if you opened someone else's link by accident. Their own phone keeps its saved progress.</div><div class="row" style="gap:8px">${Object.entries(window.GS_PROFILES || {}).map(([k, v]) => { const n = esc((v.fullName || v.name || k).split(" ")[0]); return `<button class="btn sm" style="flex:1" data-act="crewReset" data-id="${esc(k)}" data-n="${n}">Reset ${n}</button>`; }).join("")}</div></div>`;
+    + `<button class="btn primary block" style="margin-top:10px" data-act="crewCopy">Copy for Claude</button><div class="small muted" style="margin-top:6px">Paste it into your Game Shape chat to fine-tune their plans in the next update.</div><div class="card" style="margin-top:14px"><b>Reset a player</b><div class="small muted" style="margin:4px 0 10px">Clears their scoreboard and check-in on the server, like they never opened it. Use it if you opened someone else's link by accident. Their own phone keeps its saved progress.</div><div class="row" style="gap:8px">${Object.entries(window.GS_PROFILES || {}).map(([k, v]) => { const n = esc((v.fullName || v.name || k).split(" ")[0]); return `<button class="btn sm" style="flex:1" data-act="crewReset" data-id="${esc(k)}" data-n="${n}">Reset ${n}</button>`; }).join("")}</div></div>` + joinedCardHTML();
 }
 
 /* ---------------------------- v2.7 FEEL: sports art, scroll reveal, tap glow, welcome surprise ---------------------------- */
@@ -3575,14 +3637,14 @@ function renderToday() {
   /* v3.0.8 Today: greeting + verse, workout, quick scores, medal line, live scoreboard, then everything else folded away. */
   out += `<div class="card hero-mini"><img src="icon-180.png" alt=""><div style="flex:1;min-width:0"><div class="eyebrow">${weekNum(s) ? esc(ph.label) : "Starts " + fmtD(S.programStart)}</div><h2>${greet}, ${esc(myName())}</h2></div>${badgeFor(info)}</div>` + fbButtonHTML();
   out += verseMiniHTML();
-  out += bankrollMiniHTML();
+  if (!isJoiner) out += bankrollMiniHTML();
   // only the banners that need action today stay up top
   if (S.schedAlert) out += `<div class="banner info"><b>Your schedule changed</b>${S.schedAlert.msgs.map(esc).join("<br>")}<br>Your plan was updated.<div style="margin-top:10px" class="row"><button class="btn sm" data-act="sheet" data-k="hoops">View schedule</button><button class="btn sm" data-act="dismissSched">Got it</button></div></div>`;
   if (S.alert) out += `<div class="banner bad"><b>See a doctor or PT</b>${S.alert.msgs.map(esc).join("<br>")}<div style="margin-top:10px"><button class="btn sm" data-act="dismissAlert">Got it</button></div></div>`;
   const pa = painAreas(); if (pa.length) out += `<div class="banner warn"><b>Backing off: ${pa.map(a => AREAS.find(x => x[0] === a)[1] + " (" + S.pain[a].left + " left)").join(", ")}</b>Exercises that load these areas are swapped for pain-free versions.</div>`;
   if (info.midday) out += `<div class="banner info"><b>Sleep-in day</b>Late night yesterday. Sleep until 6:30 and train at 12:00.</div>`;
   const tmr = dayInfo(addDays(s, 1)); if (tmr.midday && !info.midday) out += `<div class="banner info"><b>Heads up: tomorrow is a sleep-in day</b>Turn off the ${fmtT((C().times && C().times.wake) || "05:00").replace(" AM", "")} alarm tonight. Workout moves to 12:00.</div>`;
-  if (nextCheckin() === s) out += `<div class="banner info"><b>4-week check-in today</b>Weigh in, measure your waist, and fill out the check-in in Progress.<div style="margin-top:10px"><button class="btn sm" data-tab="progress">Open check-in</button></div></div>`;
+  if (!isJoiner && nextCheckin() === s) out += `<div class="banner info"><b>4-week check-in today</b>Weigh in, measure your waist, and fill out the check-in in Progress.<div style="margin-top:10px"><button class="btn sm" data-tab="progress">Open check-in</button></div></div>`;
   // v3.17.0: one-time equipment check for anyone who trains at home, so every move fits
   if (ME && ME.setupMode === "locations" && myLocs().includes("home") && S.meta.eqAsk !== "3.17") out += `<div class="banner info"><b>Quick check: what do you have at home?</b>Workouts now swap to moves your equipment can do. 20 seconds.<div class="row" style="gap:8px;margin-top:10px"><button class="btn sm primary" data-act="eqAsk" data-v="1">Check my equipment</button><button class="btn sm" data-act="eqAsk" data-v="0">Looks right</button></div></div>`;
   // workout: one compact card
@@ -4265,7 +4327,7 @@ function renderProgress() {
   checkSeasonBadges();
   o = scoreChartHTML() + seasonHTML(false) + o;
   o += `<div class="small muted" style="text-align:center;margin:4px 0 12px">Never miss twice: 1 grace day per week keeps your streak alive.</div>`;
-  o += `<div class="card"><h2>Body</h2><div class="grid2"><div><label class="f">Weight (lb)</label><input id="bW" type="number" inputmode="decimal" placeholder="${S.profile.weight}"></div><div><label class="f">Waist (in)</label><input id="bWa" type="number" inputmode="decimal" placeholder="${S.profile.waist}"></div></div><button class="btn primary block" style="margin-top:12px" data-act="logBody">Log today</button><h3>Weight</h3>${chart("weight", "lb", "#013919")}<h3>Waist</h3>${chart("waist", "in", "#0e5a2e")}</div>`;
+  o += `<div class="card"><h2>Body</h2><div class="grid2"><div><label class="f">Weight (lb)</label><input id="bW" type="number" inputmode="decimal" placeholder="${S.profile.weight || ""}"></div><div><label class="f">Waist (in)</label><input id="bWa" type="number" inputmode="decimal" placeholder="${S.profile.waist || ""}"></div></div><button class="btn primary block" style="margin-top:12px" data-act="logBody">Log today</button><h3>Weight</h3>${chart("weight", "lb", "#013919")}<h3>Waist</h3>${chart("waist", "in", "#0e5a2e")}</div>`;
   const lifts = Object.entries(S.exHist).filter(([, h]) => h.length);
   o += `<div class="card"><h2>Lift progression</h2>${lifts.length ? `<table class="t">${lifts.map(([id, h]) => `<tr><td>${esc(LIB[id] ? LIB[id].name : id)}</td><td style="text-align:right">${h[0].w} → <b>${h[h.length - 1].w}</b> lb</td></tr>`).join("")}</table>` : emptyState("Enter weights during workouts to track progress.")}</div>`;
   const nc = nextCheckin();
@@ -4277,11 +4339,11 @@ function renderProgress() {
 
 /* ---------------------------- SHEETS (More menu) ---------------------------- */
 function openSheet(kind, arg) { UI.sheet = { kind, arg }; renderSheet(); $("sheet").classList.remove("hidden"); }
-function closeSheet() { window.__tapGuard = Date.now(); if (UI.sheet && UI.sheet.kind === "tour") { if (todayStr() >= S2_START) try { localStorage.setItem("gs_s2_kick_" + PID, "1"); } catch (e) {} S.meta.s2seen2 = 1; UI.tourMode = null; UI.s2busy = false; save(); sndStop(); } if (UI.sheet && UI.sheet.kind === "tour" && S.meta.tourSeen !== TOUR_V) { S.meta.tourSeen = TOUR_V; S.meta.seasonHello = 1; S.meta.seenVersion = APP_VERSION; UI.wnPending = null; save(); if (typeof markReady === "function") markReady(); } if (typeof rtStop === "function") rtStop(); if (UI.wnPending) { S.meta.seenVersion = UI.wnPending; UI.wnPending = null; save(); } UI.sheet = null; UI.setup = null; $("sheet").classList.add("hidden"); if (S.meta.tourSeen && !S.meta.health && S.meta.healthAsk !== todayStr()) setTimeout(() => { if (!UI.sheet && !UI.wo && !document.querySelector(".welcome,.mburst,.bburst")) { S.meta.healthAsk = todayStr(); save(); openSheet("health"); } }, 300); if (ME && ME.badgeImg && !S.meta.welcomed) setTimeout(maybeWelcome, 350); }
+function closeSheet() { window.__tapGuard = Date.now(); if (UI.sheet && UI.sheet.kind === "tour") { if (todayStr() >= S2_START) try { localStorage.setItem("gs_s2_kick_" + PID, "1"); } catch (e) {} S.meta.s2seen2 = 1; if (UI.tourMode === "s2") { S.meta.seenVersion = APP_VERSION; S.meta.seasonHello = 1; } UI.tourMode = null; UI.s2busy = false; save(); sndStop(); } if (UI.sheet && UI.sheet.kind === "tour" && S.meta.tourSeen !== TOUR_V) { S.meta.tourSeen = TOUR_V; S.meta.seasonHello = 1; S.meta.seenVersion = APP_VERSION; UI.wnPending = null; save(); if (typeof markReady === "function") markReady(); } if (typeof rtStop === "function") rtStop(); if (UI.wnPending) { S.meta.seenVersion = UI.wnPending; UI.wnPending = null; save(); } UI.sheet = null; UI.setup = null; $("sheet").classList.add("hidden"); if (S.meta.tourSeen && !S.meta.health && S.meta.healthAsk !== todayStr()) setTimeout(() => { if (!UI.sheet && !UI.wo && !document.querySelector(".welcome,.mburst,.bburst")) { S.meta.healthAsk = todayStr(); save(); openSheet("health"); } }, 300); if (ME && ME.badgeImg && !S.meta.welcomed) setTimeout(maybeWelcome, 350); }
 const back = `<button class="btn sm" data-act="sheet" data-k="menu" style="margin-bottom:10px">‹ Back</button>`;
 function renderSheet() {
   if (!UI.sheet) return; const { kind, arg } = UI.sheet; let o = "";
-  if (kind === "menu") o = sheetTitle("More") + (ME && ME.badgeImg ? `<div style="text-align:center;margin:2px 0 12px">${badgeHTML(false)}<b>${esc(ME.fullName || myName())}</b><div class="small muted">Game Shape Community</div></div>` : "") + `<div class="menu"><button data-act="openFL"><span class="mi"><img src="finish-line-icon.png" alt=""></span>Finish Line<span class="small muted" style="font-weight:600;margin-left:6px">to-do list</span><span class="chev">\u203A</span></button><button data-act="openBR"><span class="mi"><img src="bankroll-icon.png" alt=""></span>Bankroll<span class="small muted" style="font-weight:600;margin-left:6px">money brief</span><span class="chev">\u203A</span></button>${[...(!PERSON ? [["fbadmin", "flag", "📥 Feedback inbox (admin)"], ["intakes", "flag", "📝 Intakes (admin)"]] : []), ["trophies", "flag", "Trophy room"], ["hoops", "ball", "Schedule"], ["supps", "pill", "Supplements"], ["appts", "cross", "Health appointments"], ["custom", "gear", "Customize"], ["settings", "gear", "Settings"], ["backup", "save", "Backup + restore"], ["whatsnew", "flag", "What's new"], ["s2walk", "flag", "How Season 2 works"], ["rules", "flag", "How the score works"], ...(ME && ME.onboard ? [["setup", "gear", "Workout setup"]] : []), ["appfb", "flag", "Suggestions & feedback"], ...(!PERSON ? [["crew", "flag", "Crew check-ins"]] : [])].map(m => `<button data-act="sheet" data-k="${m[0]}"><span class="mi">${I[m[1]]}</span>${m[2]}<span class="chev">\u203A</span></button>`).join("")}</div><div class="ver"><img src="wordmark-on-light.png" alt="">v${APP_VERSION}</div>`;
+  if (kind === "menu") o = sheetTitle("More") + (ME && ME.badgeImg ? `<div style="text-align:center;margin:2px 0 12px">${badgeHTML(false)}<b>${esc(ME.fullName || myName())}</b><div class="small muted">Game Shape Community</div></div>` : "") + `<div class="menu">${isJoiner ? `<button data-act="joinEdit"><span class="mi">${I.gear}</span>Change my answers<span class="chev">\u203A</span></button>` : `<button data-act="openFL"><span class="mi"><img src="finish-line-icon.png" alt=""></span>Finish Line<span class="small muted" style="font-weight:600;margin-left:6px">to-do list</span><span class="chev">\u203A</span></button><button data-act="openBR"><span class="mi"><img src="bankroll-icon.png" alt=""></span>Bankroll<span class="small muted" style="font-weight:600;margin-left:6px">money brief</span><span class="chev">\u203A</span></button>`}${[...(!PERSON ? [["fbadmin", "flag", "📥 Feedback inbox (admin)"], ["intakes", "flag", "📝 Intakes (admin)"]] : []), ["trophies", "flag", "Trophy room"], ["hoops", "ball", "Schedule"], ["supps", "pill", "Supplements"], ["appts", "cross", "Health appointments"], ["custom", "gear", "Customize"], ["settings", "gear", "Settings"], ["backup", "save", "Backup + restore"], ...(isJoiner ? [] : [["whatsnew", "flag", "What's new"]]), ["s2walk", "flag", "How Season 2 works"], ["rules", "flag", "How the score works"], ...(ME && ME.onboard ? [["setup", "gear", "Workout setup"]] : []), ["appfb", "flag", "Suggestions & feedback"], ...(!PERSON ? [["crew", "flag", "Crew check-ins"]] : [])].map(m => `<button data-act="sheet" data-k="${m[0]}"><span class="mi">${I[m[1]]}</span>${m[2]}<span class="chev">\u203A</span></button>`).join("")}</div><div class="ver"><img src="wordmark-on-light.png" alt="">v${APP_VERSION}</div>`;
   else if (kind === "whatsnew") o = back + whatsNewHTML();
   else if (kind === "trophies") { o = back + trophyRoomHTML(); if (arg !== 1) { UI.sheet.arg = 1; loadRoom(); }
   } else if (kind === "past") { o = `<button class="btn sm" data-act="sheet" data-k="trophies" style="margin-bottom:10px">‹ Trophy room</button>` + pastWinnersHTML();
@@ -4316,7 +4378,7 @@ function renderSheet() {
     o = back + `${sheetTitle("Health appointments")}` + S.appointments.map((a, i) => `<div class="card" style="background:var(--card2)"><input value="${esc(a.title)}" data-in="appt" data-i="${i}" data-k="title" style="font-weight:700"><div class="grid2"><div><label class="f">Date</label><input type="date" value="${a.date}" data-in="appt" data-i="${i}" data-k="date"></div><div><label class="f">Status</label><select data-in="appt" data-i="${i}" data-k="status">${["To schedule", "Scheduled", "Done"].map(x => `<option ${a.status === x ? "selected" : ""}>${x}</option>`).join("")}</select></div></div><label class="f">Notes</label><textarea data-in="appt" data-i="${i}" data-k="notes">${esc(a.notes)}</textarea><button class="btn sm danger" style="margin-top:8px" data-act="apptDel" data-i="${i}">Delete</button></div>`).join("") + `<button class="btn primary block" data-act="apptAdd">+ Add appointment</button>`;
   } else if (kind === "settings") {
     const p = S.profile;
-    o = back + `${sheetTitle("Settings")}${!PERSON ? `<button class="btn block" style="margin-bottom:12px" data-act="sheet" data-k="fbadmin">📥 Feedback inbox${FB.items && fbNew().length ? " (" + fbNew().length + " new)" : ""}</button>` : ""}${badgeHTML(false)}<button class="btn block" style="margin:12px 0" data-act="sheet" data-k="trophies">🏆 Trophy room</button><label class="f">Name</label><input value="${esc(p.name)}" data-in="prof" data-k="name"><label class="f">Nickname (optional)</label><input value="${esc(p.nickname || "")}" maxlength="20" placeholder="Shows instead of your first name" data-in="prof" data-k="nickname"><div class="small muted">Your nickname shows on Today, the Score tab, and the scoreboard.</div><div class="grid2"><div><label class="f">Weight (lb)</label><input type="number" value="${p.weight}" data-in="prof" data-k="weight"></div><div><label class="f">Protein goal (g)</label><input type="number" value="${p.protein}" data-in="prof" data-k="protein"></div><div><label class="f">Water goal</label><div class="small" style="padding:10px 0"><b>${isBro() ? 50 : 64} oz</b> checks the box, <b>100 oz</b> for max points. Same for everyone</div></div><div><label class="f">Program start</label><input type="date" value="${S.programStart}" data-in="start"></div></div><div class="banner info" style="margin-top:14px"><b>More to customize</b>Daily times, checklist items, habits, wind-down, affirmations, and quotes live in Customize.<div style="margin-top:8px"><button class="btn sm" data-act="sheet" data-k="custom">Open Customize</button></div></div><label class="f">Sleep-in day override</label><div class="small muted">Make a date a midday session (or cancel an automatic one).</div><div class="row" style="margin-top:6px"><input type="date" id="mdD"><button class="btn sm" data-act="midday" data-v="1">Sleep in</button><button class="btn sm" data-act="midday" data-v="0">Normal</button></div><h3 class="sh3" style="margin-top:22px">Feel</h3><button class="toggle ${S.meta.sound === false ? "" : "on"}" data-act="sndTog">Click sound on check-offs<span class="sw"></span></button><h3 class="sh3" style="margin-top:22px">Good Reads</h3><button class="toggle ${R().spicy ? "on" : ""}" data-act="spicy">Show spicy reads (18+)<span class="sw"></span></button><button class="btn sm block" style="margin-top:10px" data-act="unhideAll">Show books I hid (${(R().hidden || []).length})</button>${R().adminPin ? `<div class="banner info" style="margin-top:10px"><b>Admin mode on</b>You can hide or promote community picks.<div style="margin-top:8px"><button class="btn sm" data-act="adminLock">Turn off</button></div></div>` : `<label class="f">Admin PIN (Brett only)</label><div class="row"><input id="adPin" type="password" inputmode="numeric" placeholder="PIN"><button class="btn sm" data-act="adminUnlock">Unlock</button></div>`}<button class="btn block danger" style="margin-top:24px" data-act="reset">Reset all data</button>`;
+    o = back + `${sheetTitle("Settings")}${!PERSON ? `<button class="btn block" style="margin-bottom:12px" data-act="sheet" data-k="fbadmin">📥 Feedback inbox${FB.items && fbNew().length ? " (" + fbNew().length + " new)" : ""}</button>` : ""}${badgeHTML(false)}<button class="btn block" style="margin:12px 0" data-act="sheet" data-k="trophies">🏆 Trophy room</button><label class="f">Name</label><input value="${esc(p.name)}" data-in="prof" data-k="name"><label class="f">Nickname (optional)</label><input value="${esc(p.nickname || "")}" maxlength="20" placeholder="Shows instead of your first name" data-in="prof" data-k="nickname"><div class="small muted">Your nickname shows on Today, the Score tab, and the scoreboard.</div><div class="grid2"><div><label class="f">Weight (lb)</label><input type="number" value="${p.weight}" data-in="prof" data-k="weight"></div><div><label class="f">Protein goal (g)</label><input type="number" value="${p.protein}" data-in="prof" data-k="protein"></div><div><label class="f">Water goal</label><div class="small" style="padding:10px 0"><b>${isBro() ? 50 : 64} oz</b> checks the box, <b>100 oz</b> for max points. Same for everyone</div></div><div><label class="f">Program start</label><input type="date" value="${S.programStart}" data-in="start"></div></div><div class="banner info" style="margin-top:14px"><b>More to customize</b>Daily times, checklist items, habits, wind-down, affirmations, and quotes live in Customize.<div style="margin-top:8px"><button class="btn sm" data-act="sheet" data-k="custom">Open Customize</button></div></div><label class="f">Sleep-in day override</label><div class="small muted">Make a date a midday session (or cancel an automatic one).</div><div class="row" style="margin-top:6px"><input type="date" id="mdD"><button class="btn sm" data-act="midday" data-v="1">Sleep in</button><button class="btn sm" data-act="midday" data-v="0">Normal</button></div><h3 class="sh3" style="margin-top:22px">Feel</h3><button class="toggle ${S.meta.sound === false ? "" : "on"}" data-act="sndTog">Click sound on check-offs<span class="sw"></span></button><h3 class="sh3" style="margin-top:22px">Good Reads</h3><button class="toggle ${R().spicy ? "on" : ""}" data-act="spicy">Show spicy reads (18+)<span class="sw"></span></button><button class="btn sm block" style="margin-top:10px" data-act="unhideAll">Show books I hid (${(R().hidden || []).length})</button>${R().adminPin ? `<div class="banner info" style="margin-top:10px"><b>Admin mode on</b>You can hide or promote community picks.<div style="margin-top:8px"><button class="btn sm" data-act="adminLock">Turn off</button></div></div>` : isJoiner ? "" : `<label class="f">Admin PIN (Brett only)</label><div class="row"><input id="adPin" type="password" inputmode="numeric" placeholder="PIN"><button class="btn sm" data-act="adminUnlock">Unlock</button></div>`}<button class="btn block danger" style="margin-top:24px" data-act="reset">Reset all data</button>`;
   } else if (kind === "backup") {
     o = back + `${sheetTitle("Backup + restore")}<div class="small muted">Last backup: ${S.meta.lastBackup ? fmtD(S.meta.lastBackup) : "never"}. Do it weekly. iPhone can clear web app storage.</div><button class="btn primary block" style="margin-top:14px" data-act="export">Export backup file</button><button class="btn block" style="margin-top:10px" data-act="copyBk">Copy backup to clipboard</button><button class="btn block" style="margin-top:10px" data-act="importF">Import backup file</button><label class="f">Or paste backup text</label><textarea id="pasteBk" placeholder='{"schemaVersion":1,...}'></textarea><button class="btn block" style="margin-top:10px" data-act="importP">Restore from pasted text</button>`;
   } else if (kind === "book") o = bookSheet(arg);
@@ -4480,6 +4542,9 @@ const ACT = {
   crewReset: el => { const id = el.dataset.id; if (UI.resetArm !== id) { UI.resetArm = id; el.textContent = "Tap again to reset " + el.dataset.n; return; } UI.resetArm = null;
     const pin = R().adminPin, post = (u) => fetch(u, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "reset", pin, id }) }).then(r => r.ok ? r.json() : Promise.reject(r.status));
     Promise.all([post("/.netlify/functions/scoreboard"), post("/.netlify/functions/crew")]).then(() => { toast(el.dataset.n + " is reset. Fresh start when he opens it."); CREW.people = null; renderSheet(); pollBoard(); }).catch(() => toast("Reset failed. Check your PIN and try again.")); },
+  kickJoiner: el => { const id = el.dataset.id; if (UI.kickArm !== id) { UI.kickArm = id; el.textContent = "Tap again to remove"; return; } UI.kickArm = null;
+    fetch("/.netlify/functions/scoreboard", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "reset", pin: R().adminPin, id, block: true }) }).then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(() => { toast(el.dataset.n + " is off the board."); JOINED.list = null; renderSheet(); pollBoard(); }).catch(e => toast(e === 401 ? "Wrong PIN." : "That didn't go through. Try again.")); },
   crewRetry: () => { if (/PIN/.test(CREW.err)) R().adminPin = ""; CREW.people = null; CREW.err = ""; save(); renderSheet(); },
   crewCopy: () => { const txt = "Game Shape crew check-ins:\n" + JSON.stringify((CREW.people || []).map(p => ({ id: p.id, name: p.name, updated: p.updated, setup: p.setup })), null, 1); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast("Copied. Paste it to Claude.")).catch(() => openSheet("result", `<textarea style="width:100%;height:300px">${esc(txt)}</textarea>`)); },
   loc: el => { const l = L(todayStr()); l.loc = el.dataset.v; save(); render(); },
@@ -4675,7 +4740,7 @@ function customizeHTML() {
 }
 function supplementsHTML() {
   const s = todayStr();
-  return back + `${sheetTitle("Supplements")}<div class="small muted" style="margin-bottom:10px">Split across the day so nothing blocks iron absorption.</div>` +
+  return back + `${sheetTitle("Supplements")}<div class="small muted" style="margin-bottom:10px">${isJoiner ? "Add what you take and when." : "Split across the day so nothing blocks iron absorption."}</div>` +
     S.supplements.map((p, i) => `<div class="card" style="background:var(--card2)">${checkRow(s, "supp_" + p.id, fmtT(p.time), "<b>" + esc(p.name) + "</b>")}<label class="f">Name</label><input value="${esc(p.name)}" data-in="supp" data-i="${i}" data-k="name"><div class="grid2"><div><label class="f">Dose</label><input value="${esc(p.dose)}" data-in="supp" data-i="${i}" data-k="dose"></div><div><label class="f">Time</label><input type="time" value="${p.time}" data-in="supp" data-i="${i}" data-k="time"></div></div><label class="f">Note</label><input value="${esc(p.note || "")}" data-in="supp" data-i="${i}" data-k="note"><button class="btn sm danger" style="margin-top:10px" data-act="suppDel" data-i="${i}">${UI.suppDelArm === i ? "Tap again to remove" : "Remove"}</button></div>`).join("") +
     `<button class="btn primary block" data-act="suppAdd">+ Add supplement</button>`;
 }
@@ -5158,7 +5223,7 @@ function calAdd(evs) {
 /* ---------- Schedule screen (replaces Hoops) ---------- */
 function scheduleHTML() {
   const t = todayStr(), up = upcomingEvents(), past = (S.events || []).filter(e => e.date < t).length;
-  let o = back + `${sheetTitle("Schedule")}${tropicsHTML(240)}<div class="small muted" style="text-align:center;margin:-4px 0 12px">Easley Pres Mens II B • Tuesday practice 7 PM</div><button class="btn primary block" data-act="sheet" data-k="import">Import schedule</button>`;
+  let o = back + `${sheetTitle("Schedule")}${tropicsHTML(240)}${PERSON && PERSON.noTeam ? "" : `<div class="small muted" style="text-align:center;margin:-4px 0 12px">Easley Pres Mens II B • Tuesday practice 7 PM</div>`}<button class="btn primary block" data-act="sheet" data-k="import">Import schedule</button>`;
   o += `<div class="row" style="margin:10px 0"><button class="btn sm" style="flex:1" data-act="sheet" data-k="game">+ Add event</button><button class="btn sm" style="flex:1" data-act="calAll" ${up.length ? "" : "disabled"}>Add all to my calendar</button></div>`;
   if (!up.length) o += emptyState("No upcoming events. Import your schedule or add one.");
   let mon = "";
@@ -5227,8 +5292,9 @@ function wnSinceHTML(seen) {
   return `<div class="small muted" style="margin:4px 0 8px">${vs.length} updates since you last opened the app:</div>` + vs.slice(0, 4).map(blk).join("") + (vs.length > 4 ? `<details class="wn-more"><summary>${vs.length - 4} earlier update${vs.length - 4 === 1 ? "" : "s"}</summary>${vs.slice(4).map(blk).join("")}</details>` : "");
 }
 /* Quiet updates: no "What's new" card, and left out of the list when the next big update announces itself. */
-const QUIET_VERSIONS = ["3.10.0", "3.10.1", "3.10.2", "3.10.3", "3.11.0", "3.11.1", "3.12.0", "3.12.1", "3.12.2", "3.12.3", "3.13.1", "3.15.0", "3.15.1", "3.16.1", "3.16.2", "3.17.1"];
+const QUIET_VERSIONS = ["3.10.0", "3.10.1", "3.10.2", "3.10.3", "3.11.0", "3.11.1", "3.12.0", "3.12.1", "3.12.2", "3.12.3", "3.13.1", "3.15.0", "3.15.1", "3.16.1", "3.16.2", "3.17.1", "3.19.0"];
 function showWhatsNew() {
+  if (isJoiner) return false;
   const seen = S.meta.seenVersion; if (seen === APP_VERSION) return;
   if (Object.keys(CHANGELOG).filter(v => !seen || cmpVer(v, seen) > 0).every(v => QUIET_VERSIONS.includes(v))) { S.meta.seenVersion = APP_VERSION; UI.wnPending = null; save(); return false; }
   UI.wnPending = APP_VERSION;   // saved as seen only when they close it, so a reload can't eat it
@@ -5261,6 +5327,7 @@ async function checkUpdate(auto) {
   } catch (e) {}
 }
 ACT.doUpdate = () => applyUpdate();
+ACT.joinEdit = () => { location.href = "/join?edit=1" + (PERSON && PERSON.preview ? "&preview=1" : ""); };
 // Reload on a new service worker ONLY when the user (or auto-update) asked for it. The page is already served fresh from the network,
 // so an unasked reload just wipes whatever is on screen (that's what made the update card flash and vanish).
 if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("controllerchange", () => { if (window.__gsUpdating && !window.__gsReloaded) { window.__gsReloaded = true; location.reload(); } });
@@ -5288,10 +5355,11 @@ function askBought() {
   const ss = SSN(), pb = ss.pendingBuy; if (!pb || ss.bought[pb.id] || Date.now() - pb.at < 4000) return;
   if (Date.now() - pb.at > 3 * 864e5) { ss.pendingBuy = null; save(); return; }
   const b = bookById(pb.id); if (!b) return;
-  openSheet("result", `<div class="done-hero"><img src="icon-512.png" alt=""><h2>Did you buy it?</h2><div class="muted">${esc(b.title)}</div></div><div class="small muted" style="text-align:center;margin-bottom:12px">Buying a book earns 2 points for every $1 you paid.</div><button class="btn primary block" data-act="buyBook" data-id="${esc(pb.id)}">Yes, I bought it</button><button class="btn block" style="margin-top:8px" data-act="buyNo">Not yet</button>`);
+  openSheet("result", `<div class="done-hero"><img src="icon-512.png" alt=""><h2>Did you buy it?</h2><div class="muted">${esc(b.title)}</div></div><div class="small muted" style="text-align:center;margin-bottom:12px">${isBro() ? "It goes on your shelf. Reading minutes are what score." : "Buying a book earns 2 points for every $1 you paid."}</div><button class="btn primary block" data-act="buyBook" data-id="${esc(pb.id)}">Yes, I bought it</button><button class="btn block" style="margin-top:8px" data-act="buyNo">Not yet</button>`);
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(askBought, 600); });
 paintSportsArt();
+if (isJoiner && !window.__GS_GONE && (S.meta.tourSeen !== TOUR_V || S.meta.seenVersion !== APP_VERSION)) { S.meta.tourSeen = TOUR_V; S.meta.seenVersion = APP_VERSION; S.meta.seasonHello = 1; S.meta.welcomed = S.meta.welcomed || new Date().toISOString(); save(); }
 if (S.meta.tourSeen !== TOUR_V) startLaunch(); else if (!maybeS2Intro() && !maybeWelcome() && !showWhatsNew()) maybeSetup();
 /* v3.7.1: Copy Paste Empire splash between Game Shape and Finish Line (every time). */
 /* Bankroll flash: quick logo + falling cash, then go. Used both ways between Game Shape and Bankroll. */
@@ -5322,6 +5390,7 @@ function showEco(label, href, cls) {
 /* v3.9.0: one-time "New in Game Shape" intro (Protein advice, Finish Line, Bankroll). Own flag, not S.meta.
    Waits until the update briefing (What's new) is closed and nothing else is open. Never touches scoring or logs. */
 (function nwIntro() {
+  if (isJoiner) return;
   const K = "gs_intro390_" + PID;
   try { if (localStorage.getItem(K)) return; localStorage.setItem("gs_fl_announced_" + PID, "1"); } catch (e) { return; }
   let tries = 0;
@@ -5392,6 +5461,7 @@ function showEco(label, href, cls) {
 })();
 /* v3.7.0: one-time animated "New: Finish Line" announcement. Its own flag (not S.meta), shown only when nothing else is open. */
 (function flAnnounce() {
+  if (isJoiner) return;
   const FLK = "gs_fl_announced_" + PID;
   try { if (localStorage.getItem(FLK)) return; } catch (e) { return; }
   let tries = 0;

@@ -11,6 +11,14 @@
 /nick/   /index.html  200
 /nick/*  /:splat      200
 
+# The league join link (the group chat) and the joiners' app.
+/join     /join.html   200
+/join/    /join.html   200
+/join/*   /:splat      200
+/league   /index.html  200
+/league/  /index.html  200
+/league/* /:splat      200
+
 # Finish Line (standalone, forever): one page, a personal link per person, e.g. /finishline/tj
 /finishline      /finishline.html  200
 /finishline/*    /finishline.html  200

@@ -2,6 +2,7 @@
 // GET  /.netlify/functions/scoreboard?week=YYYY-MM-DD&season=S1   -> { week, players, season, standings, prize }
 // POST /.netlify/functions/scoreboard  {id, name, accent, week, score, stats, season: {id, points, tot, badges, miles, books, shelf}}
 // POST /.netlify/functions/scoreboard  {action: "prize", pin, season, text}   (Brett only, ADMIN_PIN)
+// POST /.netlify/functions/scoreboard  {action: "reset", pin, id, block}       (Brett only) clear a player; block also keeps a join-link player off
 // Storage: Netlify Blobs store "scoreboard": "week-YYYY-MM-DD", "season-S1", "prize-S1".
 import { getStore } from "@netlify/blobs";
 
@@ -93,7 +94,9 @@ export default async (req) => {
     const rid = String(b.id || "").toLowerCase(); if (!/^[a-z0-9-]{2,20}$/.test(rid)) return json({ error: "Bad request" }, 400);
     const { blobs } = await store.list(); let n = 0;
     for (const bl of blobs) { if (!/^(b?week|season)-/.test(bl.key)) continue; const d = (await store.get(bl.key, { type: "json" })) || {}; if (d[rid]) { delete d[rid]; await store.setJSON(bl.key, d); n++; } }
-    return json({ ok: true, cleared: n });
+    const block = !!b.block && /^p[a-z0-9]{8}$/.test(rid);   // only people from the join link can be shut out
+    if (block) { const out = (await store.get("blocked", { type: "json" })) || []; if (!out.includes(rid)) await store.setJSON("blocked", [...out, rid].slice(-200)); }
+    return json({ ok: true, cleared: n, blocked: block });
   }
   if (b.action === "prize") {
     if (!process.env.ADMIN_PIN || b.pin !== process.env.ADMIN_PIN) return json({ error: "Wrong PIN" }, 401);
@@ -104,6 +107,7 @@ export default async (req) => {
 
   const id = String(b.id || "").toLowerCase();
   if (!/^[a-z0-9-]{2,20}$/.test(id) || !okWeek(b.week)) return json({ error: "Bad request" }, 400);
+  if (/^p[a-z0-9]{8}$/.test(id) && ((await store.get("blocked", { type: "json" })) || []).includes(id)) return json({ ok: true, ...(await read(store, b.week, b.season && b.season.id)) });   // removed: nothing is written
   const name = String(b.name || id).replace(/[<>]/g, "").trim().slice(0, 20) || id;
   const accent = /^#[0-9a-f]{6}$/i.test(String(b.accent || "")) ? b.accent : "#ff8200";
   const s = b.stats || {};
