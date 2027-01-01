@@ -24,7 +24,7 @@ function home(h) {
 }
 // Book shelf for the Crew Board: what each player is reading and has finished.
 function shelf(a) { return (Array.isArray(a) ? a : []).slice(0, 60).map(x => x && typeof x === "object" ? { id: String(x.id || "").replace(/[^a-z0-9-]/gi, "").slice(0, 80), t: clean(x.t, 120), a: clean(x.a, 80), s: x.s === "done" ? "done" : "reading", p: num(x.p, 100), m: num(x.m, 100000), h: x.h === "a" ? "a" : "r", r: num(x.r, 5), d: okWeek(x.d) ? x.d : "" } : null).filter(x => x && x.id && x.t); }
-const DEFAULT_PRIZE = "The first-ever Game Shape T-shirt and matching beanie";
+const DEFAULT_PRIZE = "The first-ever Game Shape merch";
 const byScore = (a, b) => b.score - a.score;
 const CATS = ["workout", "court", "run", "water", "protein", "sleep", "affirm", "read", "bonus"], CHECKS = ["workout", "water", "sleep", "read", "protein", "affirm", "allIn"];
 function weeks(w) {
