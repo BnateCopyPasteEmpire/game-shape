@@ -1,0 +1,197 @@
+{
+ "date": "2027-01-01",
+ "edition": "weekday",
+ "asOf": "2027-01-01T06:30:00-05:00",
+ "snapshot": [
+  {
+   "name": "S&P 500",
+   "value": "7,265.61",
+   "changePct": -0.9,
+   "asOf": "Thu Dec 31 close; 2026 full year +6.1%",
+   "source": "AP via ABC News",
+   "url": "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-thursday-12312026-139288967"
+  },
+  {
+   "name": "Nasdaq",
+   "value": "24,493.17",
+   "changePct": -1.0,
+   "asOf": "Thu Dec 31 close; 2026 full year +5.4%",
+   "source": "AP via ABC News",
+   "url": "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-thursday-12312026-139288967"
+  },
+  {
+   "name": "Dow",
+   "value": "49,520.78",
+   "changePct": -0.9,
+   "asOf": "Thu Dec 31 close; 2026 full year +3%",
+   "source": "AP via ABC News",
+   "url": "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-thursday-12312026-139288967"
+  },
+  {
+   "name": "Russell 2000",
+   "value": "2,621.44",
+   "changePct": -0.9,
+   "asOf": "Thu Dec 31 close; 2026 full year +5.6%",
+   "source": "AP via ABC News",
+   "url": "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-thursday-12312026-139288967"
+  },
+  {
+   "name": "10-yr Treasury",
+   "value": "5.21%",
+   "changePct": null,
+   "asOf": "Thu Dec 31 late trading (up from 5.06%)",
+   "source": "AP via NewsBreak",
+   "url": "https://www.newsbreak.com/the-daily-sun-1591630/5101713966583-markets-slide-oil-prices-soar-and-treasury-yields-tick-higher-to-close-out-a-turbulent-2026"
+  },
+  {
+   "name": "Oil (Brent crude)",
+   "value": "$90.33",
+   "changePct": 7.1,
+   "asOf": "Thu Dec 31 settle (per barrel)",
+   "source": "AP via NewsBreak",
+   "url": "https://www.newsbreak.com/the-daily-sun-1591630/5101713966583-markets-slide-oil-prices-soar-and-treasury-yields-tick-higher-to-close-out-a-turbulent-2026"
+  },
+  {
+   "name": "Gold",
+   "value": "$3,579.29",
+   "changePct": 1.5,
+   "asOf": "Thu Dec 31 afternoon (spot, per ounce); down about 17% in 2026",
+   "source": "Invezz",
+   "url": "https://invezz.com/news/2026/12/31/evening-digest-gold-faces-worst-annual-loss-since-2013-bitcoin-pares-early-gains/"
+  },
+  {
+   "name": "Bitcoin",
+   "value": "about $49,114",
+   "changePct": 0.8,
+   "asOf": "Thu Dec 31 afternoon",
+   "source": "Invezz",
+   "url": "https://invezz.com/news/2026/12/31/evening-digest-gold-faces-worst-annual-loss-since-2013-bitcoin-pares-early-gains/"
+  }
+ ],
+ "brief": [
+  "Stocks fell a fourth straight day to end 2026. On Thursday the S&P 500 and Dow each lost 0.9% and the Nasdaq 1%. Markets are closed today for New Year's Day.",
+  "For the full year, the S&P 500 rose 6.1%, the Russell 2000 (smaller companies) 5.6%, the Nasdaq 5.4% and the Dow about 3%.",
+  "Oil jumped 7% Thursday after a report that the U.S. is weighing new strikes on Iran. Brent crude ended near $90 a barrel and rose nearly half in 2026.",
+  "The 10-year Treasury yield (the interest rate the government pays to borrow for 10 years) jumped to 5.21%. Mortgage rates tend to follow it.",
+  "New year, new limits: you can put up to $25,500 in a 401(k) in 2027, up $1,000. The IRA limit stays $7,500. Minimum wage rises today in 16 states."
+ ],
+ "topStories": [
+  {
+   "headline": "Stocks close 2026 with modest gains",
+   "line": "A four-day slide at year end trimmed the S&P 500's 2026 gain to 6.1%. All four major indexes still finished the year higher.",
+   "source": "AP via ABC News",
+   "url": "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-thursday-12312026-139288967"
+  },
+  {
+   "headline": "Oil surges on Iran strike report",
+   "line": "Brent crude rose 7.1% to $90.33 after a report that U.S. officials discussed military options against Iran, amid attacks on ships near the Strait of Hormuz.",
+   "source": "AP via NewsBreak",
+   "url": "https://www.newsbreak.com/the-daily-sun-1591630/5101713966583-markets-slide-oil-prices-soar-and-treasury-yields-tick-higher-to-close-out-a-turbulent-2026"
+  },
+  {
+   "headline": "New copper tariff starts today",
+   "line": "A 15% tariff on refined copper imports takes effect Jan. 1 and rises to 30% in 2028. Copper prices jumped sharply on the news.",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html"
+  }
+ ],
+ "trends": [
+  {
+   "title": "Borrowing costs keep climbing",
+   "what": "The 10-year Treasury yield ended 2026 above 5%, and Fed officials have projected two to three more rate hikes in 2027.",
+   "why": "Mortgages, car loans and business credit lines get pricier. Savers can still earn more in high-yield savings, CDs and Treasury bills.",
+   "risk": "Rate outlooks change fast. Early January jobs and inflation reports could shift them either way.",
+   "links": [
+    {
+     "source": "AP via NewsBreak",
+     "url": "https://www.newsbreak.com/the-daily-sun-1591630/5101713966583-markets-slide-oil-prices-soar-and-treasury-yields-tick-higher-to-close-out-a-turbulent-2026"
+    },
+    {
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html"
+    }
+   ]
+  },
+  {
+   "title": "Tariffs hit raw materials",
+   "what": "The new copper tariff starts today. Copper is used in wiring, plumbing, HVAC units and cars.",
+   "why": "Contractors, remodelers and anyone planning a home project may see higher quotes for copper-heavy work in 2027.",
+   "risk": "Commodity prices can reverse quickly. A fund that holds just one commodity swings far more than a broad index fund.",
+   "links": [
+    {
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html"
+    },
+    {
+     "source": "AP via NewsBreak",
+     "url": "https://www.newsbreak.com/the-daily-sun-1591630/5101713966583-markets-slide-oil-prices-soar-and-treasury-yields-tick-higher-to-close-out-a-turbulent-2026"
+    }
+   ]
+  },
+  {
+   "title": "Crypto's rough year",
+   "what": "Bitcoin ended 2026 near $49,000, down roughly 43% for the year, while the broader crypto market had its worst year since 2022.",
+   "why": "It is a real-life reminder of volatility (how much a price swings). Money you need soon belongs somewhere steadier.",
+   "risk": "Crypto can rise or fall by large amounts in days. Only put in money you could afford to lose.",
+   "links": [
+    {
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html"
+    },
+    {
+     "source": "Invezz",
+     "url": "https://invezz.com/news/2026/12/31/evening-digest-gold-faces-worst-annual-loss-since-2013-bitcoin-pares-early-gains/"
+    }
+   ]
+  }
+ ],
+ "lessonId": "index",
+ "kidsTip": {
+  "title": "Start 2027's college savings on autopilot",
+  "line": "A 529 plan lets college savings grow tax-free when used for school. Today is a good day to set a small automatic deposit on payday. You can pick any state's plan, but most states give a state tax break only for their own plan, and some states offer none, so check your own state first.",
+  "links": [
+   {
+    "source": "NerdWallet: 529 plans by state",
+    "url": "https://www.nerdwallet.com/investing/learn/529-plans-by-state"
+   },
+   {
+    "source": "Morningstar: 529 state tax benefits",
+    "url": "https://www.morningstar.com/personal-finance/how-do-your-states-529-tax-benefits-stack-up"
+   }
+  ]
+ },
+ "business": {
+  "headline": "Fewer 1099s to file this year, due Feb. 1",
+  "line": "For 2026 payments, you generally need a 1099-NEC only for contractors you paid $2,000 or more, up from $600. Forms go to workers and the IRS by Feb. 1, 2027. A few states kept the $600 level, so check yours.",
+  "source": "Stacker (Intuit QuickBooks)",
+  "url": "https://stacker.com/stories/small-business/1099-deadline-coming-due-dates-requirements-and-penalties-filing"
+ },
+ "trumpAccounts": {
+  "lastChecked": "2027-01-01",
+  "facts": [
+   "Trump Accounts are a new type of IRA for kids under 18, created by the 2025 tax law. Contributions began July 4, 2026.",
+   "Treasury automatically opened accounts for eligible children starting Oct. 1, 2026. A parent or guardian must still claim the account, using the official Trump Accounts app.",
+   "U.S. citizen kids born Jan 1, 2025 through Dec 31, 2028 with a valid Social Security number can get a one-time $1,000 deposit from the Treasury.",
+   "The $1,000 is not automatic. You must elect it with IRS Form 4547, through the app, trumpaccounts.gov, your IRS online account or your tax return.",
+   "Kids born before 2025 can still have an account. They just don't get the $1,000.",
+   "Family and others can put in up to $5,000 a year per child. An employer can add up to $2,500 of that. The $1,000 Treasury deposit doesn't count toward the limit. The 2027 limit starts fresh today.",
+   "Money is invested in low-cost funds that track U.S. stock indexes.",
+   "Scam warning: type irs.gov or trumpaccounts.gov yourself instead of clicking links in messages. Never pay anyone to open one."
+  ],
+  "links": [
+   {
+    "source": "IRS: Trump Accounts",
+    "url": "https://irs.gov/TrumpAccounts"
+   },
+   {
+    "source": "IRS: Form 4547 instructions",
+    "url": "https://www.irs.gov/instructions/i4547"
+   },
+   {
+    "source": "Investor.gov: Trump Accounts",
+    "url": "https://www.investor.gov/TrumpAccounts"
+   }
+  ]
+ },
+ "disclaimer": "Education, not financial advice."
+}
