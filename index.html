@@ -1060,8 +1060,9 @@ const IDENTITY = [
 
 
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
-const APP_VERSION = "3.20.0";
+const APP_VERSION = "3.20.1";
 const CHANGELOG = {
+  "3.20.1": ["Nick and new league players show on today's list."],
   "3.20.0": ["League join link: pick every sport you play, plus new questions that shape your plan."],
   "3.19.1": ["New players start with light weights and only get moves that fit a beginner on Swap and Add."],
   "3.19.0": ["League join link: invited friends answer a few questions on their own phone and get their own plan on the same board."],
@@ -1898,7 +1899,7 @@ function myHomeSnap() {
   return { date: t, wo, woDone: !!(l.done || l.mvdDone), quick: !!l.mvdDone && !l.done, picked: !!(l.pick || (l.custom && l.custom.length)), loc: LOCS[todayLoc(t)] || "", water: +l.water || 0, protein: +l.protein || 0, sleep: sl, read: +l.reading || 0, miles: Math.round(cardioMi(t) * 10) / 10, streak: stk, week };
 }
 function playerHTML(id) {
-  const t = todayStr(), me = id === PID, p = me ? { id: PID, name: myName(), accent: ACCENT } : ((SB.standings || []).find(x => x.id === id) || { id, name: rosterName(id) });
+  const t = todayStr(), me = id === PID, p = me ? { id: PID, name: myName(), accent: ACCENT } : ((SB.standings || []).find(x => x.id === id) || NEWCOMERS.list.find(x => x.id === id) || { id, name: rosterName(id) });
   const h = me ? myHomeSnap() : p.home, ac = esc(p.accent || "#ff8200"), td = me ? null : (p.today && p.today.date === t ? p.today : null);
   const head = `<div class="pl-head" style="--ac:${ac}"><b>${esc(me ? myName() : p.name)}</b><span>${me ? "Your day" : "Today"}${td ? " • " + td.pts + " pts" : ""}</span></div>`;
   if (!h || h.date !== t) return sheetTitle(esc(p.name) + "'s day") + head + `<div class="card"><div class="muted">${h ? "Hasn't opened the app yet today." : esc(p.name) + "'s day shows up once he opens the latest version of the app."}</div></div>`;
@@ -2637,6 +2638,25 @@ function withRoster(list) {
   const out = list.concat(ROSTER.filter(r => !list.some(p => p.id === r[0])).map(([id, name, accent]) => ({ id, name, accent, points: 0, tot: {}, days: {}, weeks: {}, weekPts: 0, today: null, ghost: true })));
   const mk = out.find(p => p.id === "mark"); return out.map(p => p.id === "nick" && mk && String(p.accent).toLowerCase() === String(mk.accent).toLowerCase() ? Object.assign({}, p, { accent: "#a06bff" }) : p);
 }
+/* Until the one league opens (midnight going into Jan 2), Brett, Mark and Will are still on the Season 1 board.
+   Nick and anyone who came in on the join link are listed under them, so nobody in the league looks missing.
+   Nobody's points change. */
+const NEWCOMERS = { list: [] };
+const newcomersDue = () => curLeague() === "crew" && todayStr() < NEW_FROM && S2_CREW.includes(PID);
+function pollNewcomers() {
+  if (location.protocol === "file:" || !newcomersDue()) return;
+  fetch("/.netlify/functions/scoreboard?season=S2", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+    const was = NEWCOMERS.list.map(p => p.id).join();
+    NEWCOMERS.list = (d.standings || []).filter(p => /^p[a-z0-9]{8}$/.test(p.id));
+    if (NEWCOMERS.list.map(p => p.id).join() !== was && !UI.sheet && !UI.wo && (UI.tab === "today" || UI.tab === "progress")) render();
+  }).catch(() => {});
+}
+function withNewcomers(list) {
+  if (!newcomersDue()) return list;
+  const nick = ROSTER.filter(r => r[0] === "nick").map(([id, name, accent]) => ({ id, name, accent }));
+  return list.concat(nick.concat(NEWCOMERS.list).filter(p => !list.some(q => q.id === p.id))
+    .map(p => ({ id: p.id, name: p.name, accent: p.accent, points: 0, tot: {}, days: {}, weeks: {}, weekPts: 0, today: null, later: true })));
+}
 function season1CardHTML() {
   if (isNick || todayStr() < NEW_FROM || seasonOf(todayStr(), "bro").id !== "S2") return ""; if (!ROOM.s1) { loadRoom(); return ""; }
   const l = (ROOM.s1.standings || []).slice().sort((a, b) => b.points - a.points); if (!l.length) return "";
@@ -2878,7 +2898,7 @@ function myExtras() {
 function standingsList() {
   const sz = seasonOf(todayStr()), pre = todayStr() < sz.start, st = pre ? null : seasonStats(sz);
   const mine = Object.assign({ id: PID, name: myName(), accent: ACCENT, points: st ? st.points : 0, tot: st ? st.tot : {}, badges: st ? st.badges : [], miles: st ? st.miles : 0, books: st ? st.booksPassed : 0, allInDays: st ? st.allInDays : 0 }, myExtras());
-  let list = (SB.standings && SB.season === sz.id ? SB.standings.slice() : []).filter(p => p.id !== PID); if (isBro()) list = list.map(p => Object.assign({}, p, { points: season100(p.days, sz) })); list.push(mine); if (isBro()) list = withRoster(list); if (isBro() && testRun()) list = list.map(p => Object.assign({}, p, { points: testPts(p) }));
+  let list = (SB.standings && SB.season === sz.id ? SB.standings.slice() : []).filter(p => p.id !== PID); if (isBro()) list = list.map(p => Object.assign({}, p, { points: season100(p.days, sz) })); list.push(mine); list = isBro() ? withRoster(list) : withNewcomers(list); if (isBro() && testRun()) list = list.map(p => Object.assign({}, p, { points: testPts(p) }));
   return { sz, pre, st, list: list.sort((a, b) => b.points - a.points || (b.weekPts || 0) - (a.weekPts || 0) || ((b.today && b.today.pts) || 0) - ((a.today && a.today.pts) || 0)) };
 }
 
@@ -2933,6 +2953,7 @@ function seasonHTML(compact) {
   if (compact) return `<div class="card"><div class="row between"><h3 style="margin:0">Season ${sz.n} standings</h3><button class="btn sm" data-tab="progress">Score</button></div><div class="small muted" style="margin:4px 0 2px">${head}</div>${list.map((p, i) => { const td = todayOf(p); return `<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line)"><span><b style="display:inline-block;width:20px">${i + 1}</b>${dot(p.accent)}${esc(p.name)}${td && td.checks.allIn ? ` <span class="tg shelf">All In</span>` : ""}</span><span class="small muted">${medalsInline(medalCounts(p.weeks), 16)} <b class="brand" style="font-size:16px;margin-left:6px">${p.points}</b></span></div>`; }).join("")}</div>`;
   const medal = i => ["1st", "2nd", "3rd"][i] || (i + 1) + "th";
   const cards = list.map((p, i) => {
+    if (p.later) return `<div class="card" style="border-left:5px solid ${esc(p.accent || "#ff8200")}"><div style="font-size:18px">${dot(p.accent)}<b>${esc(p.name)}</b></div><div class="small muted" style="margin-top:4px">In the league. Starts with Season 2. Everybody is at 0 Monday.</div></div>`;
     const td = todayOf(p), open = UI.sbOpen === p.id, tot = p.tot || {}, max = Math.max(1, ...CAT_LABEL.map(([k]) => tot[k] || 0));
     const checks = `<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:10px">${allinFor(todayStr()).map(([k, n]) => { const ok = td && td.checks && td.checks[k]; return `<span class="tg ${ok ? "shelf" : ""}" style="${ok ? "" : "opacity:.55"}">${ok ? "✓" : "○"} ${n.split(" ")[0]}</span>`; }).join("")}${td && td.checks.allIn ? `<span class="tg" style="background:var(--green);color:#fff">ALL IN +${PTS.allIn}</span>` : ""}</div>`;
     const mc = medalCounts(p.weeks), pace = tierOf(Math.round((p.weekHits || 0) / Math.max(1, (dow(t) + 6) % 7 + 1) * 7));
@@ -3029,6 +3050,7 @@ function applyBoard(d, ws, szId) {
 }
 function pollBoard() {
   if (location.protocol === "file:" || document.hidden || !navigator.onLine) return;
+  pollNewcomers();
   const t = todayStr(), ws = weekStart(t), sz = seasonOf(t);
   fetch(`/.netlify/functions/scoreboard?week=${ws}&season=${sz.id}`, { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => applyBoard(d, ws, sz.id)).catch(() => { SB.err = true; liveAge(); });
 }
@@ -5303,7 +5325,7 @@ function wnSinceHTML(seen) {
   return `<div class="small muted" style="margin:4px 0 8px">${vs.length} updates since you last opened the app:</div>` + vs.slice(0, 4).map(blk).join("") + (vs.length > 4 ? `<details class="wn-more"><summary>${vs.length - 4} earlier update${vs.length - 4 === 1 ? "" : "s"}</summary>${vs.slice(4).map(blk).join("")}</details>` : "");
 }
 /* Quiet updates: no "What's new" card, and left out of the list when the next big update announces itself. */
-const QUIET_VERSIONS = ["3.10.0", "3.10.1", "3.10.2", "3.10.3", "3.11.0", "3.11.1", "3.12.0", "3.12.1", "3.12.2", "3.12.3", "3.13.1", "3.15.0", "3.15.1", "3.16.1", "3.16.2", "3.17.1", "3.19.0", "3.19.1", "3.20.0"];
+const QUIET_VERSIONS = ["3.10.0", "3.10.1", "3.10.2", "3.10.3", "3.11.0", "3.11.1", "3.12.0", "3.12.1", "3.12.2", "3.12.3", "3.13.1", "3.15.0", "3.15.1", "3.16.1", "3.16.2", "3.17.1", "3.19.0", "3.19.1", "3.20.0", "3.20.1"];
 function showWhatsNew() {
   if (isJoiner) return false;
   const seen = S.meta.seenVersion; if (seen === APP_VERSION) return;
@@ -5358,7 +5380,7 @@ render();
 setTimeout(trophySoon, 1800);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) trophySoon(); });
 ownerAsk(); if (window.__gsMoved) setTimeout(() => toast("Moved " + window.__gsMoved + " check-offs to your app"), 1200);
-setTimeout(() => syncScore(true), 1500);
+setTimeout(() => { syncScore(true); pollNewcomers(); }, 1500);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) syncScore(false); });
 /* Tapped a store link? When they come back, ask if they bought it so the points and badge land. */
 document.addEventListener("click", e => { const a = e.target.closest("a[data-buylink]"); if (!a) return; const ss = SSN(); if (ss.bought[a.dataset.buylink]) return; ss.pendingBuy = { id: a.dataset.buylink, at: Date.now() }; save(); }, true);
