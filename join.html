@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Game Shape">
 <meta property="og:title" content="Join our Game Shape league">
-<meta property="og:description" content="2 minutes. Your own plan, your own points, one board.">
+<meta property="og:description" content="3 minutes. Your own plan, your own points, one board.">
 <meta property="og:url" content="https://game-shape-os1.netlify.app/join">
 <meta property="og:image" content="https://game-shape-os1.netlify.app/og-join.png">
 <meta property="og:image:width" content="1200">
@@ -121,8 +121,11 @@ ol li{margin:0 0 12px;font-weight:700}
 
   var COLORS = [["#d4a017", "Gold"], ["#ff8200", "Orange"], ["#1f6feb", "Blue"], ["#c62828", "Red"], ["#7b3fc4", "Purple"], ["#0f8a4b", "Green"]];
   var DAYS = ["S", "M", "T", "W", "T", "F", "S"], DAYNAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  var a = { first: "", last: "", adult: false, goal: "", level: "", place: "", equip: [], days: [], len: 30, sport: "", sportDays: [], sportTime: "pm", aches: [], health: null, wake: "06:00", bed: "22:00", color: "#d4a017" };
-  if (saved) { for (var k in a) if (saved[k] !== undefined) a[k] = saved[k]; if (edit) { a.adult = true; if (!a.aches.length) a.aches = ["none"]; if ((a.place === "home" || a.place === "both") && !a.equip.length) a.equip = ["none"]; } }
+  var a = { first: "", last: "", adult: false, goal: "", focus: [], level: "", pushups: "", place: "", equip: [], days: [], len: 30, when: "", sports: [], sportDays: [], sportTime: "pm", cardio: "", skip: [], aches: [], age: "", health: null, wake: "06:00", bed: "22:00", color: "#d4a017" };
+  if (saved) { for (var k in a) if (saved[k] !== undefined) a[k] = saved[k]; if (edit) { a.adult = true; if (!a.aches.length) a.aches = ["none"]; if ((a.place === "home" || a.place === "both") && !a.equip.length) a.equip = ["none"];
+    if (!saved.sports) a.sports = saved.sport === "ball" ? ["ball"] : saved.sport === "other" ? ["other"] : [];
+    if (!a.sports.length) a.sports = ["none"]; if (!a.skip.length) a.skip = ["none"];
+    if (!a.pushups) a.pushups = a.level === "new" ? "few" : "some"; if (!a.when) a.when = "early"; if (!a.cardio) a.cardio = "any"; } }
 
   function opt(field, val, title, sub, multi) {
     var on = multi ? a[field].indexOf(val) >= 0 : a[field] === val;
@@ -131,6 +134,9 @@ ol li{margin:0 0 12px;font-weight:700}
   function week(field) {
     return '<div class="week">' + [1, 2, 3, 4, 5, 6, 0].map(function (d) { return '<button type="button" class="opt" aria-label="' + DAYNAMES[d] + '" aria-pressed="' + (a[field].indexOf(d) >= 0) + '" data-f="' + field + '" data-v="' + d + '" data-m="1" data-n="1">' + DAYS[d] + "</button>"; }).join("") + "</div>";
   }
+  var chips = function (field, list, multi) { return '<div class="chips">' + list.map(function (x) { return opt(field, x[0], x[1], "", multi); }).join("") + "</div>"; };
+  var label = function (t) { return '<label class="f">' + t + "</label>"; };
+  var playing = function () { return a.sports.length > 0 && a.sports[0] !== "none"; };
   var head = function (eye, h, sub) { return '<div class="eyebrow">' + eye + "</div><h2>" + h + "</h2>" + (sub ? '<p class="sub">' + sub + "</p>" : ""); };
 
   var STEPS = [
@@ -140,22 +146,31 @@ ol li{margin:0 0 12px;font-weight:700}
         '<label class="f" for="last">Last name or initial (optional)</label><input type="text" id="last" data-t="last" maxlength="20" autocomplete="family-name" autocapitalize="words" value="' + esc(a.last) + '">' +
         '<label class="check"><input type="checkbox" data-c="adult"' + (a.adult ? " checked" : "") + "> I'm 18 or older</label>"; } },
     { id: "goal", ok: function () { return !!a.goal; }, html: function () {
-      return head("Your why", "What do you want most?") + '<div class="opts">' + opt("goal", "strong", "Get stronger") + opt("goal", "muscle", "Build muscle") + opt("goal", "gas", "More gas for games", "Conditioning and legs") + opt("goal", "move", "Move and feel better") + "</div>"; } },
-    { id: "level", ok: function () { return !!a.level; }, html: function () {
-      return head("Right now", "How much do you work out?", "No wrong answer. It sets how hard you start.") + '<div class="opts">' + opt("level", "new", "New or coming back") + opt("level", "some", "1 or 2 days a week") + opt("level", "regular", "3 or more days a week") + "</div>"; } },
+      return head("Your why", "What do you want most?") + '<div class="opts">' + opt("goal", "strong", "Get stronger") + opt("goal", "muscle", "Build muscle") + opt("goal", "gas", "More gas for games", "Conditioning and legs") + opt("goal", "move", "Move and feel better") + "</div>" +
+        label("Areas you want to work on most. Pick up to 2, or skip.") + chips("focus", [["arms", "Arms"], ["chest", "Chest"], ["shoulders", "Shoulders"], ["back", "Back"], ["core", "Core"], ["legs", "Legs"]], true); } },
+    { id: "level", ok: function () { return !!a.level && !!a.pushups; }, html: function () {
+      return head("Right now", "How much do you work out?", "No wrong answer. It sets how hard you start.") + '<div class="opts">' + opt("level", "new", "New or coming back") + opt("level", "some", "1 or 2 days a week") + opt("level", "regular", "3 or more days a week") + "</div>" +
+        label("How many push-ups can you do in a row?") + chips("pushups", [["none", "Not one yet"], ["few", "1 to 9"], ["some", "10 to 24"], ["lots", "25 or more"]]); } },
     { id: "place", ok: function () { return a.place === "gym" || (!!a.place && a.equip.length > 0); }, html: function () {
       var gear = [["db", "Dumbbells"], ["kb", "Kettlebell"], ["bands", "Resistance bands"], ["pullup", "Pull-up bar"], ["bench", "Bench"], ["bike", "Exercise bike"], ["treadmill", "Treadmill"], ["mb", "Medicine ball"], ["none", "Nothing, just me"]];
       return head("Your spot", "Where will you work out?") + '<div class="opts">' + opt("place", "home", "At home") + opt("place", "gym", "At a gym") + opt("place", "both", "Both") + "</div>" +
         (a.place === "home" || a.place === "both" ? '<label class="f">What do you have at home? Pick all.</label><div class="chips">' + gear.map(function (g) { return opt("equip", g[0], g[1], "", true); }).join("") + "</div>" : ""); } },
-    { id: "days", ok: function () { return a.days.length > 0; }, html: function () {
+    { id: "days", ok: function () { return a.days.length > 0 && !!a.when; }, html: function () {
       return head("Your week", "Which days can you train?", "Pick the days you can really do. Three is great.") + week("days") +
-        '<label class="f">How long do you usually have?</label><div class="chips">' + [15, 30, 45].map(function (m) { return '<button type="button" class="opt" aria-pressed="' + (a.len === m) + '" data-f="len" data-v="' + m + '" data-n="1">' + m + " min</button>"; }).join("") + "</div>"; } },
-    { id: "sport", ok: function () { return !!a.sport; }, html: function () {
-      return head("Game day", "Do you play a sport?", "Your plan goes easy on those days, and playing scores 50.") + '<div class="opts">' + opt("sport", "ball", "Basketball") + opt("sport", "other", "Another sport") + opt("sport", "none", "No") + "</div>" +
-        (a.sport && a.sport !== "none" ? '<label class="f">Usual days (skip if it changes)</label>' + week("sportDays") + '<label class="f">What time?</label><div class="chips">' + [["am", "Morning"], ["noon", "Lunch"], ["pm", "Evening"]].map(function (t) { return opt("sportTime", t[0], t[1]); }).join("") + "</div>" : ""); } },
-    { id: "aches", ok: function () { return a.aches.length > 0; }, html: function () {
+        label("How long do you usually have?") + '<div class="chips">' + [15, 30, 45].map(function (m) { return '<button type="button" class="opt" aria-pressed="' + (a.len === m) + '" data-f="len" data-v="' + m + '" data-n="1">' + m + " min</button>"; }).join("") + "</div>" +
+        label("When do you usually work out?") + chips("when", [["early", "Early morning"], ["noon", "Lunch"], ["after", "After work"], ["night", "Night"], ["vary", "It varies"]]); } },
+    { id: "sport", ok: function () { return a.sports.length > 0; }, html: function () {
+      return head("Game day", "What do you play?", "Pick all. A game or practice scores 50. Running and biking score 10 a mile, up to 50.") +
+        chips("sports", [["ball", "Basketball"], ["pickleball", "Pickleball"], ["tennis", "Tennis"], ["golf", "Golf"], ["football", "Flag football"], ["softball", "Softball or baseball"], ["soccer", "Soccer"], ["volleyball", "Volleyball"], ["run", "Running"], ["bike", "Biking"], ["swim", "Swimming"], ["other", "Something else"], ["none", "Nothing right now"]], true) +
+        (playing() ? label("Usual days (skip if it changes)") + week("sportDays") + label("What time?") + chips("sportTime", [["am", "Morning"], ["noon", "Lunch"], ["pm", "Evening"]]) : ""); } },
+    { id: "likes", ok: function () { return !!a.cardio && a.skip.length > 0; }, html: function () {
+      var rower = a.place !== "home"; if (!rower && a.cardio === "row") a.cardio = "";   // no rowing machine at home
+      return head("Your style", "What do you like?") + label("Cardio you actually like") + chips("cardio", [["walk", "Walking"], ["run", "Running"], ["bike", "Biking"]].concat(rower ? [["row", "Rowing machine"]] : [], [["any", "No favorite"]])) +
+        label("Anything you won't do? Pick all.") + chips("skip", [["running", "Running"], ["jumping", "Jumping"], ["overhead", "Overhead lifting"], ["lunges", "Lunges"], ["none", "I'll do it all"]], true); } },
+    { id: "aches", ok: function () { return a.aches.length > 0 && !!a.age; }, html: function () {
       var body = [["knee", "Knees"], ["back", "Low back"], ["shoulder", "Shoulders"], ["hip", "Hips"], ["ankle", "Ankles"], ["calf", "Calves or Achilles"], ["hamstring", "Hamstrings"], ["neck", "Neck"], ["wrist", "Wrists"], ["none", "Nothing"]];
-      return head("Your body", "Anything bothering you?", "Your plan backs off that area at the start.") + '<div class="chips">' + body.map(function (b) { return opt("aches", b[0], b[1], "", true); }).join("") + "</div>"; } },
+      return head("Your body", "Anything bothering you?", "Your plan backs off that area at the start.") + chips("aches", body, true) +
+        label("How old are you?") + chips("age", [["18", "18 to 29"], ["30", "30 to 39"], ["40", "40 to 49"], ["50", "50 or older"]]); } },
     { id: "health", ok: function () { return a.health !== null; }, html: function () {
       return head("Be straight with us", "Any of these?", "A doctor told you to limit exercise, heart trouble, chest pain, dizziness or fainting, high blood pressure, a recent surgery, or a pregnancy or birth in the past year.") +
         '<div class="opts two"><button type="button" class="opt" aria-pressed="' + (a.health === false) + '" data-h="0">No, none</button><button type="button" class="opt" aria-pressed="' + (a.health === true) + '" data-h="1">Yes</button></div>' +
@@ -174,7 +189,7 @@ ol li{margin:0 0 12px;font-weight:700}
     var html = "", showBar = false;
     prog.hidden = v !== "q";
     if (v === "hero") {
-      html = '<div class="step hero"><img class="badge" src="/month-badge.webp" alt="Golden Game Shape Badge"><h1>' + (preview ? "Preview: " : "") + 'Join the <span>league</span></h1><p>You\'re invited. Your own plan, your own points, one board.</p><div class="facts"><span>2 minutes</span><span>Home or gym</span><span>18 and up</span></div></div><button type="button" class="btn" style="display:block;width:100%;margin-top:18px" data-go="start">Let\'s go</button><p class="fine">Not medical advice. Stop if something hurts.</p>';
+      html = '<div class="step hero"><img class="badge" src="/month-badge.webp" alt="Golden Game Shape Badge"><h1>' + (preview ? "Preview: " : "") + 'Join the <span>league</span></h1><p>You\'re invited. Your own plan, your own points, one board.</p><div class="facts"><span>3 minutes</span><span>Home or gym</span><span>18 and up</span></div></div><button type="button" class="btn" style="display:block;width:100%;margin-top:18px" data-go="start">Let\'s go</button><p class="fine">Not medical advice. Stop if something hurts.</p>';
     } else if (v === "already") {
       html = '<div class="step card">' + head("Good news", "You're already in", "This phone has a Game Shape app on it. Open yours.") + '<button type="button" class="btn" style="width:100%" data-go="mine">Open my app</button></div><button type="button" class="link" data-go="else">I\'m someone else</button>';
     } else if (v === "install") {
@@ -217,6 +232,7 @@ ol li{margin:0 0 12px;font-weight:700}
       var list = a[f].slice(), i = list.indexOf(v);
       if (v === "none") list = i >= 0 ? [] : ["none"];
       else { var n = list.indexOf("none"); if (n >= 0) list.splice(n, 1); i = list.indexOf(v); if (i >= 0) list.splice(i, 1); else list.push(v); }
+      if (f === "focus" && list.length > 2) list.shift();   // 2 at most, the oldest pick drops off
       a[f] = list;
     } else a[f] = v;
     redraw();
@@ -242,10 +258,12 @@ ol li{margin:0 0 12px;font-weight:700}
   function finish() {
     var d = new Date(), today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
     var name = function (x) { x = String(x || "").trim(); return x.charAt(0).toUpperCase() + x.slice(1); };
+    var real = function (l) { return l.filter(function (x) { return x !== "none"; }); };
+    var sports = real(a.sports);
     var out = {
-      v: 1, id: saved && saved.id ? saved.id : (preview ? "pv_" : "p") + rand(8), first: name(a.first), last: name(a.last), color: a.color, goal: a.goal, level: a.level, place: a.place,
-      equip: a.place === "gym" ? [] : a.equip.filter(function (x) { return x !== "none"; }), days: a.days.slice().sort(), len: a.len, sport: a.sport,
-      sportDays: a.sport === "none" ? [] : a.sportDays.slice().sort(), sportTime: a.sportTime, aches: a.aches.filter(function (x) { return x !== "none"; }), health: !!a.health,
+      v: 2, id: saved && saved.id ? saved.id : (preview ? "pv_" : "p") + rand(8), first: name(a.first), last: name(a.last), color: a.color, goal: a.goal, focus: a.focus, level: a.level, pushups: a.pushups, place: a.place,
+      equip: a.place === "gym" ? [] : real(a.equip), days: a.days.slice().sort(), len: a.len, when: a.when, sports: sports,
+      sportDays: sports.length ? a.sportDays.slice().sort() : [], sportTime: a.sportTime, cardio: a.cardio, skip: real(a.skip), aches: real(a.aches), age: a.age, health: !!a.health,
       wake: a.wake || "06:00", bed: a.bed || "22:00", joined: saved && saved.joined ? saved.joined : today, rev: saved ? (saved.rev || 1) + 1 : 1
     };
     if (!ls || !put(KEY, JSON.stringify(out))) { alert("This browser will not save. Open the link in Safari or Chrome (not a private tab) and try again."); return; }

@@ -1060,8 +1060,9 @@ const IDENTITY = [
 
 
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
-const APP_VERSION = "3.19.1";
+const APP_VERSION = "3.20.0";
 const CHANGELOG = {
+  "3.20.0": ["League join link: pick every sport you play, plus new questions that shape your plan."],
   "3.19.1": ["New players start with light weights and only get moves that fit a beginner on Swap and Add."],
   "3.19.0": ["League join link: invited friends answer a few questions on their own phone and get their own plan on the same board."],
   "3.18.0": ["One league: Brett, Mark, Will, Nick, and more to come. Season 2 starts Monday, January 4 and runs through March 31. Everybody starts at 0.", "Season 1 closes at the end of Friday, January 1. Saturday and Sunday are a test run on the new points. Nothing counts until Monday.", "A perfect day is 300 now. A full workout is 60 and the 15-min is 30. Water is 50 oz = 15, 70 oz = 30, 100 oz = 50. Practice, a game, a run and a bike all share one 50-point cardio spot. Everything else stays the same.", "Most points in the month takes the Golden Game Shape Badge. Medals and badges are worth 0 points now. So are books you buy or finish.", "New trophy room with 12 trophies to chase. Tap More, then Trophy room.", "Weekly medals are Gold, Silver and Bronze. The poop is gone.", "Your cart is now a Game Shape cart. Copy the list or save it as a PDF and shop anywhere.", "Care and stretch routines cover any sore spot or old injury."],
@@ -1280,7 +1281,7 @@ const LIB = {
   incline_pushup: X("Incline Push-Up", "Chest, triceps", "15", "2 sec down", 45, "Hands on a counter or couch. Floor when easy", ["Body straight like a plank", "Chest to the edge", "Push the surface away"], null, [], ["back-safe", "calf-safe"], false),
   prone_ytw: X("Prone Y-T-W Raise", "Upper back, posture", "8 each", "Slow", 45, "Bodyweight, face down", ["Thumbs up", "Lift arms in a Y, then T, then W", "Squeeze shoulder blades, neck relaxed"], null, [], ["back-safe", "calf-safe"], false),
   mb_thruster: X("Med Ball Squat to Press", "Legs, shoulders", "12", "Smooth", 60, "Medicine ball", ["Ball at chest, squat to a chair", "Stand and press the ball overhead", "Ribs down, no back arch"], "bw_squat", ["knee"], ["calf-safe"], false),
-  mb_halo: X("Med Ball Halo", "Shoulders, core", "8 each way", "Slow", 30, "Medicine ball", ["Stand tall, brace your abs", "Circle the ball around your head", "Keep ribs down"], null, [], ["back-safe", "calf-safe"], false),
+  mb_halo: X("Med Ball Head Circles", "Shoulders, core", "8 each way", "Slow", 30, "Medicine ball", ["Stand tall, brace your abs", "Circle the ball around your head", "Keep ribs down"], null, [], ["back-safe", "calf-safe"], false),
   run_easy: X("Easy Run or Treadmill", "Heart, fat loss", "20 to 30 min", "Talk pace", 0, "Can still talk in short sentences", ["Log your miles in the app", "Walk breaks are fine", "Easy pace beats fast pace"], "walk", ["calf", "achilles"], ["back-safe"], false),
   db_pullover: X("DB Pullover", "Lats, chest", "12", "3 sec down", 60, "15 to 25 lb DB", ["Upper back on bench, hips low", "Arms slightly bent", "Stretch back, pull over to chest"], "db_row", [], ["calf-safe", "back-safe"]),
   db_kickback: X("DB Triceps Kickback", "Triceps", "12", "2 sec down", 45, "10 to 20 lb DB", ["Hinge forward, flat back", "Elbow pinned high at your side", "Straighten the arm, squeeze"], "oh_tri_ext", [], ["calf-safe"]),
@@ -1580,6 +1581,9 @@ const ME = PERSON || window.GS_SELF || null;
 const isJoiner = !!(PERSON && PERSON.joined);   // came in through the league join link (join-profile.js)
 if (isJoiner && PERSON.tpl) Object.assign(TPL, PERSON.tpl);
 if (isJoiner) document.documentElement.classList.add("joiner");
+/* Run or Bike on the cardio box opens on the one they do. */
+const cardioDflt = () => (isJoiner && PERSON.cardioMode) || "run";
+const gameIco = () => (isJoiner && (PERSON.profile || {}).sport !== "Basketball" ? I.flag : I.ball);   // a ball only for ball players
 /* Joiners read the same food guides without Brett's own notes (his iron, his calves). */
 if (isJoiner) {
   const tidy = t => t.replace(/,? (?:with )?creatine/g, "").replace("Sore calves?", "Sore legs?").replace("Calves cramp", "Legs cramp");
@@ -1667,6 +1671,7 @@ function applyJoin(d) {
   Object.keys(issues).forEach(k => { if (track.includes(k) && !d.pain[k]) d.pain[k] = { left: 3, level: 4, since: t, join: 1 }; });
   d.meta.health = { date: t, hurt: Object.keys(issues).length > 0, issues };
   d.meta.eqAsk = "3.17"; d.meta.lastBackup = d.meta.lastBackup || t; d.meta.joinRev = PERSON.rev;
+  if (PERSON.longWarm) d.meta.fullStretch = true;   // 40 and up keeps the whole warm-up
 }
 /* They changed their answers on /join: rebuild the plan, keep what they logged and anything they added. */
 function rejoin(d) {
@@ -2135,7 +2140,7 @@ function milesIn(from, to) { let m = 0; for (const d in S.logs) if (d >= from &&
 function bikeIn(from, to) { let m = 0; for (const d in S.logs) if (d >= from && d <= to) m += +S.logs[d].bike || 0; return Math.round(m * 10) / 10; }
 function runCardHTML(s, sess) {
   const l = getL(s), wk = milesIn(weekStart(s), s), wkB = bikeIn(weekStart(s), s), all = milesIn("2000-01-01", s) + bikeIn("2000-01-01", s);
-  const mode = UI.cardio || "run", yday = s < CARDIO_DAILY_FROM && cardioCredit(addDays(s, -1)), today = cardioCredit(s);
+  const mode = UI.cardio || cardioDflt(), yday = s < CARDIO_DAILY_FROM && cardioCredit(addDays(s, -1)), today = cardioCredit(s);
   const note = sess.run ? "Run day: a 1+ mile run is today's workout (" + PTS.workout + " pts)." : isBro() && dayPoints100(s).court ? "Practice or a game filled your cardio today. Miles get logged with no extra points." : today ? "Cardio counted today: +" + cardioPts(todayStr()) + "." : yday ? "Cardio counted yesterday, so today's miles log without points. Points are back tomorrow." : "Optional: " + PTS.cardioMi + " points per mile, up to 5 miles = +" + PTS.cardioCap + ". Counts every day.";
   return `<div class="card"><div class="row between"><h2 style="margin:0">Cardio log</h2><div class="seg" style="width:auto"><button class="${mode === "run" ? "on" : ""}" data-act="cardioMode" data-v="run">Run</button><button class="${mode === "bike" ? "on" : ""}" data-act="cardioMode" data-v="bike">Bike</button></div></div>
   <div class="grid3" style="margin-top:10px"><div class="tile"><div class="k">Today</div><div class="v" style="font-size:18px">${+(l.miles || 0).toFixed(1)} run${l.bike ? "<br>" + (+l.bike).toFixed(1) + " bike" : ""}</div></div><div class="tile"><div class="k">This week</div><div class="v" style="font-size:18px">${wk} run${wkB ? "<br>" + wkB + " bike" : ""}</div></div><div class="tile"><div class="k">All miles</div><div class="v">${Math.round(all * 10) / 10}</div></div></div>
@@ -2548,12 +2553,12 @@ function trophyRoomHTML() {
 }
 /* ---- Today ---- */
 function scorecard100HTML(s) {
-  const l = getL(s), p = dayPoints100(s), tot = sumPts(p), c = dayChecks(s), cd = p.court + p.run, h = sleepOf(l), g = protG(l), w = l.water || 0, court = courtOn(s), mode = UI.cardio || "run", mi = Math.round(cardioMi(s) * 10) / 10, ck = l.checks || {};
+  const l = getL(s), p = dayPoints100(s), tot = sumPts(p), c = dayChecks(s), cd = p.court + p.run, h = sleepOf(l), g = protG(l), w = l.water || 0, court = courtOn(s), mode = UI.cardio || cardioDflt(), mi = Math.round(cardioMi(s) * 10) / 10, ck = l.checks || {};
   const row = (k, tab, title, got, max, ok, sub, ctrl, cls) => `<div class="scr ${ok ? "ok" : ""} ${cls || ""}"><div class="scr-top"><button class="scr-ck" data-act="scTick" data-k="${k}" aria-label="${ok ? "Undo" : "Check"} ${esc(title)}">${ok ? "✓" : ""}</button><button class="scr-t" ${k === "affirm" ? `data-act="affToggle" aria-expanded="${!!UI.affOpen}"` : `data-tab="${tab}"`}><b>${title} <span class="scr-go">${k === "affirm" && UI.affOpen ? "▾" : "›"}</span></b>${sub ? `<small>${sub}</small>` : ""}</button><em>${got}<span class="of">/${max}</span></em></div>${ctrl ? `<div class="scr-ctl">${ctrl}</div>` : ""}</div>`;
   const chips = a => `<div class="row" style="gap:6px">${a}</div>`, played = l.court === "played" || l.court === "practice" || (ck.court && !l.court);
-  const courtRow = isJoiner && PERSON.plays ? `<div class="small muted" style="margin:0 0 4px">Game or practice today?</div>` + chips([["practice", "Played", PTS.practice], ["watched", "Went, didn't play", PTS.gameWatch]].map(([k, n, v]) => `<button class="chip ${l.court === k ? "on" : ""}" style="flex:1" data-act="courtSet" data-v="${k}">${l.court === k ? "✓ " : ""}${n} +${v}</button>`).join("")) + `<div style="height:8px"></div>` : court.length ? (() => { const game = court.some(e => e.kind === "game" || e.type === "game"), opts = game ? [["played", "Played", PTS.gamePlay], ["watched", "Went, didn't play", PTS.gameWatch]] : [["practice", "Went to practice", PTS.practice]]; return `<div class="small muted" style="margin:0 0 4px">${esc(court[0].label)}</div>` + chips(opts.map(([k, n, v]) => `<button class="chip ${l.court === k ? "on" : ""}" style="flex:1" data-act="courtSet" data-v="${k}">${l.court === k ? "✓ " : ""}${n} +${v}</button>`).join("")) + `<div style="height:8px"></div>`; })() : "";
+  const courtRow = isJoiner && PERSON.plays ? `<div class="small muted" style="margin:0 0 4px">${PERSON.playAsk}</div>` + chips([["practice", PERSON.playDid, PTS.practice]].concat(PERSON.swimOnly ? [] : [["watched", "Went, didn't play", PTS.gameWatch]]).map(([k, n, v]) => `<button class="chip ${l.court === k ? "on" : ""}" style="flex:1" data-act="courtSet" data-v="${k}">${l.court === k ? "✓ " : ""}${n} +${v}</button>`).join("")) + `<div style="height:8px"></div>` : court.length ? (() => { const game = court.some(e => e.kind === "game" || e.type === "game"), opts = game ? [["played", "Played", PTS.gamePlay], ["watched", "Went, didn't play", PTS.gameWatch]] : [["practice", "Went to practice", PTS.practice]]; return `<div class="small muted" style="margin:0 0 4px">${esc(court[0].label)}</div>` + chips(opts.map(([k, n, v]) => `<button class="chip ${l.court === k ? "on" : ""}" style="flex:1" data-act="courtSet" data-v="${k}">${l.court === k ? "✓ " : ""}${n} +${v}</button>`).join("")) + `<div style="height:8px"></div>`; })() : "";
   const nx = waterTiers(s).slice().reverse().find(([oz]) => w < oz), pn = protNext(g), list = S.affirmations || [], AL = allinFor(s), nAll = AL.filter(([k]) => c[k]).length;
-  const cardSub = p.court && played ? (mi ? "Practice or a game fills this. Your " + mi + " mi are logged, no extra points" : "Practice or a game fills this for the day") : "10 points a mile, run or bike, up to 5 miles" + (isJoiner && PERSON.plays ? ". Or a game or practice: 50" : PERSON && PERSON.noTeam ? "" : ". Or practice or a game: 50");
+  const cardSub = p.court && played ? (mi ? "Practice or a game fills this. Your " + mi + " mi are logged, no extra points" : "Practice or a game fills this for the day") : "10 points a mile, run or bike, up to 5 miles" + (isJoiner && PERSON.plays ? (PERSON.swimOnly ? ". Or a swim: 50" : ". Or a game or practice: 50") : PERSON && PERSON.noTeam ? "" : ". Or practice or a game: 50");
   UI.scPrev = UI.scPrev == null ? tot : UI.scPrev;
   return `<div class="card scorecard s100"><div class="row between" style="align-items:flex-end"><div><h2 class="brand" style="margin:0">Today's scorecard</h2><div class="small muted">A perfect day is ${PERFECT}.</div></div><div style="text-align:right"><div class="sc-total" id="scTotal" data-from="${UI.scPrev}" data-to="${tot}">${tot}</div><div class="small muted">points today</div></div></div>
   <i class="line-bar" style="margin:8px 0 10px"><i style="width:${Math.min(100, Math.round(tot / PERFECT * 100))}%"></i></i>
@@ -2768,7 +2773,7 @@ function s2Pages() {
 }
 
 /* ---------------------------- SEASON STANDINGS UI ---------------------------- */
-const CAT_LABEL = [["workout", "Workouts"], ["water", "Water"], ["run", "Cardio"], ["read", "Reading"], ["sleep", "Sleep"], ["court", "Basketball"], ["protein", "Protein"], ["bonus", "All In bonus"], ["books", "Books"], ["badges", "Badges"]];
+const CAT_LABEL = [["workout", "Workouts"], ["water", "Water"], ["run", "Cardio"], ["read", "Reading"], ["sleep", "Sleep"], ["court", "Sports"], ["protein", "Protein"], ["bonus", "All In bonus"], ["books", "Books"], ["badges", "Badges"]];
 function rulebookHTML() {
   return rules100HTML();   // the new rules, for everybody. Before Monday they say so at the top
   const sz = seasonOf(todayStr()), st = todayStr() >= sz.start ? seasonStats(sz) : seasonStats({ id: "PRE", n: 0, start: todayStr(), end: todayStr() });
@@ -2799,7 +2804,7 @@ function rulebookHTML() {
 function scorecardHTML(s) {
   if (isNew(s)) return scorecard100HTML(s);
   const l = getL(s), p = dayPoints(s), tot = Object.values(p).reduce((a, v) => a + v, 0), c = dayChecks(s), wg = waterGoal(s), pct = Math.min(100, Math.round((l.water || 0) / wg * 100));
-  const h = sleepOf(l), court = courtOn(s), mode = UI.cardio || "run", cdt = cardioCredit(s), ycd = s < CARDIO_DAILY_FROM && cardioCredit(addDays(s, -1));
+  const h = sleepOf(l), court = courtOn(s), mode = UI.cardio || cardioDflt(), cdt = cardioCredit(s), ycd = s < CARDIO_DAILY_FROM && cardioCredit(addDays(s, -1));
   const keyOf = t => /^Water/.test(t) ? ["water", "fuel"] : /^Workout/.test(t) ? ["workout", "train"] : /^Basketball/.test(t) ? ["court", "train"] : /^Run/.test(t) ? ["cardio", "train"] : /^Read/.test(t) ? ["read", "reads"] : /^Sleep/.test(t) ? ["sleep", "recover"] : /^Protein/.test(t) ? ["protein", "fuel"] : /^Affirm/.test(t) ? ["affirm", "recover"] : [null, null];
   const row = (ok, title, pts, sub, ctrl, cls) => { const [k, tab] = keyOf(title); return `<div class="scr ${ok ? "ok" : ""} ${cls || ""}"><div class="scr-top">${k ? `<button class="scr-ck" data-act="scTick" data-k="${k}" aria-label="${ok ? "Undo" : "Check"} ${esc(title)}">${ok ? "✓" : ""}</button>` : `<span class="scr-ck">${ok ? "✓" : ""}</span>`}<button class="scr-t" ${tab ? `data-tab="${tab}"` : ""}><b>${title}${tab ? ' <span class="scr-go">›</span>' : ""}</b>${sub ? `<small>${sub}</small>` : ""}</button><em>${pts}</em></div>${ctrl ? `<div class="scr-ctl">${ctrl}</div>` : ""}</div>`; };
   const AL = allinFor(s), nAll = AL.filter(([k]) => c[k]).length, oldDay = s < NEW_RULES;
@@ -3624,7 +3629,8 @@ function dayChecklist(s) {
   const add = (id, t, label) => { if (!hide[id]) items.push([id, t, label]); };
   add("water_wake", info.midday ? fromMin(toMin(T.wake) + 90) : T.wake, c.waterWakeOz + " oz water on waking");
   S.supplements.forEach(p => items.push(["supp_" + p.id, p.time, esc(p.name) + " <span class='muted small'>" + esc(p.dose) + "</span>"]));
-  items.push(["workout", info.midday ? "12:00" : T.workout, "<b>Workout:</b> " + esc(buildSession(s).focus)]);
+  const pre = isJoiner && court && tplKey(info) === "J_SPORT" && toMin(T.workout) > toMin(court.start) - 20;   // loosen up before they play, not during
+  items.push(["workout", info.midday ? "12:00" : pre ? fromMin(toMin(court.start) - 20) : T.workout, "<b>Workout:</b> " + esc(buildSession(s).focus)]);
   if (c.features.hotTub) add("hottub", info.midday ? "12:45" : T.hottub, acute ? "Skip hot tub today (possible fresh injury)" : "Hot tub " + TPL[tplKey(info)].tub + " min + 12 oz water");
   add("breakfast", T.breakfast, "Protein breakfast (35 g+)");
   add("lunch", T.lunch, "Protein + veg lunch");
@@ -3695,7 +3701,7 @@ function renderTrain() {
   const sel = UI.trainSel && UI.trainSel >= ws && UI.trainSel <= addDays(ws, 6) ? UI.trainSel : (UI.trainOff === 0 ? t : ws);
   const ph = phase(weekNum(sel));
   let out = `<div class="row between" style="margin-bottom:10px"><button class="btn sm" data-act="wkPrev">‹</button><div style="text-align:center"><div style="font-weight:800">${fmtShort(ws)} to ${fmtShort(addDays(ws, 6))}</div><div class="small muted">${weekNum(ws) ? ph.label : "Before program start"}</div></div><button class="btn sm" data-act="wkNext">›</button></div>`;
-  out += `<div class="week">${Object.values(wk).map(d => `<button class="day ${d.date === sel ? "sel" : ""} ${d.date === t ? "today" : ""}" data-act="selDay" data-date="${d.date}"><div class="d">${DOW[dow(d.date)]}</div><div class="n">${pd(d.date).getDate()}</div><div class="ty" style="background:var(--${d.type})"></div><div class="mk">${courtOn(d.date).length ? I.ball : d.midday ? "Zz" : ""}</div></button>`).join("")}</div>`;
+  out += `<div class="week">${Object.values(wk).map(d => `<button class="day ${d.date === sel ? "sel" : ""} ${d.date === t ? "today" : ""}" data-act="selDay" data-date="${d.date}"><div class="d">${DOW[dow(d.date)]}</div><div class="n">${pd(d.date).getDate()}</div><div class="ty" style="background:var(--${d.type})"></div><div class="mk">${courtOn(d.date).length ? gameIco() : d.midday ? "Zz" : ""}</div></button>`).join("")}</div>`;
   out += `<div class="banner info"><b>${esc(ph.label)}</b>${esc(ph.note)}</div>`;
   const pa = painAreas(); if (pa.length) out += `<div class="banner warn"><b>Pain swaps active</b>${pa.map(a => AREAS.find(x => x[0] === a)[1]).join(", ")}</div>`;
   out += `<button class="btn block" style="margin-bottom:12px" data-act="sheet" data-k="pickwo" data-a="${sel}">🔁 Pick a different workout${sel === t ? " today" : " for " + fmtShort(sel)}</button>`;
@@ -3706,7 +3712,7 @@ function renderTrain() {
 function sessionHTML(se, live) {
   const l = getL(se.date), info = se.info;
   let o = `<div class="card"><div class="row between wrap"><div class="eyebrow">${fmtD(se.date)} • ${se.time}</div>${badgeFor(info)}</div><h2 style="margin-top:8px">${esc(se.focus)}</h2>`;
-  if (info.court.length) o += `${tropicsHTML(170)}<div class="small" style="color:var(--green);font-weight:700;text-align:center">${I.ball} ${info.court.map(e => esc(e.label) + " " + fmtT(e.start)).join(", ")}</div>`;
+  if (info.court.length) o += `${tropicsHTML(170)}<div class="small" style="color:var(--green);font-weight:700;text-align:center">${gameIco()} ${info.court.map(e => esc(e.label) + " " + fmtT(e.start)).join(", ")}</div>`;
   if (info.moderate) o += `<div class="small muted">Moderate day: one less set, RPE capped at 6.</div>`;
   o += `<div class="small muted" style="margin-top:4px">${esc(se.note)}</div>`;
   if (!live) o += `<button class="btn primary block" style="margin-top:14px" data-act="openWO" data-date="${se.date}">${se.date === todayStr() ? "Start" : "Open"} workout</button>`;
@@ -3806,7 +3812,7 @@ function fuelResultsHTML() {
 function fuelSec(id, title, sub, body) { return `<section class="fsec" id="fc-${id}"><div class="fsec-h"><h2>${title}</h2>${sub ? `<span class="small muted">${sub}</span>` : ""}</div>${body}</section>`; }
 function renderFuel() {
   const s = todayStr(), l = getL(s), court = isCourt(s), p = S.profile, pg = l.protein || 0, wg = waterGoal(s), ph = proteinHit(l), pf = proteinFull(l), ppct = Math.min(100, Math.round(protG(l) / PTS.proteinTopG * 100)), ptsNow = proteinPts(l, s), pnx = protNext(protG(l));
-  let o = `<div class="card" id="fuelHero"><div class="row between" style="align-items:center"><h2 class="brand" style="margin:0">Today's fuel</h2><span class="tg">${court ? "🏀 Court day" : "💪 Training day"}</span></div>
+  let o = `<div class="card" id="fuelHero"><div class="row between" style="align-items:center"><h2 class="brand" style="margin:0">Today's fuel</h2><span class="tg">${court ? (isJoiner ? "🏅 Sport day" : "🏀 Court day") : "💪 Training day"}</span></div>
   <div class="fuel-rings">${ring(pg, p.protein, "var(--accent)", "protein", "g")}${ring(l.water, wg, "var(--accent2)", "water", "oz")}</div>
   <div class="fuel-pt ${!pnx ? "hit" : ""}"><span>${!pnx ? "✓ Protein points maxed (+" + PTS.proteinTop + ")" : (ptsNow ? "✓ +" + ptsNow + " locked. " : "") + pnx[0] + " g for +" + pnx[1]}</span><i><i style="width:${ppct}%"></i></i></div><div class="small muted" style="text-align:center;margin:-4px 0 8px">Protein points: ${protTiersTxt()}</div>
   <div class="fuel-q"><div class="fq-row"><span class="fq-k">Protein</span><button class="chip sc-minus" data-act="addP" data-v="-10" aria-label="Take off 10 g">−10</button><button class="chip" data-act="addP" data-v="10">+10 g</button><button class="chip" data-act="addP" data-v="20">+20 g</button><button class="chip" data-act="addP" data-v="35">+35 g</button></div>
@@ -4578,7 +4584,7 @@ const ACT = {
   scSleep: el => { const t = todayStr(), h = sleepOf(getL(t)), v = +el.dataset.v; if (h != null && (Math.floor(h) === v || (v === 9 && h >= 9))) sleepClear(t); else sleepSet(t, v); scSave(); },
   scProtein: () => { const l = L(todayStr()), g = protG(l); l.protein50 = false; l.proteinFull = false; if (g >= PTS.proteinG) { l.protein = l.proteinPrev != null && l.proteinPrev < PTS.proteinG ? l.proteinPrev : 0; delete l.proteinPrev; } else { l.proteinPrev = g; l.protein = PTS.proteinG; } scSave(); },   // v3.4.0: the circle means "I hit 50 g"; log more with +10 / +20 for the 100 g and 125 g bonus
   cardioMode: el => { const i = $("runMi"); if (i) UI.runMi = i.value; UI.cardio = el.dataset.v; render(); },
-  runAdd: () => { const v = Math.round((parseFloat(String($("runMi").value || UI.runMi || "").replace(",", ".")) || 0) * 10) / 10, bike = (UI.cardio || "run") === "bike"; if (v <= 0 || v > 60) return toast("Enter miles, like 2.5"); const s = todayStr(), l = L(s), k = bike ? "bike" : "miles";
+  runAdd: () => { const v = Math.round((parseFloat(String($("runMi").value || UI.runMi || "").replace(",", ".")) || 0) * 10) / 10, bike = (UI.cardio || cardioDflt()) === "bike"; if (v <= 0 || v > 60) return toast("Enter miles, like 2.5"); const s = todayStr(), l = L(s), k = bike ? "bike" : "miles";
     $("runMi").value = ""; UI.runMi = ""; $("runMi").blur();
     l[k] = Math.round(((+l[k] || 0) + v) * 10) / 10;
     if (!bike && buildSession(s).run && l.miles >= 1 && !l.done) { l.done = true; l.runDone = true; l.checks.workout = true; }
@@ -5297,7 +5303,7 @@ function wnSinceHTML(seen) {
   return `<div class="small muted" style="margin:4px 0 8px">${vs.length} updates since you last opened the app:</div>` + vs.slice(0, 4).map(blk).join("") + (vs.length > 4 ? `<details class="wn-more"><summary>${vs.length - 4} earlier update${vs.length - 4 === 1 ? "" : "s"}</summary>${vs.slice(4).map(blk).join("")}</details>` : "");
 }
 /* Quiet updates: no "What's new" card, and left out of the list when the next big update announces itself. */
-const QUIET_VERSIONS = ["3.10.0", "3.10.1", "3.10.2", "3.10.3", "3.11.0", "3.11.1", "3.12.0", "3.12.1", "3.12.2", "3.12.3", "3.13.1", "3.15.0", "3.15.1", "3.16.1", "3.16.2", "3.17.1", "3.19.0", "3.19.1"];
+const QUIET_VERSIONS = ["3.10.0", "3.10.1", "3.10.2", "3.10.3", "3.11.0", "3.11.1", "3.12.0", "3.12.1", "3.12.2", "3.12.3", "3.13.1", "3.15.0", "3.15.1", "3.16.1", "3.16.2", "3.17.1", "3.19.0", "3.19.1", "3.20.0"];
 function showWhatsNew() {
   if (isJoiner) return false;
   const seen = S.meta.seenVersion; if (seen === APP_VERSION) return;
