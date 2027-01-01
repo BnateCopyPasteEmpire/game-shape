@@ -50,7 +50,7 @@ function goldens(recs, season) {
   for (const m in by) { const es = Object.entries(by[m]); const best = Math.max(...es.map(([, e]) => e.v)); if (best <= 0) continue; const top = es.filter(([, e]) => e.v === best), bh = Math.max(...top.map(([, e]) => e.h)); out[m] = top.filter(([, e]) => e.h === bh).map(([id]) => id); }
   return out;
 }
-/* Season 2 on: most points in the month takes the Golden Game Shape Badge, after each player's worst 7 days in a row come off.
+/* Season 2 on: most points in the month takes the Golden Game Shape Badge. Every day counts.
    Worth 0 points. A month is called once it's over in Eastern time and every phone has checked in since, or 2 days later. Ties share it. */
 const ymdET = d => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(d);
 function spanOf(id) { const n = +id.slice(1); if (n === 2) return ["2027-01-04", ["2027-01", "2027-02", "2027-03"]]; const m0 = 3 + (n - 3) * 3, ms = [0, 1, 2].map(i => { const k = m0 + i; return (2027 + Math.floor(k / 12)) + "-" + String(k % 12 + 1).padStart(2, "0"); }); return [ms[0] + "-01", ms]; }
@@ -60,7 +60,7 @@ function monthBest(recs, season, now = new Date()) {
     const n = new Date(Date.UTC(+m.slice(0, 4), +m.slice(5), 0)).getUTCDate(), end = m + "-" + n; if (today <= end) continue;
     const late = recs.some(r => !r.updated || ymdET(new Date(r.updated)) <= end), grace = ymdET(new Date(Date.parse(end + "T17:00:00Z") + 3 * 864e5));
     if (late && today < grace) continue;
-    const sc = recs.map(r => { const a = []; for (let i = 1; i <= n; i++) { const d = m + "-" + String(i).padStart(2, "0"); if (d >= start) a.push(+(r.days || {})[d] || 0); } let off = Infinity; for (let i = 0; i + 7 <= a.length; i++) off = Math.min(off, a.slice(i, i + 7).reduce((x, y) => x + y, 0)); return { id: r.id, s: a.reduce((x, y) => x + y, 0) - off }; });
+    const sc = recs.map(r => { let s = 0; for (let i = 1; i <= n; i++) { const d = m + "-" + String(i).padStart(2, "0"); if (d >= start) s += +(r.days || {})[d] || 0; } return { id: r.id, s }; });
     const top = Math.max(0, ...sc.map(x => x.s)); if (top) out[m] = sc.filter(x => x.s === top).map(x => x.id);
   }
   return out;

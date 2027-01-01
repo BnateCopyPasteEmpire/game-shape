@@ -266,7 +266,7 @@ summary:active,.check:active,.fcard:active,.pb-tile:active,.rt-btn:active,.sl-ba
 @media (max-width:400px){.rd-car{margin:0 -12px 12px;padding:0 12px;scroll-padding:0 12px}}
 .wn-v{padding:10px 0;border-bottom:1px solid var(--line)}.wn-v:last-child{border-bottom:0}.wn-v .list{margin-top:4px}
 .wn-more summary{min-height:44px;display:flex;align-items:center;font-weight:800;color:var(--epc-purple)}
-/* v3.1.4 Walmart cart view */
+/* cart view */
 .wm-view{margin-top:10px;min-height:48px;font-weight:800;color:var(--epc-purple);border:1.5px solid rgba(var(--epc-purple-rgb),.3);background:#fff}
 .fuel-cats .fc-cart{border-color:rgba(var(--epc-purple-rgb),.35);color:var(--epc-purple);background:#fff}
 .fcard .fc-step{margin-top:auto;padding-top:4px}.fcard .fc-ate+.fc-step{margin-top:0}
@@ -303,7 +303,7 @@ summary:active,.check:active,.fcard:active,.pb-tile:active,.rt-btn:active,.sl-ba
 .wm-qty{flex:none;min-width:34px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:13px;color:#fff;background:linear-gradient(135deg,var(--epc-teal),var(--epc-purple))}
 .wm-lt{flex:none;font-weight:800;font-size:14px}
 .wm-old{margin-top:14px}.wm-old summary{min-height:44px;display:flex;align-items:center;font-weight:800;color:var(--epc-purple)}
-/* v3.1.3 Walmart cart: one button under the grocery list, a review sheet, one add-to-cart link */
+/* Game Shape cart */
 .wm-send{margin-top:14px;min-height:52px;font-weight:800;font-size:15px;color:#fff;border:0;background:linear-gradient(135deg,var(--epc-teal),var(--epc-purple));box-shadow:0 6px 18px rgba(var(--epc-purple-rgb),.28);display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
 .wm-send.sent{background:#fff;color:var(--epc-purple);border:1.5px solid rgba(var(--epc-purple-rgb),.35);box-shadow:none}
 .wm-send .wm-ic{font-size:18px}
@@ -334,6 +334,7 @@ summary:active,.check:active,.fcard:active,.pb-tile:active,.rt-btn:active,.sl-ba
 .wm-disc{font-size:12px;color:var(--ink-2);margin-bottom:8px;line-height:1.35}
 .wm-disc b{color:var(--ink)}
 .wm-go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;text-decoration:none;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(135deg,var(--epc-teal),var(--epc-purple));border:0;border-radius:14px;box-shadow:0 6px 18px rgba(var(--epc-purple-rgb),.28);width:100%}
+.wm-go{cursor:pointer;font-family:inherit;flex:1}.wm-go.alt{background:#fff;color:var(--epc-purple);border:1.5px solid rgba(var(--epc-purple-rgb),.4);box-shadow:none}.wm-go:disabled{opacity:.5}
 .wm-go[aria-disabled=true]{opacity:.45;pointer-events:none}
 .wm-again{background:rgba(var(--epc-purple-rgb),.07);border:1.5px solid rgba(var(--epc-purple-rgb),.25);border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:13.5px}
 .wm-again .row{margin-top:8px;gap:8px}
@@ -781,7 +782,7 @@ button.scr-t{background:none;border:0;padding:4px 0;text-align:left;color:inheri
 .rm-h{position:relative;margin:26px 0 10px;font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#e2b65c}
 .rm-shelf{position:relative;margin:0 -2px;padding-top:12px;background:radial-gradient(60% 80% at 50% 0,rgba(255,210,120,.17),rgba(0,0,0,0))}.rm-items{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;justify-items:center}.rm-it svg{display:block}.rm-it.on svg{filter:drop-shadow(0 0 10px rgba(255,200,80,.5)) drop-shadow(0 6px 5px rgba(0,0,0,.5))}
 .rm-plank{display:block;height:13px;border-radius:3px;background:linear-gradient(180deg,#a8713a,#6b4220 45%,#3d2411);box-shadow:0 9px 14px rgba(0,0,0,.6),0 2px 0 rgba(255,214,130,.4) inset}
-.rm .tr-slot{padding-bottom:8px}.rm-champ{position:relative;margin:16px auto 14px;padding:10px 14px;max-width:280px;border-radius:14px;border:1.5px solid #e2b65c;background:linear-gradient(160deg,rgba(255,200,90,.18),rgba(0,0,0,.25))}.rm-champ small{display:block;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#e2b65c}.rm-champ b{display:block;font-size:21px;font-weight:900;color:#ffe7a3}.rm-shelf.four .rm-items{grid-template-columns:repeat(4,1fr)}.rm-shelf.four .tr-slot img{width:66px;height:66px}.tr-img{display:block;object-fit:contain;filter:grayscale(1) brightness(.3)}.rm-it.on .tr-img{filter:drop-shadow(0 0 10px rgba(255,200,80,.55)) drop-shadow(0 6px 5px rgba(0,0,0,.5))}.tr-pop .tr-img{filter:drop-shadow(0 0 26px rgba(255,200,80,.7))}
+.rm .tr-slot{padding-bottom:8px}.rm-past{display:block;width:max-content;max-width:100%;margin:16px auto 14px;padding:9px 16px;border-radius:999px;border:1.5px solid #e2b65c;background:transparent;color:#ffe7a3;font-family:inherit;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;text-align:center}button.rm-past{cursor:pointer;min-height:36px}.past-row{padding:10px 0;border-top:1px solid var(--line)}.past-row small{display:block;font-size:12px}.s1-win{padding:4px 0 10px;font-weight:800}.rm-shelf.four .rm-items{grid-template-columns:repeat(4,1fr)}.rm-shelf.four .tr-slot img{width:66px;height:66px}.tr-img{display:block;object-fit:contain;filter:grayscale(1) brightness(.3)}.rm-it.on .tr-img{filter:drop-shadow(0 0 10px rgba(255,200,80,.55)) drop-shadow(0 6px 5px rgba(0,0,0,.5))}.tr-pop .tr-img{filter:drop-shadow(0 0 26px rgba(255,200,80,.7))}
 .rm.s2{margin:0;padding-bottom:4px}.line-card.s2-line{border:2px solid #e0ab2e;background:linear-gradient(100deg,#fffaf0,#fff)}.line-card.s2-line img{width:46px;height:46px;object-fit:contain;border-radius:0}
 .rm-tags{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 0 12px;color:#b9a88a}.rm-tags b{display:block;font-size:13px;line-height:1.2}.rm-tags .on b{color:#ffe09a}.rm-tags em{font-style:normal;color:#ff9f3a}.rm-tags small{display:block;font-size:11.5px;line-height:1.3;margin-top:3px}.rm-tags .pr{color:#e2b65c;font-weight:800}
 .rm-rail{height:8px;margin:18px 6px 0;border-radius:5px;background:linear-gradient(180deg,#ffe7a3,#b27a16 60%,#6e4500);box-shadow:0 5px 8px rgba(0,0,0,.5)}.rm-hang{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;padding:0 6px 8px}.rm-hang span{display:block;margin-top:-2px}.rm-hang svg{display:block;filter:drop-shadow(0 4px 4px rgba(0,0,0,.5))}.rm-hang small{display:block;font-size:11px;opacity:.75}.rm-note{font-size:13px;opacity:.8}
@@ -806,7 +807,6 @@ button.scr-t{background:none;border:0;padding:4px 0;text-align:left;color:inheri
 .ch-line{margin-top:6px;font-size:15px;font-weight:700;line-height:1.5;text-wrap:balance;animation:chUp .6s ease 4.25s both}
 .ch-go{margin-top:18px;min-height:52px;padding:0 36px;border:0;border-radius:999px;font-family:inherit;font-size:17px;font-weight:900;color:#08240f;background:linear-gradient(180deg,#ffeb99,#efb01d);box-shadow:0 8px 26px rgba(240,178,31,.5);animation:chUp .5s ease 5s both}
 @media (max-height:720px){.ch-cup{height:19vh;margin-top:16px}.ch-name{margin-top:24px}.ch-pts{margin-top:8px}.ch-go{margin-top:10px;min-height:46px}.ch-s1{font-size:36px}}@media (prefers-reduced-motion:reduce){.champ *{animation:none!important}}
-button.rm-champ{display:block;width:100%;font-family:inherit;color:inherit;cursor:pointer;text-align:center}
 .champ .snd{position:absolute;z-index:6;top:calc(10px + env(safe-area-inset-top));right:12px;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .tour-step span:last-child{display:inline-flex;align-items:center;gap:10px}.tour-step .snd{width:32px;height:32px;margin:-9px 0;padding:0;border-radius:50%;border:1px solid var(--line);background:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .ch-gate{cursor:pointer}.ch-gate .ch-ey{animation-delay:.25s}.ch-gate .ch-open{margin-top:34px;animation:chUp .45s ease .4s both,chPulse 1.8s ease-in-out 1.1s infinite}@keyframes chPulse{50%{transform:scale(1.05)}}
@@ -1060,7 +1060,7 @@ const IDENTITY = [
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
 const APP_VERSION = "3.18.0";
 const CHANGELOG = {
-  "3.18.0": ["One league: Brett, Mark, Will, and Nick. Season 2 starts Monday, January 4 and runs through March 31. Everybody starts at 0.", "Season 1 closes at the end of Friday, January 1. Saturday and Sunday are a test run on the new points. Nothing counts until Monday.", "A perfect day is 300 now. A full workout is 60 and the 15-min is 30. Water is 50 oz = 15, 70 oz = 30, 100 oz = 50. Practice, a game, a run and a bike all share one 50-point cardio spot. Everything else stays the same.", "The mulligan: when a month closes, your worst 7 days in a row come off. Everybody gets one every month.", "Most points in the month takes the Golden Game Shape Badge. Medals and badges are worth 0 points now. So are books you buy or finish.", "New trophy room with 12 trophies to chase. Tap More, then Trophy room.", "Weekly medals are Gold, Silver and Bronze. The poop is gone."],
+  "3.18.0": ["One league: Brett, Mark, Will, and Nick. Season 2 starts Monday, January 4 and runs through March 31. Everybody starts at 0.", "Season 1 closes at the end of Friday, January 1. Saturday and Sunday are a test run on the new points. Nothing counts until Monday.", "A perfect day is 300 now. A full workout is 60 and the 15-min is 30. Water is 50 oz = 15, 70 oz = 30, 100 oz = 50. Practice, a game, a run and a bike all share one 50-point cardio spot. Everything else stays the same.", "Most points in the month takes the Golden Game Shape Badge. Medals and badges are worth 0 points now. So are books you buy or finish.", "New trophy room with 12 trophies to chase. Tap More, then Trophy room.", "Weekly medals are Gold, Silver and Bronze. The poop is gone.", "Your cart is now a Game Shape cart. Copy the list or save it as a PDF and shop anywhere.", "Care and stretch routines cover any sore spot or old injury."],
   "3.17.1": ["Practice moved to Wed Dec 30. Anyone on the crew can now move a week's practice: tap Move on Today."],
   "3.17.0": ["Suggested by our very own EPC Tropics: simpler workouts. Warm-ups are now 4 moves and cool-downs 3, with one tap to check off the whole block. Want the long version? Tap Full.", "Suggested by our very own EPC Tropics: Swap any move. Tap ⇄ Swap on an exercise for moves that hit the same muscles with your equipment, or remove it for today.", "Suggested by our very own EPC Tropics: make it your own. + Add exercise to any workout, then 💾 Save as mine. Your saved workouts show up under Change, and you can set one for the same day every week.", "Training at home? Check your equipment once and every move fits what you have."],
   "3.16.2": ["Tap Affirmations on Today to read them right there, then check them off. Thanks, Mark."],
@@ -1103,10 +1103,10 @@ const CHANGELOG = {
   "3.1.9": ["Protein now scales: 50 g = 5 points, 100 g = the full 10", "Water now scales: halfway to your daily goal = 30 points, the full goal = 60", "Starts today, Nov 30. Earlier days keep the old scoring"],
   "3.1.8": ["Fixed: opening the main link on someone else's phone could log points to Brett. Each phone now stays with its owner and goes to the right app", "If this phone isn't sure who it belongs to, it asks once before any points are sent"],
   "3.1.7": ["Mark: a brand new training plan built from your intake. Pull, Push, Legs + Jump, and a Saturday Builder, with an arm pump on practice days", "Mark: every workout has its own Home, Brett's Gym, and YMCA version. Tap where you are and the workout changes", "Mark: Week A and Week B swap the exercises every other week so it never gets stale", "Fewer pop-ups: closing the welcome tour counts as seen, and the health check and setup questions ask once a day at most if you skip them"],
-  "3.1.6": ["Every breakfast, lunch, snack, and prep meal now has + Add to cart. One tap adds its Walmart items", "Shop by aisle: add any single item, like eggs or chicken, with + and minus", "The grocery list is gone. Your Cart holds everything, with a price total, and the cart button follows you down the Fuel page"],
+  "3.1.6": ["Every breakfast, lunch, snack, and prep meal now has + Add to cart. One tap adds what it needs", "Shop by aisle: add any single item, like eggs or chicken, with + and minus", "The grocery list is gone. Your Cart holds everything, and the cart button follows you down the Fuel page"],
   "3.1.5": ["The update screen now lists every change since you last opened the app, not just the newest one"],
-  "3.1.4": ["New Walmart cart view: see every item you sent, how many, and an estimated total before tax", "Smoother scrolling: the Fuel category bar stays put and the top bar no longer flickers"],
-  "3.1.3": ["Send your grocery list to your own Walmart cart in one tap. Review it first, uncheck what you have, then sign in on Walmart", "Reads: keep up to 4 books going and swipe between them", "A smaller, softer tap splash"],
+  "3.1.4": ["Smoother scrolling: the Fuel category bar stays put and the top bar no longer flickers"],
+  "3.1.3": ["Reads: keep up to 4 books going and swipe between them", "A smaller, softer tap splash"],
   "3.1.2": ["A slim Game Shape bar slides in at the top when you scroll back up"],
   "3.1.1": ["Fresher Fuel: your protein and water up top, a sticky category bar, swipe rows for meals, and recipes that open in one tap", "A teal and purple splash on every tap, everywhere in the app"],
   "3.1.0": ["New Recover tab: log or fix any night of sleep in one tap, a wind-down that counts, and a stretch library with videos and timed routines"],
@@ -1124,8 +1124,8 @@ const CHANGELOG = {
   "2.9.6": ["Book buys now earn 2 points for every $1 you paid. A $20 book = 40 points. Books you already logged were updated"],
   "2.9.5": ["New quick health check: tell Brett about any injuries, soreness, or nagging issues and rate each one 1 to 10. Anything 4 or higher gets backed off in your first 3 workouts"],
   "2.9.4": ["Live scoreboard on Today: see Mark, Will, and Brett's points and checks for today, updated about every 30 seconds while the app is open", "Every check-off now splashes in your colors with a click, and the points float up. Finish a workout for the big one", "Cleaner workout mode: a progress bar for your sets, the next exercise highlighted, cues tucked under one tap", "New Golden Tropics badge: a bigger jersey logo in a gold frame", "Turn the click sound off in More, then Settings"],
-  "2.9.3": ["The score show now ends with the final score: daily points + Golden badges + books bought + Book Test Week = your season total. Find it in More, then How Season 1 works", "New Today's scorecard: every point on the table with one-tap checks", "Water is the big one: 60 points. Protein is a simple 50 g check", "Weekly medals: 5 goals a day, 35 a week. Gold 30+, Silver 23+, Bronze 14+", "Golden Tropics +300: best medal record of the month, then most points", "Book Tests happen the last week of the season: +67 per book read and passed"],
-  "2.9.2": ["New Today's scorecard: every point on the table with one-tap checks", "Water is the big one: 60 points for hitting your goal", "Protein is now a simple 50 g check (+10) and counts toward your weekly medal", "Weekly medals: 5 goals a day, 35 a week. Gold 30+, Silver 23+, Bronze 14+", "Golden Tropics: best medal record of the month, then most points, wins +300", "Book buys score the day you buy. Book Tests happen the last week of the season: +67 per book read and passed", "Calories removed"],
+  "2.9.3": ["The score show now ends with the final score: daily points + Golden badges + books bought = your season total. Find it in More, then How Season 1 works", "New Today's scorecard: every point on the table with one-tap checks", "Water is the big one: 60 points. Protein is a simple 50 g check", "Weekly medals: 5 goals a day, 35 a week. Gold 30+, Silver 23+, Bronze 14+", "Golden Tropics +300: best medal record of the month, then most points"],
+  "2.9.2": ["New Today's scorecard: every point on the table with one-tap checks", "Water is the big one: 60 points for hitting your goal", "Protein is now a simple 50 g check (+10) and counts toward your weekly medal", "Weekly medals: 5 goals a day, 35 a week. Gold 30+, Silver 23+, Bronze 14+", "Golden Tropics: best medal record of the month, then most points, wins +300", "Book buys score the day you buy", "Calories removed"],
   "2.9.1": ["New Today's scorecard: every point on the table with one-tap checks. Water, workout, run or bike, reading, sleep, protein, affirmations", "Water is the big one: 60 points for hitting your goal", "Protein is now a simple 50 g a day check (+10) and counts toward your weekly medal", "Weekly medals: 5 goals a day, 35 a week. Gold 30+, Silver 23+, Bronze 14+", "Golden Tropics: best medal record of the month, then most points, wins +300. Bigger Tropics logo on the badge", "Calories removed"],
   "2.9.0": ["Opening Day is Monday, Nov 30. Season 1 runs through Feb 28", "New interactive show: how points, weekly medals, the Golden Tropics badge, and the season all fit together", "3 Golden Tropics badges are up for grabs (Dec, Jan, Feb), each worth +300 points", "Chase the medal: your Bronze, Silver, and Gold targets and today's small wins, right on Today", "2 quick questions: where you'll work out the most and your best times. Sent to Brett"],
   "2.8.2": ["Fixed images not loading (question mark boxes)", "New Copy Paste Empire logo, small, top right", "Sharper EPC Tropics logo on game days, practices, and the schedule"],
@@ -2198,7 +2198,7 @@ const BADGE_HOW = {
   sleep7: ["7 nights of 7 hours of sleep (7:00 to 7:59)", st => [st.sleepGood, 7]],
   wo10: ["Finish 10 workouts", st => [st.workouts, 10]], wo25: ["Finish 25 workouts", st => [st.workouts, 25]], wo50: ["Finish 50 workouts", st => [st.workouts, 50]],
   perfect: ["Every planned workout done in one Mon to Sun week", st => [st.badges.includes("perfect") ? 1 : 0, 1]], streak7: ["7 days in a row with a workout, court, or cardio", st => [st.activeRun || 0, 7]],
-  book1: ["Finish a book and pass its quiz", st => [st.booksPassed, 1]], book3: ["Pass 3 book quizzes", st => [st.booksPassed, 3]], buy1: ["Buy your first book from Good Reads", st => [st.booksBought, 1]], buy3: ["Buy 3 books", st => [st.booksBought, 3]],
+  buy1: ["Buy your first book from Good Reads", st => [st.booksBought, 1]], buy3: ["Buy 3 books", st => [st.booksBought, 3]],
   ironman: ["Make every practice and game in a month (4+)", st => [st.badges.includes("ironman") ? 1 : 0, 1]],
   allin3: ["Go All In on 3 days", st => [st.allInDays, 3]], allin7: ["Go All In on 7 days", st => [st.allInDays, 7]], allin30: ["Go All In on 30 days", st => [st.allInDays, 30]]
 };
@@ -2344,9 +2344,9 @@ const badgeInfo = id => id === "allin" ? ALLIN_BADGE : SEASON_BADGES.find(b => b
    - One cardio slot, 50 max: run or bike at 10 a mile, OR practice, OR a game. Never stacked on each other.
    - Water: 50 oz = 15, 70 oz = 30, 100 oz = 50. 50 oz checks the box.
    - Buying or finishing books earns nothing.
-   - Points add up all month. When the month closes, your worst 7 days in a row come off. Best month takes the badge. Season = three months added up.
+   - Points add up all month. Every day counts. Best month takes the badge. Season = three months added up.
    - Medals, the monthly badge and trophies are worth 0. */
-const PERFECT = 300, W100_FROM = S2_START, MULL = 7;
+const PERFECT = 300, W100_FROM = S2_START;
 const MED100 = { gold: 1200, silver: 900, bronze: 600 };
 /* The monthly Golden Game Shape Badge. Brett is making the real art: swap this one file when he sends it. */
 const MONTH_BADGE = "month-badge.webp?v=1";
@@ -2374,11 +2374,8 @@ const monthEnd = m => { const [y, mo] = m.split("-").map(Number), d = new Date(y
 function months100(sz) { const o = []; for (let m = sz.start.slice(0, 7); m <= sz.end.slice(0, 7);) { o.push(m); const [y, k] = m.split("-").map(Number); m = k === 12 ? (y + 1) + "-01" : y + "-" + pad(k + 1); } return o; }
 function month100(days, m, sz) {
   const t = todayStr(), from = m + "-01" > sz.start ? m + "-01" : sz.start, to = monthEnd(m) < sz.end ? monthEnd(m) : sz.end, closed = t > to;
-  const a = []; for (let d = from; d <= to && d <= t; d = addDays(d, 1)) a.push([d, +(days || {})[d] || 0]);
-  const raw = a.reduce((x, [, v]) => x + v, 0), fin = closed ? a : a.filter(([d]) => d < t);
-  let off = 0, offFrom = null;
-  if (fin.length > MULL) for (let i = 0; i + MULL <= fin.length; i++) { const v = fin.slice(i, i + MULL).reduce((x, [, y]) => x + y, 0); if (offFrom === null || v < off) { off = v; offFrom = fin[i][0]; } }
-  return { m, from, to, closed, future: t < from, raw, off, offFrom, offTo: offFrom ? addDays(offFrom, MULL - 1) : null, now: raw - off, score: closed ? raw - off : raw, day: a.length, of: between(from, to) + 1 };
+  let score = 0, day = 0; for (let d = from; d <= to && d <= t; d = addDays(d, 1)) { score += +(days || {})[d] || 0; day++; }
+  return { m, from, to, closed, future: t < from, score, day, of: between(from, to) + 1 };
 }
 const season100 = (days, sz) => months100(sz).reduce((a, m) => a + month100(days, m, sz).score, 0);
 const daysOf = p => p.id === PID ? myDays() : (p.days || {});
@@ -2473,6 +2470,12 @@ function loadRoom() {
 }
 /* Brett, Jan 1: Mark Lasitter is the Season 1 winner, shown from this update on. No December badge anywhere. */
 const CHAMP_NAME = "Mark Lasitter";
+/* Past season winners: a plain list, no replay of the winner show (Brett, Jan 1). Add a line here when a season closes. */
+const PAST_SEASONS = [{ n: 1, from: "Nov 30", to: "Jan 1", who: CHAMP_NAME, pid: "mark" }];
+function pastWinnersHTML() {
+  const pts = w => { const x = ((ROOM.s1 && ROOM.s1.standings) || []).find(p => p.id === w.pid); return x && x.points ? x.points.toLocaleString() : ""; };
+  return `<div class="card"><h2 class="brand" style="margin:0 0 6px">Past season winners</h2>${PAST_SEASONS.map(w => `<div class="row between past-row"><span><b>🏆 ${esc(w.who)}</b><small class="muted">Season ${w.n} · ${w.from} to ${w.to}</small></span><b class="brand">${pts(w)}</b></div>`).join("")}</div>`;
+}
 function badgeSlot(img, alt, label, who, on) { return `<div class="tr-slot ${on ? "on" : ""}"><img src="${img}" alt="${alt}"><b>${label}</b><small>${who}</small></div>`; }
 function trophyRoomHTML() {
   const t = todayStr(), sz = seasonOf(t, "bro"), r = trophies100(), got = TROPHIES.filter(([id]) => r[id].n).length, nm = (d, id) => id === PID ? "You" : esc(((d && d.standings || []).find(p => p.id === id) || { name: rosterName(id) }).name);
@@ -2487,7 +2490,7 @@ function trophyRoomHTML() {
   return `<div class="rm"><div class="rm-beams"><i></i><i></i><i></i></div><div class="rm-sign">TROPHY ROOM</div><div class="rm-sub">${got} of ${TROPHIES.length} trophies</div>
   <div class="rm-stage ${sp[now] && sp[now].includes(PID) ? "on" : ""}"><div class="rm-badge"><img src="${MONTH_BADGE}" alt="Golden Game Shape Badge"></div><div class="rm-ped"><b>${MONTH_NAME(now)}</b><small>${stateOf(now)}</small></div></div>
   ${plank(months100(sz).map(m => badgeSlot(MONTH_BADGE, "Golden Game Shape Badge", MONTH_NAME(m), stateOf(m), sp[m] && sp[m].includes(PID))).join(""))}
-  <button class="rm-champ" data-act="champReplay"><small>Season 1 winner</small><b>${CHAMP_NAME}</b><small>Tap to watch</small></button>
+  <button class="rm-past" data-act="sheet" data-k="past">Past season winners ›</button>
   <div class="rm-h">The case</div>${cups.join("")}
   <div class="rm-h">Weekly medals</div>${hang}<div class="rm-floor"></div></div>`;
 }
@@ -2519,12 +2522,10 @@ function medalLine100HTML() {
 }
 /* ---- Score tab ---- */
 function monthCard100HTML(list, sz) {
-  const t = todayStr(), m = (t < sz.start ? sz.start : t > sz.end ? sz.end : t).slice(0, 7), nm = MONTH_NAME(m), r = list.map(p => Object.assign({ p }, month100(daysOf(p), m, sz))).sort((a, b) => b.score - a.score), top = Math.max(1, r[0].score), early = !r.some(x => x.offFrom), sp = badges100(sz), nowM = t >= sz.start, name = p => esc(p.id === PID ? myName() : p.name);
+  const t = todayStr(), m = (t < sz.start ? sz.start : t > sz.end ? sz.end : t).slice(0, 7), nm = MONTH_NAME(m), r = list.map(p => Object.assign({ p }, month100(daysOf(p), m, sz))).sort((a, b) => b.score - a.score), top = Math.max(1, r[0].score), sp = badges100(sz), nowM = t >= sz.start, name = p => esc(p.id === PID ? myName() : p.name);
   const lead = r.length > 1 && r[0].score !== r[1].score ? `${name(r[0].p)} leads by ${(r[0].score - r[1].score).toLocaleString()}.` : "All tied up.";
-  const ifn = r.slice().sort((a, b) => b.now - a.now);
   return `<div class="card"><div class="row between" style="align-items:center"><h2 class="brand" style="margin:0">${nm}</h2><span class="small muted">${t > sz.end ? "Final" : t < sz.start ? "Starts " + fmtShort(sz.start) : "Day " + r[0].day + " of " + r[0].of}</span></div><div class="small muted" style="margin:2px 0 8px">${lead} Best month takes the gold badge.</div>
   ${r.map(x => `<div class="m100"><span class="row between"><b><i class="dot" style="background:${esc(x.p.accent || "#ff8200")}"></i>${name(x.p)}</b><em>${x.score.toLocaleString()}</em></span><i class="line-bar"><i style="width:${Math.round(x.score / top * 100)}%;background:${esc(x.p.accent || "#ff8200")}"></i></i></div>`).join("")}
-  <div class="banner info" style="margin-top:10px"><b>The mulligan</b>${early ? `When ${nm} closes, everybody's worst 7 days in a row come off. Sick week, travel week, it's gone.` : `If ${nm} ended today: ${ifn.map(x => name(x.p) + " " + x.now.toLocaleString()).join(", ")}.<br>${r.map(x => x.offFrom ? `${name(x.p)} would drop ${fmtShort(x.offFrom)} to ${fmtShort(x.offTo)} (${x.off.toLocaleString()} points)` : "").filter(Boolean).join(". ")}.`}</div>
   <div class="tr-slots" style="margin-top:12px">${months100(sz).map(k => badgeSlot(MONTH_BADGE, "Golden Game Shape Badge", MONTH_NAME(k), sp[k] ? sp[k].map(id => name(list.find(p => p.id === id) || { id, name: id })).join(" + ") : k === m ? (nowM ? "Up for grabs" : "Starts Monday") : k < m ? "Counting" : "Coming", !!sp[k])).join("")}</div></div>`;
 }
 function weekCard100HTML() {
@@ -2553,14 +2554,14 @@ const row100 = (a, b, c) => `<div class="row between small" style="padding:8px 0
 function pts100HTML() {
   const team = !(PERSON && PERSON.noTeam);
   return row100("Workout", 60, "The 15-min version is 30. On an easy day, the walk or stretch counts.")
-    + row100("Cardio", 50, "Run or bike, 10 points a mile, up to 5 miles." + (team ? " Or practice or a game you played: 50. One or the other, they don't stack. Went but didn't play: 30." : " For the guys on the team, practice or a game is their 50 for the day. It doesn't stack with miles.")) + row100("Water", 50, "50 oz: 15. 70 oz: 30. 100 oz: 50.") + row100("All In", 50, "All five in one day: 6 to 9 hours of sleep, 50 oz of water, a workout, 50 g of protein, 10 minutes of reading.")
-    + row100("Reading", 35, "1 point a minute, up to 35.") + row100("Sleep", 25, "7 hours: 25. 6 or 8: 20. 9 and up: 15. 5: 5.") + row100("Protein", 15, "50 g: 5. 100 g: 10. 125 g: 15.") + row100("Affirmations", 15, "Read them, check them off.") + `<div class="row between" style="padding:10px 0 0"><b>A perfect day</b><b class="brand" style="font-size:20px">${PERFECT}</b></div>`;
+    + row100("Cardio", 50, "Run or bike, 10 points a mile, up to 5 miles." + (team ? " Or practice or a game you played: 50. One or the other, they don't stack. Went but didn't play: 30." : " For the guys on the team, practice or a game is their 50 for the day. It doesn't stack with miles.")) + row100("Water", 50, "50 oz: 15. 70 oz: 30. 100 oz: 50.")
+    + row100("Reading", 35, "1 point a minute, up to 35.") + row100("Sleep", 25, "7 hours: 25. 6 or 8: 20. 9 and up: 15. 5: 5.") + row100("Protein", 15, "50 g: 5. 100 g: 10. 125 g: 15.") + row100("Affirmations", 15, "Read them, check them off.") + row100("All In", 50, "All five in one day: 6 to 9 hours of sleep, 50 oz of water, a workout, 50 g of protein, 10 minutes of reading.") + `<div class="row between" style="padding:10px 0 0"><b>A perfect day</b><b class="brand" style="font-size:20px">${PERFECT}</b></div>`;
 }
-function month100TxtHTML() { return `<ul class="list small"><li>Points add up all month.</li><li><b>The mulligan:</b> when the month closes, your worst 7 days in a row come off. Everybody gets one every month.</li><li>So one bad week can't sink you. A whole bad month can.</li><li>Most points in the month takes the Golden Game Shape Badge. If it's tied, they all get it. Trophies and weekly medals don't decide it.</li></ul>`; }
+function month100TxtHTML() { return `<ul class="list small"><li>Points add up all month.</li><li>Every day counts. A new month starts everybody fresh.</li><li>Most points in the month takes the Golden Game Shape Badge. If it's tied, they all get it. Trophies and weekly medals don't decide it.</li></ul>`; }
 function rules100HTML() {
   const sz = seasonOf(todayStr(), "bro");
   return `${sheetTitle("How the score works")}${todayStr() < S2_START ? `<div class="banner info" style="margin-bottom:12px"><b>${testRun() ? "Test run" : "New points start tomorrow"}</b>${testRun() ? "Nothing counts until Monday, January 4." : "Today still counts the old way. This weekend is a test run. It counts for real from Monday, January 4."}</div>` : ""}<div class="rb"><details open><summary>1. Every day: up to ${PERFECT} points</summary>${pts100HTML()}</details>
-  <details open><summary>2. Every month: one mulligan</summary>${month100TxtHTML()}</details>
+  <details open><summary>2. Every month: the gold badge</summary>${month100TxtHTML()}</details>
   <details open><summary>3. The season</summary><div class="small">${fmtD(sz.start)} to ${fmtD(sz.end)}. All three months added together. Most points wins.</div></details>
   <details open><summary>4. Medals, the gold badge and trophies</summary><div class="small" style="margin-bottom:10px">Worth 0 points. They're for bragging, and you keep them in your trophy room. Every Mon to Sun week ends in a medal:</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${["gold", "silver", "bronze"].map(k => `<div class="tile" style="text-align:center;padding:12px 6px">${medalSVG(k, 50)}<div style="font-weight:900">${TIERS[k].name}</div><div class="small muted">${MED100[k].toLocaleString()}+</div></div>`).join("")}</div><button class="btn block" style="margin-top:10px" data-act="sheet" data-k="trophies">🏆 Open the trophy room</button></details>
   <details><summary>5. Fair play</summary><ul class="list small"><li>Log it the day it happens.</li><li>Every line has a top, so nobody wins by piling on one thing.</li><li>Buying or finishing a book doesn't earn points. Reading minutes do.</li></ul></details></div>`;
@@ -2568,7 +2569,7 @@ function rules100HTML() {
 function tour100Pages() {
   const sz = seasonOf(todayStr(), "bro"), p = (e, h, sub, b) => `<div class="show-hd"><div class="eyebrow">${e}</div><h2>${h}</h2><div class="muted">${sub}</div></div>${b}`;
   return [p("Season " + sz.n, "One league", fmtD(sz.start) + " to " + fmtD(sz.end) + ". Brett, Mark, Will, and Nick.", `<div style="text-align:center;margin:10px 0"><img src="${MONTH_BADGE}" alt="Golden Game Shape Badge" style="width:120px;height:120px"></div><div class="small" style="text-align:center">Open the app, check your boxes, stack your points.</div>`),
-    p("Every day", "Up to " + PERFECT + " points", "Same points for everybody.", pts100HTML()), p("Every month", "One mulligan", "Your worst 7 days in a row come off.", month100TxtHTML()),
+    p("Every day", "Up to " + PERFECT + " points", "Same points for everybody.", pts100HTML()), p("Every month", "One gold badge", "Most points that month takes it.", month100TxtHTML()),
     p("Bragging rights", "The trophy room", "Medals, a gold badge every month and 12 trophies. Worth 0 points.", `<div class="rm" style="margin:0;border-radius:18px"><div class="rm-shelf"><div class="rm-items">${TROPHIES.slice(0, 3).map(([id]) => `<div class="rm-it on">${trophySVG(id, 92, true)}</div>`).join("")}</div><i class="rm-plank"></i></div><div class="rm-tags">${TROPHIES.slice(0, 3).map(([, n]) => `<div class="on"><b>${n}</b></div>`).join("")}</div></div>`)];
 }
 /* ---- one league: who's in it, and the new season notice ---- */
@@ -2582,7 +2583,7 @@ function withRoster(list) {
 function season1CardHTML() {
   if (isNick || todayStr() < NEW_FROM || seasonOf(todayStr(), "bro").id !== "S2") return ""; if (!ROOM.s1) { loadRoom(); return ""; }
   const l = (ROOM.s1.standings || []).slice().sort((a, b) => b.points - a.points); if (!l.length) return "";
-  return `<div class="card"><h2 class="brand" style="margin:0">Season 1 final</h2><div class="small muted" style="margin:2px 0 6px">Nov 30 to Jan 1, old points</div><button class="btn block" style="margin:0 0 8px" data-act="champReplay">🏆 ${CHAMP_NAME} wins Season 1</button>${l.map((p, i) => `<div class="row between" style="padding:8px 0;border-top:1px solid var(--line)"><span><b style="display:inline-block;width:22px">${i + 1}</b><i class="dot100" style="background:${esc(p.accent || "#ff8200")}"></i>${esc(p.name)}</span><b class="brand">${(p.points || 0).toLocaleString()}</b></div>`).join("")}</div>`;
+  return `<div class="card"><h2 class="brand" style="margin:0">Season 1 final</h2><div class="small muted" style="margin:2px 0 6px">Nov 30 to Jan 1, old points</div><div class="s1-win">🏆 ${CHAMP_NAME} won Season 1</div>${l.map((p, i) => `<div class="row between" style="padding:8px 0;border-top:1px solid var(--line)"><span><b style="display:inline-block;width:22px">${i + 1}</b><i class="dot100" style="background:${esc(p.accent || "#ff8200")}"></i>${esc(p.name)}</span><b class="brand">${(p.points || 0).toLocaleString()}</b></div>`).join("")}</div>`;
 }
 function newSeasonLine() {
   const t = todayStr(); if (t >= S2_START) return ""; const n = between(t, S2_START);
@@ -2591,7 +2592,7 @@ function newSeasonLine() {
 function season2HTML() {
   const pre = todayStr() < S2_START, li = (a, b) => `<li><b>${a}</b> ${b}</li>`;
   return `<div class="rm s2"><div class="rm-beams"><i></i><i></i><i></i></div><div class="rm-sign">SEASON 2</div><div class="rm-sub">${pre ? "Starts" : "Started"} Monday, January 4</div><div class="rm-stage on"><div class="rm-badge"><img src="${MONTH_BADGE}" alt="Golden Game Shape Badge"></div><div class="rm-ped"><b>One league</b><small>Brett, Mark, Will, and Nick</small></div></div></div>
-  <div class="card" style="margin-top:12px"><ul class="list">${li("Everybody starts at 0.", "Season 2 is January, February and March.")}${!pre ? "" : testRun() ? li("This weekend is a test run.", "Log like normal and try it out. Everything goes back to 0 Monday.") : (isNick ? "" : li("Mark Lasitter wins Season 1.", "It closes tonight. The old points count through today.")) + li("Saturday and Sunday are a test run.", "Try the new points. Nothing counts until Monday.")}${li("A perfect day is 300.", "Same boxes, new points. They're listed below.")}${li("Bad week? It's forgiven.", "When a month closes, your worst 7 days in a row come off. Everybody gets that every month.")}${li("One Golden Game Shape Badge a month.", "Most points that month wins it. Your trophies and weekly medals are kept, but they don't decide it.")}${li("There's a trophy room.", "12 trophies to chase. Tap More, then Trophy room.")}</ul></div>
+  <div class="card" style="margin-top:12px"><ul class="list">${li("Everybody starts at 0.", "Season 2 is January, February and March.")}${!pre ? "" : testRun() ? li("This weekend is a test run.", "Log like normal and try it out. Everything goes back to 0 Monday.") : (isNick ? "" : li("Mark Lasitter wins Season 1.", "It closes tonight. The old points count through today.")) + li("Saturday and Sunday are a test run.", "Try the new points. Nothing counts until Monday.")}${li("A perfect day is 300.", "Same boxes, new points. They're listed below.")}${li("One Golden Game Shape Badge a month.", "Most points that month wins it. Your trophies and weekly medals are kept, but they don't decide it.")}${li("There's a trophy room.", "12 trophies to chase. Tap More, then Trophy room.")}</ul></div>
   <div class="card"><h2 class="brand" style="margin:0 0 4px">Every day${!pre ? "" : testRun() ? ", starting now" : ", starting tomorrow"}</h2>${pts100HTML()}</div>`;
 }
 
@@ -2599,9 +2600,9 @@ function season2HTML() {
 const CHAMP_ID = "mark";
 /* The winner show is for the crew only: a first-time visitor on the main link never gets it (Brett, Jan 1). */
 const S2_CREW = ["brett", "mark", "will", "nick"];
-const s2Due = () => S2_CREW.includes(PID) && (!!PERSON || !window.__GS_ASK) && !S.meta.s2intro && todayStr() <= "2027-01-31";
+const s2Due = () => S2_CREW.includes(PID) && (!!PERSON || !window.__GS_ASK) && !S.meta.s2seen2 && todayStr() <= "2027-01-31";
 /* Music for the show and the walkthrough: Brett's song "New Year New Me", cut so the hook hits as the name lands.
-   It plays on the first open only (S.meta.s2music). Replays are silent (Brett, Jan 1). */
+   It plays on the first open only (S.meta.s2song2). Replays are silent (Brett, Jan 1). */
 const SND = { a: null, on: false, muted: false, t: 0 };
 function sndEl() { if (!SND.a) { SND.a = new Audio("/season2-song.m4a"); SND.a.loop = true; SND.a.preload = "auto"; } return SND.a; }
 function sndPlay() { const p = sndEl().play(); if (p) p.catch(() => {}); }
@@ -2623,7 +2624,7 @@ function champGate(done) {
   w.onclick = e => { e.stopPropagation(); if (gone) return; gone = true; SND.muted = !!e.target.closest(".ch-mute"); window.__tapGuard = Date.now() + 350; champShow(done, true); };
   document.body.appendChild(w);
 }
-function champIntro(done) { if (S.meta.s2music) champShow(done); else if (navigator.userActivation && navigator.userActivation.isActive) champShow(done, true); else champGate(done); }
+function champIntro(done) { if (S.meta.s2song2) champShow(done); else if (navigator.userActivation && navigator.userActivation.isActive) champShow(done, true); else champGate(done); }
 function s2Walk(replay) { UI.tourMode = "s2"; UI.tourReplay = !!replay; UI.tourPage = 0; openSheet("tour"); }
 function maybeS2Intro() { if (!s2Due() || S.meta.tourSeen !== TOUR_V) return false; champIntro(() => s2Walk()); return true; }
 function champCupSVG() {
@@ -2676,7 +2677,7 @@ function champShow(done, music) {
       <button class="ch-go">${done ? "Next: Season 2" : "Done"}</button>
     </div>${music ? `<button class="snd" data-snd aria-label="${sndLabel()}">${sndIco()}</button>` : ""}`;
   document.body.appendChild(w);
-  if (music) { S.meta.s2music = 1; save(); sndStart(); w.querySelector(".snd").onclick = e => { e.stopPropagation(); sndToggle(); }; }
+  if (music) { S.meta.s2song2 = 1; save(); sndStart(); w.querySelector(".snd").onclick = e => { e.stopPropagation(); sndToggle(); }; }
   let total = 0; const pts = w.querySelector(".ch-pts"), num = w.querySelector(".ch-num");
   const setTotal = d => { const m = ((d && d.standings) || []).find(p => p.id === CHAMP_ID); if (m && m.points) { total = m.points; pts.classList.remove("off"); } };
   setTotal(ROOM.s1);
@@ -2701,15 +2702,15 @@ function s2Pages() {
     : t < S2_START ? [["This weekend", "Test run on the new points. Nothing counts."], ["Monday, January 4", "It counts. Everybody starts at 0."]] : [["Season 2 is on", "Log it the day it happens."]]);
   const path = `<div class="climb">${when.map(([a, b]) => step(a, b)).join(down)}</div>`;
   const medals = `<div style="display:flex;gap:14px;justify-content:center;margin-top:8px">${["gold", "silver", "bronze"].map(k => `<div style="text-align:center">${medalSVG(k, 40)}<div class="small"><b>${MED100[k].toLocaleString()}+</b></div></div>`).join("")}</div>`;
-  const cups = `<div class="rm" style="margin:0;border-radius:18px"><div class="rm-shelf"><div class="rm-items">${TROPHIES.slice(0, 3).map(([id]) => `<div class="rm-it on">${trophySVG(id, 92, true)}</div>`).join("")}</div><i class="rm-plank"></i></div><div class="rm-tags">${TROPHIES.slice(0, 3).map(([, n]) => `<div class="on"><b>${n}</b></div>`).join("")}</div><div class="rm-champ"><small>Season 1 winner</small><b>Mark Lasitter</b></div></div>`;
+  const cups = `<div class="rm" style="margin:0;border-radius:18px"><div class="rm-shelf"><div class="rm-items">${TROPHIES.slice(0, 3).map(([id]) => `<div class="rm-it on">${trophySVG(id, 92, true)}</div>`).join("")}</div><i class="rm-plank"></i></div><div class="rm-tags">${TROPHIES.slice(0, 3).map(([, n]) => `<div class="on"><b>${n}</b></div>`).join("")}</div><div class="rm-past">Past season winners</div></div>`;
   return [
     hd("One league now", "Brett, Mark, Will, and Nick.") + `<div style="text-align:center;margin:0 0 12px"><img src="${MONTH_BADGE}" alt="Golden Game Shape Badge" style="width:96px;height:96px"></div>` + path + `<div class="small" style="text-align:center;margin-top:10px">Season 2 is January, February and March. Most points wins it.</div>`,
     hd("A perfect day is 300", "Same points for all four of you.") + pts100HTML(),
     hd("Log it on Today", "Open the app and scroll to Today's scorecard.") + tab("today", "Today's scorecard", [["Sleep", "Tap your hours"], ["Water", "+8, +16, +20, 100"], ["Workout", "Full or 15-min"], ["Run or bike", "Miles, then Add"]].concat(team ? [["Practice or a game", "Tap it that day"]] : []).concat([["Protein", "+10, +20, +35 g"], ["Reading", "+10, +20, +35 min"], ["Affirmations", "Read, then check"]])) + `<div class="small muted">Your points add up at the top and reach the crew board on their own.</div>`,
-    hd("Train and Fuel", "Your workout and your food.") + tab("train", "Train", [["Pick where you're training today", ""], ["Tap Start workout, then tap each set", ""], ["Short on time? Tap 15 min", ""], ["Something hurts? Swap the move", ""]]) + tab("fuel", "Fuel", [["Buttons for water and protein", ""], ["Meal ideas from breakfast to dinner", ""], ["+ Add puts a meal in your Walmart cart", ""]]),
-    hd("Reads and Recover", "Your head and your body.") + tab("reads", "Reads", [["Pick a book and tap Start reading", ""], ["Log your minutes", "1 point each"]]) + tab("recover", "Recover", [["Log sleep by hours, or bed and wake times", ""], ["Wind-down and affirmations", ""], ["Care for calves, back and more", ""]]),
+    hd("Train and Fuel", "Your workout and your food.") + tab("train", "Train", [["Pick where you're training today", ""], ["Tap Start workout, then tap each set", ""], ["Short on time? Tap 15 min", ""], ["Something hurts? Swap the move", ""]]) + tab("fuel", "Fuel", [["Buttons for water and protein", ""], ["Meal ideas from breakfast to dinner", ""], ["+ Add puts a meal in your Game Shape cart", ""], ["Copy the list or save a PDF to shop", ""]]),
+    hd("Reads and Recover", "Your head and your body.") + tab("reads", "Reads", [["Pick a book and tap Start reading", ""], ["Log your minutes", "1 point each"]]) + tab("recover", "Recover", [["Log sleep by hours, or bed and wake times", ""], ["Wind-down and affirmations", ""], ["Care for any sore spot or old injury", ""]]),
     hd("Score is the race", "Live. Everybody sees it.") + tab("progress", "Score", [["Head to head: Day, Week, Month, Season", ""], ["See anybody's day, box by box", ""], ["How the score works", ""]]) + tab("more", "More, top right", [["Trophy room", ""], ["Settings and your schedule", ""], ["Suggestions and feedback", ""]]),
-    hd("How you win", "Week, month, season.") + `<div class="climb">` + step("Every week, Monday to Sunday", "Your total earns a medal. Bragging only." + medals) + down + `<div class="climb-step gold"><b>Every month</b><span>Most points takes the Golden Game Shape Badge. Your worst 7 days in a row come off first. Ties share it.</span></div>` + down + step("The season", "Your three months added up. Most points wins.") + `</div>`,
+    hd("How you win", "Week, month, season.") + `<div class="climb">` + step("Every week, Monday to Sunday", "Your total earns a medal. Bragging only." + medals) + down + `<div class="climb-step gold"><b>Every month</b><span>Most points takes the Golden Game Shape Badge. Ties share it.</span></div>` + down + step("The season", "Your three months added up. Most points wins.") + `</div>`,
     hd("The trophy room", "12 trophies to chase. Worth 0 points.") + cups + `<div class="small muted" style="margin-top:10px">Two rules: log it the day it happens, and books you buy or finish don't score. Reading minutes do.</div>`
   ];
 }
@@ -2729,7 +2730,7 @@ function rulebookHTML() {
     ${(PERSON && PERSON.noTeam) ? "" : row("Basketball practice", PTS.practice, "Show up to Tuesday 7 PM practice. Check in on Today.")}${row("Full workout", PTS.workout, "Finish today's session. The 15-min version is " + PTS.quick + ".")}${row("Game, played", PTS.gamePlay, "At the game but couldn't play: " + PTS.gameWatch + ".")}
     ${row("Water (same for everyone)", WATER_TOP, "64 oz checks the box and counts for All In (15). 80 oz = 30, 100 oz = 50.")}${row("Run or bike (optional)", PTS.cardioCap, PTS.cardioMi + " points per mile, up to 5 miles = " + PTS.cardioCap + ". Counts every day, even when your workout is a run.")}${row("Reading", "up to " + PTS.readCap, "1 point per minute. Log minutes on Reads.")}
     ${row("Sleep 7 hours (7:00 to 7:59)", PTS.sleepBest, "6 hrs or 8 hrs: " + PTS.sleepMid + ". 9+: " + PTS.sleepLong + ". 5 hrs: " + PTS.sleepLow + ". Under 5: 0. Log it on Recover.")}${row("Protein", "up to " + PTS.proteinTop, protTiersTxt() + ". Log grams on Today or Fuel.")}${row("Affirmations", PTS.affirm, "Read them and check them off. Not needed for All In.")}
-    ${row("Bought a book", "2 per $1", "Enter what you paid. A $20 book = 40 points. Brett checks the affiliate report.")}${row("Book Test (season-end)", PTS.quiz + " per book", "In the last week of the season, pass a 3-question test on each book you read. Get 2 of 3 right.")}
+    ${row("Bought a book", "2 per $1", "Enter what you paid. A $20 book = 40 points. Brett checks the affiliate report.")}
     <div class="banner info" style="margin-top:10px"><b>A perfect practice day = ${perfect} points</b>Workout, practice, water, 35 min reading, 7 hrs sleep, protein, plus the All In bonus.</div></details>
   <details><summary>3. All In: the daily bonus</summary><div class="small">Hit all 5 in one day: <b>6 to 9 hrs sleep, water goal, workout, 50 g protein, 10+ min reading</b> (run or bike and affirmations are extra points, not needed). You get <b>+${PTS.allIn}</b> bonus points. This is where accountability turns into points.</div></details>
   <details open><summary>4. Weekly medals + the Golden Tropics Badge</summary>
@@ -2738,7 +2739,7 @@ function rulebookHTML() {
     <div class="card" style="margin:12px 0 0;background:linear-gradient(135deg,#2f1b50,#4a2d76);color:#fff;border:0"><div class="row" style="gap:12px;align-items:center">${medalSVG("golden", 60)}<div><b>Golden Tropics Badge</b><div class="small" style="opacity:.85">Each month (December, January, February) the best medal record wins <b>+${PTS.golden} points</b>. Gold 3, Silver 2, Bronze 1, Poop 0. Ties go to the most points that month, then share it.</div></div></div></div>
     <div class="small muted" style="margin-top:8px">Medals don't add points by themselves. They decide who takes the Golden Tropics Badge +${PTS.golden} each month, and that can swing the season.</div>
     <button class="btn block" style="margin-top:10px" data-act="burstDemo">Preview the medal animations</button></details>
-  <details><summary>5. Fair play</summary><ul class="list small"><li>Daily caps so nobody wins by farming one thing.</li><li>Book buys are honor system: 2 points for every $1 you paid. Brett can see affiliate sales.</li><li>Book Tests open the last week of the season (+${PTS.quiz} per book). Retake in 24 hours with new questions.</li><li>Sleep scores best at 7 hours (7:00 to 7:59), not 10. Recovery, not hibernation.</li></ul></details>
+  <details><summary>5. Fair play</summary><ul class="list small"><li>Daily caps so nobody wins by farming one thing.</li><li>Book buys are honor system: 2 points for every $1 you paid. Brett can see affiliate sales.</li><li>Sleep scores best at 7 hours (7:00 to 7:59), not 10. Recovery, not hibernation.</li></ul></details>
   <details><summary>6. Quick check: do you know the rules?</summary>${qs.map(([qq, opts, ans], i) => `<div style="margin:8px 0"><b class="small">${qq}</b>${opts.map((o, j) => { const picked = q[i] === j, right = j === ans; return `<button class="chip ${picked ? "on" : ""}" style="display:block;width:100%;text-align:left;margin:5px 0;${picked ? (right ? "background:var(--green);color:#fff" : "background:var(--danger-tint)") : ""}" data-act="rq" data-i="${i}" data-v="${j}">${picked ? (right ? "✓ " : "✗ ") : ""}${esc(o)}</button>`; }).join("")}</div>`).join("")}${qs.every((x, i) => q[i] === x[2]) ? `<div class="banner info"><b>3 for 3. You're ready.</b>Now go stack points.</div>` : ""}</details>
   <div style="text-align:center;font-weight:900;color:var(--green);margin:14px 0 4px">It's a grind, but it's all for the mind.</div><div style="text-align:center;font-weight:800;color:var(--orange-ink)">May the best man win.</div></div>`;
 }
@@ -2863,7 +2864,7 @@ function scoreChartHTML() {
     g += labels.map((lb, i) => { const x0 = L + i * gw + (gw - bw * ppl.length) / 2; return ppl.map((p, pi) => { const v = vals[pi][i] || 0, h = Math.max(v ? 2 : 0, chh - (y(v) - T)); return `<rect x="${x0 + pi * bw}" y="${T + chh - h}" width="${bw - 2}" height="${h}" rx="3" fill="${esc(p.c)}"><title>${esc(p.name)}: ${v}</title></rect>`; }).join("") + `<text x="${L + i * gw + gw / 2}" y="${H - 6}" text-anchor="middle" font-size="10" fill="var(--dim)">${lb}</text>`; }).join("");
   }
   const legend = `<div class="sb-legend">${ppl.map(p => `<span><i style="background:${esc(p.c)}"></i>${esc(p.name.split(" ")[0])}</span>`).join("")}</div>`;
-  return `<div class="card sb-card"><div class="row between" style="align-items:center"><h2 class="brand" style="margin:0">Head to head</h2>${livePill()}</div>${seg}<div class="small muted" style="margin:2px 0 6px">Points ${per}${view === "season" ? (isBro() ? " (mulligans come off when a month closes)" : " (graph shows daily points added up; totals include books and Golden bonuses)") : ""}</div>${rows}<svg class="sb-svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Points ${per} by player">${g}</svg>${legend}</div>`;
+  return `<div class="card sb-card"><div class="row between" style="align-items:center"><h2 class="brand" style="margin:0">Head to head</h2>${livePill()}</div>${seg}<div class="small muted" style="margin:2px 0 6px">Points ${per}${view === "season" ? (isBro() ? "" : " (graph shows daily points added up; totals include books and Golden bonuses)") : ""}</div>${rows}<svg class="sb-svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Points ${per} by player">${g}</svg>${legend}</div>`;
 }
 function seasonHTML(compact) {
   if (isBro()) return season100HTML();
@@ -2895,7 +2896,7 @@ function seasonHTML(compact) {
   const guide = `<details style="margin-top:12px"><summary class="small"><b>How points work</b></summary><ul class="list small">
     <li>Full workout ${PTS.workout} (the biggest daily points), quick 15-min ${PTS.quick}. On a run day, a 1+ mile run is the workout and the miles still pay</li><li>Water (same for everyone): 64 oz checks the box for 15, 80 oz 30, 100 oz ${WATER_TOP}</li><li>Run or bike (optional): ${PTS.cardioMi} per mile, even when your workout is a run, up to 5 miles = ${PTS.cardioCap}, every day</li>
     <li>Reading 1 per minute (${PTS.readCap} max a day)</li><li>Practice ${PTS.practice}, game played ${PTS.gamePlay}, at the game but couldn't play ${PTS.gameWatch}</li><li>Protein: ${protTiersTxt()}</li><li>Sleep: 7 hrs ${PTS.sleepBest}, 6 or 8 hrs ${PTS.sleepMid}, 9+ hrs ${PTS.sleepLong}, 5 hrs ${PTS.sleepLow}, under 5 hrs 0</li><li>Affirmations ${PTS.affirm} a day</li><li><b>All In:</b> sleep 6 to 9 hrs + water goal + workout + 50 g protein + 10 min reading in one day = All In badge and +${PTS.allIn}</li>
-    <li>Buy a book: 2 points for every $1 you paid, the day you buy it. Season-end Book Test: +${PTS.quiz} per book read and passed</li><li>Weekly medals: Gold ${TIERS.gold.min}+ hits, Silver ${TIERS.silver.min}+, Bronze ${TIERS.bronze.min}+ (5 goals a day, ${WK_MAX} a week)</li><li>Every goal is YOUR target, so a beginner day and a hard day count the same</li></ul></details>`;
+    <li>Buy a book: 2 points for every $1 you paid, the day you buy it.</li><li>Weekly medals: Gold ${TIERS.gold.min}+ hits, Silver ${TIERS.silver.min}+, Bronze ${TIERS.bronze.min}+ (5 goals a day, ${WK_MAX} a week)</li><li>Every goal is YOUR target, so a beginner day and a hard day count the same</li></ul></details>`;
   return newSeasonLine() + `<div class="card"><h2 class="brand" style="margin:0">Season ${sz.n} Standings</h2><div class="row between" style="margin:6px 0 0;gap:8px;align-items:center"><div class="small muted">${head}</div>${livePill()}</div>${LIVE.feed.length ? `<div class="rv-feed">${LIVE.feed.slice(0, 4).map(f => `<div><b style="color:${esc(f.accent || "#ff8200")}">${esc(f.name)}</b> ${esc(f.msg)}${f.pts ? ` <b>+${f.pts}</b>` : ""}<span class="ago" data-at="${f.at}">${agoTxt(f.at)}</span></div>`).join("")}</div>` : ""}<button class="btn primary block" style="margin-top:12px" data-act="sheet" data-k="rules">How to win: points, medals, and streaks</button>${pre ? `<div class="small muted" style="margin-top:6px">Points start counting ${fmtD(sz.start)}. Everyone shows 0 until then. Practice taps before then do not count.</div>` : ""}${prize}</div>`
     + cards + allInCardHTML(true) + mine + `<div class="card">${guide.replace(/^<details[^>]*>/, "<details open>")}</div>`;
 }
@@ -3068,13 +3069,13 @@ function tourPages() {
          ["Live scoreboard", "See Brett, Mark, and Will's points and checks update about every 30 seconds, plus Day, Week, Month, and Season graphs."],
          ["Workouts", "Pick where and when you train. Cleaner workout mode with a progress bar, a splash and click on every set, and a 15-min option."],
          ["Fuel", "16 five-minute breakfasts, no-cook lunches, smart snacks, 18 prep meals, a grocery list, and a fueling playbook."],
-         ["Reads", "400+ books in 22 sections, plus a daily verse. Log minutes for points, earn 2 points per $1 on books, and pass the season-end Book Test for +" + PTS.quiz + "."],
-         ["Recover", "Sleep logging, a nightly wind-down, calf and back care routines, affirmations, and an injury check that adjusts your plan."]].map(([h, t]) => `<div class="wn-item"><b>${h}</b><span>${t}</span></div>`).join("")}</div>`),
+         ["Reads", "400+ books in 22 sections, plus a daily verse. Log minutes for points and earn 2 points per $1 on books."],
+         ["Recover", "Sleep logging, a nightly wind-down, stretches for any sore spot or old injury, affirmations, and an injury check that adjusts your plan."]].map(([h, t]) => `<div class="wn-item"><b>${h}</b><span>${t}</span></div>`).join("")}</div>`),
     p("How points work", "Every point comes from doing YOUR plan and hitting YOUR targets. A beginner day and a hard day count the same.", `<div>
       ${row("Full workout (the big one)", PTS.workout)}${row("Water: 64 oz checks the box (15), 80 oz = 30, 100 oz = 50", WATER_TOP)}${row("Run or bike, optional (10 per mile, max 50, every day)", PTS.cardioCap)}
       ${row("Reading, 1 per minute", "up to " + PTS.readCap)}${(PERSON && PERSON.noTeam) ? row("Run or bike, per mile", "+" + PTS.cardioMi + " (up to " + PTS.cardioCap + ")") : row("Basketball practice", PTS.practice) + row("Game, played", PTS.gamePlay) + row("Game, there but couldn't play", PTS.gameWatch)}${row("15-min quick workout", PTS.quick)}
       ${row("Sleep 7 hours (7:00 to 7:59)", PTS.sleepBest)}${row("Sleep 6 hrs or 8 hrs", PTS.sleepMid)}${row("Sleep 9+ hours", PTS.sleepLong)}${row("Sleep 5 hours", PTS.sleepLow)}${row("Sleep under 5 hours", 0)}
-      ${row("Protein (" + protTiersTxt() + ")", "up to " + PTS.proteinTop)}${row("Affirmations", PTS.affirm)}${row("Bought a book", "2 per $1")}${row("Season-end Book Test, per book", PTS.quiz)}</div>
+      ${row("Protein (" + protTiersTxt() + ")", "up to " + PTS.proteinTop)}${row("Affirmations", PTS.affirm)}${row("Bought a book", "2 per $1")}</div>
       <div class="small muted" style="margin-top:8px">Daily caps keep it fair, so nobody wins by farming one thing. Log it the day it happens.</div>`),
     p("Weekly medals", "Streaks win weeks. Every week ends in Gold, Silver, Bronze, or Poop.", `<div class="small" style="margin-bottom:10px">Every Mon to Sun week ends in a medal. <b>Days are your main points. Weeks are your momentum.</b> Each day has <b>5 goals</b>: a workout${(PERSON && PERSON.noTeam) ? " (or a planned rest day)" : " (or practice, game, or a planned rest day)"}, your water goal, 6 to 9 hours of sleep, 10+ minutes of reading, and 50 g of protein. That's <b>${WK_MAX} hits</b> a week. Everyone can earn Gold the same week: it's you against the checklist.</div>
     <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">${["gold", "silver", "bronze", "poop"].map(k => `<div class="tile" style="text-align:center">${medalSVG(k, 50)}<div style="font-weight:900">${TIERS[k].name}</div><div class="small muted">${k === "poop" ? "under " + TIERS.bronze.min + " hits" : TIERS[k].min + "+ hits"}</div></div>`).join("")}</div>
@@ -3095,8 +3096,8 @@ function appTourPagesBase() {
   const tab = (k, n, items) => `<div class="at-tab"><div class="at-hd"><span class="at-ico">${tabIco(k)}</span><b>${n}</b></div>${items.map(([a, b]) => `<div class="at-row"><span>${a}</span>${b ? `<em>${b}</em>` : ""}</div>`).join("")}</div>`;
   return [
     p("Today: your scorecard", "Open the app, check the boxes. This is where most points come from.", tab("today", "Today", [["Tap your water as you drink (64, 80, 100 oz)", "+15 / +30 / +" + WATER_TOP], ["Mark your workout done (full or 15-min)", "+" + PTS.workout + " / +" + PTS.quick], ["Tap your sleep hours", "up to +" + PTS.sleepBest], ["Tap reading minutes", "up to +" + PTS.readCap], ["Log protein: 50, 100, or 125 g", "+5 / +10 / +15"], (PERSON && PERSON.noTeam ? ["Run or bike miles", "+" + PTS.cardioMi + " per mile, up to +" + PTS.cardioCap] : ["Practice, game, run, or bike", "+" + PTS.gamePlay + " to +" + PTS.practice]), ["All 5 goals = All In", "+" + PTS.allIn]]) + `<div class="small muted" style="margin-top:8px">Below the scorecard: your weekly medal chase and the live scoreboard.</div>`),
-    p("Train + Fuel", "Your workout and your food, built around your schedule.", tab("train", "Train", [["Start workout, tap each set as you finish it", ""], ["Short on time? Switch to 15 min", "+" + PTS.quick], ["Finish workout for the big splash", "+" + PTS.workout], ["Something hurts? Tell the app and it swaps the move", ""]]) + tab("fuel", "Fuel", [["+8 / +16 oz buttons for water", "goal = +" + PTS.water], ["Protein buttons and 'Ate this' on every meal", isBro() ? "up to +15" : "50 g = +" + PTS.protein], ["+ Add puts any meal or item in your Walmart cart", ""], ["Fuel playbook: what to eat and when", ""]])),
-    p("Reads + Recover", "Feed the mind, protect the body.", tab("reads", "Reads", [["Pick a book, tap Start reading, log minutes", "1 pt per min"], ...(isBro() ? [] : [["Bought it? Enter the price", "2 pts per $1"], ["Finish it, pass the Book Test in the last week", "+" + PTS.quiz]]), ["Suggest a book for everyone", ""]]) + tab("recover", "Recover", [["Log bedtime and wake time", "sleep points"], ["Nightly wind-down and affirmations", ""], ["Calf, back, and full-body care routines", ""], ["Red flags: when to see a doctor", ""]])),
+    p("Train + Fuel", "Your workout and your food, built around your schedule.", tab("train", "Train", [["Start workout, tap each set as you finish it", ""], ["Short on time? Switch to 15 min", "+" + PTS.quick], ["Finish workout for the big splash", "+" + PTS.workout], ["Something hurts? Tell the app and it swaps the move", ""]]) + tab("fuel", "Fuel", [["+8 / +16 oz buttons for water", "goal = +" + PTS.water], ["Protein buttons and 'Ate this' on every meal", isBro() ? "up to +15" : "50 g = +" + PTS.protein], ["+ Add puts any meal or item in your Game Shape cart", ""], ["Copy the list or save a PDF to shop", ""], ["Fuel playbook: what to eat and when", ""]])),
+    p("Reads + Recover", "Feed the mind, protect the body.", tab("reads", "Reads", [["Pick a book, tap Start reading, log minutes", "1 pt per min"], ...(isBro() ? [] : [["Bought it? Enter the price", "2 pts per $1"]]), ["Suggest a book for everyone", ""]]) + tab("recover", "Recover", [["Log bedtime and wake time", "sleep points"], ["Nightly wind-down and affirmations", ""], ["Care for any sore spot or old injury", ""], ["Red flags: when to see a doctor", ""]])),
     p("Score + More", "See the race and make the app yours.", tab("progress", "Score", [["Head to head: Day, Week, Month, Season graphs", ""], ["Season standings with everyone's checks today", ""], ["How to win: the full rulebook", ""]]) + `<div class="at-tab"><div class="at-hd"><span class="at-ico" style="font-weight:900">•••</span><b>More (top right)</b></div><div class="at-row"><span>Settings: name, nickname, color, click sound</span></div><div class="at-row"><span>Your plan, schedule, and backups</span></div></div>`),
     p("How it all adds up", "Every small box feeds the big prize.", `<div class="climb">
       <div class="climb-step"><b>Every day</b><span>Check your boxes. Points stack up.</span></div><div class="climb-arrow">▼</div>
@@ -3133,11 +3134,11 @@ function showPages() {
       <div class="season-flow"><span>Daily points</span><i>+</i><span>Golden badges</span><i>+</i><span>Books</span><i>=</i><span class="win">Season total</span></div>
       <div class="card" style="text-align:center;background:var(--card2);margin-top:12px"><div class="eyebrow">Opening Day: Monday, Nov 30</div><h3 style="margin:6px 0">Most points on Feb 28 wins the first-ever Game Shape merch</h3><div class="small muted">Daily wins build streaks. Streaks win medals. Medals win Golden badges. Golden badges win seasons.</div></div>`),
     p("5. The final score", "Here's how a season total adds up on Feb 28. Example numbers.", (() => {
-      const ex = [["Daily points", "91 days of checking the boxes", 16380, "scorecard"], ["Golden Tropics Badges", "2 months won x " + PTS.golden, 2 * PTS.golden, "golden"], ["Books bought", "$90 spent, 2 points per $1", 180, "buy"], ["Book Test Week", "4 books read and passed x " + PTS.quiz, 4 * PTS.quiz, "test"]];
+      const ex = [["Daily points", "91 days of checking the boxes", 16380, "scorecard"], ["Golden Tropics Badges", "2 months won x " + PTS.golden, 2 * PTS.golden, "golden"], ["Books bought", "$90 spent, 2 points per $1", 180, "buy"]];
       const tot = ex.reduce((a, r) => a + r[2], 0);
-      return `<div class="final-stack">${ex.map((r, i) => `<div class="fs-row" style="animation-delay:${.15 + i * .35}s"><span class="fs-ic">${r[3] === "golden" ? medalSVG("golden", 22) : r[3] === "scorecard" ? "✓" : r[3] === "buy" ? "$" : "📖"}</span><div class="fs-t"><b>${r[0]}</b><small>${r[1]}</small></div><em>+${r[2].toLocaleString()}</em></div>`).join("")}
+      return `<div class="final-stack">${ex.map((r, i) => `<div class="fs-row" style="animation-delay:${.15 + i * .35}s"><span class="fs-ic">${r[3] === "golden" ? medalSVG("golden", 22) : r[3] === "scorecard" ? "✓" : r[3] === "buy" ? "$" : "✓"}</span><div class="fs-t"><b>${r[0]}</b><small>${r[1]}</small></div><em>+${r[2].toLocaleString()}</em></div>`).join("")}
       <div class="fs-total" style="animation-delay:${.2 + ex.length * .35}s"><span>Season total</span><b id="finalTotal" data-fmt="1" data-to="${tot}">0</b></div></div>
-      <div class="small muted" style="text-align:center;margin-top:10px">Book buys count the day you buy. Book Tests open the last week of the season (Feb 22 to 28): pass 2 of 3 questions on each book you read for +${PTS.quiz}.</div>
+      <div class="small muted" style="text-align:center;margin-top:10px">Book buys count the day you buy.</div>
       <div style="text-align:center;font-weight:900;color:var(--green);margin-top:12px">Most points wins the first-ever Game Shape merch. May the best man win.</div>`;
     })())
   ];
@@ -3487,7 +3488,7 @@ function showWelcome(launch, then) {
   document.body.appendChild(w);
   for (let i = 0; i < 70; i++) { const c = document.createElement("i"); c.className = "confetti"; c.style.cssText = `left:${Math.random() * 100}vw;background:${[ACCENT, "#ff8200", "#ffffff", "#0e5a2e"][i % 4]};animation-duration:${2.2 + Math.random() * 2.2}s;animation-delay:${Math.random() * .8}s`; document.body.appendChild(c); setTimeout(() => c.remove(), 5500); }
   const wr = w.querySelector("#wRestore"); if (wr) wr.onclick = () => { window.__tapGuard = Date.now(); w.remove(); document.querySelectorAll("i.confetti").forEach(c => c.remove()); $("importFile").click(); };   // v3.6.1: new phone or new home screen icon, skip the check-in
-  w.querySelector("#wGo").onclick = () => { if (s2Due() && !S.meta.s2music) sndUnlock(); window.__tapGuard = Date.now(); S.meta.welcomed = new Date().toISOString(); save(); w.style.transition = "opacity .35s"; w.style.opacity = "0"; setTimeout(() => { w.remove(); if (then) then(); }, 360); };
+  w.querySelector("#wGo").onclick = () => { if (s2Due() && !S.meta.s2song2) sndUnlock(); window.__tapGuard = Date.now(); S.meta.welcomed = new Date().toISOString(); save(); w.style.transition = "opacity .35s"; w.style.opacity = "0"; setTimeout(() => { w.remove(); if (then) then(); }, 360); };
   return true;
 }
 
@@ -3590,7 +3591,6 @@ function renderToday() {
   out += newSeasonLine();
   out += scorecardHTML(s);
   out += medalLineHTML();
-  if (testOpen() && booksReady().length) out += `<div class="card" style="border:2px solid var(--orange)"><h2 class="brand" style="margin:0">Book Test Week</h2><div class="small muted" style="margin:4px 0 8px">Pass a 3-question test on each book you read for +${PTS.quiz} each. Ends ${fmtD(testWindow().close)}.</div>${booksReady().map(id => { const b = bookById(id); return b ? `<button class="chip" style="display:block;width:100%;text-align:left;margin:5px 0" data-act="quizOpen" data-id="${esc(id)}">${esc(b.title)} <b style="float:right">Take test ›</b></button>` : ""; }).join("")}</div>`;
   out += rivalsMiniHTML();
   // everything else lives in one folded section
   const wins = myWindows(), su0 = C().setup;
@@ -3708,10 +3708,10 @@ function cartStepHTML(x) {
 function fuelMealCard(x, kind) {
   return `<div class="fcard"><div class="fc-top"><b>${esc(x.n)}</b>${x.p ? `<span class="fc-p">${x.p} g</span>` : ""}</div><div class="fc-d">${esc(x.d || x.why || "")}</div>${x.p ? `<button class="btn sm fc-ate" data-act="addP" data-v="${x.p}" data-src="${esc(x.n)}">Ate this +${x.p} g</button>` : `<div class="fc-tag small muted">${kind === "snack" ? "Smart pick" : ""}</div>`}${cartStepHTML(x)}</div>`;
 }
-/* Shop by aisle: every Walmart item, + and minus adds singles on top of meals. */
+/* Shop by aisle: every item, + and minus adds singles on top of meals. */
 function shopRowHTML(k) {
-  const p = WM[k], q = (S.grocery.extra || {})[k] || 0, pr = wmPrice(k);
-  return `<div class="shop-row"><div class="shop-t"><span class="wm-n">${esc(p[1])}</span><span class="wm-s">${esc(p[2])}${pr ? " · " + (pr[1] ? "~" : "") + wmMoney(pr[0]) : p[0] ? "" : " · search item"}</span></div><div class="wm-q"><button data-act="wmAdd" data-k="${k}" data-v="-1" aria-label="One less" ${q ? "" : "disabled"}>−</button><b class="${q ? "on" : ""}">${q}</b><button data-act="wmAdd" data-k="${k}" data-v="1" aria-label="One more">+</button></div></div>`;
+  const p = WM[k], q = (S.grocery.extra || {})[k] || 0;
+  return `<div class="shop-row"><div class="shop-t"><span class="wm-n">${esc(p[1])}</span><span class="wm-s">${esc(p[2])}</span></div><div class="wm-q"><button data-act="wmAdd" data-k="${k}" data-v="-1" aria-label="One less" ${q ? "" : "disabled"}>−</button><b class="${q ? "on" : ""}">${q}</b><button data-act="wmAdd" data-k="${k}" data-v="1" aria-label="One more">+</button></div></div>`;
 }
 function shopHTML() {
   const g = wmG(), keys = Object.keys(WM);
@@ -3730,7 +3730,7 @@ function fuelResultsHTML() {
   const hit = x => (x.n + " " + (x.d || x.why || "")).toLowerCase().includes(q);
   const res = [...BREAKFASTS.filter(hit).map(x => ["Breakfast", fuelMealCard(x)]), ...LUNCHES.filter(hit).map(x => ["Lunch", fuelMealCard(x)]), ...SNACKS.filter(hit).map(x => ["Snack", fuelMealCard(x, "snack")]), ...RECIPES.filter(r => (r.n + " " + r.ing.map(i => i[0]).join(" ")).toLowerCase().includes(q)).map(r => ["Prep meal", fuelPrepCard(r)])];
   const items = Object.keys(WM).filter(k => (WM[k][1] + " " + k).toLowerCase().includes(q)).slice(0, 12);
-  const shop = items.length ? `<div class="small muted" style="margin:12px 0 2px">Walmart items</div><div class="shop-hits">${items.map(shopRowHTML).join("")}</div>` : "";
+  const shop = items.length ? `<div class="small muted" style="margin:12px 0 2px">Items</div><div class="shop-hits">${items.map(shopRowHTML).join("")}</div>` : "";
   if (!res.length && shop) return shop;
   return res.length ? `<div class="small muted" style="margin:10px 0 6px">${res.length} match${res.length === 1 ? "" : "es"}</div><div class="fcar">${res.map(([k, h]) => h.replace('<div class="fcard', `<div data-k="${k}" class="fcard`)).join("")}</div>` + shop : `<div class="small muted" style="margin-top:10px">Nothing matches "${esc(UI.fuelQ)}". Try chicken, eggs, tuna, or yogurt.</div>`;
 }
@@ -3779,137 +3779,133 @@ function hdrH() { const h = document.querySelector("header.top"); document.docum
 window.addEventListener("resize", hdrH);
 
 
-/* ---------------------------- WALMART CART (v3.1.3) ----------------------------
-   One tap sends the open grocery list to the shopper's own Walmart cart (affil.walmart.com add-to-cart link).
-   Sign-in happens on Walmart only. Game Shape never asks for or stores a Walmart login.
-   No points, no scoring. Walmart prices are never shown in the app (affiliate terms require 24 h price updates).
-   AFFILIATE SWITCH: paste the Impact publisher ID into WM_AFF.id to turn on tracked links for all 3 apps.
-   Empty id = plain Walmart links. Every Walmart link goes through wmWrap(), nowhere else. */
-const WM_AFF = { id: "", ad: "565706", camp: "9383" };
-/* key: [Walmart item id ("" = search instead), name, size, why this pick, aisle, staple (1 = qty stays 1), search words] (IDs checked Nov 2026) */
+/* ---------------------------- GAME SHAPE CART ----------------------------
+   Your own shopping list. Add meals or single items, then copy the list or save it as a PDF and shop anywhere.
+   No store is wired in and no prices show (Brett, Jan 1, 2027). Nothing here scores points. */
+/* key: ["", name, size, why this pick, aisle, staple (1 = qty stays 1)] */
 const WM = {
-  thighs: ["124782654", "Freshness Guaranteed Boneless Skinless Chicken Thighs, Family Pack", "4.7 to 6 lb", "Juicier than breast on a sheet pan and cheaper per lb. One pack covers 2 recipes, freeze the rest.", "Meat & Fish"],
-  breast: ["27935840", "Freshness Guaranteed Boneless Skinless Chicken Breasts", "about 5 lb tray", "Leanest protein per dollar. Freeze what you won't cook this week.", "Meat & Fish"],
-  turkey93: ["167794433", "Jennie-O Lean Ground Turkey 93/7", "1 lb", "93% lean is the sweet spot: high protein, not dry. 2 lb recipes get 2 packs.", "Meat & Fish"],
-  beef90: ["366307122", "90% Lean Ground Beef Sirloin", "2.25 lb tray", "90/10 keeps chili and skillets lean. One tray covers a 2 lb recipe.", "Meat & Fish"],
-  salmon: ["21656993", "Great Value Wild Caught Pink Salmon Fillets (Frozen)", "2 lb bag", "Frozen wild salmon costs less than fresh and has the same omega-3s.", "Meat & Fish"],
-  sirloin: ["5010664322", "Top Sirloin Steak, Choice Angus, Family Pack", "4 or 6 steaks", "Lean cut with real flavor. Slice thin for fajitas.", "Meat & Fish"],
-  rotis: ["906875248", "Marketside Pulled Rotisserie Seasoned Chicken", "16 oz", "Already pulled, no carving. 2 tubs is about the meat of 2 chickens.", "Meat & Fish"],
-  shrimp: ["791288879", "Great Value Raw Large Peeled Shrimp, Tail-off (Frozen)", "2 lb bag", "Peeled and tail-off, so zero prep. Thaws in 5 minutes.", "Meat & Fish"],
-  tsausage: ["16672793", "Jennie-O Lean Turkey Sausage Roll", "1 lb", "Breakfast sausage flavor with far less fat than pork.", "Meat & Fish"],
-  pork: ["895966481", "Smithfield Fresh Pork Tenderloin, 2 Count", "1.4 to 3.4 lb", "One of the leanest cuts there is. 2 pieces fit the crock pot.", "Meat & Fish"],
-  csausage: ["10317798", "Aidells Chicken & Apple Sausage", "12 oz, 4 links", "Precooked, browns in minutes. 2 packs give the soup its pound.", "Meat & Fish"],
-  jerky: ["824446989", "Jack Link's Original Beef Jerky", "10 oz bag", "Big bag is cheaper per ounce for the desk drawer.", "Meat & Fish"],
-  tuna: ["40711461", "StarKist Chunk Light Tuna Pouches, 8 Pack", "2.6 oz each", "Light tuna is lower in mercury than albacore. No can opener needed.", "Pantry"],
-  bellred: ["44391581", "Fresh Red Bell Pepper", "each", "Red is sweeter than green with about twice the vitamin C.", "Produce"],
-  broccoli: ["51259378", "Fresh Broccoli Crowns", "each, about 0.75 lb", "Mostly florets, less stem waste. Count is set from the recipe's pounds.", "Produce"],
-  redonion: ["51259215", "Fresh Red Onion", "each", "Roasts sweet on a sheet pan.", "Produce"],
-  babypot: ["44391123", "Fresh Yellow Petite Potatoes", "1.5 lb bag", "No peeling. Microwave, then air fry.", "Produce"],
-  lettuce: ["13893731", "Marketside Shredded Iceberg Lettuce", "8 oz bag", "Pre-shredded for taco bowls.", "Produce"],
-  yonion: ["10447842", "Fresh Yellow Onions", "3 lb bag", "One bag covers about 6 recipes. Cheaper than singles.", "Produce", 1],
-  lemon: ["41752773", "Fresh Lemon", "each", "", "Produce"],
-  sweetpot: ["132720824", "Sweet Potatoes", "3 lb bag", "4 to 5 potatoes. Slow carbs for training days.", "Produce"],
-  greenbeans: ["14053328", "Marketside Fresh Green Beans", "12 oz steam bag", "Washed and trimmed. Steams right in the bag.", "Produce"],
-  asparagus: ["44390952", "Fresh Green Asparagus", "1 bunch, about 1 lb", "The recipe sautes asparagus, so it gets the nod over green beans.", "Produce"],
-  zucchini: ["44390947", "Fresh Zucchini", "each", "", "Produce"],
-  spinach: ["13893738", "Marketside Fresh Spinach", "10 oz bag", "Better value than the 5 oz bag. One bag covers 2 recipes.", "Produce"],
-  romaine: ["10532755", "Fresh Romaine Hearts", "3 count", "Hearts keep longer than a loose head.", "Produce"],
-  avocado: ["44390949", "Fresh Hass Avocado", "each", "Slice day-of so it stays green.", "Produce"],
-  greenonion: ["51259361", "Fresh Green Onions", "1 bunch", "", "Produce"],
-  grapetom: ["10451313", "Fresh Grape Tomatoes", "10 oz", "Grape tomatoes hold their shape better than cherry when roasted.", "Produce"],
-  garlic: ["44391100", "Fresh Garlic Bulb", "each", "", "Produce", 1],
-  bcarrot: ["51259199", "Marketside Organic Baby Peeled Carrots", "1 lb bag", "No peeling. Works in the crock pot and as a desk snack.", "Produce"],
-  saladkit: ["343402197", "Marketside Southwest Chopped Salad Kit", "13.5 oz", "Greens, toppings, and dressing in one bag.", "Produce"],
-  apples: ["44390958", "Fresh Gala Apples", "3 lb bag", "Cheaper than singles and lasts the week.", "Produce"],
-  bananas: ["44390948", "Fresh Banana", "each", "5 for the work week.", "Produce"],
-  mirepoix: ["", "Diced mirepoix (onion, carrot, celery)", "10 oz tray", "Walmart's pre-diced tray comes and goes. Search shows the fresh or frozen one near you.", "Produce", 0, "diced mirepoix"],
-  eggs: ["172844767", "Great Value Large White Eggs", "18 count", "18 count covers a full batch of egg cups or burritos.", "Dairy & Eggs"],
-  yogurt: ["26559565", "Great Value Plain Nonfat Greek Yogurt", "32 oz tub", "Your sour cream swap with about 3 times the protein.", "Dairy & Eggs"],
-  cheese: ["15544059", "Great Value Fiesta Blend Shredded Cheese", "16 oz bag", "One bag covers several recipes.", "Dairy & Eggs"],
-  parm: ["10315402", "Great Value Grated Parmesan", "8 oz shaker", "", "Dairy & Eggs", 1],
-  tzatziki: ["886189683", "Marketside Tzatziki Dip", "16 oz", "", "Dairy & Eggs"],
-  butter: ["10315054", "Great Value Unsalted Butter", "4 sticks", "", "Dairy & Eggs", 1],
-  string: ["357809532", "Great Value Mozzarella String Cheese", "24 count", "7 g protein each, grab and go.", "Dairy & Eggs"],
-  oikos: ["49028504", "Oikos Triple Zero Vanilla Greek Yogurt", "4 cups", "15 g protein, 0 added sugar. 2 packs cover the work week.", "Dairy & Eggs"],
-  oj: ["403284742", "Great Value 100% Orange Juice, No Pulp", "52 oz", "A small glass with iron-rich meals helps you absorb the iron.", "Dairy & Eggs"],
-  corn: ["659879040", "Great Value Whole Kernel Corn, Steamable", "12 oz bag", "", "Frozen"],
-  stirfry: ["980539185", "Great Value Deluxe Stir Fry Vegetables", "20 oz bag", "", "Frozen"],
-  evoo: ["10315102", "Great Value Extra Virgin Olive Oil", "17 oz", "", "Pantry", 1],
-  garlicp: ["676979470", "Great Value Garlic Powder", "3.4 oz", "", "Pantry", 1],
-  paprika: ["785841258", "Great Value Smoked Paprika", "2 oz", "", "Pantry", 1],
-  taco: ["913906651", "Great Value Mild Taco Seasoning", "1 oz packet", "", "Pantry"],
-  blackbeans: ["10534038", "Great Value Black Beans", "15 oz can", "Rinse them to cut the sodium about 40%.", "Pantry"],
-  brownrice: ["17383470714", "Great Value 90-Second Brown Rice", "8.8 oz pouch", "Fiber plus speed. No pot to wash.", "Pantry"],
-  jasmine: ["400530816", "Great Value 90-Second Jasmine Rice", "8.8 oz pouch", "", "Pantry"],
-  quinoa: ["25524598", "Seeds of Change Quinoa & Brown Rice", "8.5 oz pouch", "Great Value has no quinoa pouch. This one microwaves in 90 seconds.", "Pantry"],
-  salsa: ["13448694", "Pace Chunky Medium Salsa", "24 oz jar", "Great Value salsa kept showing out of stock. Pace is the steady pick.", "Pantry"],
-  kidney: ["10534045", "Great Value Dark Red Kidney Beans", "15.5 oz can", "", "Pantry"],
-  pinto: ["10534043", "Great Value Pinto Beans", "15.5 oz can", "", "Pantry"],
-  dicedtom: ["10416105", "Great Value Petite Diced Tomatoes", "14.5 oz can", "Petite dice melts into chili and skillets.", "Pantry"],
-  tomsauce: ["10415500", "Great Value Tomato Sauce", "15 oz can", "", "Pantry"],
-  chili: ["871036105", "Great Value Chili Seasoning Mix", "1.25 oz packet", "", "Pantry"],
-  soy: ["15056122", "Great Value Less Sodium Soy Sauce", "15 oz", "36% less sodium than regular.", "Pantry", 1],
-  honey: ["20647992", "Great Value Honey", "12 oz bear", "", "Pantry", 1],
-  italian: ["637648335", "Great Value Italian Seasoning", "0.95 oz", "", "Pantry", 1],
-  teriyaki: ["", "Kikkoman Less Sodium Teriyaki", "10 oz bottle", "Walmart's listing for this was a third-party seller at a markup. Search shows the regular bottle.", "Pantry", 0, "kikkoman less sodium teriyaki"],
-  sesame: ["614782809", "Great Value Sesame Seeds", "2.2 oz", "", "Pantry", 1],
-  banza: ["47929314", "Banza Chickpea Penne", "8 oz box", "About double the protein of regular pasta. 2 boxes for a full batch.", "Pantry"],
-  marinara: ["52796305", "Great Value Organic Marinara", "24 oz jar", "Organic and simple ingredients at a Great Value price.", "Pantry"],
-  tortilla: ["339860540", "Great Value Burrito Flour Tortillas", "8 count", "Burrito size so the fillings fit.", "Pantry"],
-  greek: ["10451917", "Cavender's All Purpose Greek Seasoning", "8 oz", "Great Value doesn't make one. Cavender's is the classic.", "Pantry", 1],
-  broth: ["44391066", "Great Value Reduced Sodium Chicken Broth", "32 oz carton", "", "Pantry"],
-  lipton: ["10307791", "Lipton Recipe Secrets Onion Soup Mix", "2 envelopes", "One box covers 2 roasts.", "Pantry"],
-  crumbs: ["10315089", "Great Value Plain Bread Crumbs", "15 oz", "", "Pantry", 1],
-  fajita: ["149215159", "Great Value Fajita Seasoning Mix", "1.25 oz packet", "", "Pantry"],
-  lentils: ["10314942", "Great Value Dry Lentils", "1 lb bag", "No soaking. 18 g protein per cooked cup.", "Pantry"],
-  lemonp: ["408264184", "Great Value Lemon & Pepper Seasoning", "4.25 oz", "Lemon pepper over Cajun: less sodium, same kick.", "Pantry", 1],
-  pita: ["", "Great Value White Pita Bread", "4 count", "No steady item number for this one. Search finds it fast.", "Pantry", 0, "great value pita bread"],
-  premier: ["45152391", "Premier Protein Shake, Chocolate", "4 x 11 oz", "30 g protein, 1 g sugar. The best grab-and-go backup.", "Pantry"],
-  almonds: ["834401337", "Great Value Whole Almonds", "16 oz", "Handful (1 oz) is 6 g protein. Pre-portion them.", "Pantry"],
-  lyte: ["", "Liquid I.V. Hydration Multiplier", "stick packs", "For court days. Walmart's own listings change often, search shows what's in stock.", "Pantry", 0, "liquid iv hydration multiplier"],
-  /* v3.1.6: breakfast, lunch, and snack items (IDs checked Nov 27, 2026) */
-  smsalmon: ["149452092", "Latitude 45 Cold Smoked Atlantic Salmon", "4 oz", "Ready to eat. Omega-3s for joints and mood.", "Meat & Fish"],
-  deliturkey: ["47394316", "Great Value Oven Roasted Turkey Breast Lunchmeat", "16 oz", "Lean deli protein for wraps and bistro boxes.", "Meat & Fish"],
-  beefstick: ["668668821", "Jack Link's Original Beef Sticks", "9 pack", "5 g protein each. Lives in the car or desk.", "Meat & Fish"],
-  cucumber: ["44390954", "Fresh Cucumber", "each", "", "Produce"],
-  orange: ["162577028", "Fresh Navel Orange", "each", "", "Produce"],
-  tomato: ["44390944", "Fresh Roma Tomato", "each", "", "Produce"],
-  grapes: ["47770140", "Fresh Red Seedless Grapes", "about 2.25 lb bag", "Sold by weight. Lasts most of the week.", "Produce"],
-  caesar: ["16935784", "Marketside Caesar Salad Kit", "11.55 oz", "Greens, croutons, parm, and dressing. Use half the dressing.", "Produce"],
-  hummus: ["10850129", "Sabra Classic Hummus", "10 oz", "", "Produce"],
-  eggwhite: ["13925176", "Great Value 100% Liquid Egg Whites", "32 oz", "Pure protein, pours straight into the mug or pan.", "Dairy & Eggs"],
-  milk: ["43984343", "fairlife 2% Ultra-Filtered Milk", "52 oz", "About double the protein of regular milk and lactose free.", "Dairy & Eggs"],
-  cottage: ["12444458", "Great Value 2% Small Curd Cottage Cheese", "24 oz", "About 13 g protein per half cup.", "Dairy & Eggs"],
-  creamch: ["10452358", "Great Value Neufchatel Cheese", "8 oz", "About a third less fat than regular cream cheese.", "Dairy & Eggs"],
-  skyr: ["189898289", "Siggi's Vanilla Skyr", "5.3 oz cup", "Thick Icelandic yogurt, high protein, low sugar. Often sells out, Walmart may offer a swap.", "Dairy & Eggs"],
-  feta: ["", "Crumbled feta cheese", "4 to 6 oz", "Walmart's feta listings change often. Search shows what's in stock near you.", "Dairy & Eggs", 0, "crumbled feta cheese"],
-  berries: ["46491742", "Great Value Frozen Cherry Berry Blend", "48 oz bag", "Berries plus tart cherries. Covers bowls, oats, and the recovery shake.", "Frozen"],
-  eggbites: ["424047158", "Jimmy Dean Meat Lovers Egg Bites", "2 count", "Microwave 60 sec. A full backup breakfast in the freezer.", "Frozen"],
-  chstrips: ["14664699", "Tyson Grilled Chicken Breast Strips", "22 oz bag", "Fully cooked. 22 g protein per serving.", "Frozen"],
-  steamveg: ["817042496", "Great Value Mixed Vegetables, Steamable", "12 oz bag", "Microwave in the bag. The veg for any leftover bowl.", "Frozen"],
-  edamame: ["328567678", "Great Value Edamame", "12 oz bag", "", "Frozen"],
-  granola: ["202344615", "Great Value Oats & Honey Granola", "11 oz", "Use a 1/4 cup topping, not a bowl.", "Pantry"],
-  whey: ["560728503", "Premier Protein 100% Whey, Chocolate", "24.5 oz tub", "About 30 scoops. Cheapest protein per gram in the app.", "Pantry", 1],
-  oats: ["10314925", "Great Value Old Fashioned Oats", "42 oz", "", "Pantry", 1],
-  pineapple: ["10315437", "Great Value Pineapple Chunks in Juice", "20 oz can", "Packed in juice, not syrup.", "Pantry"],
-  chia: ["862748103", "Great Value Organic Chia Seeds", "32 oz", "Fiber and omega-3s. One bag lasts months.", "Pantry", 1],
-  bread: ["170476642", "Dave's Killer Bread 21 Whole Grains, Thin-Sliced", "20.5 oz loaf", "Thin slices keep the carbs in check.", "Pantry"],
-  pb: ["3716446909", "Great Value Creamy Peanut Butter", "16 oz", "", "Pantry", 1],
-  bagel: ["14710094", "Thomas' Bagel Thins, Everything", "8 count", "Half the carbs of a full bagel.", "Pantry"],
-  cereal: ["47725952", "Kellogg's Special K Protein Cereal", "19 oz", "High-protein cereal for the skyr cup.", "Pantry"],
-  cocoa: ["21092535", "Hershey's Natural Unsweetened Cocoa", "8 oz", "", "Pantry", 1],
-  everything: ["798158724", "Great Value Everything Bagel Seasoning", "2.6 oz", "", "Pantry", 1],
-  oatcup: ["33141087", "Quaker Instant Oatmeal Cup", "1 cup", "Add hot water, 90 seconds. Flavor may vary by store.", "Pantry"],
-  mustard: ["43711099", "Great Value Yellow Mustard", "20 oz", "Zero-calorie flavor for tuna and turkey.", "Pantry", 1],
-  pickles: ["548915008", "Great Value Kosher Dill Pickle Spears", "24 oz jar", "", "Pantry", 1],
-  crackers: ["534402624", "Triscuit Original Whole Grain Crackers", "8.5 oz", "Whole grain with 3 g fiber per serving.", "Pantry"],
-  salmonpouch: ["", "StarKist Pink Salmon Pouch", "2.6 oz pouch", "The single pouch sells out often. Search shows singles and multipacks.", "Pantry", 0, "starkist pink salmon pouch"],
-  trailmix: ["711963269", "Great Value Omega-3 Trail Mix", "22 oz", "Nuts and seeds, less candy than most mixes. Pre-portion it.", "Pantry"],
-  tartcherry: ["24389738", "R.W. Knudsen Just Tart Cherry Juice", "32 oz", "Pure tart cherry, no blend. 8 oz on game nights.", "Pantry"],
-  darkchoc: ["10312259", "Lindt Excellence 70% Dark Chocolate", "3.5 oz bar", "2 squares is the portion.", "Pantry"],
-  chickpeas: ["", "Roasted chickpeas (Biena or similar)", "5 oz bag", "Brands rotate at Walmart. Search shows what your store has.", "Pantry", 0, "roasted chickpeas snack"],
-  probar: ["10422933", "Pure Protein Bars, Chocolate Peanut Butter", "6 count", "20 g protein, low sugar. Keep 2 in the car.", "Pantry"],
-  hotsauce: ["", "Hot sauce", "bottle", "Any one you like. Zero calories.", "Pantry", 0, "hot sauce"]
+  thighs: ["", "Boneless skinless chicken thighs, family pack", "4.7 to 6 lb", "Juicier than breast on a sheet pan and cheaper per lb. One pack covers 2 recipes, freeze the rest.", "Meat & Fish"],
+  breast: ["", "Boneless skinless chicken breasts", "about 5 lb tray", "Leanest protein per dollar. Freeze what you won't cook this week.", "Meat & Fish"],
+  turkey93: ["", "Jennie-O Lean Ground Turkey 93/7", "1 lb", "93% lean is the sweet spot: high protein, not dry. 2 lb recipes get 2 packs.", "Meat & Fish"],
+  beef90: ["", "90% lean ground sirloin", "2.25 lb tray", "90/10 keeps chili and skillets lean. One tray covers a 2 lb recipe.", "Meat & Fish"],
+  salmon: ["", "Wild pink salmon fillets (frozen)", "2 lb bag", "Frozen wild salmon costs less than fresh and has the same omega-3s.", "Meat & Fish"],
+  sirloin: ["", "Top sirloin steak, family pack", "4 or 6 steaks", "Lean cut with real flavor. Slice thin for fajitas.", "Meat & Fish"],
+  rotis: ["", "Pulled rotisserie chicken", "16 oz", "Already pulled, no carving. 2 tubs is about the meat of 2 chickens.", "Meat & Fish"],
+  shrimp: ["", "Raw large shrimp, peeled, tail-off (frozen)", "2 lb bag", "Peeled and tail-off, so zero prep. Thaws in 5 minutes.", "Meat & Fish"],
+  tsausage: ["", "Jennie-O Lean Turkey Sausage Roll", "1 lb", "Breakfast sausage flavor with far less fat than pork.", "Meat & Fish"],
+  pork: ["", "Pork tenderloin, 2 pack", "1.4 to 3.4 lb", "One of the leanest cuts there is. 2 pieces fit the crock pot.", "Meat & Fish"],
+  csausage: ["", "Aidells Chicken & Apple Sausage", "12 oz, 4 links", "Precooked, browns in minutes. 2 packs give the soup its pound.", "Meat & Fish"],
+  jerky: ["", "Beef jerky", "10 oz bag", "A big bag is cheaper per ounce for the desk drawer.", "Meat & Fish"],
+  tuna: ["", "Chunk light tuna pouches, 8 pack", "2.6 oz each", "Light tuna is lower in mercury than albacore. No can opener needed.", "Pantry"],
+  bellred: ["", "Red bell pepper", "each", "Red is sweeter than green with about twice the vitamin C.", "Produce"],
+  broccoli: ["", "Broccoli crowns", "each, about 0.75 lb", "Mostly florets, less stem waste. Count is set from the recipe's pounds.", "Produce"],
+  redonion: ["", "Red onion", "each", "Roasts sweet on a sheet pan.", "Produce"],
+  babypot: ["", "Yellow petite potatoes", "1.5 lb bag", "No peeling. Microwave, then air fry.", "Produce"],
+  lettuce: ["", "Shredded iceberg lettuce", "8 oz bag", "Pre-shredded for taco bowls.", "Produce"],
+  yonion: ["", "Yellow onions", "3 lb bag", "One bag covers about 6 recipes. Cheaper than singles.", "Produce", 1],
+  lemon: ["", "Lemon", "each", "", "Produce"],
+  sweetpot: ["", "Sweet potatoes", "3 lb bag", "4 to 5 potatoes. Slow carbs for training days.", "Produce"],
+  greenbeans: ["", "Green beans, steam bag", "12 oz steam bag", "Washed and trimmed. Steams right in the bag.", "Produce"],
+  asparagus: ["", "Asparagus", "1 bunch, about 1 lb", "The recipe sautes asparagus, so it gets the nod over green beans.", "Produce"],
+  zucchini: ["", "Zucchini", "each", "", "Produce"],
+  spinach: ["", "Fresh spinach", "10 oz bag", "Better value than the 5 oz bag. One bag covers 2 recipes.", "Produce"],
+  romaine: ["", "Romaine hearts", "3 count", "Hearts keep longer than a loose head.", "Produce"],
+  avocado: ["", "Hass avocado", "each", "Slice day-of so it stays green.", "Produce"],
+  greenonion: ["", "Green onions", "1 bunch", "", "Produce"],
+  grapetom: ["", "Grape tomatoes", "10 oz", "Grape tomatoes hold their shape better than cherry when roasted.", "Produce"],
+  garlic: ["", "Garlic bulb", "each", "", "Produce", 1],
+  bcarrot: ["", "Baby carrots", "1 lb bag", "No peeling. Works in the crock pot and as a desk snack.", "Produce"],
+  saladkit: ["", "Southwest chopped salad kit", "13.5 oz", "Greens, toppings, and dressing in one bag.", "Produce"],
+  apples: ["", "Gala apples", "3 lb bag", "Cheaper than singles and lasts the week.", "Produce"],
+  bananas: ["", "Bananas", "each", "5 for the work week.", "Produce"],
+  mirepoix: ["", "Diced mirepoix (onion, carrot, celery)", "10 oz tray", "Pre-diced tray. Fresh or frozen both work.", "Produce"],
+  eggs: ["", "Large eggs", "18 count", "18 count covers a full batch of egg cups or burritos.", "Dairy & Eggs"],
+  yogurt: ["", "Plain nonfat Greek yogurt", "32 oz tub", "Your sour cream swap with about 3 times the protein.", "Dairy & Eggs"],
+  cheese: ["", "Shredded fiesta blend cheese", "16 oz bag", "One bag covers several recipes.", "Dairy & Eggs"],
+  parm: ["", "Grated Parmesan", "8 oz shaker", "", "Dairy & Eggs", 1],
+  tzatziki: ["", "Tzatziki dip", "16 oz", "", "Dairy & Eggs"],
+  butter: ["", "Unsalted butter", "4 sticks", "", "Dairy & Eggs", 1],
+  string: ["", "Mozzarella string cheese", "24 count", "7 g protein each, grab and go.", "Dairy & Eggs"],
+  oikos: ["", "Oikos Triple Zero Vanilla Greek Yogurt", "4 cups", "15 g protein, 0 added sugar. 2 packs cover the work week.", "Dairy & Eggs"],
+  oj: ["", "100% orange juice, no pulp", "52 oz", "A small glass with iron-rich meals helps you absorb the iron.", "Dairy & Eggs"],
+  corn: ["", "Steamable corn", "12 oz bag", "", "Frozen"],
+  stirfry: ["", "Stir fry vegetables (frozen)", "20 oz bag", "", "Frozen"],
+  evoo: ["", "Extra virgin olive oil", "17 oz", "", "Pantry", 1],
+  garlicp: ["", "Garlic powder", "3.4 oz", "", "Pantry", 1],
+  paprika: ["", "Smoked paprika", "2 oz", "", "Pantry", 1],
+  taco: ["", "Mild taco seasoning", "1 oz packet", "", "Pantry"],
+  blackbeans: ["", "Black beans", "15 oz can", "Rinse them to cut the sodium about 40%.", "Pantry"],
+  brownrice: ["", "90-second brown rice", "8.8 oz pouch", "Fiber plus speed. No pot to wash.", "Pantry"],
+  jasmine: ["", "90-second jasmine rice", "8.8 oz pouch", "", "Pantry"],
+  quinoa: ["", "Seeds of Change Quinoa & Brown Rice", "8.5 oz pouch", "Microwaves in 90 seconds.", "Pantry"],
+  salsa: ["", "Chunky medium salsa", "24 oz jar", "", "Pantry"],
+  kidney: ["", "Dark red kidney beans", "15.5 oz can", "", "Pantry"],
+  pinto: ["", "Pinto beans", "15.5 oz can", "", "Pantry"],
+  dicedtom: ["", "Petite diced tomatoes", "14.5 oz can", "Petite dice melts into chili and skillets.", "Pantry"],
+  tomsauce: ["", "Tomato sauce", "15 oz can", "", "Pantry"],
+  chili: ["", "Chili seasoning mix", "1.25 oz packet", "", "Pantry"],
+  soy: ["", "Less sodium soy sauce", "15 oz", "36% less sodium than regular.", "Pantry", 1],
+  honey: ["", "Honey", "12 oz bear", "", "Pantry", 1],
+  italian: ["", "Italian seasoning", "0.95 oz", "", "Pantry", 1],
+  teriyaki: ["", "Less sodium teriyaki sauce", "10 oz bottle", "", "Pantry"],
+  sesame: ["", "Sesame seeds", "2.2 oz", "", "Pantry", 1],
+  banza: ["", "Banza Chickpea Penne", "8 oz box", "About double the protein of regular pasta. 2 boxes for a full batch.", "Pantry"],
+  marinara: ["", "Marinara sauce", "24 oz jar", "Pick one with simple ingredients.", "Pantry"],
+  tortilla: ["", "Burrito size flour tortillas", "8 count", "Burrito size so the fillings fit.", "Pantry"],
+  greek: ["", "Greek seasoning", "8 oz", "", "Pantry", 1],
+  broth: ["", "Reduced sodium chicken broth", "32 oz carton", "", "Pantry"],
+  lipton: ["", "Onion soup mix", "2 envelopes", "One box covers 2 roasts.", "Pantry"],
+  crumbs: ["", "Plain bread crumbs", "15 oz", "", "Pantry", 1],
+  fajita: ["", "Fajita seasoning mix", "1.25 oz packet", "", "Pantry"],
+  lentils: ["", "Dry lentils", "1 lb bag", "No soaking. 18 g protein per cooked cup.", "Pantry"],
+  lemonp: ["", "Lemon pepper seasoning", "4.25 oz", "Lemon pepper over Cajun: less sodium, same kick.", "Pantry", 1],
+  pita: ["", "White pita bread", "4 count", "", "Pantry"],
+  premier: ["", "Premier Protein Shake, Chocolate", "4 x 11 oz", "30 g protein, 1 g sugar. The best grab-and-go backup.", "Pantry"],
+  almonds: ["", "Whole almonds", "16 oz", "Handful (1 oz) is 6 g protein. Pre-portion them.", "Pantry"],
+  lyte: ["", "Electrolyte drink mix", "stick packs", "For court days.", "Pantry"],
+  /* breakfast, lunch and snack items */
+  smsalmon: ["", "Cold smoked salmon", "4 oz", "Ready to eat. Omega-3s for joints and mood.", "Meat & Fish"],
+  deliturkey: ["", "Oven roasted turkey breast, deli", "16 oz", "Lean deli protein for wraps and bistro boxes.", "Meat & Fish"],
+  beefstick: ["", "Beef sticks", "9 pack", "5 g protein each. Lives in the car or desk.", "Meat & Fish"],
+  cucumber: ["", "Cucumber", "each", "", "Produce"],
+  orange: ["", "Navel orange", "each", "", "Produce"],
+  tomato: ["", "Roma tomato", "each", "", "Produce"],
+  grapes: ["", "Red seedless grapes", "about 2.25 lb bag", "Sold by weight. Lasts most of the week.", "Produce"],
+  caesar: ["", "Caesar salad kit", "11.55 oz", "Greens, croutons, parm, and dressing. Use half the dressing.", "Produce"],
+  hummus: ["", "Classic hummus", "10 oz", "", "Produce"],
+  eggwhite: ["", "Liquid egg whites", "32 oz", "Pure protein, pours straight into the mug or pan.", "Dairy & Eggs"],
+  milk: ["", "fairlife 2% Ultra-Filtered Milk", "52 oz", "About double the protein of regular milk and lactose free.", "Dairy & Eggs"],
+  cottage: ["", "2% cottage cheese", "24 oz", "About 13 g protein per half cup.", "Dairy & Eggs"],
+  creamch: ["", "Neufchatel (light cream cheese)", "8 oz", "About a third less fat than regular cream cheese.", "Dairy & Eggs"],
+  skyr: ["", "Vanilla skyr", "5.3 oz cup", "Thick Icelandic yogurt, high protein, low sugar.", "Dairy & Eggs"],
+  feta: ["", "Crumbled feta cheese", "4 to 6 oz", "", "Dairy & Eggs"],
+  berries: ["", "Frozen cherry berry blend", "48 oz bag", "Berries plus tart cherries. Covers bowls, oats, and the recovery shake.", "Frozen"],
+  eggbites: ["", "Jimmy Dean Meat Lovers Egg Bites", "2 count", "Microwave 60 sec. A full backup breakfast in the freezer.", "Frozen"],
+  chstrips: ["", "Grilled chicken breast strips", "22 oz bag", "Fully cooked. 22 g protein per serving.", "Frozen"],
+  steamveg: ["", "Steamable mixed vegetables", "12 oz bag", "Microwave in the bag. The veg for any leftover bowl.", "Frozen"],
+  edamame: ["", "Edamame", "12 oz bag", "", "Frozen"],
+  granola: ["", "Oats and honey granola", "11 oz", "Use a 1/4 cup topping, not a bowl.", "Pantry"],
+  whey: ["", "Premier Protein 100% Whey, Chocolate", "24.5 oz tub", "About 30 scoops.", "Pantry", 1],
+  oats: ["", "Old fashioned oats", "42 oz", "", "Pantry", 1],
+  pineapple: ["", "Pineapple chunks in juice", "20 oz can", "Packed in juice, not syrup.", "Pantry"],
+  chia: ["", "Chia seeds", "32 oz", "Fiber and omega-3s. One bag lasts months.", "Pantry", 1],
+  bread: ["", "Whole grain bread, thin sliced", "20.5 oz loaf", "Thin slices keep the carbs in check.", "Pantry"],
+  pb: ["", "Creamy peanut butter", "16 oz", "", "Pantry", 1],
+  bagel: ["", "Everything bagel thins", "8 count", "Half the carbs of a full bagel.", "Pantry"],
+  cereal: ["", "High protein cereal", "19 oz", "High-protein cereal for the skyr cup.", "Pantry"],
+  cocoa: ["", "Unsweetened cocoa powder", "8 oz", "", "Pantry", 1],
+  everything: ["", "Everything bagel seasoning", "2.6 oz", "", "Pantry", 1],
+  oatcup: ["", "Instant oatmeal cup", "1 cup", "Add hot water, 90 seconds.", "Pantry"],
+  mustard: ["", "Yellow mustard", "20 oz", "Zero-calorie flavor for tuna and turkey.", "Pantry", 1],
+  pickles: ["", "Kosher dill pickle spears", "24 oz jar", "", "Pantry", 1],
+  crackers: ["", "Whole grain crackers", "8.5 oz", "Whole grain with 3 g fiber per serving.", "Pantry"],
+  salmonpouch: ["", "Pink salmon pouch", "2.6 oz pouch", "", "Pantry"],
+  trailmix: ["", "Omega-3 trail mix", "22 oz", "Nuts and seeds, less candy than most mixes. Pre-portion it.", "Pantry"],
+  tartcherry: ["", "Tart cherry juice", "32 oz", "Pure tart cherry, no blend. 8 oz on game nights.", "Pantry"],
+  darkchoc: ["", "70% dark chocolate", "3.5 oz bar", "2 squares is the portion.", "Pantry"],
+  chickpeas: ["", "Roasted chickpeas", "5 oz bag", "", "Pantry"],
+  probar: ["", "Pure Protein Bars, Chocolate Peanut Butter", "6 count", "20 g protein, low sugar. Keep 2 in the car.", "Pantry"],
+  hotsauce: ["", "Hot sauce", "bottle", "Any one you like. Zero calories.", "Pantry"]
 };
 /* v3.1.6 what each breakfast, lunch, and snack buys, per serving: [[product, packs]]. Servings add up, then round up to whole packs.
    rec = this card is a prep recipe, so + adds that recipe's whole batch. */
@@ -3992,7 +3988,7 @@ function wmBuild() {
   const keys = [...new Set([...Object.keys(tot), ...Object.keys(ex)])].filter(k => WM[k]);
   const list = keys.map(k => { const p = WM[k], base = tot[k] ? (p[5] ? 1 : Math.max(1, Math.ceil(tot[k] - 1e-6))) : 0, auto = Math.min(24, base + (ex[k] || 0)); return { k, p, auto, q: Math.max(1, Math.min(24, g.wmQ[k] || auto)), from: from[k], on: !g.wmOff[k] }; });
   list.sort((a, b) => WM_CATS.indexOf(a.p[4]) - WM_CATS.indexOf(b.p[4]) || a.p[1].localeCompare(b.p[1]));
-  return { list, cart: list.filter(x => x.p[0] && x.on), find: list.filter(x => !x.p[0] && x.on), miss };
+  return { list, on: list.filter(x => x.on), miss };
 }
 /* What is in the cart list, as sources (for the top of the Cart sheet). */
 function wmSources() {
@@ -4001,97 +3997,87 @@ function wmSources() {
   Object.entries(g.meals).forEach(([mk, n]) => { const m = mealByKey(mk); if (m && n) out.push({ kind: "meal", id: mk, n, name: m.n, sub: n + " serving" + (n === 1 ? "" : "s") }); });
   return out;
 }
-function wmCount() { const b = wmBuild(); return { n: b.cart.length + b.find.length, b }; }
-function wmSig(cart) { return cart.map(x => x.p[0] + "|" + x.q).sort().join(","); }
-function wmAffId() { return String(WM_AFF.id || (R().adminPin && !PERSON && S.meta.wmAff) || "").trim(); }
-/* The ONLY place a Walmart URL leaves the app. Affiliate wrap is Impact's standard deep link (goto.walmart.com/c/<publisher>/<ad>/<campaign>?u=<encoded url>). */
-function wmWrap(url) { const a = wmAffId(); return a ? `https://goto.walmart.com/c/${encodeURIComponent(a)}/${WM_AFF.ad}/${WM_AFF.camp}?veh=aff&subId1=gameshape&u=${encodeURIComponent(url)}` : url; }
-function wmLink(cart) { return wmWrap("https://affil.walmart.com/cart/addToCart?items=" + cart.map(x => x.p[0] + "|" + x.q).join(",")); }
-function wmSearch(q) { return wmWrap("https://www.walmart.com/search?q=" + encodeURIComponent(q)); }
-function wmTime(ts) { const d = new Date(ts), t = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); return ds(d) === todayStr() ? t : d.toLocaleDateString([], { weekday: "short" }) + " " + t; }
-function wmSentNow(cart) { const w = S.grocery.wm; return w && cart.length && w.sig === wmSig(cart) ? w.at : 0; }
-function wmBtnHTML() {
-  const b = wmBuild(); if (!b.list.length) return "";
-  const sent = wmSentNow(b.cart), n = b.cart.length;
-  const tt = wmPricesOn() && n ? wmTotal(b.cart.map(x => [x.k, x.q])) : null;
-  return `<button class="btn wm-send ${sent ? "sent" : ""}" data-act="wmOpen"><span class="wm-ic">🛒</span>${sent ? "Sent to Walmart " + wmTime(sent) : `Send to Walmart (${n} item${n === 1 ? "" : "s"}${tt ? " · " + (tt.est ? "~" : "") + wmMoney(tt.t) : ""})`}</button>${wmLog().length ? `<button class="btn block wm-view" data-act="wmCart">🧺 View my Walmart cart</button>` : ""}`;
+function wmCount() { const b = wmBuild(); return { n: b.on.length + b.miss.length, b }; }
+/* The list as plain data, for the copy button and the PDF. */
+function wmListData() {
+  const b = wmBuild();
+  const sections = WM_CATS.map(c => [c, b.on.filter(x => x.p[4] === c).map(x => `${x.p[1]}${x.p[2] === "each" ? "" : " (" + x.p[2] + ")"}${x.q > 1 ? " x" + x.q : ""}`)]).filter(x => x[1].length);
+  if (b.miss.length) sections.push(["Also", b.miss.slice()]);
+  const meals = wmSources().map(x => x.name).concat(wmG().kit ? ["Office snack kit"] : []);
+  return { sections, meals, count: b.on.length + b.miss.length, when: new Date().toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) };
+}
+function wmListText() {
+  const d = wmListData();
+  return ["Game Shape shopping list", d.when, ""].concat(...d.sections.map(([c, l]) => [c.toUpperCase(), ...l.map(x => "- " + x), ""]), d.meals.length ? ["For: " + d.meals.join(", ")] : []).join("\n").trim();
+}
+function wmCopyText(t) {
+  const ok = () => toast("List copied. Paste it anywhere.");
+  const old = () => { const a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(a); a.focus(); a.select(); a.setSelectionRange(0, t.length); let done = false; try { done = document.execCommand("copy"); } catch (e) {} a.remove(); if (done) ok(); else toast("Couldn't copy. Try Save PDF."); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, old); else old();
+}
+/* A plain PDF made on the phone: Letter pages, Helvetica, a box to check by every item. No library, no server. */
+function wmPdfBytes() {
+  const d = wmListData(), pages = [];
+  const clean = v => String(v).replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u2010-\u2015]/g, "-").replace(/\u2026/g, "...").replace(/[^\x20-\x7E\xA0-\xFF]/g, "").replace(/([\\()])/g, "\\$1");
+  const wrap = (v, n) => { const out = []; let cur = ""; String(v).split(" ").forEach(w => { if (cur && (cur + " " + w).length > n) { out.push(cur); cur = w; } else cur = cur ? cur + " " + w : w; }); if (cur) out.push(cur); return out; };
+  let ops = [], y = 738;
+  const text = (x, yy, size, bold, v) => ops.push(`BT /F${bold ? 2 : 1} ${size} Tf ${x} ${yy} Td (${clean(v)}) Tj ET`);
+  const page = () => { pages.push(ops.join("\n")); ops = []; y = 738; };
+  text(54, y, 20, true, "Game Shape shopping list"); y -= 20; text(54, y, 11, false, d.when); y -= 28;
+  d.sections.forEach(([c, items]) => {
+    if (y < 100) page();
+    text(54, y, 12, true, c.toUpperCase()); y -= 19;
+    items.forEach(it => wrap(it, 78).forEach((part, i) => { if (y < 54) page(); if (!i) ops.push(`0.8 w 55 ${y - 1} 9 9 re S`); text(74, y, 11, false, part); y -= 17; }));
+    y -= 9;
+  });
+  if (d.meals.length) wrap("For: " + d.meals.join(", "), 90).forEach(part => { if (y < 54) page(); text(54, y, 10, false, part); y -= 14; });
+  pages.push(ops.join("\n"));
+  const objs = ["<< /Type /Catalog /Pages 2 0 R >>", "", "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>", "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"], kids = [];
+  pages.forEach(body => { const n = objs.length + 1; kids.push(n + " 0 R"); objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${n + 1} 0 R >>`); objs.push(`<< /Length ${body.length} >>\nstream\n${body}\nendstream`); });
+  objs[1] = `<< /Type /Pages /Kids [${kids.join(" ")}] /Count ${pages.length} >>`;
+  let out = "%PDF-1.4\n"; const off = [];
+  objs.forEach((o, i) => { off.push(out.length); out += `${i + 1} 0 obj\n${o}\nendobj\n`; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n${off.map(o => String(o).padStart(10, "0") + " 00000 n \n").join("")}trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+  const bytes = new Uint8Array(out.length); for (let i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 255;
+  return bytes;
+}
+/* Share sheet where the phone has one (print, Files, Messages). A download everywhere else. */
+function wmSavePdf() {
+  const name = "game-shape-list-" + todayStr() + ".pdf", file = new File([wmPdfBytes()], name, { type: "application/pdf" });
+  const save = () => { const u = URL.createObjectURL(file), a = document.createElement("a"); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000); toast("PDF saved"); };
+  if (navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file] }).catch(e => { if (!e || e.name !== "AbortError") save(); });
+  else save();
 }
 function wmFootHTML() {
-  const b = wmBuild(), n = b.cart.length, sent = wmSentNow(b.cart), aff = wmAffId();
-  const disc = aff ? `<div class="wm-disc"><b>Paid link.</b> Game Shape may earn a small commission from Walmart purchases. Your price doesn't change.</div>` : "";
-  const go = `<a class="wm-go" id="wmGo" href="${esc(wmLink(b.cart))}" target="_blank" rel="noopener" data-act="wmGo" ${n ? "" : 'aria-disabled="true"'}>${sent ? "Send anyway" : `Open my Walmart cart (${n})`}</a>`;
-  let o = disc + (n ? wmTotalHTML(b.cart.map(x => [x.k, x.q])) : "");
-  if (sent && !UI.wmArm) o += `<button class="wm-go" data-act="wmArm">✓ Sent to Walmart ${wmTime(sent)} · Send again?</button>`;
-  else if (sent) o += `<div class="wm-again"><b>This adds the items again.</b> Send anyway?<div class="row">${go.replace('class="wm-go"', 'class="wm-go" style="min-height:48px"')}<button class="btn" data-act="wmDisarm">Cancel</button></div></div>`;
-  else o += n ? go : `<a class="wm-go" aria-disabled="true">Pick at least 1 item</a>`;
-  return o + `<div class="wm-fine">${wmPricesOn() ? "Before tax. Prices are Walmart.com estimates; meat and produce are sold by weight (~)." : "Walmart shows your prices and stock. Meat and produce are sold by weight."}</div>`;
+  const n = wmListData().count;
+  return n ? `<div class="row" style="gap:8px"><button class="wm-go" data-act="wmCopy">Copy list (${n})</button><button class="wm-go alt" data-act="wmPdf">Save PDF</button></div><div class="wm-fine">Paste it into Notes or a text, or save the PDF to print or send.</div>` : `<button class="wm-go" disabled>Pick at least 1 item</button>`;
 }
 function wmSheetHTML() {
-  const b = wmBuild(), g = wmG(), w = g.wm, sent = wmSentNow(b.cart), srcs = wmSources(), log = wmLog();
+  const b = wmBuild(), g = wmG(), srcs = wmSources();
   let o = `${sheetTitle("My cart")}`;
-  if (!b.list.length) return o + `<div class="cart-empty"><div class="ce-ic">🧺</div><b>Your cart is empty</b><span>Tap <b>+ Add to cart</b> on any breakfast, lunch, snack, or prep meal. Or add single items by aisle.</span><button class="btn primary block" data-act="goShop">🛒 Shop by aisle</button><button class="btn block" data-act="kit" style="margin-top:8px">${g.kit ? "✓ Office kit added" : "+ Add the office snack kit"}</button>${log.length ? `<button class="btn block wm-view" data-act="wmHist">What I've sent to Walmart (${log.length})</button>` : ""}</div>`;
-  o += `<div class="wm-intro">Matched to real Walmart items, Great Value first. Uncheck what you already have. Walmart opens with these in your cart, and you sign in there, not here.</div>`;
+  if (!b.list.length && !b.miss.length) return o + `<div class="cart-empty"><div class="ce-ic">🧺</div><b>Your cart is empty</b><span>Tap <b>+ Add to cart</b> on any breakfast, lunch, snack, or prep meal. Or add single items by aisle.</span><button class="btn primary block" data-act="goShop">🛒 Shop by aisle</button><button class="btn block" data-act="kit" style="margin-top:8px">${g.kit ? "✓ Office kit added" : "+ Add the office snack kit"}</button></div>`;
+  o += `<div class="wm-intro">Your Game Shape cart. Uncheck what you already have, then copy the list or save it as a PDF and shop anywhere.</div>`;
   if (srcs.length || g.kit) o += `<h3 class="wm-cat"><span>Meals in your cart</span><span>${srcs.length + (g.kit ? 1 : 0)}</span></h3>` + srcs.map(x => `<div class="cart-src"><div><span class="wm-n">${esc(x.name)}</span><span class="wm-s">${esc(x.sub)}</span></div><div class="wm-q"><button data-act="${x.kind === "rec" ? "groc" : "mealCart"}" data-id="${x.id}" data-v="-1" aria-label="One less">−</button><b>${x.n}</b><button data-act="${x.kind === "rec" ? "groc" : "mealCart"}" data-id="${x.id}" data-v="1" aria-label="One more">+</button></div></div>`).join("") + (g.kit ? `<div class="cart-src"><div><span class="wm-n">Office snack + breakfast kit</span><span class="wm-s">11 desk staples</span></div><button class="btn sm" data-act="kit">Remove</button></div>` : "");
-  if (!sent && w && w.at) o += `<div class="banner info" style="margin:0 0 6px"><b>Earlier send: ${wmTime(w.at)}</b>Those items are already in your Walmart cart. Uncheck any you sent then.</div>`;
-  const carted = b.list.filter(x => x.p[0]);
   WM_CATS.forEach(c => {
-    const rows = carted.filter(x => x.p[4] === c); if (!rows.length) return;
-    o += `<h3 class="wm-cat wm-aisle"><span>${c}</span><span>${rows.filter(x => x.on).length}/${rows.length}</span></h3>` + rows.map(x => `<div class="wm-row"><button class="check ${x.on ? "on" : ""}" data-act="wmTog" data-k="${x.k}"><span class="lbl"><span class="wm-n">${esc(x.p[1])}${x.p[5] ? `<span class="wm-tag">pantry staple</span>` : ""}</span><span class="wm-s">${esc(x.p[2])}${wmPrice(x.k) ? " · " + (wmPrice(x.k)[1] ? "~" : "") + wmMoney(wmPrice(x.k)[0]) : ""}</span><span class="wm-s wm-for">for ${esc(x.from.join(", "))}</span>${x.p[3] ? `<span class="wm-s">${esc(x.p[3])}</span>` : ""}</span><span class="box">${CHK}</span></button><div class="wm-q"><button data-act="wmQty" data-k="${x.k}" data-v="-1" aria-label="One less">−</button><b id="wmq-${x.k}">${x.q}</b><button data-act="wmQty" data-k="${x.k}" data-v="1" aria-label="One more">+</button></div></div>`).join("");
+    const rows = b.list.filter(x => x.p[4] === c); if (!rows.length) return;
+    o += `<h3 class="wm-cat wm-aisle"><span>${c}</span><span>${rows.filter(x => x.on).length}/${rows.length}</span></h3>` + rows.map(x => `<div class="wm-row"><button class="check ${x.on ? "on" : ""}" data-act="wmTog" data-k="${x.k}"><span class="lbl"><span class="wm-n">${esc(x.p[1])}${x.p[5] ? `<span class="wm-tag">pantry staple</span>` : ""}</span><span class="wm-s">${esc(x.p[2])}</span><span class="wm-s wm-for">for ${esc(x.from.join(", "))}</span>${x.p[3] ? `<span class="wm-s">${esc(x.p[3])}</span>` : ""}</span><span class="box">${CHK}</span></button><div class="wm-q"><button data-act="wmQty" data-k="${x.k}" data-v="-1" aria-label="One less">−</button><b id="wmq-${x.k}">${x.q}</b><button data-act="wmQty" data-k="${x.k}" data-v="1" aria-label="One more">+</button></div></div>`).join("");
   });
-  const find = b.list.filter(x => !x.p[0]);
-  if (find.length) o += `<h3 class="wm-cat"><span>Search on Walmart</span><span>${find.length}</span></h3><div class="small muted" style="margin-bottom:4px">No solid item match, so these open a Walmart search instead of going in the cart link.</div>` + find.map(x => `<div class="wm-find"><div><span class="wm-n">${esc(x.p[1])}</span><span class="wm-s">${esc(x.p[2])} · for ${esc(x.from.join(", "))}</span>${x.p[3] ? `<span class="wm-s">${esc(x.p[3])}</span>` : ""}</div><a class="btn sm" href="${esc(wmSearch(x.p[6]))}" target="_blank" rel="noopener">Search ›</a></div>`).join("");
-  if (b.miss.length) o += `<div class="small muted" style="margin-top:10px">Not matched yet: ${esc(b.miss.join(", "))}</div>`;
+  if (b.miss.length) o += `<h3 class="wm-cat"><span>Also on your list</span><span>${b.miss.length}</span></h3>` + b.miss.map(m => `<div class="cart-src"><div><span class="wm-n">${esc(m)}</span></div></div>`).join("");
   o += `<div class="row" style="gap:8px;margin-top:14px"><button class="btn" style="flex:1" data-act="goShop">+ Add items</button><button class="btn danger" style="flex:1" data-act="cartClear">${UI.cartClearArm ? "Tap again to empty" : "Empty cart"}</button></div>`;
-  if (log.length) o += `<button class="btn block wm-view" data-act="wmHist">What I've sent to Walmart (${log.length})</button>`;
   return o + `<div class="wm-foot" id="wmFoot">${wmFootHTML()}</div>`;
 }
 /* Small in-place updates so nothing jumps and no other check re-animates. */
 function wmSync() { const f = $("wmFoot"); if (f) f.innerHTML = wmFootHTML(); document.querySelectorAll("#sheetBody .wm-aisle").forEach(h => { const rows = []; let n = h.nextElementSibling; while (n && n.classList.contains("wm-row")) { rows.push(n); n = n.nextElementSibling; } if (rows.length) h.lastElementChild.textContent = rows.filter(r => r.firstElementChild.classList.contains("on")).length + "/" + rows.length; }); }
-/* v3.1.4 estimated Walmart.com prices (checked Nov 27, 2026). [price, 1 = sold by weight so it's an average]. Search items have no price.
-   Walmart's affiliate terms want shown prices refreshed within 24 h, so once the affiliate ID is on these hide unless WM_PRICED is today. */
-const WM_PRICED = "2026-11-27";
-const WM_PRICE = { thighs: [13.97, 1], breast: [12.85, 1], turkey93: [5.56], beef90: [16.18, 1], salmon: [12.47], sirloin: [17.55, 1], rotis: [7.97], shrimp: [15.96], tsausage: [4.97], pork: [9.53, 1], csausage: [5.97], jerky: [13.84], tuna: [9.48],
-  bellred: [1.38], broccoli: [1.92, 1], redonion: [1.04, 1], babypot: [4.18], lettuce: [2.32], yonion: [3.64], lemon: [.68], sweetpot: [2.88], greenbeans: [2.47], asparagus: [4.27], zucchini: [.83, 1], spinach: [1.97], romaine: [3.63], avocado: [.73], greenonion: [1.10], grapetom: [2.27], garlic: [.72], bcarrot: [1.96], saladkit: [3.58], apples: [2.98], bananas: [.20, 1],
-  eggs: [2.47], yogurt: [3.28], cheese: [3.58], parm: [3.18], tzatziki: [5.96], butter: [3.98], string: [6.34], oikos: [4.97], oj: [3.96], corn: [.98], stirfry: [2.84],
-  evoo: [6.12], garlicp: [1.06], paprika: [2.14], taco: [.50], blackbeans: [.92], brownrice: [1.37], jasmine: [1.37], quinoa: [2.83], salsa: [3.84], kidney: [.92], pinto: [.92], dicedtom: [.96], tomsauce: [.96], chili: [.92], soy: [1.73], honey: [3.72], italian: [1.06], sesame: [2.18],
-  banza: [3.42], marinara: [2.54], tortilla: [2.12], greek: [5.12], broth: [1.54], lipton: [2.38], crumbs: [1.27], fajita: [.78], lentils: [1.92], lemonp: [1.08], premier: [9.58], almonds: [9.48],
-  smsalmon: [6.47], deliturkey: [5.97], cucumber: [.76], orange: [.88], tomato: [.22, 1], grapes: [3.76, 1], caesar: [3.78], hummus: [3.97], eggwhite: [4.87], milk: [5.32], cottage: [2.87], creamch: [1.56], skyr: [1.62],
-  berries: [8.00], eggbites: [3.46], chstrips: [8.72], steamveg: [.98], edamame: [1.92], granola: [2.78], whey: [34.48], oats: [4.18], pineapple: [1.68], chia: [11.32], bread: [5.47], pb: [1.98], bagel: [4.82], cereal: [4.48], cocoa: [3.64], everything: [2.24], oatcup: [1.32],
-  mustard: [1.00], pickles: [2.47], crackers: [2.98], tartcherry: [8.23], darkchoc: [3.24], probar: [8.48] };
-function wmPricesOn() { return !wmAffId() || WM_PRICED === todayStr(); }
-function wmPrice(k) { return wmPricesOn() && WM_PRICE[k] ? WM_PRICE[k] : null; }
-function wmMoney(n) { return "$" + n.toFixed(2); }
-function wmTotal(items) { let t = 0, est = false, miss = 0; items.forEach(([k, q]) => { const p = wmPrice(k); if (!p) { miss++; return; } t += p[0] * q; if (p[1]) est = true; }); return { t, est, miss }; }
-function wmTotalHTML(items, cls) { if (!wmPricesOn()) return ""; const r = wmTotal(items); return `<div class="wm-tot ${cls || ""}"><span>Est. subtotal before tax${r.miss ? `<em>${r.miss} item${r.miss === 1 ? "" : "s"} priced on Walmart</em>` : ""}</span><b>${r.est ? "~" : ""}${wmMoney(r.t)}</b></div>`; }
-/* What was sent, kept even after the cart is emptied (last 6 sends). */
-function wmLog() { S.meta.wmLog = S.meta.wmLog || []; return S.meta.wmLog; }
-function wmCartSheetHTML() {
-  const log = wmLog(), b = wmBuild(), last = log[0], cur = b.cart.map(x => [x.k, x.q]);
-  let o = `${sheetTitle("Sent to Walmart")}<button class="btn sm" data-act="wmCart" style="margin-bottom:10px">‹ Back to my cart</button><div class="wm-intro">Everything Game Shape sent to your Walmart cart, with counts and an estimated total. Changes you make on Walmart itself won't show here.</div>`;
-  const rowsHTML = items => WM_CATS.map(c => { const rs = items.filter(([k]) => WM[k] && WM[k][4] === c); if (!rs.length) return ""; return `<h3 class="wm-cat"><span>${c}</span><span>${rs.reduce((a, r) => a + r[1], 0)}</span></h3>` + rs.map(([k, q]) => { const p = WM[k], pr = wmPrice(k); return `<div class="wm-line"><b class="wm-qty">${q}×</b><div><span class="wm-n">${esc(p[1])}</span><span class="wm-s">${esc(p[2])}${pr ? " · " + (pr[1] ? "~" : "") + wmMoney(pr[0]) + " each" : ""}</span></div>${pr ? `<span class="wm-lt">${pr[1] ? "~" : ""}${wmMoney(pr[0] * q)}</span>` : ""}</div>`; }).join(""); }).join("");
-  if (last) {
-    const units = last.items.reduce((a, r) => a + r[1], 0);
-    o += `<div class="wm-sum"><div><b>Sent ${wmTime(last.at)}</b><span>${last.items.length} items · ${units} total</span></div>${wmTotalHTML(last.items, "big")}</div>` + rowsHTML(last.items);
-    if (log.length > 1) o += `<details class="wm-old"><summary>Earlier sends (${log.length - 1})</summary>${log.slice(1).map(l => `<div class="wm-sum sm"><div><b>${wmTime(l.at)}</b><span>${l.items.length} items</span></div>${wmTotalHTML(l.items)}</div>`).join("")}<div class="small muted">Each send adds on top of what was already in your Walmart cart.</div></details>`;
-  } else o += `<div class="banner info" style="margin:0 0 8px"><b>Nothing sent yet</b>${cur.length ? "Here's what your cart will send. Review it, then send." : "Add meals or items to your cart first."}</div>` + (cur.length ? `<div class="wm-sum"><div><b>Ready to send</b><span>${cur.length} items</span></div>${wmTotalHTML(cur, "big")}</div>` + rowsHTML(cur) : "");
-  const pend = last && b.cart.length && !wmSentNow(b.cart);
-  o += `<div class="wm-foot">${pend ? `<button class="wm-go" data-act="wmOpen" style="margin-bottom:10px">Your list changed · review and send</button>` : !last && cur.length ? `<button class="wm-go" data-act="wmOpen" style="margin-bottom:10px">Review and send (${cur.length})</button>` : ""}<a class="btn block" href="${esc(wmWrap("https://www.walmart.com/cart"))}" target="_blank" rel="noopener" style="min-height:48px;display:flex;align-items:center;justify-content:center;text-decoration:none">Open my cart on Walmart ›</a>${wmPricesOn() ? `<div class="wm-fine">Prices are Walmart.com estimates from ${fmtD(WM_PRICED)}. Meat and produce are sold by weight (~). Your store sets the final price.</div>` : ""}</div>`;
-  return o;
-}
 /* Floating cart button on Fuel: shows once something is in the cart. */
 function cartPillSync() {
-  const el = $("cartPill"); if (!el) return; const { n, b } = wmCount();
+  const el = $("cartPill"); if (!el) return; const { n } = wmCount();
   if (UI.tab !== "fuel" || !n) { el.classList.add("hidden"); return; }
-  const tt = wmPricesOn() && b.cart.length ? wmTotal(b.cart.map(x => [x.k, x.q])) : null;
-  const h = `<span class="cp-ic">🧺</span><span>Cart · ${n} item${n === 1 ? "" : "s"}${tt ? " · " + (tt.est ? "~" : "") + wmMoney(tt.t) : ""}</span><span class="cp-go">View ›</span>`;
+  const h = `<span class="cp-ic">🧺</span><span>Cart · ${n} item${n === 1 ? "" : "s"}</span><span class="cp-go">View ›</span>`;
   if (el._h !== h) { el._h = h; el.innerHTML = h; el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
   el.classList.remove("hidden");
 }
 function sheetKeep(fn) { const sb = $("sheetBody"), y = sb ? sb.scrollTop : 0; fn(); const s2 = $("sheetBody"); if (s2) s2.scrollTop = y; }
-function wmAdminHTML() {
-  if (PERSON || !R().adminPin) return "";
-  return `<h3 class="sh3" style="margin-top:22px">Walmart affiliate</h3><label class="f">Impact publisher ID (test on this phone only)</label><input value="${esc(S.meta.wmAff || "")}" placeholder="Leave empty for plain Walmart links" inputmode="numeric" data-in="wmAff"><div class="small muted">${WM_AFF.id ? "Live for all 3 apps: " + esc(WM_AFF.id) + "." : "Not live. To switch it on for all 3 apps, set WM_AFF.id in index.html."} The paid-link note shows in the Walmart sheet whenever an ID is on.</div>`;
-}
 
 /* ---------------------------- RECOVER (v3.1.0) ----------------------------
    Sleep: one number per night (sleepH). Bed/wake times, the Today hour chips, and the Lights out stamp all write that same number.
@@ -4213,7 +4199,7 @@ const PAIN2ST = { calf: "calves", achilles: "calves", ankle: "feet", knee: "quad
 function stretchHTML() {
   const pa = painAreas(), flag = pa.map(a => PAIN2ST[a]).filter(Boolean), area = UI.stArea || flag[0] || "hams";
   const list = Object.entries(ST).filter(([, v]) => v[0] === area);
-  return `<div class="card" id="stretchCard"><h2 class="brand" style="margin:0 0 4px">Stretch + mobility</h2><div class="small muted" style="margin-bottom:10px">Reference only. No points, no logging. Pick a routine or a body area.</div>
+  return `<div class="card" id="stretchCard"><h2 class="brand" style="margin:0 0 4px">Stretch + mobility</h2><div class="small muted" style="margin-bottom:10px">Reference only. No points, no logging. Pick a routine, or tap any spot that's sore or coming back from an injury.</div>
   <div class="rt-grid">${ST_ROUTINES.map(r => `<button class="rt-btn" data-act="rtOpen" data-v="${r.id}"><b>${esc(r.n)}</b><small>${rtMins(r)} min · ${r.steps.length} moves</small></button>`).join("")}</div>
   <h3 class="sh3" style="margin-top:16px">By body area</h3><div class="chiprow">${ST_AREAS.map(([k, n]) => `<button class="chip ${k === area ? "on" : ""} ${flag.includes(k) ? "pain" : ""}" data-act="stArea" data-v="${k}">${n}</button>`).join("")}</div>
   ${flag.includes(area) ? `<div class="banner warn" style="margin:10px 0 0"><b>This area is flagged</b>Gentle range only. Stretch to mild tension, never into pain. If it's not better in a week, see a PT.</div>` : ""}
@@ -4289,13 +4275,14 @@ function renderProgress() {
 
 /* ---------------------------- SHEETS (More menu) ---------------------------- */
 function openSheet(kind, arg) { UI.sheet = { kind, arg }; renderSheet(); $("sheet").classList.remove("hidden"); }
-function closeSheet() { window.__tapGuard = Date.now(); if (UI.sheet && UI.sheet.kind === "tour") { if (todayStr() >= S2_START) try { localStorage.setItem("gs_s2_kick_" + PID, "1"); } catch (e) {} S.meta.s2intro = 1; UI.tourMode = null; UI.s2busy = false; save(); sndStop(); } if (UI.sheet && UI.sheet.kind === "tour" && S.meta.tourSeen !== TOUR_V) { S.meta.tourSeen = TOUR_V; S.meta.seasonHello = 1; S.meta.seenVersion = APP_VERSION; UI.wnPending = null; save(); if (typeof markReady === "function") markReady(); } if (typeof rtStop === "function") rtStop(); if (UI.wnPending) { S.meta.seenVersion = UI.wnPending; UI.wnPending = null; save(); } UI.sheet = null; UI.setup = null; $("sheet").classList.add("hidden"); if (S.meta.tourSeen && !S.meta.health && S.meta.healthAsk !== todayStr()) setTimeout(() => { if (!UI.sheet && !UI.wo && !document.querySelector(".welcome,.mburst,.bburst")) { S.meta.healthAsk = todayStr(); save(); openSheet("health"); } }, 300); if (ME && ME.badgeImg && !S.meta.welcomed) setTimeout(maybeWelcome, 350); }
+function closeSheet() { window.__tapGuard = Date.now(); if (UI.sheet && UI.sheet.kind === "tour") { if (todayStr() >= S2_START) try { localStorage.setItem("gs_s2_kick_" + PID, "1"); } catch (e) {} S.meta.s2seen2 = 1; UI.tourMode = null; UI.s2busy = false; save(); sndStop(); } if (UI.sheet && UI.sheet.kind === "tour" && S.meta.tourSeen !== TOUR_V) { S.meta.tourSeen = TOUR_V; S.meta.seasonHello = 1; S.meta.seenVersion = APP_VERSION; UI.wnPending = null; save(); if (typeof markReady === "function") markReady(); } if (typeof rtStop === "function") rtStop(); if (UI.wnPending) { S.meta.seenVersion = UI.wnPending; UI.wnPending = null; save(); } UI.sheet = null; UI.setup = null; $("sheet").classList.add("hidden"); if (S.meta.tourSeen && !S.meta.health && S.meta.healthAsk !== todayStr()) setTimeout(() => { if (!UI.sheet && !UI.wo && !document.querySelector(".welcome,.mburst,.bburst")) { S.meta.healthAsk = todayStr(); save(); openSheet("health"); } }, 300); if (ME && ME.badgeImg && !S.meta.welcomed) setTimeout(maybeWelcome, 350); }
 const back = `<button class="btn sm" data-act="sheet" data-k="menu" style="margin-bottom:10px">‹ Back</button>`;
 function renderSheet() {
   if (!UI.sheet) return; const { kind, arg } = UI.sheet; let o = "";
   if (kind === "menu") o = sheetTitle("More") + (ME && ME.badgeImg ? `<div style="text-align:center;margin:2px 0 12px">${badgeHTML(false)}<b>${esc(ME.fullName || myName())}</b><div class="small muted">Game Shape Community</div></div>` : "") + `<div class="menu"><button data-act="openFL"><span class="mi"><img src="finish-line-icon.png" alt=""></span>Finish Line<span class="small muted" style="font-weight:600;margin-left:6px">to-do list</span><span class="chev">\u203A</span></button><button data-act="openBR"><span class="mi"><img src="bankroll-icon.png" alt=""></span>Bankroll<span class="small muted" style="font-weight:600;margin-left:6px">money brief</span><span class="chev">\u203A</span></button>${[...(!PERSON ? [["fbadmin", "flag", "📥 Feedback inbox (admin)"], ["intakes", "flag", "📝 Intakes (admin)"]] : []), ["trophies", "flag", "Trophy room"], ["hoops", "ball", "Schedule"], ["supps", "pill", "Supplements"], ["appts", "cross", "Health appointments"], ["custom", "gear", "Customize"], ["settings", "gear", "Settings"], ["backup", "save", "Backup + restore"], ["whatsnew", "flag", "What's new"], ["s2walk", "flag", "How Season 2 works"], ["rules", "flag", "How the score works"], ...(ME && ME.onboard ? [["setup", "gear", "Workout setup"]] : []), ["appfb", "flag", "Suggestions & feedback"], ...(!PERSON ? [["crew", "flag", "Crew check-ins"]] : [])].map(m => `<button data-act="sheet" data-k="${m[0]}"><span class="mi">${I[m[1]]}</span>${m[2]}<span class="chev">\u203A</span></button>`).join("")}</div><div class="ver"><img src="wordmark-on-light.png" alt="">v${APP_VERSION}</div>`;
   else if (kind === "whatsnew") o = back + whatsNewHTML();
   else if (kind === "trophies") { o = back + trophyRoomHTML(); if (arg !== 1) { UI.sheet.arg = 1; loadRoom(); }
+  } else if (kind === "past") { o = `<button class="btn sm" data-act="sheet" data-k="trophies" style="margin-bottom:10px">‹ Trophy room</button>` + pastWinnersHTML();
   } else if (kind === "season2") { o = `<button class="btn sm" data-act="closeSheet" style="margin-bottom:10px">‹ Close</button>` + season2HTML() + `<button class="btn primary block" style="margin-top:4px" data-act="closeSheet">Got it</button>`;
   } else if (kind === "hoops") { o = scheduleHTML();
   } else if (kind === "game") { o = eventFormHTML(arg);
@@ -4307,9 +4294,7 @@ function renderSheet() {
   } else if (kind === "routine") { o = routineHTML();
   } else if (kind === "recipe") { o = recipeSheetHTML(arg);
   } else if (kind === "wm") { o = wmSheetHTML();
-  } else if (kind === "wmcart" || kind === "wmhist") { o = wmCartSheetHTML();
   } else if (kind === "pb") { o = playbookSheetHTML(arg);
-  } else if (kind === "quiz") { o = quizHTML();
   } else if (kind === "health") { o = healthSheetHTML();
   } else if (kind === "crew") { o = back + crewHTML();
   } else if (kind === "appfb") { o = (arg === "intro" ? "" : back) + appFbHTML(arg);
@@ -4329,7 +4314,7 @@ function renderSheet() {
     o = back + `${sheetTitle("Health appointments")}` + S.appointments.map((a, i) => `<div class="card" style="background:var(--card2)"><input value="${esc(a.title)}" data-in="appt" data-i="${i}" data-k="title" style="font-weight:700"><div class="grid2"><div><label class="f">Date</label><input type="date" value="${a.date}" data-in="appt" data-i="${i}" data-k="date"></div><div><label class="f">Status</label><select data-in="appt" data-i="${i}" data-k="status">${["To schedule", "Scheduled", "Done"].map(x => `<option ${a.status === x ? "selected" : ""}>${x}</option>`).join("")}</select></div></div><label class="f">Notes</label><textarea data-in="appt" data-i="${i}" data-k="notes">${esc(a.notes)}</textarea><button class="btn sm danger" style="margin-top:8px" data-act="apptDel" data-i="${i}">Delete</button></div>`).join("") + `<button class="btn primary block" data-act="apptAdd">+ Add appointment</button>`;
   } else if (kind === "settings") {
     const p = S.profile;
-    o = back + `${sheetTitle("Settings")}${!PERSON ? `<button class="btn block" style="margin-bottom:12px" data-act="sheet" data-k="fbadmin">📥 Feedback inbox${FB.items && fbNew().length ? " (" + fbNew().length + " new)" : ""}</button>` : ""}${badgeHTML(false)}<button class="btn block" style="margin:12px 0" data-act="sheet" data-k="trophies">🏆 Trophy room</button><label class="f">Name</label><input value="${esc(p.name)}" data-in="prof" data-k="name"><label class="f">Nickname (optional)</label><input value="${esc(p.nickname || "")}" maxlength="20" placeholder="Shows instead of your first name" data-in="prof" data-k="nickname"><div class="small muted">Your nickname shows on Today, the Score tab, and the scoreboard.</div><div class="grid2"><div><label class="f">Weight (lb)</label><input type="number" value="${p.weight}" data-in="prof" data-k="weight"></div><div><label class="f">Protein goal (g)</label><input type="number" value="${p.protein}" data-in="prof" data-k="protein"></div><div><label class="f">Water goal</label><div class="small" style="padding:10px 0"><b>${isBro() ? 50 : 64} oz</b> checks the box, <b>100 oz</b> for max points. Same for everyone</div></div><div><label class="f">Program start</label><input type="date" value="${S.programStart}" data-in="start"></div></div><div class="banner info" style="margin-top:14px"><b>More to customize</b>Daily times, checklist items, habits, wind-down, affirmations, and quotes live in Customize.<div style="margin-top:8px"><button class="btn sm" data-act="sheet" data-k="custom">Open Customize</button></div></div><label class="f">Sleep-in day override</label><div class="small muted">Make a date a midday session (or cancel an automatic one).</div><div class="row" style="margin-top:6px"><input type="date" id="mdD"><button class="btn sm" data-act="midday" data-v="1">Sleep in</button><button class="btn sm" data-act="midday" data-v="0">Normal</button></div><h3 class="sh3" style="margin-top:22px">Feel</h3><button class="toggle ${S.meta.sound === false ? "" : "on"}" data-act="sndTog">Click sound on check-offs<span class="sw"></span></button><h3 class="sh3" style="margin-top:22px">Good Reads</h3><button class="toggle ${R().spicy ? "on" : ""}" data-act="spicy">Show spicy reads (18+)<span class="sw"></span></button><button class="btn sm block" style="margin-top:10px" data-act="unhideAll">Show books I hid (${(R().hidden || []).length})</button>${R().adminPin ? `<div class="banner info" style="margin-top:10px"><b>Admin mode on</b>You can hide or promote community picks.<div style="margin-top:8px"><button class="btn sm" data-act="adminLock">Turn off</button></div></div>` : `<label class="f">Admin PIN (Brett only)</label><div class="row"><input id="adPin" type="password" inputmode="numeric" placeholder="PIN"><button class="btn sm" data-act="adminUnlock">Unlock</button></div>`}${wmAdminHTML()}<button class="btn block danger" style="margin-top:24px" data-act="reset">Reset all data</button>`;
+    o = back + `${sheetTitle("Settings")}${!PERSON ? `<button class="btn block" style="margin-bottom:12px" data-act="sheet" data-k="fbadmin">📥 Feedback inbox${FB.items && fbNew().length ? " (" + fbNew().length + " new)" : ""}</button>` : ""}${badgeHTML(false)}<button class="btn block" style="margin:12px 0" data-act="sheet" data-k="trophies">🏆 Trophy room</button><label class="f">Name</label><input value="${esc(p.name)}" data-in="prof" data-k="name"><label class="f">Nickname (optional)</label><input value="${esc(p.nickname || "")}" maxlength="20" placeholder="Shows instead of your first name" data-in="prof" data-k="nickname"><div class="small muted">Your nickname shows on Today, the Score tab, and the scoreboard.</div><div class="grid2"><div><label class="f">Weight (lb)</label><input type="number" value="${p.weight}" data-in="prof" data-k="weight"></div><div><label class="f">Protein goal (g)</label><input type="number" value="${p.protein}" data-in="prof" data-k="protein"></div><div><label class="f">Water goal</label><div class="small" style="padding:10px 0"><b>${isBro() ? 50 : 64} oz</b> checks the box, <b>100 oz</b> for max points. Same for everyone</div></div><div><label class="f">Program start</label><input type="date" value="${S.programStart}" data-in="start"></div></div><div class="banner info" style="margin-top:14px"><b>More to customize</b>Daily times, checklist items, habits, wind-down, affirmations, and quotes live in Customize.<div style="margin-top:8px"><button class="btn sm" data-act="sheet" data-k="custom">Open Customize</button></div></div><label class="f">Sleep-in day override</label><div class="small muted">Make a date a midday session (or cancel an automatic one).</div><div class="row" style="margin-top:6px"><input type="date" id="mdD"><button class="btn sm" data-act="midday" data-v="1">Sleep in</button><button class="btn sm" data-act="midday" data-v="0">Normal</button></div><h3 class="sh3" style="margin-top:22px">Feel</h3><button class="toggle ${S.meta.sound === false ? "" : "on"}" data-act="sndTog">Click sound on check-offs<span class="sw"></span></button><h3 class="sh3" style="margin-top:22px">Good Reads</h3><button class="toggle ${R().spicy ? "on" : ""}" data-act="spicy">Show spicy reads (18+)<span class="sw"></span></button><button class="btn sm block" style="margin-top:10px" data-act="unhideAll">Show books I hid (${(R().hidden || []).length})</button>${R().adminPin ? `<div class="banner info" style="margin-top:10px"><b>Admin mode on</b>You can hide or promote community picks.<div style="margin-top:8px"><button class="btn sm" data-act="adminLock">Turn off</button></div></div>` : `<label class="f">Admin PIN (Brett only)</label><div class="row"><input id="adPin" type="password" inputmode="numeric" placeholder="PIN"><button class="btn sm" data-act="adminUnlock">Unlock</button></div>`}<button class="btn block danger" style="margin-top:24px" data-act="reset">Reset all data</button>`;
   } else if (kind === "backup") {
     o = back + `${sheetTitle("Backup + restore")}<div class="small muted">Last backup: ${S.meta.lastBackup ? fmtD(S.meta.lastBackup) : "never"}. Do it weekly. iPhone can clear web app storage.</div><button class="btn primary block" style="margin-top:14px" data-act="export">Export backup file</button><button class="btn block" style="margin-top:10px" data-act="copyBk">Copy backup to clipboard</button><button class="btn block" style="margin-top:10px" data-act="importF">Import backup file</button><label class="f">Or paste backup text</label><textarea id="pasteBk" placeholder='{"schemaVersion":1,...}'></textarea><button class="btn block" style="margin-top:10px" data-act="importP">Restore from pasted text</button>`;
   } else if (kind === "book") o = bookSheet(arg);
@@ -4416,7 +4401,6 @@ function download(name, text) { const a = document.createElement("a"); a.href = 
 function restore(text) { try { const d = JSON.parse(text); if (!d || !d.logs || !d.profile) throw 0; S = migrate(d); invalidate(); save(); toast("Restored"); closeSheet(); render(); } catch (e) { toast("That backup did not work"); } }
 const ACT = {
   s2Done: () => { S.meta.seenVersion = APP_VERSION; UI.wnPending = null; save(); closeSheet(); window.scrollTo(0, 0); render(); },
-  champReplay: () => champShow(null),
   sndToggle: () => sndToggle(),
   rq: el => { UI.rq = UI.rq || {}; UI.rq[+el.dataset.i] = +el.dataset.v; const pn = $("sheet").querySelector(".sheet-panel"), y = pn.scrollTop, open = [...pn.querySelectorAll(".rb details")].map(d => d.open); renderSheet(); pn.querySelectorAll(".rb details").forEach((d, i) => { d.open = !!open[i]; }); pn.scrollTop = y; },
   burstDemo: () => { medalBurst("gold", 25); medalBurst("silver", 19); medalBurst("bronze", 12); medalBurst("golden", 0, isBro() ? "2027-01" : "2026-12"); },
@@ -4451,12 +4435,6 @@ const ACT = {
   buyNo: () => { SSN().pendingBuy = null; save(); closeSheet(); },
   buyBook: el => { const id = el.dataset.id; if (SSN().bought[id]) return closeSheet(); SSN().pendingBuy = null; save(); openSheet("result", buyPriceHTML(id)); setTimeout(() => { const i = $("buyPrice"); if (i) i.focus(); }, 300); },
   buyConfirm: el => { const id = el.dataset.id, p = Math.round((+($("buyPrice") || {}).value || 0) * 100) / 100; if (!(p > 0) || p > 150) return toast("Enter what you paid, like 18.99"); const pts = Math.floor(p * PTS_BASE.perDollar); SSN().bought[id] = { date: todayStr(), price: p, pts }; save(); toast(isBro() ? "Saved. Enjoy the read." : "+" + pts + " points. Enjoy the read."); queueScore(); openSheet("book", id); },
-  quizOpen: el => openQuiz(el.dataset.id),
-  quizPick: el => { QZ.picks[+el.dataset.i] = +el.dataset.v; renderSheet(); },
-  quizSubmit: () => { if (QZ.picks.some(p => p < 0)) return toast("Answer all 3"); const ss = SSN(), id = QZ.id; QZ.loading = true; renderSheet();
-    fetch("/.netlify/functions/quiz", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "grade", bookId: id, qid: QZ.qid, answers: QZ.picks }) })
-      .then(r => r.json().then(d => r.ok ? d : Promise.reject(d.error))).then(d => { QZ.result = d; const prev = ss.quiz[id] || {}; ss.quiz[id] = d.pass ? { pass: true, date: todayStr(), score: d.correct, attempts: (prev.attempts || 0) + 1 } : { pass: false, failDate: new Date().toISOString(), score: d.correct, attempts: (prev.attempts || 0) + 1 }; save(); checkSeasonBadges(); queueScore(); })
-      .catch(e => { QZ.err = typeof e === "string" ? e : "Couldn't grade. Try again."; }).finally(() => { QZ.loading = false; renderSheet(); }); },
   fbCat: el => { FB.text = ($("fbText") || {}).value || FB.text; FB.cat = el.dataset.v; renderSheet(); },
   fbDay: el => { FB.text = ($("fbText") || {}).value || FB.text; const d = +el.dataset.v; FB.days = FB.days.includes(d) ? FB.days.filter(x => x !== d) : [...FB.days, d]; renderSheet(); },
   fbAgain: () => { FB.sent = false; FB.text = ""; FB.days = []; renderSheet(); },
@@ -4592,20 +4570,17 @@ const ACT = {
   wkPrev: () => { UI.trainOff--; UI.trainSel = null; render(); },
   wkNext: () => { UI.trainOff++; UI.trainSel = null; render(); },
   selDay: el => { UI.trainSel = el.dataset.date; render(); },
-  groc: el => { const g = wmG(), id = el.dataset.id, d = +el.dataset.v, n = Math.max(0, (g.sel[id] || 0) + d); if (n) g.sel[id] = n; else delete g.sel[id]; const r = RECIPES.find(x => x.id === id); if (r) r.ing.forEach(i => (WM_ING[i[0]] || []).forEach(([k]) => { delete g.wmQ[k]; if (d > 0) delete g.wmOff[k]; })); UI.wmArm = false; UI.cartClearArm = false; save(); if (d > 0) toast(n === 1 ? "Added to cart" : n + " batches in cart"); render(); if (UI.sheet) sheetKeep(renderSheet); },
-  mealCart: el => { const g = wmG(), k = el.dataset.id, d = +el.dataset.v, n = Math.max(0, Math.min(14, (g.meals[k] || 0) + d)); if (n) g.meals[k] = n; else delete g.meals[k]; const m = mealByKey(k), bb = m && MEAL_BUY[m.n]; if (Array.isArray(bb)) bb.forEach(([pk]) => { delete g.wmQ[pk]; if (d > 0) delete g.wmOff[pk]; }); UI.wmArm = false; UI.cartClearArm = false; save(); if (d > 0) toast(n === 1 ? "Added to cart" : n + " in cart"); render(); if (UI.sheet) sheetKeep(renderSheet); },
-  wmAdd: el => { const g = wmG(), k = el.dataset.k, d = +el.dataset.v, q = Math.max(0, Math.min(24, (g.extra[k] || 0) + d)); if (q) g.extra[k] = q; else delete g.extra[k]; delete g.wmQ[k]; if (d > 0) delete g.wmOff[k]; UI.wmArm = false; UI.cartClearArm = false; save(); render(); if (UI.sheet) sheetKeep(renderSheet); },
+  groc: el => { const g = wmG(), id = el.dataset.id, d = +el.dataset.v, n = Math.max(0, (g.sel[id] || 0) + d); if (n) g.sel[id] = n; else delete g.sel[id]; const r = RECIPES.find(x => x.id === id); if (r) r.ing.forEach(i => (WM_ING[i[0]] || []).forEach(([k]) => { delete g.wmQ[k]; if (d > 0) delete g.wmOff[k]; })); UI.cartClearArm = false; save(); if (d > 0) toast(n === 1 ? "Added to cart" : n + " batches in cart"); render(); if (UI.sheet) sheetKeep(renderSheet); },
+  mealCart: el => { const g = wmG(), k = el.dataset.id, d = +el.dataset.v, n = Math.max(0, Math.min(14, (g.meals[k] || 0) + d)); if (n) g.meals[k] = n; else delete g.meals[k]; const m = mealByKey(k), bb = m && MEAL_BUY[m.n]; if (Array.isArray(bb)) bb.forEach(([pk]) => { delete g.wmQ[pk]; if (d > 0) delete g.wmOff[pk]; }); UI.cartClearArm = false; save(); if (d > 0) toast(n === 1 ? "Added to cart" : n + " in cart"); render(); if (UI.sheet) sheetKeep(renderSheet); },
+  wmAdd: el => { const g = wmG(), k = el.dataset.k, d = +el.dataset.v, q = Math.max(0, Math.min(24, (g.extra[k] || 0) + d)); if (q) g.extra[k] = q; else delete g.extra[k]; delete g.wmQ[k]; if (d > 0) delete g.wmOff[k]; UI.cartClearArm = false; save(); render(); if (UI.sheet) sheetKeep(renderSheet); },
   kit: () => { const g = wmG(); g.kit = !g.kit; if (g.kit) OFFICE_KIT.forEach(i => (WM_ING[i[0]] || []).forEach(([k]) => { delete g.wmQ[k]; delete g.wmOff[k]; })); save(); render(); if (UI.sheet) sheetKeep(renderSheet); },
   goShop: () => { closeSheet(); UI.shopOpen = UI.shopOpen || "Produce"; render(); setTimeout(() => ACT.fuelCat({ dataset: { v: "shop" }, offsetLeft: 0 }), 60); },
-  wmHist: () => openSheet("wmhist"),
   cartClear: () => { if (!UI.cartClearArm) { UI.cartClearArm = true; sheetKeep(renderSheet); setTimeout(() => { if (UI.cartClearArm) { UI.cartClearArm = false; if (UI.sheet) sheetKeep(renderSheet); } }, 4000); return; } UI.cartClearArm = false; const g = wmG(); S.grocery = { sel: {}, kit: false, checked: g.checked || {}, meals: {}, extra: {}, wmOff: {}, wmQ: {}, wm: g.wm }; save(); toast("Cart emptied"); render(); sheetKeep(renderSheet); },
-  wmOpen: () => { UI.wmArm = false; openSheet("wm"); },
-  wmCart: () => { UI.wmArm = false; openSheet("wm"); },
-  wmTog: el => { const g = wmG(), k = el.dataset.k; if (g.wmOff[k]) delete g.wmOff[k]; else g.wmOff[k] = 1; save(); buzz(); const on = !g.wmOff[k]; el.classList.toggle("on", on); const bx = el.querySelector(".box"); bx.classList.remove("anim"); if (on) { void bx.offsetWidth; bx.classList.add("anim"); } UI.wmArm = false; wmSync(); render(); },
-  wmQty: el => { const g = wmG(), k = el.dataset.k, b = wmBuild(), x = b.list.find(i => i.k === k); if (!x) return; const q = Math.max(1, Math.min(24, x.q + +el.dataset.v)); if (q === x.auto) delete g.wmQ[k]; else g.wmQ[k] = q; save(); const s = $("wmq-" + k); if (s) { s.textContent = q; s.classList.remove("pop"); void s.offsetWidth; s.classList.add("pop"); } UI.wmArm = false; wmSync(); render(); },
-  wmArm: () => { UI.wmArm = true; wmSync(); },
-  wmDisarm: () => { UI.wmArm = false; wmSync(); },
-  wmGo: (el, e) => { const b = wmBuild(); if (!b.cart.length) { if (e) e.preventDefault(); return; } S.grocery.wm = { at: Date.now(), sig: wmSig(b.cart), n: b.cart.length }; const lg = wmLog(); lg.unshift({ at: S.grocery.wm.at, items: b.cart.map(x => [x.k, x.q]) }); lg.length = Math.min(lg.length, 6); save(); popFx(el.getBoundingClientRect(), "mid"); toast("Sent. Tap Cart on Fuel any time to see what you added."); UI.wmArm = false; setTimeout(() => { wmSync(); render(); }, 350); },
+  wmCart: () => openSheet("wm"),
+  wmCopy: () => wmCopyText(wmListText()),
+  wmPdf: () => wmSavePdf(),
+  wmTog: el => { const g = wmG(), k = el.dataset.k; if (g.wmOff[k]) delete g.wmOff[k]; else g.wmOff[k] = 1; save(); buzz(); const on = !g.wmOff[k]; el.classList.toggle("on", on); const bx = el.querySelector(".box"); bx.classList.remove("anim"); if (on) { void bx.offsetWidth; bx.classList.add("anim"); } wmSync(); render(); },
+  wmQty: el => { const g = wmG(), k = el.dataset.k, b = wmBuild(), x = b.list.find(i => i.k === k); if (!x) return; const q = Math.max(1, Math.min(24, x.q + +el.dataset.v)); if (q === x.auto) delete g.wmQ[k]; else g.wmQ[k] = q; save(); const s = $("wmq-" + k); if (s) { s.textContent = q; s.classList.remove("pop"); void s.offsetWidth; s.classList.add("pop"); } wmSync(); render(); },
   logBody: () => { const w = parseFloat($("bW").value), wa = parseFloat($("bWa").value); if (!w && !wa) return toast("Enter weight or waist"); const s = todayStr(), e = S.body.find(b => b.date === s) || (S.body.push({ date: s }), S.body[S.body.length - 1]); if (w) { e.weight = w; S.profile.weight = w; } if (wa) { e.waist = wa; S.profile.waist = wa; } save(); toast("Logged"); render(); },
   checkin: () => { const c = { date: todayStr(), weight: parseFloat($("ciW").value) || null, waist: parseFloat($("ciWa").value) || null, sore: $("ciS").value, win: $("ciWin").value, change: $("ciC").value }; S.checkins.push(c); if (c.weight || c.waist) { const e = S.body.find(b => b.date === c.date) || (S.body.push({ date: c.date }), S.body[S.body.length - 1]); if (c.weight) e.weight = c.weight; if (c.waist) e.waist = c.waist; } save(); toast("Check-in saved"); render(); },
   gameSave: el => { const id = el.dataset.a, g = { id: id || "g" + Date.now(), date: $("gD").value, time: $("gT").value || "18:30", opp: $("gO").value || "Game", gym: $("gG").value }; if (!g.date) return toast("Pick a date"); const i = S.games.findIndex(x => x.id === id); i >= 0 ? S.games[i] = g : S.games.push(g); invalidate(); save(); toast("Saved. Plan updated."); openSheet("hoops"); render(); },
@@ -4630,7 +4605,6 @@ document.addEventListener("click", e => {
 document.addEventListener("change", e => {
   const el = e.target, k = el.dataset.in; if (!k) return;
   if (k === "weight") { L(UI.wo).weights[el.dataset.id] = el.value; save(); }
-  else if (k === "wmAff") { S.meta.wmAff = el.value.trim(); save(); toast(S.meta.wmAff ? "Affiliate ID on for this phone" : "Affiliate ID off"); }
   else if (k === "hcNote") { const it = HC().issues[el.dataset.k]; if (it) it.note = el.value.slice(0, 80); }
   else if (k === "sleep") { const d = el.dataset.date || todayStr(), l = L(d); l.sleep = Object.assign(l.sleep || {}, { [el.dataset.k]: el.value }); if (!el.value) delete l.sleep[el.dataset.k]; sleepTimes(d); save(); render(); }
   else if (k === "prac") { S.practice[el.dataset.k] = el.dataset.k === "weekday" ? +el.value : el.value; invalidate(); save(); render(); }
@@ -4886,45 +4860,15 @@ function renderReads() {
   setTimeout(renderReadList, 0);
   return o;
 }
-/* Book quiz: 3 questions, pass with 2. Questions come from the server; grading happens there too. */
-const QZ = { id: null, qid: null, questions: null, picks: [], loading: false, err: "", result: null };
-function deviceId() { let d = ""; try { d = localStorage.getItem("gs_device") || ""; if (!d) { d = Math.random().toString(36).slice(2, 12); localStorage.setItem("gs_device", d); } } catch (e) {} return d || "anon"; }
-/* Book tests happen at the END of the season (its last 7 days). Buy points land the day you buy. Pass the test = +67 per book read. */
-function testWindow() { const sz = seasonOf(todayStr()); return { sz, open: addDays(sz.end, -6), close: sz.end }; }
-function testOpen() { if (isBro()) return false; const w = testWindow(), t = todayStr(); return t >= w.open && t <= w.close; }
-function booksReady() { const rd = R(), ss = SSN(); return Object.keys(rd.shelf || {}).filter(id => rd.shelf[id] === "done" && !(ss.quiz[id] && ss.quiz[id].pass)); }
-function openQuiz(id) {
-  if (isBro()) return openSheet("result", `<div class="done-hero"><img src="icon-512.png" alt=""><h2>Finished! Nice read.</h2><div class="muted">It's on your shelf.</div></div><button class="btn primary block" data-act="closeSheet">Got it</button>`);
-  if (!testOpen()) { const w = testWindow(); return openSheet("result", `<div class="done-hero"><img src="icon-512.png" alt=""><h2>Finished! Nice read.</h2><div class="muted">This book is now ready for the season-end Book Test.</div></div><div class="card" style="background:var(--card2);text-align:center"><b>Book Test Week: ${fmtD(w.open)} to ${fmtD(w.close)}</b><div class="small muted" style="margin-top:4px">Pass a quick 3-question test on each book you read this season for +${PTS.quiz} points per book. Final reading points to help win the season.</div></div><button class="btn primary block" data-act="closeSheet">Got it</button>`); }
-  const ss = SSN(), q = ss.quiz[id];
-  if (q && q.pass) return openSheet("book", id);
-  if (q && q.failDate && Date.now() - new Date(q.failDate).getTime() < 864e5) { const h = Math.ceil((864e5 - (Date.now() - new Date(q.failDate).getTime())) / 36e5); return openSheet("result", `<div class="done-hero"><img src="icon-512.png" alt=""><h2>Retake in ${h} hr</h2><div class="muted">You can retake the quiz 24 hours after your last try. New questions each time.</div></div><button class="btn primary block" data-act="closeSheet">OK</button>`); }
-  const b = bookById(id); if (!b) return;
-  Object.assign(QZ, { id, qid: null, questions: null, picks: [], loading: true, err: "", result: null });
-  openSheet("quiz", id);
-  if (location.protocol === "file:") { QZ.loading = false; QZ.err = "Quizzes work on the live app."; return renderSheet(); }
-  fetch("/.netlify/functions/quiz", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "get", bookId: id, title: b.title, author: b.author, attempt: (q && q.attempts) || 0, device: deviceId() }) })
-    .then(r => r.json().then(d => r.ok ? d : Promise.reject(d.error || "Try again later.")))
-    .then(d => { QZ.qid = d.qid; QZ.questions = d.questions; QZ.picks = d.questions.map(() => -1); })
-    .catch(e => { QZ.err = typeof e === "string" ? e : "Couldn't load the quiz. Try again later."; })
-    .finally(() => { QZ.loading = false; if (UI.sheet && UI.sheet.kind === "quiz") renderSheet(); });
-}
-function quizHTML() {
-  const b = bookById(QZ.id) || { title: "" };
-  const top = `<div class="done-hero"><img src="icon-512.png" alt=""><h2>Book quiz</h2><div class="muted">${esc(b.title)}. Get 2 of 3 right to verify it and earn ${PTS.quiz} points.</div></div>`;
-  if (QZ.loading) return top + `<div class="muted" style="text-align:center">Writing your questions...</div>`;
-  if (QZ.err) return top + `<div class="banner info">${esc(QZ.err)}</div><button class="btn block" data-act="closeSheet">Close</button>`;
-  if (QZ.result) { const r = QZ.result; return top + `<div class="card" style="text-align:center"><h2 style="margin:0">${r.correct} of ${r.total} right</h2><div class="muted" style="margin-top:6px">${r.pass ? "Verified! +" + PTS.quiz + " points. Nice work." : "Not this time. Retake in 24 hours with new questions."}</div></div><button class="btn primary block" data-act="closeSheet">${r.pass ? "Let's go" : "OK"}</button>`; }
-  return top + QZ.questions.map((q, i) => `<div class="card" style="background:var(--card2)"><b>${i + 1}. ${esc(q.q)}</b><div style="margin-top:8px">${q.options.map((o, j) => `<button class="chip ${QZ.picks[i] === j ? "on" : ""}" style="display:block;width:100%;text-align:left;margin:6px 0" data-act="quizPick" data-i="${i}" data-v="${j}">${esc(o)}</button>`).join("")}</div></div>`).join("") + `<button class="btn primary block" data-act="quizSubmit">Submit answers</button>`;
-}
+function bookDone() { openSheet("result", `<div class="done-hero"><img src="icon-512.png" alt=""><h2>Finished! Nice read.</h2><div class="muted">It's on your shelf.</div></div><button class="btn primary block" data-act="closeSheet">Got it</button>`); }
 function buyPriceHTML(id) {
   const b = bookById(id) || { title: "" };
   return `<div class="done-hero"><img src="icon-512.png" alt=""><h2>Nice pickup</h2><div class="muted">${esc(b.title)}</div></div>${isBro() ? "" : `<div class="small muted" style="text-align:center;margin-bottom:10px">2 points for every $1 you paid. A $20 book = 40 points.</div>`}<label class="f">What did you pay? ($)</label><input id="buyPrice" type="number" inputmode="decimal" step="0.01" min="0" max="150" placeholder="18.99"><button class="btn primary block" style="margin-top:12px" data-act="buyConfirm" data-id="${esc(id)}">${isBro() ? "Save" : "Save and get my points"}</button><button class="btn block" style="margin-top:8px" data-act="buyNo">Cancel</button>`;
 }
 function bookSeasonHTML(id, sh) {
-  const ss = SSN(), bo = ss.bought[id], q = ss.quiz[id];
+  const ss = SSN(), bo = ss.bought[id];
   const buy = bo ? `<span class="tg shelf">☑ Bought ${fmtD(bo.date)}${bo.price ? " for $" + bo.price : ""}${isBro() ? "" : bo.price ? " (+" + Math.floor(bo.price * PTS.perDollar) + ")" : bo.pts ? " (+" + bo.pts + ")" : ""}</span>` : `<button class="btn sm" data-act="buyBook" data-id="${id}">☐ I bought it${isBro() ? "" : " (2 pts per $1)"}</button>`;
-  const quiz = isBro() ? (sh === "done" ? `<span class="tg shelf">✓ Finished</span>` : "") : q && q.pass ? `<span class="tg shelf">✓ Book Verified (+${PTS.quiz})</span>` : sh === "done" && !testOpen() ? `<span class="tg">Ready for Book Test Week (${fmtD(testWindow().open)}): +${PTS.quiz}</span>` : sh === "done" ? `<button class="btn primary sm" data-act="quizOpen" data-id="${id}">${q && q.failDate ? "Retake the quiz" : "Take the quiz"} (+${PTS.quiz})</button>` : `<span class="small muted">Read it this season, then pass its test in the last week for +${PTS.quiz}.</span>`;
+  const quiz = sh === "done" ? `<span class="tg shelf">✓ Finished</span>` : "";
   const how = (R().how || {})[id] === "audio" ? "audio" : "read";   // v3.9.3: you pick how you took it in. Both count the same
   const howRow = sh ? `<div style="margin-top:12px"><div class="small muted" style="margin-bottom:6px">How did you take it in? Both count the same.</div><div class="row" style="gap:8px"><button class="chip ${how === "read" ? "on" : ""}" style="flex:1;white-space:nowrap" data-act="bookHow" data-id="${id}" data-v="read">📖 Read</button><button class="chip ${how === "audio" ? "on" : ""}" style="flex:1;white-space:nowrap" data-act="bookHow" data-id="${id}" data-v="audio">🎧 Audio</button></div></div>` : "";
   return `${howRow}<div class="row wrap" style="gap:8px;margin-top:12px;align-items:center">${buy}${quiz}</div>`;
@@ -4983,12 +4927,12 @@ Object.assign(ACT, {
   moreBooks: () => { RUI.limit += 30; renderReadList(); },
   rview: el => { RUI.view = el.dataset.v; if (RUI.view === "recs") syncCommunity().then(() => { if (UI.tab === "reads" && RUI.view === "recs") render(); }); if (RUI.view === "crew") pollBoard(); render(); window.scrollTo(0, 0); },
   bookHow: el => { const rd = R(); rd.how = rd.how || {}; rd.how[el.dataset.id] = el.dataset.v; save(); buzz(); openSheet("book", el.dataset.id); render(); },
-  setShelf: el => { const rd = R(), id = el.dataset.id, v = el.dataset.v; rd.shelf = rd.shelf || {}; if (v === "reading" && rd.shelf[id] !== "reading" && readingIds().length >= READ_MAX) return toast("You're reading " + READ_MAX + " already. Finish one or move it to Want first."); rd.shelf[id] = rd.shelf[id] === v ? "" : v; if (rd.shelf[id] === "reading") rd.current = id; if (rd.current === id && rd.shelf[id] !== "reading") rd.current = readingIds()[0] || null; if (rd.shelf[id] === "done") { rd.progress = rd.progress || {}; rd.progress[id] = 100; (rd.doneAt = rd.doneAt || {})[id] = rd.doneAt[id] || todayStr(); if (rd.current === id) rd.current = readingIds()[0] || null; save(); checkBadges(); render(); return openQuiz(id); } save(); checkBadges(); renderSheet(); render(); },
+  setShelf: el => { const rd = R(), id = el.dataset.id, v = el.dataset.v; rd.shelf = rd.shelf || {}; if (v === "reading" && rd.shelf[id] !== "reading" && readingIds().length >= READ_MAX) return toast("You're reading " + READ_MAX + " already. Finish one or move it to Want first."); rd.shelf[id] = rd.shelf[id] === v ? "" : v; if (rd.shelf[id] === "reading") rd.current = id; if (rd.current === id && rd.shelf[id] !== "reading") rd.current = readingIds()[0] || null; if (rd.shelf[id] === "done") { rd.progress = rd.progress || {}; rd.progress[id] = 100; (rd.doneAt = rd.doneAt || {})[id] = rd.doneAt[id] || todayStr(); if (rd.current === id) rd.current = readingIds()[0] || null; save(); checkBadges(); render(); return bookDone(); } save(); checkBadges(); renderSheet(); render(); },
   rateBook: el => { const rd = R(); rd.rating = rd.rating || {}; rd.rating[el.dataset.id] = +el.dataset.v; save(); renderSheet(); },
   hideBook: el => { const rd = R(); rd.hidden = (rd.hidden || []).concat([el.dataset.id]); save(); closeSheet(); render(); toast("Hidden. Undo in Settings."); },
   readMin: el => { if (el.dataset.id) R().current = el.dataset.id; logReading(+el.dataset.v); toast("+" + el.dataset.v + " min logged"); render(); },
   readPct: el => { const rd = R(); if (el.dataset.id) rd.current = el.dataset.id; rd.progress = rd.progress || {}; rd.progress[rd.current] = Math.min(100, (rd.progress[rd.current] || 0) + +el.dataset.v); save(); render(); },
-  finishBook: el => { const rd = R(), id = (el && el.dataset.id) || rd.current; if (!id) return; rd.shelf[id] = "done"; rd.progress = rd.progress || {}; rd.progress[id] = 100; (rd.doneAt = rd.doneAt || {})[id] = rd.doneAt[id] || todayStr(); rd.current = readingIds()[0] || null; save(); checkBadges(); render(); openQuiz(id); },
+  finishBook: el => { const rd = R(), id = (el && el.dataset.id) || rd.current; if (!id) return; rd.shelf[id] = "done"; rd.progress = rd.progress || {}; rd.progress[id] = 100; (rd.doneAt = rd.doneAt || {})[id] = rd.doneAt[id] || todayStr(); rd.current = readingIds()[0] || null; save(); checkBadges(); render(); bookDone(); },
   sendRec: () => sendRec(),
   spicy: () => { R().spicy = !R().spicy; save(); renderSheet(); render(); },
   unhideAll: () => { R().hidden = []; save(); toast("All books visible again"); render(); },
