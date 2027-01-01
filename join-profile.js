@@ -108,6 +108,7 @@
       sportDays: sportDays, sportTime: sportTime, sportName: ball ? "Basketball" : "Your sport",
       programStart: monday(/^\d{4}-\d{2}-\d{2}$/.test(a.joined || "") ? a.joined : ymd(new Date()), level === "regular" ? 7 : 0),
       supplements: [], appointments: [], readsSpicy: false,
+      off: (level === "new" ? ["trap_bar", "bfr_leg_ext", "bench_jump", "squat_jump", "snap_down", "smith_squat", "smith_row", "smith_incline", "hip_thrust"] : ["trap_bar", "bfr_leg_ext", "bench_jump", "squat_jump"]).concat(a.place === "home" ? ["calf_hsr"] : []),
       affirmations: ["I show up, even on the days I don't feel like it.", "Every rep I do today builds the strongest version of me.", "I take care of my body so I can take care of my people."],
       custom: {
         times: { wake: wake, workout: addMin(wake, 30), hottub: addMin(wake, 75), breakfast: addMin(wake, 90), lunch: "12:00", windDown: wind, read: read, bed: bed },
