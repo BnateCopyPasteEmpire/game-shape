@@ -7,10 +7,12 @@ import { getStore } from "@netlify/blobs";
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 const okWeek = w => /^\d{4}-\d{2}-\d{2}$/.test(String(w || ""));
+// Season 2 (from Jan 4, 2027) and later: one league, one board. Its week boards get their own key so they never mix with Season 1.
+const newRules = s => /^S\d+$/.test(String(s || "")) && +String(s).slice(1) >= 2;
 const okSeason = s => /^[SB]\d{1,3}$/.test(String(s || ""));
 // Leagues: "S" seasons = the crew (Brett, Mark, Will). "B" seasons = Brett vs Nick. Each league keeps its own week boards too,
 // so Mark and Will never see Nick and Nick never sees them.
-const weekKey = (week, season) => (/^B/.test(String(season || "")) ? "bweek-" : "week-") + week;
+const weekKey = (week, season) => (/^B/.test(String(season || "")) ? "bweek-" : newRules(season) ? "week-" + season + "-" : "week-") + week;
 const num = (v, max) => Math.max(0, Math.min(max, Math.round(+v || 0)));
 const clean = (v, max) => String(v == null ? "" : v).replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, max);
 // Home snapshot (v3.14.0): each player's day so the crew can see each other's home page, not just a score.
@@ -48,13 +50,28 @@ function goldens(recs, season) {
   for (const m in by) { const es = Object.entries(by[m]); const best = Math.max(...es.map(([, e]) => e.v)); if (best <= 0) continue; const top = es.filter(([, e]) => e.v === best), bh = Math.max(...top.map(([, e]) => e.h)); out[m] = top.filter(([, e]) => e.h === bh).map(([id]) => id); }
   return out;
 }
+/* Season 2 on: most points in the month takes the Golden Game Shape Badge, after each player's worst 7 days in a row come off.
+   Worth 0 points. A month is called once it's over in Eastern time and every phone has checked in since, or 2 days later. Ties share it. */
+const ymdET = d => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(d);
+function spanOf(id) { const n = +id.slice(1); if (n === 2) return ["2027-01-04", ["2027-01", "2027-02", "2027-03"]]; const m0 = 3 + (n - 3) * 3, ms = [0, 1, 2].map(i => { const k = m0 + i; return (2027 + Math.floor(k / 12)) + "-" + String(k % 12 + 1).padStart(2, "0"); }); return [ms[0] + "-01", ms]; }
+function monthBest(recs, season, now = new Date()) {
+  const today = ymdET(now), out = {}, [start, months] = spanOf(season);
+  for (const m of months) {
+    const n = new Date(Date.UTC(+m.slice(0, 4), +m.slice(5), 0)).getUTCDate(), end = m + "-" + n; if (today <= end) continue;
+    const late = recs.some(r => !r.updated || ymdET(new Date(r.updated)) <= end), grace = ymdET(new Date(Date.parse(end + "T17:00:00Z") + 3 * 864e5));
+    if (late && today < grace) continue;
+    const sc = recs.map(r => { const a = []; for (let i = 1; i <= n; i++) { const d = m + "-" + String(i).padStart(2, "0"); if (d >= start) a.push(+(r.days || {})[d] || 0); } let off = Infinity; for (let i = 0; i + 7 <= a.length; i++) off = Math.min(off, a.slice(i, i + 7).reduce((x, y) => x + y, 0)); return { id: r.id, s: a.reduce((x, y) => x + y, 0) - off }; });
+    const top = Math.max(0, ...sc.map(x => x.s)); if (top) out[m] = sc.filter(x => x.s === top).map(x => x.id);
+  }
+  return out;
+}
 async function read(store, week, season) {
   const out = {};
   if (okWeek(week)) out.players = Object.values((await store.get(weekKey(week, season), { type: "json" })) || {}).sort(byScore);
   if (okSeason(season)) {
     const recs = Object.values((await store.get("season-" + season, { type: "json" })) || {});
-    out.goldens = goldens(recs, season);
-    recs.forEach(r => { const n = Object.values(out.goldens).filter(ids => ids.includes(r.id)).length; r.goldenCount = n; r.points = (r.points || 0) + n * GOLDEN; });
+    const fresh = newRules(season); out.goldens = fresh ? monthBest(recs, season) : goldens(recs, season);
+    recs.forEach(r => { const n = Object.values(out.goldens).filter(ids => ids.includes(r.id)).length; r.goldenCount = n; r.points = (r.points || 0) + (fresh ? 0 : n * GOLDEN); });
     out.standings = recs.sort((a, b) => b.points - a.points);
     out.prize = (await store.get("prize-" + season, { type: "json" })) || DEFAULT_PRIZE;
   }

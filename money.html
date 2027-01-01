@@ -205,6 +205,10 @@ var KEY = "gs_bankroll_" + PID + "_v1";
 var GSHOME = PID === "brett" ? "/" : "/" + PID + "/";
 var bk = document.getElementById("backGs");
 bk.href = GSHOME;
+/* Bankroll is public (copypasteempire.com links here). The way back into Game Shape shows only on a crew member's phone (Brett, Jan 1). */
+var crew = PID !== "brett";
+try { crew = crew || !!localStorage.getItem("gs_owner") || Object.keys(localStorage).some(function (k) { return /^gameShape(_[a-z0-9-]+)?_v1$/.test(k); }); } catch (e) {}
+if (!crew) bk.style.visibility = "hidden";
 bk.addEventListener("click", function (e) { e.preventDefault(); brFlash(GSHOME); });
 document.getElementById("appName").innerHTML = /^bank/i.test(APP_NAME) ? esc(APP_NAME.slice(0, 4)) + "<b>" + esc(APP_NAME.slice(4)) + "</b>" : "<b>" + esc(APP_NAME) + "</b>";
 document.title = APP_NAME + " | Copy Paste Empire";

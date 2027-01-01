@@ -10,7 +10,7 @@ self.addEventListener("message", e => { if (e.data === "SKIP_WAITING") self.skip
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
-  if (url.pathname.endsWith("version.json") || url.pathname.includes("/.netlify/functions/")) return;
+  if (url.pathname.endsWith("version.json") || url.pathname.includes("/.netlify/functions/") || url.pathname.endsWith(".m4a")) return;
   // Pages and code: network first (always fresh). Only real page loads fall back to the app shell when offline.
   // Images: cache first, then network. A failed image never gets the HTML page back (that caused the "?" boxes).
   const isImg = e.request.destination === "image" || /\.(png|jpe?g|webp|gif|svg|ico)$/i.test(url.pathname);

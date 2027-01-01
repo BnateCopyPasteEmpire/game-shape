@@ -768,6 +768,49 @@ button.scr-t{background:none;border:0;padding:4px 0;text-align:left;color:inheri
 .allin-bar{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface);display:flex;flex-direction:column;gap:2px;font-size:13px}
 .allin-bar.on{background:var(--green);color:#fff;animation:bump .5s ease}
 /* bigger Tropics logo on the Golden badge */
+/* v3.18.0 Season 2 score + trophy room */
+.s100 .scr-top em .of{font-size:12px;font-weight:700;color:var(--ink-2)}
+.m100{margin:10px 0}.m100 b{display:inline-flex;align-items:center;gap:8px}.m100 .dot,.dot100{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.m100 em{font-style:normal;font-weight:900;font-size:20px}
+.tr-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.tr-slot img{display:block;width:76px;height:76px;object-fit:contain;margin:0 auto 6px;filter:grayscale(1) brightness(.75);opacity:.5}.tr-slot.on img{filter:drop-shadow(0 0 12px rgba(255,205,80,.8));opacity:1}.tr-slot b{display:block;font-size:13px}.tr-slot small{display:block;font-size:12px;opacity:.85}
+.tr-pop{animation:bbPop .8s cubic-bezier(.2,1.6,.4,1)}
+.rm{position:relative;overflow:hidden;margin:0;padding:26px 14px 0;border-radius:22px;color:#f6ead2;text-align:center;background:radial-gradient(120% 420px at 50% -40px,rgba(255,214,120,.34),rgba(255,180,60,.07) 52%,rgba(0,0,0,0) 74%),repeating-linear-gradient(90deg,rgba(0,0,0,.2) 0 2px,rgba(255,255,255,.018) 2px 62px,rgba(0,0,0,.2) 62px 64px),linear-gradient(180deg,#2b1b10,#1a100a 42%,#120b07)}
+.rm-beams{position:absolute;inset:0 0 auto 0;height:380px;pointer-events:none}.rm-beams i{position:absolute;top:-30px;left:50%;width:150px;height:400px;margin-left:-75px;transform-origin:50% 0;background:linear-gradient(180deg,rgba(255,232,170,.34),rgba(255,232,170,0) 88%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%)}.rm-beams i:nth-child(1){transform:translateX(-120px) rotate(-17deg)}.rm-beams i:nth-child(3){transform:translateX(120px) rotate(17deg)}
+.rm-sign{position:relative;font-family:"BRFont",inherit;font-weight:800;font-size:25px;letter-spacing:3px;color:#ffe7a3;text-shadow:0 0 6px #ffb43a,0 0 22px rgba(255,150,20,.75)}.rm-sub{position:relative;font-size:13px;font-weight:700;opacity:.75;margin-top:4px}
+.rm-stage{position:relative;margin:18px auto 22px;width:230px}.rm-badge{position:relative;width:176px;height:176px;margin:0 auto -16px;z-index:1;filter:drop-shadow(0 12px 14px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(255,196,70,.45));animation:rmFloat 5s ease-in-out infinite}.rm-badge img{display:block;width:100%;height:100%;object-fit:contain}.rm-badge:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 58%);background-size:300% 100%;animation:rmShine 5s ease-in-out infinite}
+.rm-ped{padding:24px 10px 14px;background:linear-gradient(180deg,#4b3220,#24150b);clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);box-shadow:inset 0 2px 0 #c89232}.rm-ped b{display:block;font-size:18px;color:#ffe09a}.rm-ped small{font-size:13px;font-weight:700;opacity:.9}
+.rm-h{position:relative;margin:26px 0 10px;font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#e2b65c}
+.rm-shelf{position:relative;margin:0 -2px;padding-top:12px;background:radial-gradient(60% 80% at 50% 0,rgba(255,210,120,.17),rgba(0,0,0,0))}.rm-items{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;justify-items:center}.rm-it svg{display:block}.rm-it.on svg{filter:drop-shadow(0 0 10px rgba(255,200,80,.5)) drop-shadow(0 6px 5px rgba(0,0,0,.5))}
+.rm-plank{display:block;height:13px;border-radius:3px;background:linear-gradient(180deg,#a8713a,#6b4220 45%,#3d2411);box-shadow:0 9px 14px rgba(0,0,0,.6),0 2px 0 rgba(255,214,130,.4) inset}
+.rm .tr-slot{padding-bottom:8px}.rm-champ{position:relative;margin:16px auto 14px;padding:10px 14px;max-width:280px;border-radius:14px;border:1.5px solid #e2b65c;background:linear-gradient(160deg,rgba(255,200,90,.18),rgba(0,0,0,.25))}.rm-champ small{display:block;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#e2b65c}.rm-champ b{display:block;font-size:21px;font-weight:900;color:#ffe7a3}.rm-shelf.four .rm-items{grid-template-columns:repeat(4,1fr)}.rm-shelf.four .tr-slot img{width:66px;height:66px}.tr-img{display:block;object-fit:contain;filter:grayscale(1) brightness(.3)}.rm-it.on .tr-img{filter:drop-shadow(0 0 10px rgba(255,200,80,.55)) drop-shadow(0 6px 5px rgba(0,0,0,.5))}.tr-pop .tr-img{filter:drop-shadow(0 0 26px rgba(255,200,80,.7))}
+.rm.s2{margin:0;padding-bottom:4px}.line-card.s2-line{border:2px solid #e0ab2e;background:linear-gradient(100deg,#fffaf0,#fff)}.line-card.s2-line img{width:46px;height:46px;object-fit:contain;border-radius:0}
+.rm-tags{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 0 12px;color:#b9a88a}.rm-tags b{display:block;font-size:13px;line-height:1.2}.rm-tags .on b{color:#ffe09a}.rm-tags em{font-style:normal;color:#ff9f3a}.rm-tags small{display:block;font-size:11.5px;line-height:1.3;margin-top:3px}.rm-tags .pr{color:#e2b65c;font-weight:800}
+.rm-rail{height:8px;margin:18px 6px 0;border-radius:5px;background:linear-gradient(180deg,#ffe7a3,#b27a16 60%,#6e4500);box-shadow:0 5px 8px rgba(0,0,0,.5)}.rm-hang{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;padding:0 6px 8px}.rm-hang span{display:block;margin-top:-2px}.rm-hang svg{display:block;filter:drop-shadow(0 4px 4px rgba(0,0,0,.5))}.rm-hang small{display:block;font-size:11px;opacity:.75}.rm-note{font-size:13px;opacity:.8}
+.rm-floor{height:44px;margin:18px -14px 0;background:linear-gradient(180deg,rgba(255,196,90,.16),rgba(0,0,0,0)),#0d0805;border-top:1px solid rgba(255,214,130,.25)}
+@keyframes rmFloat{50%{transform:translateY(-6px)}}@keyframes rmShine{0%,55%{background-position:130% 0}85%,100%{background-position:-60% 0}}
+@media (prefers-reduced-motion:reduce){.rm-badge,.rm-badge:after{animation:none}}
+.champ{position:fixed;inset:0;z-index:10050;overflow:hidden;color:#fff;text-align:center;touch-action:none;background:radial-gradient(130% 85% at 50% 32%,#17603a 0,#08240f 46%,#020704 100%);animation:chIn .35s ease both}.champ.out{opacity:0;transition:opacity .35s}@keyframes chIn{from{opacity:0}to{opacity:1}}
+.ch-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.ch-beams i{position:absolute;top:-8%;left:20%;width:60%;height:92%;transform-origin:50% 0;pointer-events:none;background:linear-gradient(180deg,rgba(255,222,135,.3),rgba(255,222,135,0) 78%);clip-path:polygon(46% 0,54% 0,92% 100%,8% 100%);animation:chBeam 4.6s ease-in-out infinite alternate}.ch-beams i:nth-child(2){animation-duration:6.2s;animation-delay:-3s}.ch-beams i:nth-child(3){animation-duration:5.3s;animation-delay:-1.4s;animation-direction:alternate-reverse}@keyframes chBeam{from{transform:rotate(-34deg)}to{transform:rotate(34deg)}}
+.ch-rays{position:absolute;left:50%;top:36%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(rgba(255,215,94,.2) 0 7deg,rgba(255,215,94,0) 7deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 36%);mask:radial-gradient(circle,#000 0,transparent 36%);animation:chIn .9s ease 1.6s both,chSpin 24s linear infinite}@keyframes chSpin{to{transform:rotate(360deg)}}
+.ch-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:chFlash .65s ease-out .76s}@keyframes chFlash{0%{opacity:0}12%{opacity:.5}100%{opacity:0}}
+.ch-in{position:relative;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(10px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom));animation:chShake .45s ease .8s}@keyframes chShake{20%{transform:translate(-8px,4px)}40%{transform:translate(7px,-4px)}60%{transform:translate(-4px,2px)}80%{transform:translate(2px,-1px)}}
+.ch-s1{font-size:clamp(40px,13vw,56px);font-weight:900;letter-spacing:3px;line-height:1;white-space:nowrap;background:linear-gradient(180deg,#fff9dc 10%,#ffd75e 55%,#d89613);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 rgba(0,0,0,.5));animation:chSlam .45s cubic-bezier(.25,1.2,.4,1) .4s both}@keyframes chSlam{0%{opacity:0;transform:scale(3.2)}72%{opacity:1;transform:scale(.93)}100%{opacity:1;transform:none}}
+.ch-ey{margin-top:6px;font-size:13px;font-weight:900;letter-spacing:4px;text-transform:uppercase;color:#a9f0c8;animation:chUp .4s ease 1.05s both}@keyframes chUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.ch-cup{position:relative;height:min(23vh,196px);margin-top:10px;animation:chRise 1s cubic-bezier(.18,1.25,.4,1) 1.1s both}@keyframes chRise{from{opacity:0;transform:translateY(62vh) rotate(-16deg) scale(.5)}to{opacity:1;transform:none}}
+.ch-cup svg.ch-svg{display:block;height:100%;width:auto;filter:drop-shadow(0 0 26px rgba(255,195,50,.65));animation:chFloat 3.2s ease-in-out 2.2s infinite}@keyframes chFloat{50%{transform:translateY(-7px)}}
+.ch-cup s{position:absolute;width:22px;height:22px;background:#fff8dc;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:0;animation:chSpk 1.8s ease-in-out infinite both}@keyframes chSpk{0%,100%{opacity:0;transform:scale(.2)}45%{opacity:1;transform:scale(1.25) rotate(40deg)}}
+.ch-ribbon{margin-top:6px;padding:7px 34px;font-size:18px;font-weight:900;letter-spacing:7px;text-indent:7px;color:#3b2600;background:linear-gradient(180deg,#ffeb99,#e7a619);clip-path:polygon(0 0,100% 0,93% 50%,100% 100%,0 100%,7% 50%);animation:chRib .5s cubic-bezier(.2,1.35,.4,1) 1.95s both}@keyframes chRib{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+.ch-name{margin-top:30px;font-weight:900;line-height:.98}.ch-name i{position:relative;display:inline-block;font-style:normal;text-shadow:0 0 20px rgba(255,215,94,.75),0 5px 0 rgba(0,0,0,.5);animation:chLetter .55s cubic-bezier(.2,1.45,.4,1) both}@keyframes chLetter{from{opacity:0;transform:translateY(-50px) rotate(-35deg) scale(2.2)}to{opacity:1;transform:none}}
+.ch-first{font-size:clamp(56px,18vw,80px);letter-spacing:4px}.ch-last{font-size:clamp(38px,12vw,54px);letter-spacing:3px;color:#ffd75e}
+.ch-crown{position:absolute;left:50%;bottom:86%;width:.72em;margin-left:-.5em;transform:rotate(-17deg);animation:chCrown .75s cubic-bezier(.3,1.7,.45,1) 3.4s both}.ch-crown svg{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}@keyframes chCrown{from{opacity:0;transform:translateY(-220px) rotate(60deg)}to{opacity:1;transform:rotate(-17deg)}}
+.ch-pts{margin-top:14px;font-weight:800;animation:chUp .5s ease 3.55s both}.ch-pts.off{visibility:hidden}.ch-pts b{font-size:36px;color:#ffe7a3;font-variant-numeric:tabular-nums}.ch-pts small{font-size:13px;opacity:.85}
+.ch-line{margin-top:6px;font-size:15px;font-weight:700;line-height:1.5;text-wrap:balance;animation:chUp .6s ease 4.25s both}
+.ch-go{margin-top:18px;min-height:52px;padding:0 36px;border:0;border-radius:999px;font-family:inherit;font-size:17px;font-weight:900;color:#08240f;background:linear-gradient(180deg,#ffeb99,#efb01d);box-shadow:0 8px 26px rgba(240,178,31,.5);animation:chUp .5s ease 5s both}
+@media (max-height:720px){.ch-cup{height:19vh;margin-top:16px}.ch-name{margin-top:24px}.ch-pts{margin-top:8px}.ch-go{margin-top:10px;min-height:46px}.ch-s1{font-size:36px}}@media (prefers-reduced-motion:reduce){.champ *{animation:none!important}}
+button.rm-champ{display:block;width:100%;font-family:inherit;color:inherit;cursor:pointer;text-align:center}
+.champ .snd{position:absolute;z-index:6;top:calc(10px + env(safe-area-inset-top));right:12px;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.tour-step span:last-child{display:inline-flex;align-items:center;gap:10px}.tour-step .snd{width:32px;height:32px;margin:-9px 0;padding:0;border-radius:50%;border:1px solid var(--line);background:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.ch-gate{cursor:pointer}.ch-gate .ch-ey{animation-delay:.25s}.ch-gate .ch-open{margin-top:34px;animation:chUp .45s ease .4s both,chPulse 1.8s ease-in-out 1.1s infinite}@keyframes chPulse{50%{transform:scale(1.05)}}
+.ch-mute{margin-top:18px;padding:12px;border:0;background:none;font:inherit;font-size:14px;color:#cfe9da;text-decoration:underline;cursor:pointer;animation:chUp .45s ease .6s both}
 /* final score scene */
 .final-stack{display:flex;flex-direction:column;gap:8px}
 .fs-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:#fff;opacity:0;animation:bbUp .45s both}
@@ -1015,8 +1058,9 @@ const IDENTITY = [
 
 
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
-const APP_VERSION = "3.17.1";
+const APP_VERSION = "3.18.0";
 const CHANGELOG = {
+  "3.18.0": ["One league: Brett, Mark, Will, and Nick. Season 2 starts Monday, January 4 and runs through March 31. Everybody starts at 0.", "Season 1 closes at the end of Friday, January 1. Saturday and Sunday are a test run on the new points. Nothing counts until Monday.", "A perfect day is 300 now. A full workout is 60 and the 15-min is 30. Water is 50 oz = 15, 70 oz = 30, 100 oz = 50. Practice, a game, a run and a bike all share one 50-point cardio spot. Everything else stays the same.", "The mulligan: when a month closes, your worst 7 days in a row come off. Everybody gets one every month.", "Most points in the month takes the Golden Game Shape Badge. Medals and badges are worth 0 points now. So are books you buy or finish.", "New trophy room with 12 trophies to chase. Tap More, then Trophy room.", "Weekly medals are Gold, Silver and Bronze. The poop is gone."],
   "3.17.1": ["Practice moved to Wed Dec 30. Anyone on the crew can now move a week's practice: tap Move on Today."],
   "3.17.0": ["Suggested by our very own EPC Tropics: simpler workouts. Warm-ups are now 4 moves and cool-downs 3, with one tap to check off the whole block. Want the long version? Tap Full.", "Suggested by our very own EPC Tropics: Swap any move. Tap ⇄ Swap on an exercise for moves that hit the same muscles with your equipment, or remove it for today.", "Suggested by our very own EPC Tropics: make it your own. + Add exercise to any workout, then 💾 Save as mine. Your saved workouts show up under Change, and you can set one for the same day every week.", "Training at home? Check your equipment once and every move fits what you have."],
   "3.16.2": ["Tap Affirmations on Today to read them right there, then check them off. Thanks, Mark."],
@@ -1097,7 +1141,7 @@ const CHANGELOG = {
   "2.6.3": ["New scoring: the workout is worth the most (50). Water goal is huge (40). Reading is 1 point a minute (up to 35)", "Run or bike: 40 points, once every other day. The Run log is now a Cardio log with Run and Bike", "Sleep: 7 to 8 hours is best (25). 6 to 7 or 8 to 9 hours is 15. 9+ hours is 5. Under 6 hours is 0", "Affirmations are for you now, no points"],
   "2.6.2": ["New tour: everything that changed, why we asked more questions, how points and badges work, and the Season 1 prize. Find it any time in More, then How Season 1 works"],
   "2.6.1": ["Nicknames: go to More, then Settings, and add a nickname. It replaces your first name on Today, the Score tab, and the scoreboard"],
-  "2.6.0": ["Game Shape Season 1: earn points and badges for everything you log, and compete for the first Game Shape shirt and beanie", "New Score tab with season standings, a breakdown for every player, and your badges", "Book quizzes: finish a book, pass 2 of 3 questions, earn 150 points", "I bought it button on books (+25, once a week)", "Affirmations check-off on Recover (+5)", "Setup now asks about days off and the games and practices you'll miss, then shows your week"],
+  "2.6.0": ["Game Shape Season 1: earn points and badges for everything you log, and compete for the first-ever Game Shape merch", "New Score tab with season standings, a breakdown for every player, and your badges", "Book quizzes: finish a book, pass 2 of 3 questions, earn 150 points", "I bought it button on books (+25, once a week)", "Affirmations check-off on Recover (+5)", "Setup now asks about days off and the games and practices you'll miss, then shows your week"],
   "2.5.1": ["Pick your workout windows: morning, late afternoon, or after the kids are down. Tap the one you used each day", "Pick where you train: Home, Brett's Gym, or YMCA, and check off what you have at home. Your exercises change to fit the equipment, and Brett gets your answers", "Your app color from your intake now shows up. Change it in Customize", "Run log and weekly scoreboard points for miles"],
   "2.5.0": ["Your app color: the color you picked on your intake now shows up, and you can change it in Customize", "Run log: track your miles, earn scoreboard points", "Pick your own workout windows and tap which one you used each day", "Gym day option: choose days at the YMCA or a home gym and get gym workouts those days"],
   "2.4.0": ["Weekly Scoreboard: friendly competition with your crew, resets every Monday", "Game Shape now supports more than one person, each with their own link, plan, and saved data", "Hot tub mentions hide when hot tub is off in Customize"],
@@ -1529,18 +1573,24 @@ const RED_FLAGS = [
 /* ---------------------------- STORAGE ---------------------------- */
 const PERSON = window.GS_PERSON || null, PID = PERSON ? PERSON.id : "brett";
 const ME = PERSON || window.GS_SELF || null;
-/* Leagues (v3.15.0): "crew" = Brett, Mark, Will. "bro" = Brett vs Nick, its own season (B1) and scoreboard.
-   Brett logs once; his app posts to both. He flips between them on Today and Score. */
-let LEAGUE = PERSON ? (PERSON.league === "bro" ? "bro" : "crew") : (() => { try { return localStorage.getItem("gs_league") === "bro" ? "bro" : "crew"; } catch (e) { return "crew"; } })();
-const isBro = () => LEAGUE === "bro";
-const SPARTAN_IMG = "golden-spartan.webp";
+/* One league (v3.18.0). Season 2 starts Monday, January 4, 2027: Brett, Mark, Will and Nick, same rules for everybody.
+   Inside the code, "bro" = Season 2 rules and board, "crew" = Season 1 (Brett, Mark, Will, old rules, ends January 1).
+   New points start January 2 as a test run, the season counts from January 4. Both flip by themselves. Nick has no Season 1, so he gets the new screens right away. */
+const S2_START = "2027-01-04", NEW_FROM = "2027-01-02", isNick = !!(PERSON && PERSON.league === "bro");
+let LEAGUE = null;   // set only inside withLeague()
+const curLeague = () => LEAGUE || (isNick || todayStr() >= NEW_FROM ? "bro" : "crew");
+const isBro = () => curLeague() === "bro";
+const isNew = s => isBro() && (s || todayStr()) >= NEW_FROM;   // which point values a day gets
+const testRun = () => { const t = todayStr(); return t >= NEW_FROM && t < S2_START; };
+const SPARTAN_IMG = "month-badge.webp";   // v3.18.0: the monthly Golden Game Shape Badge. Brett is sending the real art
 function brand(h) {
-  if (!isBro() || !h) return h;
-  return h.replace(/Suggested by our very own EPC Tropics/g, "Built from player feedback").replace(/Golden Tropics Basketball/g, "Golden Spartan").replace(/Golden Tropics/g, "Golden Spartan").replace(/EPC Tropics/g, "Golden Spartan")
-    .replace(/epc-tropics\.jpg(\?v=\d+)?/g, SPARTAN_IMG).replace(/Brett, Mark, and Will's/g, "Brett and Nick's").replace(/Brett, Mark, and Will/g, "Brett and Nick")
-    .replace(/Mark and Will show up here the first time their app syncs\./g, (PERSON ? "Brett" : "Nick") + " shows up here the first time his app syncs.")
-    .replace(/Season (\d+) starts/g, "Your 1-on-1 with " + (PERSON ? "Brett" : "Nick") + " starts").replace(/Season 1 Standings/g, "Brett vs Nick").replace(/Season 1 standings/g, "Brett vs Nick")
-    .replace(/Welcome to the Game Shape Community/g, "Welcome to Game Shape").replace(/Nov 30 to Feb 28/g, "Jan 1 to Mar 31").replace(/Opening Day: Monday, Nov 30/g, "Season starts: Friday, Jan 1").replace(/Monday, Nov 30/g, "Friday, Jan 1").replace(/Mon, Nov 30/g, "Fri, Jan 1").replace(/\(Dec, Jan, Feb\)/g, "(Jan, Feb, Mar)").replace(/Sun, Feb 28/g, "Wed, Mar 31").replace(/Feb 28/g, "Mar 31").replace(/What's new in Game Shape/g, PERSON ? "How Game Shape works" : "What's new in Game Shape").replace(/Everything new for Opening Day\./g, "Everything you need for your 1-on-1 with Brett.");
+  if (!h) return h;
+  h = h.replace(/Golden Tropics (Basketball|Badge)/g, "Golden Game Shape Badge").replace(/Golden Tropics/g, "Golden Game Shape");
+  if (!isBro()) return h;
+  h = h.replace(/Brett, Mark, and Will/g, "Brett, Mark, Will, and Nick")
+    .replace(/Mark and Will show up here the first time their app syncs\./g, "Everybody shows up here the first time their app syncs.");
+  if (!(PERSON && PERSON.noTeam)) return h;   // the team keeps its jersey logo on practice and game days
+  return h.replace(/Suggested by our very own EPC Tropics/g, "Built from player feedback").replace(/epc-tropics\.jpg(\?v=\d+)?/g, SPARTAN_IMG).replace(/EPC Tropics/g, "Game Shape");
 }   // onboarding + badge settings (Brett has these without a custom plan)
 const KEY = PID === "brett" ? "gameShape_v1" : "gameShape_" + PID + "_v1", SCHEMA = 1;   // each person saves separately
 /* ?reset=1 on a person's link: wipe that person's app on THIS browser only (fresh welcome + tour), and undo a mistaken
@@ -1801,7 +1851,7 @@ function myHomeSnap() {
   return { date: t, wo, woDone: !!(l.done || l.mvdDone), quick: !!l.mvdDone && !l.done, picked: !!(l.pick || (l.custom && l.custom.length)), loc: LOCS[todayLoc(t)] || "", water: +l.water || 0, protein: +l.protein || 0, sleep: sl, read: +l.reading || 0, miles: Math.round(cardioMi(t) * 10) / 10, streak: stk, week };
 }
 function playerHTML(id) {
-  const t = todayStr(), me = id === PID, p = me ? { id: PID, name: myName(), accent: ACCENT } : ((SB.standings || []).find(x => x.id === id) || { id, name: id });
+  const t = todayStr(), me = id === PID, p = me ? { id: PID, name: myName(), accent: ACCENT } : ((SB.standings || []).find(x => x.id === id) || { id, name: rosterName(id) });
   const h = me ? myHomeSnap() : p.home, ac = esc(p.accent || "#ff8200"), td = me ? null : (p.today && p.today.date === t ? p.today : null);
   const head = `<div class="pl-head" style="--ac:${ac}"><b>${esc(me ? myName() : p.name)}</b><span>${me ? "Your day" : "Today"}${td ? " • " + td.pts + " pts" : ""}</span></div>`;
   if (!h || h.date !== t) return sheetTitle(esc(p.name) + "'s day") + head + `<div class="card"><div class="muted">${h ? "Hasn't opened the app yet today." : esc(p.name) + "'s day shows up once he opens the latest version of the app."}</div></div>`;
@@ -1970,8 +2020,9 @@ const WATER_CHECK = 85, WATER_CHECK_FROM = "2026-12-06";   // through Dec 5 the 
 const WATER2_FROM = "2026-12-14", WATER2_GOAL = 100, WATER2_TIERS = [[100, 60], [80, 40], [64, 20]], WATER2_CHECK = 64;
 /* v3.16.0 (Dec 20): water points trimmed. 64 oz = 15 (checks the box), 80 oz = 30, 100 oz = 50 max. Earlier days keep their rules. */
 const WATER3_FROM = "2026-12-20", WATER3_TIERS = [[100, 50], [80, 30], [64, 15]], WATER_TOP = 50;
-const waterTiers = s => s >= WATER3_FROM ? WATER3_TIERS : s >= WATER2_FROM ? WATER2_TIERS : WATER_TIERS;
-const waterCheckOz = s => s >= WATER2_FROM ? WATER2_CHECK : s >= WATER_CHECK_FROM ? WATER_CHECK : waterGoal(s);
+const WATER100_TIERS = [[100, 50], [70, 30], [50, 15]];
+const waterTiers = s => isNew(s) ? WATER100_TIERS : s >= WATER3_FROM ? WATER3_TIERS : s >= WATER2_FROM ? WATER2_TIERS : WATER_TIERS;
+const waterCheckOz = s => isNew(s) ? 50 : s >= WATER2_FROM ? WATER2_CHECK : s >= WATER_CHECK_FROM ? WATER_CHECK : waterGoal(s);
 const waterTiersTxt = s => { const t = waterTiers(s).slice().reverse(); return t[0][0] + " oz checks the box (" + t[0][1] + " pts) · " + t.slice(1).map(([oz, p]) => oz + " oz = " + p).join(" · "); };
 const waterCheck = (l, s) => !!(l && (l.water || 0) >= waterCheckOz(s));
 /* v3.9.2: what the water row says next, so the badge shows earned points, not the max. */
@@ -2036,7 +2087,7 @@ function bikeIn(from, to) { let m = 0; for (const d in S.logs) if (d >= from && 
 function runCardHTML(s, sess) {
   const l = getL(s), wk = milesIn(weekStart(s), s), wkB = bikeIn(weekStart(s), s), all = milesIn("2000-01-01", s) + bikeIn("2000-01-01", s);
   const mode = UI.cardio || "run", yday = s < CARDIO_DAILY_FROM && cardioCredit(addDays(s, -1)), today = cardioCredit(s);
-  const note = sess.run ? "Run day: a 1+ mile run is today's workout (" + PTS.workout + " pts)." : today ? "Cardio counted today: +" + cardioPts(todayStr()) + "." : yday ? "Cardio counted yesterday, so today's miles log without points. Points are back tomorrow." : "Optional: " + PTS.cardioMi + " points per mile, up to 5 miles = +" + PTS.cardioCap + ". Counts every day.";
+  const note = sess.run ? "Run day: a 1+ mile run is today's workout (" + PTS.workout + " pts)." : isBro() && dayPoints100(s).court ? "Practice or a game filled your cardio today. Miles get logged with no extra points." : today ? "Cardio counted today: +" + cardioPts(todayStr()) + "." : yday ? "Cardio counted yesterday, so today's miles log without points. Points are back tomorrow." : "Optional: " + PTS.cardioMi + " points per mile, up to 5 miles = +" + PTS.cardioCap + ". Counts every day.";
   return `<div class="card"><div class="row between"><h2 style="margin:0">Cardio log</h2><div class="seg" style="width:auto"><button class="${mode === "run" ? "on" : ""}" data-act="cardioMode" data-v="run">Run</button><button class="${mode === "bike" ? "on" : ""}" data-act="cardioMode" data-v="bike">Bike</button></div></div>
   <div class="grid3" style="margin-top:10px"><div class="tile"><div class="k">Today</div><div class="v" style="font-size:18px">${+(l.miles || 0).toFixed(1)} run${l.bike ? "<br>" + (+l.bike).toFixed(1) + " bike" : ""}</div></div><div class="tile"><div class="k">This week</div><div class="v" style="font-size:18px">${wk} run${wkB ? "<br>" + wkB + " bike" : ""}</div></div><div class="tile"><div class="k">All miles</div><div class="v">${Math.round(all * 10) / 10}</div></div></div>
   <div class="row" style="margin-top:10px"><input id="runMi" type="number" inputmode="decimal" step="0.1" min="0" max="60" placeholder="${mode === "run" ? "Miles run" : "Miles biked"}" style="flex:1"><button class="btn primary sm" data-act="runAdd">Add</button>${l.miles || l.bike ? `<button class="btn sm" data-act="runClear">Undo</button>` : ""}</div>
@@ -2051,7 +2102,10 @@ const myName = () => ((S.profile.nickname || "").trim() || S.profile.name || PID
    Points come from doing YOUR plan, measured against YOUR targets, so everyone competes on effort, not size. */
 /* Scoring (v2.6.3): workout is king, water is close behind, cardio just under a workout (every other day), reading about the same as water.
    Sleep: 7 hrs (7:00 to 7:59) is the sweet spot. Affirmations are for you, not for points. */
-const PTS = { proteinG: 50, golden: 300, perDollar: 2, allIn: 50, workout: 50, quick: 25, court: 30, practice: 55, gamePlay: 45, gameWatch: 30, cardio: 25, water: 60, waterPart: 30, protein: 10, sleepBest: 25, sleepMid: 20, sleepLong: 15, sleepLow: 5, affirm: 15, readCap: 35, buy: 25, quiz: 67 };
+const PTS_BASE = { proteinG: 50, golden: 300, perDollar: 2, allIn: 50, workout: 50, quick: 25, court: 30, practice: 55, gamePlay: 45, gameWatch: 30, cardio: 25, water: 60, waterPart: 30, protein: 10, sleepBest: 25, sleepMid: 20, sleepLong: 15, sleepLow: 5, affirm: 15, readCap: 35, buy: 25, quiz: 67 };
+/* v3.18.0: Season 2 reads these instead. The Season 1 numbers above never change. */
+const P100 = { workout: 60, quick: 30, golden: 0, perDollar: 0, quiz: 0, practice: 50, gamePlay: 50, gameWatch: 30, water: 50 };
+const PTS = new Proxy(PTS_BASE, { get: (o, k) => isNew() && k in P100 ? P100[k] : o[k] });
 function sleepOf(l) { return l ? (l.sleepH != null ? +l.sleepH : sleepHrs(l.sleep)) : null; }
 const proteinHit = l => !!(l && (l.protein50 || l.proteinFull || (l.protein || 0) >= PTS.proteinG));
 /* v3.1.9 + v3.2.0 scaling (Brett, Nov 30): protein 50 g = 5, 100 g = 10, 125 g = 15. Water halfway = 30, full goal = 60.
@@ -2072,20 +2126,20 @@ const cardioMi = s => { const l = S.logs[s]; return l ? (+l.miles || 0) + (+l.bi
 function cardioQual(s) { const l = S.logs[s]; if (!l) return false; return s < CARDIO_FROM ? ((+l.miles || 0) >= 1 || (+l.bike || 0) >= 3) : cardioMi(s) >= 1; }
 /* v3.6.0 from Dec 2: 10 points per full mile (run + bike), capped at 5 miles = 50. */
 const CARDIO_MI_FROM = "2026-12-02"; PTS.cardioMi = 10; PTS.cardioCap = 50;
-function cardioPts(s) { if (!cardioCredit(s)) return 0; if (s < CARDIO_FROM) return 40; if (s >= CARDIO_MI_FROM) return Math.min(PTS.cardioCap, Math.floor(cardioMi(s)) * PTS.cardioMi); return cardioMi(s) >= PTS.cardioLongMi ? PTS.cardioLong : PTS.cardio; }
+function cardioPts(s) { if (isNew(s)) return dayPoints100(s).run; if (!cardioCredit(s)) return 0; if (s < CARDIO_FROM) return 40; if (s >= CARDIO_MI_FROM) return Math.min(PTS.cardioCap, Math.floor(cardioMi(s)) * PTS.cardioMi); return cardioMi(s) >= PTS.cardioLongMi ? PTS.cardioLong : PTS.cardio; }
 /* v3.10.3: logged miles always pay, even when the day's planned workout is a run (whole season). */
 function runIsWorkout(s) { return false; }
 /* v3.9.1: run/bike pays every day for the whole season (back to Opening Day), so miles the old every-other-day rule skipped now count. */
 const CARDIO_DAILY_FROM = "2026-11-30";
 function cardioCredit(s, depth) { if (!cardioQual(s) || runIsWorkout(s)) return false; if (s >= CARDIO_DAILY_FROM) return true; if ((depth || 0) > 60) return true; return !cardioCredit(addDays(s, -1), (depth || 0) + 1); }
-const DEFAULT_PRIZE = "The first-ever Game Shape T-shirt and matching beanie";
+const DEFAULT_PRIZE = "The first-ever Game Shape merch";
 function seasonOf(d, lg) {
-  if ((lg || LEAGUE) === "bro") return { id: "B1", n: 1, start: "2027-01-01", end: "2027-03-31", bro: true, trialFrom: "2026-12-21" };   // Dec 21 to 31 = trial days; their medals count toward January
-  if (d < "2027-03-01") return { id: "S1", n: 1, start: "2026-11-30", end: "2027-02-28" };
-  const [y, m] = d.split("-").map(Number), k = Math.floor(((y - 2027) * 12 + (m - 3)) / 3);   // 3-month blocks from Mar 2027
-  const sm0 = 2 + k * 3, sy = 2027 + Math.floor(sm0 / 12), sm = (sm0 % 12) + 1, start = sy + "-" + pad(sm) + "-01";
+  if ((lg || curLeague()) === "crew") return { id: "S1", n: 1, start: "2026-11-30", end: "2027-01-01" };
+  if (d < "2027-04-01") return { id: "S2", n: 2, start: S2_START, end: "2027-03-31", trialFrom: NEW_FROM };
+  const [y, m] = d.split("-").map(Number), k = Math.floor(((y - 2027) * 12 + (m - 4)) / 3);   // 3-month blocks from April 2027
+  const sm0 = 3 + k * 3, sy = 2027 + Math.floor(sm0 / 12), sm = (sm0 % 12) + 1, start = sy + "-" + pad(sm) + "-01";
   const endD = new Date(sy, sm - 1 + 3, 0);
-  return { id: "S" + (k + 2), n: k + 2, start, end: endD.getFullYear() + "-" + pad(endD.getMonth() + 1) + "-" + pad(endD.getDate()) };
+  return { id: "S" + (k + 3), n: k + 3, start, end: endD.getFullYear() + "-" + pad(endD.getMonth() + 1) + "-" + pad(endD.getDate()) };
 }
 function SSN() { if (!S.season) S.season = { bought: {}, quiz: {}, seen: {} }; ["bought", "quiz", "seen"].forEach(k => { if (!S.season[k]) S.season[k] = {}; }); return S.season; }
 /* All In: workout + water goal + sleep (6 to 9 hrs) + 10+ min reading + affirmations checked, all on the same day. */
@@ -2119,6 +2173,7 @@ function dayChecks(s) {
   c.allIn = allinFor(s).every(([k]) => c[k]); return c;
 }
 function dayPoints(s) {
+  if (isNew(s)) return dayPoints100(s);
   const l = S.logs[s], b = { workout: 0, court: 0, run: 0, water: 0, protein: 0, sleep: 0, affirm: 0, read: 0, bonus: 0 };
   if (!l) return b;
   b.workout = l.done ? PTS.workout : l.mvdDone ? PTS.quick : 0;
@@ -2163,6 +2218,7 @@ function seasonStats(sz) {
   st.weeks = seasonWeeks(sz); st.badges = [];
   st.goldens = myGoldens(sz); st.tot.badges = st.goldens.length * PTS.golden;
   st.points = Object.values(st.tot).reduce((a, v) => a + v, 0);
+  if (isBro()) { st.tot.books = 0; st.tot.badges = 0; st.points = season100(myDays(), sz); }
   return st;
 }
 function runOf(days, test) { let best = 0, cur = 0; days.forEach(([, p, l]) => { if (test(p, l)) { cur++; best = Math.max(best, cur); } else cur = 0; }); return best; }
@@ -2194,6 +2250,7 @@ function checkSeasonBadges() {
   const sz = seasonOf(todayStr()), t = todayStr(); if (t < sz.start) return;
   const ss = SSN();
   checkWeekly();
+  if (isNew()) { if (dayChecks(t).allIn && ss.allInToast !== t) { ss.allInToast = t; toast(testRun() ? "ALL IN today! +50 (test run)" : "ALL IN today! Spartan earned. +50"); } return; }
   if (dayChecks(t).allIn && !(ss.allInToast === t)) { ss.allInToast = t; toast("ALL IN today! +" + PTS.allIn + " bonus"); }
   else if (dayHits(t).n === 4 && ss.fourToast !== t) { ss.fourToast = t; toast("4 for 4 today. That's a Gold-pace day."); }
 }
@@ -2212,33 +2269,38 @@ function dayHits(d) {
 }
 function weekHits(ws) { const t = todayStr(); let hits = 0, days = 0; const per = []; for (let i = 0; i < 7; i++) { const d = addDays(ws, i); if (d > t) { per.push(null); continue; } const g = dayHits(d); hits += g.n; days++; per.push(g); } return { ws, hits, days, per }; }
 function seasonWeeks(sz) {
-  const out = {}, t = todayStr(), from = sz.trialFrom || sz.start; if (t < from) return out;
-  for (let ws = weekStart(from); ws <= sz.end && ws <= t; ws = addDays(ws, 7)) { const w = weekHits(ws), done = addDays(ws, 6) < t; let pts = 0; for (let i = 0; i < 7; i++) { const d = addDays(ws, i); if (d <= t) pts += Object.values(dayPoints(d)).reduce((a, v) => a + v, 0); } out[ws] = { hits: w.hits, pts, tier: done ? tierOf(w.hits) : null, live: !done }; }
+  const out = {}, t = todayStr(), from = sz.start === S2_START ? sz.start : sz.trialFrom || sz.start; if (t < from) return out;
+  for (let ws = weekStart(from); ws <= sz.end && ws <= t; ws = addDays(ws, 7)) { const w = weekHits(ws), done = addDays(ws, 6) < t; let pts = 0; for (let i = 0; i < 7; i++) { const d = addDays(ws, i); if (d <= t) pts += Object.values(dayPoints(d)).reduce((a, v) => a + v, 0); } out[ws] = { hits: w.hits, pts, tier: done ? (isBro() && ws >= W100_FROM ? tier100(pts) : tierOf(w.hits)) : null, live: !done }; }
   return out;
 }
-const monthOfWeek = ws => { const m = addDays(ws, 3).slice(0, 7); return isBro() && m < "2027-01" ? "2027-01" : m; };   // bro trial weeks count toward January   // the week belongs to the month its Thursday is in
-function myGoldens(sz) { const g = SB.goldens || {}; return Object.keys(g).filter(m => (g[m] || []).includes(PID) && m >= sz.start.slice(0, 7) && m <= sz.end.slice(0, 7)); }
+const monthOfWeek = ws => { const m = addDays(ws, 3).slice(0, 7); return m; };   // the week belongs to the month its Thursday is in
+function myGoldens(sz) { const g = isBro() ? badges100(sz) : SB.goldens || {}; return Object.keys(g).filter(m => (g[m] || []).includes(PID) && m >= sz.start.slice(0, 7) && m <= sz.end.slice(0, 7)); }
 const MONTH_NAME = m => new Date(+m.slice(0, 4), +m.slice(5, 7) - 1, 1).toLocaleDateString("en-US", { month: "long" });
 function checkWeekly() {
   const sz = seasonOf(todayStr()), ss = SSN(); ss.weekAwards = ss.weekAwards || {}; ss.goldenSeen = ss.goldenSeen || {};
   const wk = seasonWeeks(sz), fresh = Object.keys(wk).filter(ws => wk[ws].tier && !ss.weekAwards[ws]).sort();
   fresh.forEach(ws => { ss.weekAwards[ws] = wk[ws].tier; });
-  if (fresh.length) { const last = fresh[fresh.length - 1]; medalBurst(wk[last].tier, wk[last].hits); }
-  myGoldens(sz).filter(m => !ss.goldenSeen[m]).forEach(m => { ss.goldenSeen[m] = 1; medalBurst("golden", 0, m); });
+  if (fresh.length) { const last = fresh[fresh.length - 1]; medalBurst(wk[last].tier, wk[last].hits, null, isBro() && last >= W100_FROM ? wk[last].pts : 0); }
+  myGoldens(sz).filter(m => m !== "2026-12" && !ss.goldenSeen[m]).forEach(m => { ss.goldenSeen[m] = 1; medalBurst("golden", 0, m); });
   if (fresh.length) save();
+  if (isBro()) {
+    if (!isNick && !ss.weekAwards["2026-12-28"]) { const w = withLeague("crew", () => seasonWeeks(seasonOf(todayStr(), "crew")))["2026-12-28"]; if (w && w.tier) { ss.weekAwards["2026-12-28"] = w.tier; save(); if (w.tier !== "poop") medalBurst(w.tier, w.hits); } }
+    checkTrophies();
+  }
 }
 function medalSVG(t, size) {
   size = size || 44;
   if (t === "poop") return `<svg width="${size}" height="${size}" viewBox="0 0 100 100"><path d="M50 8c6 8 2 14-4 16 12 0 20 8 16 18 12 2 18 12 14 22 10 4 14 14 8 22-4 6-12 8-20 8H30c-10 0-18-4-20-12-2-8 4-16 12-18-4-10 2-20 14-22-4-10 4-18 14-18-2-6 0-12 0-16z" fill="#7a4a22" stroke="#4a2a10" stroke-width="3"/><circle cx="38" cy="62" r="6" fill="#fff"/><circle cx="62" cy="62" r="6" fill="#fff"/><circle cx="38" cy="64" r="3" fill="#222"/><circle cx="62" cy="64" r="3" fill="#222"/><path d="M38 84q12-10 24 0" stroke="#222" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M29 57l14-6M71 57l-14-6" stroke="#222" stroke-width="3" stroke-linecap="round"/><path d="M33 72q-3 6 0 9q3-3 0-9z" fill="#6ec6ff"/></svg>`;
-  if (t === "golden") return isBro() ? `<span class="gtb3 spartan" style="--s:${size}px" title="Golden Spartan Badge"><img src="${SPARTAN_IMG}?v=1" alt="Golden Spartan Badge"></span>` : `<span class="gtb3" style="--s:${size}px" title="Golden Tropics Badge"><img src="golden-badge.webp?v=302" alt="Golden Tropics Badge"></span>`;
+  if (t === "golden") return `<span class="gtb3 spartan" style="--s:${size}px" title="Golden Game Shape Badge"><img src="${SPARTAN_IMG}?v=1" alt="Golden Game Shape Badge"></span>`;
   const c = TIERS[t].c, d = t === "gold" ? "#a87a12" : t === "silver" ? "#7d8792" : "#7a4518";
   return `<svg width="${size}" height="${size}" viewBox="0 0 100 100"><path d="M30 4h14l8 26H38zM70 4H56l-8 26h14z" fill="${t === "gold" ? "#0e5a2e" : t === "silver" ? "#4a2d76" : "#555"}"/><circle cx="50" cy="60" r="34" fill="${c}" stroke="${d}" stroke-width="5"/><circle cx="50" cy="60" r="24" fill="none" stroke="${d}" stroke-width="2" opacity=".6"/><text x="50" y="70" text-anchor="middle" font-size="28" font-weight="900" fill="${d}" font-family="Arial">${t === "gold" ? "1" : t === "silver" ? "2" : "3"}</text></svg>`;
 }
 /* Medal animations: Gold = bright and cool. Silver = okay, a little sad. Bronze = blah. Poop = huge and sad. Golden Tropics Badge = the biggest. */
-function medalBurst(t, hits, month) {
-  const MSG = { golden: isBro() ? ["Golden Spartan Badge", month === "intro" ? "One a month. Best medal record wins it, +" + PTS.golden + " points. Your first shot is January, and this week's medals count." : "Best of " + (month ? MONTH_NAME(month) : "the month") + ". +" + PTS.golden + " points. Spartan earned."] : ["Golden Tropics Badge", "Best of " + (month ? MONTH_NAME(month) : "the month") + ". +" + PTS.golden + " points. The jersey earned it."],
-    gold: ["Gold week!", hits + " of " + WK_MAX + ". Streak locked in. Keep it rolling."], silver: ["Silver week", hits + " of " + WK_MAX + ". So close. Gold was right there."],
-    bronze: ["Bronze week", hits + " of " + WK_MAX + ". It counts... barely. Let's go."], poop: ["Poop week", hits + " of " + WK_MAX + ". Oof. Fresh week, fresh start."] };
+function medalBurst(t, hits, month, pts100) {
+  const sc = pts100 ? pts100.toLocaleString() + " points" : hits + " of " + WK_MAX;
+  const MSG = { golden: isBro() ? [month === "intro" ? "Season 2 starts now" : "Golden Game Shape Badge", month === "intro" ? "Everybody's at 0. Most points in January takes this badge." : "Best of " + (month ? MONTH_NAME(month) : "the month") + ". It's in your trophy room."] : ["Golden Game Shape Badge", "Best of " + (month ? MONTH_NAME(month) : "the month") + ". +" + PTS.golden + " points. The jersey earned it."],
+    gold: ["Gold week!", sc + ". Streak locked in. Keep it rolling."], silver: ["Silver week", sc + ". So close. Gold was right there."],
+    bronze: ["Bronze week", sc + ". It counts... barely. Let's go."], poop: ["Poop week", sc + ". Oof. Fresh week, fresh start."] };
   BURST.q.push({ medal: t, title: MSG[t][0], sub: MSG[t][1] }); if (!BURST.on) nextBurst();
 }
 
@@ -2246,8 +2308,9 @@ function medalBurst(t, hits, month) {
 const BURST = { q: [], on: false };
 function badgeBurst(id) { BURST.q.push(id); if (!BURST.on) nextBurst(); }
 function nextBurst() {
+  if (UI.s2busy && BURST.q.length) { BURST.on = true; setTimeout(nextBurst, 700); return; }
   const id = BURST.q.shift(); if (!id) { BURST.on = false; return; } BURST.on = true;
-  if (typeof id === "object") return medalOverlay(id);
+  if (typeof id === "object") return id.trophy ? trophyOverlay(id.trophy) : medalOverlay(id);
   const b = badgeInfo(id), w = document.createElement("div"); w.className = "bburst";
   w.innerHTML = `<div class="bb-rays"></div><div class="bb-medal"><span>${I[b[1]] || I.flag}</span></div><div class="bb-eyebrow">Badge unlocked</div><div class="bb-name">${esc(b[2])}</div><div class="bb-pts">+${b[3]} points</div><div class="bb-tap">Tap to keep going</div>`;
   document.body.appendChild(w);
@@ -2275,15 +2338,392 @@ function allInEver() { let n = 0; for (const d in S.logs) if (dayChecks(d).allIn
 function lifetimeBadges() { const ss = SSN(); let n = (S.meta.badges || []).length + allInEver(); for (const k in ss.seen) n += (ss.seen[k] || []).length; return n; }
 const badgeInfo = id => id === "allin" ? ALLIN_BADGE : SEASON_BADGES.find(b => b[0] === id) || [id, "flag", id, 0];
 
+/* ============================ SEASON 2 SCORE (v3.18.0) ============================
+   One league from Monday, January 4, 2027: Brett, Mark, Will and Nick. Brett's picks, Jan 1, 2027. Season 1 (through Jan 1) keeps its old rules. Jan 2 and 3 are a test run:
+   - Daily points are mostly the old ones: workout 60 (15-min 30), sleep up to 25, protein up to 15, reading up to 35, affirmations 15, All In 50.
+   - One cardio slot, 50 max: run or bike at 10 a mile, OR practice, OR a game. Never stacked on each other.
+   - Water: 50 oz = 15, 70 oz = 30, 100 oz = 50. 50 oz checks the box.
+   - Buying or finishing books earns nothing.
+   - Points add up all month. When the month closes, your worst 7 days in a row come off. Best month takes the badge. Season = three months added up.
+   - Medals, the monthly badge and trophies are worth 0. */
+const PERFECT = 300, W100_FROM = S2_START, MULL = 7;
+const MED100 = { gold: 1200, silver: 900, bronze: 600 };
+/* The monthly Golden Game Shape Badge. Brett is making the real art: swap this one file when he sends it. */
+const MONTH_BADGE = "month-badge.webp?v=1";
+const tier100 = p => p >= MED100.gold ? "gold" : p >= MED100.silver ? "silver" : p >= MED100.bronze ? "bronze" : "";   // under Bronze = no medal
+const sumPts = o => Object.values(o || {}).reduce((a, v) => a + (+v || 0), 0);
+const testPts = p => { let n = 0; for (let d = NEW_FROM; d <= todayStr() && d < S2_START; d = addDays(d, 1)) n += +((p.id === PID ? p.days || myDays() : p.days) || {})[d] || 0; return n; };
+/* The one cardio slot. Practice or a game you played = 50 and the miles don't add. Went but didn't play = 30, or your miles if they beat it. */
+function cardioSlot(s) {
+  const mi = Math.min(PTS.cardioCap, Math.floor(cardioMi(s)) * PTS.cardioMi), ct = courtPts(s);
+  return ct && ct >= mi ? { court: ct, run: 0 } : { court: 0, run: mi };
+}
+function dayPoints100(s) {
+  const l = S.logs[s], b = { workout: 0, court: 0, run: 0, water: 0, protein: 0, sleep: 0, affirm: 0, read: 0, bonus: 0 };
+  if (!l) return b;
+  const c = cardioSlot(s);
+  b.workout = l.done ? PTS.workout : l.mvdDone ? PTS.quick : 0; b.court = c.court; b.run = c.run;
+  b.water = waterPts(l, s); b.protein = proteinPts(l, s); b.sleep = sleepPts(sleepOf(l));
+  b.affirm = l.checks && l.checks.affirm ? PTS.affirm : 0;
+  b.read = Math.min(PTS.readCap, Math.floor(l.reading || 0));
+  b.bonus = dayChecks(s).allIn ? PTS.allIn : 0;
+  return b;
+}
+/* ---- months ---- */
+const monthEnd = m => { const [y, mo] = m.split("-").map(Number), d = new Date(y, mo, 0); return m + "-" + pad(d.getDate()); };
+function months100(sz) { const o = []; for (let m = sz.start.slice(0, 7); m <= sz.end.slice(0, 7);) { o.push(m); const [y, k] = m.split("-").map(Number); m = k === 12 ? (y + 1) + "-01" : y + "-" + pad(k + 1); } return o; }
+function month100(days, m, sz) {
+  const t = todayStr(), from = m + "-01" > sz.start ? m + "-01" : sz.start, to = monthEnd(m) < sz.end ? monthEnd(m) : sz.end, closed = t > to;
+  const a = []; for (let d = from; d <= to && d <= t; d = addDays(d, 1)) a.push([d, +(days || {})[d] || 0]);
+  const raw = a.reduce((x, [, v]) => x + v, 0), fin = closed ? a : a.filter(([d]) => d < t);
+  let off = 0, offFrom = null;
+  if (fin.length > MULL) for (let i = 0; i + MULL <= fin.length; i++) { const v = fin.slice(i, i + MULL).reduce((x, [, y]) => x + y, 0); if (offFrom === null || v < off) { off = v; offFrom = fin[i][0]; } }
+  return { m, from, to, closed, future: t < from, raw, off, offFrom, offTo: offFrom ? addDays(offFrom, MULL - 1) : null, now: raw - off, score: closed ? raw - off : raw, day: a.length, of: between(from, to) + 1 };
+}
+const season100 = (days, sz) => months100(sz).reduce((a, m) => a + month100(days, m, sz).score, 0);
+const daysOf = p => p.id === PID ? myDays() : (p.days || {});
+/* Who won each finished month. Waits for the other phone to check in after the month ends (2 days at most), so a late sync can't cost him. */
+function badges100(sz) {
+  const t = todayStr(), list = (SB.season === sz.id && SB.standings ? SB.standings : []).filter(p => p.id !== PID), out = {};
+  if (!list.length) return out;
+  const mine = { id: PID, days: withLeague("bro", myDays) };
+  months100(sz).forEach(m => {
+    const end = monthEnd(m); if (t <= end) return;
+    const late = list.some(p => { const u = p.updated ? new Date(p.updated) : null; return !u || u < new Date(addDays(end, 1) + "T00:00"); });
+    if (late && t < addDays(end, 3)) return;
+    const r = list.concat([mine]).map(p => Object.assign({ id: p.id }, month100(p.days, m, sz))), top = Math.max(...r.map(x => x.score)); if (top <= 0) return;
+    out[m] = r.filter(x => x.score === top).map(x => x.id);
+  });
+  return out;
+}
+/* ---- trophies: bragging only ---- */
+const TROPHIES = [
+  ["allin", "Spartan", "Go All In: all five boxes in one day", "helmet", "#0e5a2e"],
+  ["three", "Three-Peat", "All In, 3 days in a row", "3X", "#7a1f1f"],
+  ["perfect", "The 300", "All 300 points in one day", "300", "#8a5a00"],
+  ["line", "Hold the Line", "150 or more, 7 days in a row", "shield", "#1f3a5f"],
+  ["iron", "Iron Week", "6 full workouts in one Mon to Sun week", "bar", "#3a3f45"],
+  ["marathon", "Marathon", "26.2 miles in one month, run or bike", "26.2", "#a34a00"],
+  ["deep", "Deep Water", "100 oz, 7 days in a row", "wave", "#1b6f96"],
+  ["lights", "Lights Out", "6 to 9 hours of sleep, 7 nights in a row", "moon", "#3b2469"],
+  ["titan", "Titan", "125 g of protein, 7 days in a row", "bolt", "#8a6a00"],
+  ["scholar", "Scholar", "300 minutes of reading in one month", "book", "#5b3a20"],
+  ["mind", "Mind Right", "Affirmations on 30 days", "sun", "#b35900"],
+  ["back", "Comeback", "A Gold week right after a Bronze or no medal", "up", "#0f6b5c"]
+];
+function trophies100() {
+  return withLeague("bro", () => {
+    const sz = seasonOf(todayStr()), t = todayStr(), end = t < sz.end ? t : sz.end, r = {}, run = {}, best = {};
+    TROPHIES.forEach(([id]) => { r[id] = { n: 0, first: null, have: 0, need: 1 }; });
+    if (t < S2_START) return r;
+    const hit = (id, d) => { r[id].n++; if (!r[id].first) r[id].first = d; };
+    const streakOf = (id, ok, need, d) => { run[id] = ok ? (run[id] || 0) + 1 : (d === t ? run[id] || 0 : 0); best[id] = Math.max(best[id] || 0, run[id]); if (ok && run[id] % need === 0) hit(id, d); r[id].have = Math.min(need, r[id].n ? need : run[id]); r[id].need = need; };
+    const wk = {}, mi = {}, rd = {}; let aff = 0;
+    for (let d = S2_START; d <= end; d = addDays(d, 1)) {
+      const l = S.logs[d] || {}, p = dayPoints(d), c = dayChecks(d), tot = sumPts(p), m = d.slice(0, 7), w = weekStart(d);
+      if (tot >= PERFECT) hit("perfect", d); if (c.allIn) hit("allin", d);
+      streakOf("three", c.allIn, 3, d); streakOf("line", tot >= 150, 7, d); streakOf("deep", (l.water || 0) >= 100, 7, d);
+      streakOf("lights", c.sleep, 7, d); streakOf("titan", protG(S.logs[d]) >= 125, 7, d);
+      if (l.done) { wk[w] = (wk[w] || 0) + 1; if (wk[w] === 6) hit("iron", d); }
+      const was = mi[m] || 0; mi[m] = was + (+l.miles || 0) + (+l.bike || 0); if (was < 26.2 && mi[m] >= 26.2) hit("marathon", d);
+      const rw = rd[m] || 0; rd[m] = rw + (+l.reading || 0); if (rw < 300 && rd[m] >= 300) hit("scholar", d);
+      if (p.affirm) { aff++; if (aff === 30) hit("mind", d); }
+    }
+    const M = end.slice(0, 7), set = (id, have, need) => { r[id].need = need; r[id].have = r[id].n ? need : Math.min(need, have); };
+    set("perfect", 0, 1); set("allin", 0, 1); set("iron", wk[weekStart(end)] || 0, 6); set("marathon", Math.round((mi[M] || 0) * 10) / 10, 26.2); set("scholar", rd[M] || 0, 300); set("mind", aff, 30);
+    const ws = seasonWeeks({ start: S2_START, end: t }), ks = Object.keys(ws).filter(k => !ws[k].live).sort();
+    ks.forEach((k, i) => { if (!i || ws[k].tier !== "gold") return; const pv = ws[ks[i - 1]].tier; if (!pv || pv === "bronze") hit("back", addDays(k, 6)); });
+    set("back", 0, 1);
+    return r;
+  });
+}
+/* A gold cup with the trophy's own mark on it. Not won yet = a dark shape on the shelf. */
+function trophySVG(id, size, on) {
+  const T = TROPHIES.find(x => x[0] === id), ic = T[3], k = id + (on ? 1 : 0), f = on ? "#fff" : "#6b6258", st = `fill="none" stroke="${f}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"`;
+  const G = on ? ["#fff3b8", "#f2c230", "#a86e00", "#ffe27a"] : ["#4b443b", "#352f28", "#231f1a", "#4a4239"], txt = (s, z) => `<text x="50" y="${38 + z * .36}" text-anchor="middle" font-size="${z}" font-weight="900" fill="${f}" font-family="Arial,Helvetica,sans-serif" letter-spacing="-.5">${s}</text>`;
+  const g = { helmet: `<g transform="translate(0,1)" fill="${f}"><path d="M37.5 34c0-9 5.5-13.5 12.5-13.5s12.5 4.5 12.5 13.5l-4-1.5c-.8-5-4-7.5-8.5-7.5s-7.7 2.5-8.5 7.5z"/><path d="M41.5 53V40.5c0-7 3.5-11.5 8.5-11.5s8.5 4.5 8.5 11.5V53l-5.5-1.5h-6z"/><path d="M43.8 39.5h4.7L50 43l1.5-3.5h4.7V44l-4.5 1.2V53h-3.4v-7.8L43.8 44z" fill="${on ? T[4] : "#1b1815"}"/></g>`, "300": txt("300", 15), "3X": txt("3X", 18), "26.2": txt("26.2", 14), shield: `<path d="M50 26l11 4v8c0 7-5 11-11 13-6-2-11-6-11-13v-8z" ${st}/>`,
+    bar: `<path d="M41 38h18M41 31v14M36 34v8M59 31v14M64 34v8" ${st}/>`, wave: `<path d="M37 34q4-4 7 0t7 0 7 0 5-1M37 42q4-4 7 0t7 0 7 0 5-1" ${st}/>`, moon: `<path d="M57 45a11 11 0 1 1-5-18 9 9 0 0 0 5 18z" ${st}/>`, bolt: `<path d="M53 24L41 41h8l-3 12 13-18h-8z" fill="${f}"/>`,
+    book: `<path d="M50 31c-3-2-8-3-12-2v17c4-1 9 0 12 2 3-2 8-3 12-2V29c-4-1-9 0-12 2zM50 31v17" ${st}/>`, sun: `<circle cx="50" cy="38" r="5.5" ${st}/><path d="M50 25v3M50 48v3M37 38h3M60 38h3M41 29l2 2M57 45l2 2M59 29l-2 2M43 45l-2 2" ${st}/>`, up: `<path d="M38 45l8-8 5 5 11-12M55 30h7v7" ${st}/>` }[ic];
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="cg${k}" x1="0" x2="1"><stop offset="0" stop-color="${G[2]}"/><stop offset=".22" stop-color="${G[1]}"/><stop offset=".42" stop-color="${G[0]}"/><stop offset=".62" stop-color="${G[1]}"/><stop offset="1" stop-color="${G[2]}"/></linearGradient></defs>
+  <path d="M25 18c-14-2-17 7-14 15 3 9 11 14 21 15M75 18c14-2 17 7 14 15-3 9-11 14-21 15" fill="none" stroke="url(#cg${k})" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M22 11h56c0 24-6 45-22 51v9H44v-9C28 56 22 35 22 11z" fill="url(#cg${k})"/><ellipse cx="50" cy="11" rx="28" ry="4.5" fill="${G[3]}"/><ellipse cx="50" cy="11.6" rx="24" ry="2.8" fill="${G[2]}"/>
+  <circle cx="50" cy="38" r="17" fill="${on ? T[4] : "#1b1815"}" stroke="${G[3]}" stroke-width="2"/>${g}
+  <path d="M38 71h24l4 8H34z" fill="url(#cg${k})"/><path d="M29 79h42l3 15H26z" fill="${on ? "#2a1a0c" : "#1a1612"}"/><rect x="38" y="83" width="24" height="7" rx="1.5" fill="url(#cg${k})"/></svg>`;
+}
+function trophyOverlay(id) {
+  const T = TROPHIES.find(x => x[0] === id), w = document.createElement("div"); w.className = "bburst";
+  w.innerHTML = `<div class="bb-rays"></div><div class="tr-pop">${trophySVG(id, 210, true)}</div><div class="bb-eyebrow">New trophy</div><div class="bb-name">${esc(T[1])}</div><div class="bb-pts" style="font-size:16px">${esc(T[2])}</div><div class="bb-tap">It's in your trophy room. Tap to keep going</div>`;
+  document.body.appendChild(w);
+  for (let i = 0; i < 26; i++) { const c = document.createElement("i"); c.className = "bb-spark"; const a = i / 26 * 6.283, r = 120 + Math.random() * 90; c.style.cssText = `--x:${Math.cos(a) * r}px;--y:${Math.sin(a) * r}px;background:${["#ffd75e", "#ff8200", "#fff"][i % 3]};animation-delay:${.15 + Math.random() * .15}s`; w.appendChild(c); }
+  try { navigator.vibrate && navigator.vibrate([30, 40, 60]); } catch (e) {}
+  let gone = false; const close = () => { if (gone) return; gone = true; window.__tapGuard = Date.now() + 320; w.classList.add("out"); setTimeout(() => { w.remove(); nextBurst(); }, 320); };
+  w.onclick = close; setTimeout(close, 3600);
+}
+function checkTrophies() {
+  const ss = SSN(), seen = ss.trSeen = ss.trSeen || {}, r = trophies100(); let any = false;
+  TROPHIES.forEach(([id]) => { if (r[id].n && !seen[id]) { seen[id] = r[id].first; any = true; BURST.q.push({ trophy: id }); } });
+  if (any) { save(); if (!BURST.on) nextBurst(); }
+}
+/* ---- trophy room: More, Settings and the Score tab all open it ---- */
+const ROOM = { s1: null, now: null, busy: false, at: 0 };
+function loadRoom() {
+  if (ROOM.busy || Date.now() - ROOM.at < 20000 || !/^https?:$/.test(location.protocol)) return; ROOM.busy = true;
+  const t = todayStr(), ws = weekStart(t), get = id => fetch(`/.netlify/functions/scoreboard?week=${ws}&season=${id}`, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
+  Promise.all([get("S1"), get(seasonOf(t, "bro").id)]).then(([a, b]) => { ROOM.s1 = a || ROOM.s1; ROOM.now = b || ROOM.now; ROOM.busy = false; ROOM.at = Date.now(); if (UI.sheet && UI.sheet.kind === "trophies") renderSheet(); else if (!UI.sheet && UI.tab === "progress") { const y = window.scrollY; render(); window.scrollTo(0, y); } });
+}
+/* Brett, Jan 1: Mark Lasitter is the Season 1 winner, shown from this update on. No December badge anywhere. */
+const CHAMP_NAME = "Mark Lasitter";
+function badgeSlot(img, alt, label, who, on) { return `<div class="tr-slot ${on ? "on" : ""}"><img src="${img}" alt="${alt}"><b>${label}</b><small>${who}</small></div>`; }
+function trophyRoomHTML() {
+  const t = todayStr(), sz = seasonOf(t, "bro"), r = trophies100(), got = TROPHIES.filter(([id]) => r[id].n).length, nm = (d, id) => id === PID ? "You" : esc(((d && d.standings || []).find(p => p.id === id) || { name: rosterName(id) }).name);
+  const keep = [SB.season, SB.standings]; let sp = {}; if (ROOM.now && ROOM.now.standings) { SB.season = sz.id; SB.standings = ROOM.now.standings; } try { sp = withLeague("bro", () => badges100(sz)); } finally { SB.season = keep[0]; SB.standings = keep[1]; }
+  const now = (t < sz.start ? sz.start : t > sz.end ? sz.end : t).slice(0, 7), stateOf = m => sp[m] ? sp[m].map(id => nm(ROOM.now, id)).join(" + ") : t > monthEnd(m) ? "Counting" : t >= (m + "-01" > sz.start ? m + "-01" : sz.start) ? "Up for grabs" : m === now ? "Starts Monday" : "Coming";
+  const plank = (items, cls) => `<div class="rm-shelf ${cls || ""}"><div class="rm-items">${items}</div><i class="rm-plank"></i></div>`;
+  const cups = []; for (let i = 0; i < TROPHIES.length; i += 3) cups.push(plank(TROPHIES.slice(i, i + 3).map(([id, n, how]) => { const x = r[id]; return `<div class="rm-it ${x.n ? "on" : ""}">${trophySVG(id, 92, !!x.n)}</div>`; }).join("")) + `<div class="rm-tags">${TROPHIES.slice(i, i + 3).map(([id, n, how]) => { const x = r[id]; return `<div class="${x.n ? "on" : ""}"><b>${n}${x.n > 1 ? ` <em>x${x.n}</em>` : ""}</b><small>${x.n ? "Won " + fmtShort(x.first) : how}</small>${x.n || x.need === 1 ? "" : `<small class="pr">${x.have} of ${x.need}</small>`}</div>`; }).join("")}</div>`);
+  // Season 1 medals stay on the rail next to the new ones. No poop.
+  const wk = lg => withLeague(lg, () => { const w = seasonWeeks(lg === "bro" ? { start: S2_START, end: t } : seasonOf(t, lg)); return Object.keys(w).filter(k => w[k].tier && w[k].tier !== "poop").map(k => [k, w[k].tier]); });
+  const meds = (isNick ? [] : wk("crew")).concat(wk("bro")).sort((a, b) => a[0] < b[0] ? -1 : 1);
+  const hang = meds.length ? `<div class="rm-rail"></div><div class="rm-hang">${meds.map(([k, v]) => `<span>${medalSVG(v, 44)}<small>${fmtShort(k)}</small></span>`).join("")}</div>` : `<div class="rm-note">Your first one lands Monday, ${fmtShort(addDays(weekStart(t < sz.start ? sz.start : t), 7))}.</div>`;
+  return `<div class="rm"><div class="rm-beams"><i></i><i></i><i></i></div><div class="rm-sign">TROPHY ROOM</div><div class="rm-sub">${got} of ${TROPHIES.length} trophies</div>
+  <div class="rm-stage ${sp[now] && sp[now].includes(PID) ? "on" : ""}"><div class="rm-badge"><img src="${MONTH_BADGE}" alt="Golden Game Shape Badge"></div><div class="rm-ped"><b>${MONTH_NAME(now)}</b><small>${stateOf(now)}</small></div></div>
+  ${plank(months100(sz).map(m => badgeSlot(MONTH_BADGE, "Golden Game Shape Badge", MONTH_NAME(m), stateOf(m), sp[m] && sp[m].includes(PID))).join(""))}
+  <button class="rm-champ" data-act="champReplay"><small>Season 1 winner</small><b>${CHAMP_NAME}</b><small>Tap to watch</small></button>
+  <div class="rm-h">The case</div>${cups.join("")}
+  <div class="rm-h">Weekly medals</div>${hang}<div class="rm-floor"></div></div>`;
+}
+/* ---- Today ---- */
+function scorecard100HTML(s) {
+  const l = getL(s), p = dayPoints100(s), tot = sumPts(p), c = dayChecks(s), cd = p.court + p.run, h = sleepOf(l), g = protG(l), w = l.water || 0, court = courtOn(s), mode = UI.cardio || "run", mi = Math.round(cardioMi(s) * 10) / 10, ck = l.checks || {};
+  const row = (k, tab, title, got, max, ok, sub, ctrl, cls) => `<div class="scr ${ok ? "ok" : ""} ${cls || ""}"><div class="scr-top"><button class="scr-ck" data-act="scTick" data-k="${k}" aria-label="${ok ? "Undo" : "Check"} ${esc(title)}">${ok ? "✓" : ""}</button><button class="scr-t" ${k === "affirm" ? `data-act="affToggle" aria-expanded="${!!UI.affOpen}"` : `data-tab="${tab}"`}><b>${title} <span class="scr-go">${k === "affirm" && UI.affOpen ? "▾" : "›"}</span></b>${sub ? `<small>${sub}</small>` : ""}</button><em>${got}<span class="of">/${max}</span></em></div>${ctrl ? `<div class="scr-ctl">${ctrl}</div>` : ""}</div>`;
+  const chips = a => `<div class="row" style="gap:6px">${a}</div>`, played = l.court === "played" || l.court === "practice" || (ck.court && !l.court);
+  const courtRow = court.length ? (() => { const game = court.some(e => e.kind === "game" || e.type === "game"), opts = game ? [["played", "Played", PTS.gamePlay], ["watched", "Went, didn't play", PTS.gameWatch]] : [["practice", "Went to practice", PTS.practice]]; return `<div class="small muted" style="margin:0 0 4px">${esc(court[0].label)}</div>` + chips(opts.map(([k, n, v]) => `<button class="chip ${l.court === k ? "on" : ""}" style="flex:1" data-act="courtSet" data-v="${k}">${l.court === k ? "✓ " : ""}${n} +${v}</button>`).join("")) + `<div style="height:8px"></div>`; })() : "";
+  const nx = waterTiers(s).slice().reverse().find(([oz]) => w < oz), pn = protNext(g), list = S.affirmations || [], AL = allinFor(s), nAll = AL.filter(([k]) => c[k]).length;
+  const cardSub = p.court && played ? (mi ? "Practice or a game fills this. Your " + mi + " mi are logged, no extra points" : "Practice or a game fills this for the day") : "10 points a mile, run or bike, up to 5 miles" + (PERSON && PERSON.noTeam ? "" : ". Or practice or a game: 50");
+  UI.scPrev = UI.scPrev == null ? tot : UI.scPrev;
+  return `<div class="card scorecard s100"><div class="row between" style="align-items:flex-end"><div><h2 class="brand" style="margin:0">Today's scorecard</h2><div class="small muted">A perfect day is ${PERFECT}.</div></div><div style="text-align:right"><div class="sc-total" id="scTotal" data-from="${UI.scPrev}" data-to="${tot}">${tot}</div><div class="small muted">points today</div></div></div>
+  <i class="line-bar" style="margin:8px 0 10px"><i style="width:${Math.min(100, Math.round(tot / PERFECT * 100))}%"></i></i>
+  ${row("sleep", "recover", "Sleep" + (h != null ? ": " + (Math.round(h * 10) / 10) + " hrs" : ""), p.sleep, 25, c.sleep, "7 hrs: 25 · 6 or 8: 20 · 9+: 15 · 5: 5", chips([[5, "5"], [6, "6"], [7, "7"], [8, "8"], [9, "9+"]].map(([v, n]) => `<button class="chip ${h != null && (Math.floor(h) === v || (v === 9 && h >= 9)) ? "on" : ""}" style="flex:1" data-act="scSleep" data-v="${v}">${n}</button>`).join("")))}
+  ${row("water", "fuel", "Water: " + w + " oz", p.water, 50, c.water, (nx ? nx[0] - w + " oz to go for " + nx[1] + " points. " : "Maxed out. ") + "50 oz: 15 · 70: 30 · 100: 50", `<div class="wbar"><i style="width:${Math.min(100, w)}%"></i></div><div class="row" style="gap:6px;margin-top:8px"><button class="chip sc-minus" style="flex:1" data-act="addW" data-v="-8" aria-label="Take off 8 oz" ${w ? "" : "disabled"}>−8</button><button class="chip" style="flex:1" data-act="addW" data-v="8">+8</button><button class="chip" style="flex:1" data-act="addW" data-v="16">+16</button><button class="chip" style="flex:1" data-act="addW" data-v="20">+20</button><button class="chip ${w >= 100 ? "on" : ""}" style="flex:1" data-act="scWater">${w >= 100 ? "✓" : ""} 100</button></div>`, "water")}
+  ${row("workout", "train", "Workout", p.workout, 60, c.workout, l.done ? "Done. Nice work." : l.mvdDone ? "15-min version done" : "On an easy day, the walk or stretch counts", chips(`<button class="chip ${l.done ? "on" : ""}" style="flex:1" data-act="scWorkout" data-v="full">${l.done ? "✓ " : ""}Full +60</button><button class="chip ${l.mvdDone && !l.done ? "on" : ""}" style="flex:1" data-act="scWorkout" data-v="quick">${l.mvdDone && !l.done ? "✓ " : ""}15-min +30</button>`))}
+  ${row(court.length ? "court" : "cardio", "train", "Cardio", cd, 50, cd > 0, cardSub, courtRow + `<div class="row" style="gap:6px"><div class="seg" style="width:auto"><button class="${mode === "run" ? "on" : ""}" data-act="cardioMode" data-v="run">Run</button><button class="${mode === "bike" ? "on" : ""}" data-act="cardioMode" data-v="bike">Bike</button></div><input id="runMi" type="text" inputmode="decimal" autocomplete="off" placeholder="Miles" value="${esc(UI.runMi || "")}" oninput="UI.runMi=this.value" style="flex:1;min-width:0;min-height:44px"><button class="chip" data-act="runAdd">Add</button></div>${l.miles || l.bike ? `<div class="small muted" style="margin-top:4px">${[l.miles ? l.miles + " mi run" : "", l.bike ? l.bike + " mi bike" : ""].filter(Boolean).join(", ")} <button class="small" style="text-decoration:underline" data-act="runClear">undo</button></div>` : ""}`)}
+  ${row("protein", "fuel", "Protein: " + g + " g", p.protein, 15, c.protein, (pn ? pn[0] - g + " g to go for " + pn[1] + " points. " : "Maxed out. ") + "50 g: 5 · 100: 10 · 125: 15", `<div class="wbar pbar"><i style="width:${Math.min(100, Math.round(g / 125 * 100))}%"></i>${PROT_TIERS.map(([x]) => `<b style="left:${Math.round(x / 125 * 100)}%"></b>`).join("")}</div><div class="row" style="gap:6px;margin-top:8px"><button class="chip sc-minus" style="flex:1" data-act="addP" data-v="-10" aria-label="Take off 10 g" ${g ? "" : "disabled"}>−10</button><button class="chip" style="flex:1" data-act="addP" data-v="10">+10</button><button class="chip" style="flex:1" data-act="addP" data-v="20">+20</button><button class="chip" style="flex:1" data-act="addP" data-v="35">+35</button></div><button class="prot-tip" data-act="protTips">💡 Protein advice: make 125 g easy →</button>`)}
+  ${row("read", "reads", "Read: " + (l.reading || 0) + " min", p.read, 35, c.read, "1 point a minute. 10 minutes checks the box", chips(`<button class="chip" style="flex:1" data-act="read" data-v="10">+10</button><button class="chip" style="flex:1" data-act="read" data-v="20">+20</button><button class="chip" style="flex:1" data-act="read" data-v="35">+35</button>${l.reading > 0 ? `<button class="chip" style="flex:1" data-act="readUndo" data-v="all">Clear</button>` : ""}`))}
+  ${row("affirm", "recover", "Affirmations", p.affirm, 15, c.affirm, UI.affOpen ? "Read them out loud, then check them off" : "Tap to read them here", UI.affOpen ? `<ol class="aff-list">${list.length ? list.map(a => `<li>${esc(a)}</li>`).join("") : `<li class="muted" style="list-style:none">No affirmations yet. Tap Edit to add yours.</li>`}</ol><div class="row" style="gap:6px;margin-top:8px"><button class="chip ${c.affirm ? "on" : ""}" style="flex:2" data-act="affCheck">${c.affirm ? "✓ Read today" : "I read them +15"}</button><button class="chip" style="flex:1" data-tab="recover">Edit</button></div>` : "")}
+  <div class="allin-bar ${c.allIn ? "on" : ""}"><b>${c.allIn ? (tot >= PERFECT ? "Perfect day! All " + PERFECT : testRun() ? "ALL IN today! +50" : "ALL IN today! Spartan earned. +50") : "All In: " + nAll + " of " + AL.length}</b><span>${c.allIn ? "Every box checked." : "Sleep 6 to 9 hrs, 50 oz of water, a workout, 50 g of protein, 10 min of reading = +50"}</span></div></div>`;
+}
+function weekPts100(ws) { let n = 0; const t = todayStr(), per = []; for (let i = 0; i < 7; i++) { const d = addDays(ws, i), v = d <= t ? sumPts(dayPoints100(d)) : null; per.push(v); n += v || 0; } return { n, per }; }
+function medal100(n) { const k = ["bronze", "silver", "gold"].find(x => n < MED100[x]), left = 6 - ((dow(todayStr()) + 6) % 7); return { k, txt: k ? `${(MED100[k] - n).toLocaleString()} to go for ${TIERS[k].name}${left ? ", " + left + " day" + (left === 1 ? "" : "s") + " left" : ", last day"}` : "Gold is locked." }; }
+function medalLine100HTML() {
+  const w = weekPts100(weekStart(todayStr())), m = medal100(w.n);
+  return `<button class="card line-card" data-act="sheet" data-k="trophies">${medalSVG(m.k || "gold", 30)}<span style="flex:1;min-width:0"><b>This week: ${w.n.toLocaleString()} points</b><small>${m.txt}</small><i class="line-bar"><i style="width:${Math.min(100, Math.round(w.n / MED100.gold * 100))}%"></i></i></span><span class="scr-go">›</span></button>`;
+}
+/* ---- Score tab ---- */
+function monthCard100HTML(list, sz) {
+  const t = todayStr(), m = (t < sz.start ? sz.start : t > sz.end ? sz.end : t).slice(0, 7), nm = MONTH_NAME(m), r = list.map(p => Object.assign({ p }, month100(daysOf(p), m, sz))).sort((a, b) => b.score - a.score), top = Math.max(1, r[0].score), early = !r.some(x => x.offFrom), sp = badges100(sz), nowM = t >= sz.start, name = p => esc(p.id === PID ? myName() : p.name);
+  const lead = r.length > 1 && r[0].score !== r[1].score ? `${name(r[0].p)} leads by ${(r[0].score - r[1].score).toLocaleString()}.` : "All tied up.";
+  const ifn = r.slice().sort((a, b) => b.now - a.now);
+  return `<div class="card"><div class="row between" style="align-items:center"><h2 class="brand" style="margin:0">${nm}</h2><span class="small muted">${t > sz.end ? "Final" : t < sz.start ? "Starts " + fmtShort(sz.start) : "Day " + r[0].day + " of " + r[0].of}</span></div><div class="small muted" style="margin:2px 0 8px">${lead} Best month takes the gold badge.</div>
+  ${r.map(x => `<div class="m100"><span class="row between"><b><i class="dot" style="background:${esc(x.p.accent || "#ff8200")}"></i>${name(x.p)}</b><em>${x.score.toLocaleString()}</em></span><i class="line-bar"><i style="width:${Math.round(x.score / top * 100)}%;background:${esc(x.p.accent || "#ff8200")}"></i></i></div>`).join("")}
+  <div class="banner info" style="margin-top:10px"><b>The mulligan</b>${early ? `When ${nm} closes, everybody's worst 7 days in a row come off. Sick week, travel week, it's gone.` : `If ${nm} ended today: ${ifn.map(x => name(x.p) + " " + x.now.toLocaleString()).join(", ")}.<br>${r.map(x => x.offFrom ? `${name(x.p)} would drop ${fmtShort(x.offFrom)} to ${fmtShort(x.offTo)} (${x.off.toLocaleString()} points)` : "").filter(Boolean).join(". ")}.`}</div>
+  <div class="tr-slots" style="margin-top:12px">${months100(sz).map(k => badgeSlot(MONTH_BADGE, "Golden Game Shape Badge", MONTH_NAME(k), sp[k] ? sp[k].map(id => name(list.find(p => p.id === id) || { id, name: id })).join(" + ") : k === m ? (nowM ? "Up for grabs" : "Starts Monday") : k < m ? "Counting" : "Coming", !!sp[k])).join("")}</div></div>`;
+}
+function weekCard100HTML() {
+  const w = weekPts100(weekStart(todayStr())), m = medal100(w.n);
+  return `<div class="card"><div class="row between" style="align-items:center"><h2 class="brand" style="margin:0">This week's medal</h2><b class="brand">${w.n.toLocaleString()}</b></div><div class="small muted" style="margin-top:2px">${m.txt}${/\.$/.test(m.txt) ? "" : "."} Worth 0 points, all bragging.</div>
+  <div class="mladder">${["bronze", "silver", "gold"].map(k => `<div class="ms ${w.n >= MED100[k] ? "got" : ""} ${k === m.k ? "next" : ""}">${medalSVG(k, 36)}<b>${TIERS[k].name}</b><small>${w.n >= MED100[k] ? "locked ✓" : MED100[k].toLocaleString() + "+"}</small></div>`).join("")}</div>
+  <div class="wkdots">${w.per.map((v, i) => `<span class="${v == null ? "" : v >= 200 ? "h5" : v >= 150 ? "h4" : v >= 80 ? "h3" : v ? "h2" : ""}">${"MTWTFSS"[i]}${v == null ? "" : "<br>" + v}</span>`).join("")}</div>
+  <button class="btn block" style="margin-top:12px" data-act="sheet" data-k="trophies">🏆 Trophy room</button></div>`;
+}
+function season100HTML() {
+  const { sz, pre, list } = standingsList(), t = todayStr(), test = testRun(), left = between(t, sz.end), days = Math.max(1, Math.min(between(sz.start, t), between(sz.start, sz.end)) + 1);
+  const cards = list.map((p, i) => {
+    const td = p.today && p.today.date === t ? p.today : null, open = UI.sbOpen === p.id, k = p.tot || {}, ac = esc(p.accent || "#ff8200"), mo = month100(daysOf(p), (t > sz.end ? sz.end : t < sz.start ? sz.start : t).slice(0, 7), sz);
+    const bar = (n, v, max) => `<div class="small" style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:92px">${n}</span><span style="flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden"><span style="display:block;height:100%;width:${Math.min(100, Math.round(v / (max * days) * 100))}%;background:${ac}"></span></span><b style="width:42px;text-align:right">${Math.min(100, Math.round(v / (max * days) * 100))}%</b></div>`;
+    return `<div class="card" style="border-left:5px solid ${ac}"><button data-act="sbOpen" data-id="${esc(p.id)}" style="display:block;width:100%;text-align:left"><div class="row between"><span style="font-size:18px"><b>${["1st", "2nd", "3rd"][i] || (i + 1) + "th"}</b> <i class="dot100" style="background:${ac}"></i><b>${esc(p.name)}</b></span><span style="text-align:right"><b class="brand" style="font-size:26px">${(p.points || 0).toLocaleString()}</b><div class="small muted" style="margin-top:-4px">${test ? "test points" : "season points"}</div></span></div>
+      ${test ? `<div class="small muted" style="margin-top:8px">Today: <b>${td ? td.pts : 0}</b>${td ? "" : " • hasn't opened it today"}</div>` : `<div class="grid3" style="margin-top:10px"><div class="tile"><div class="k">Today</div><div class="v" style="font-size:20px">${td ? td.pts : 0}</div></div><div class="tile"><div class="k">This week</div><div class="v" style="font-size:20px">${p.id === PID || (p.today && weekStart(p.today.date) === weekStart(t)) ? p.weekPts || 0 : 0}</div></div><div class="tile"><div class="k">${MONTH_NAME(mo.m)}</div><div class="v" style="font-size:20px">${mo.score.toLocaleString()}</div></div></div>
+      <div class="row between" style="margin-top:10px;align-items:center">${medalsInline(medalCounts(p.weeks), 22)}</div><div class="small muted" style="margin-top:8px">${open ? "Tap to close" : "Tap to see where the points come from"}${td ? "" : " • hasn't opened it today"}</div>`}</button>
+      ${open && !test ? `<div style="margin-top:10px"><div class="small muted">Share of every point you could have had this season</div>${bar("Workout", k.workout || 0, 60)}${bar("Cardio", (k.court || 0) + (k.run || 0), 50)}${bar("Water", k.water || 0, 50)}${bar("All In", k.bonus || 0, 50)}${bar("Reading", k.read || 0, 35)}${bar("Sleep", k.sleep || 0, 25)}${bar("Protein", k.protein || 0, 15)}${bar("Affirmations", k.affirm || 0, 15)}<div class="small muted">${p.allInDays || 0} All In day${p.allInDays === 1 ? "" : "s"} • ${p.miles || 0} miles run</div></div>` : ""}
+      <button class="btn sm block" style="margin-top:10px" data-act="sheet" data-k="player" data-a="${esc(p.id)}">👀 See ${p.id === PID ? "my" : esc(p.name) + "'s"} day</button></div>`;
+  }).join("");
+  return `<div class="card"><h2 class="brand" style="margin:0">${test ? "Test run" : "Season " + sz.n}</h2><div class="row between" style="margin:6px 0 0;gap:8px;align-items:center"><div class="small muted">${test ? "Nothing counts. Season " + sz.n + " starts Monday at 0." : pre ? "Starts " + fmtD(sz.start) : left < 0 ? "Season over" : left === 0 ? "Ends tonight" : "Ends " + fmtD(sz.end) + " • " + left + " day" + (left === 1 ? "" : "s") + " left"}</div>${livePill()}</div>${LIVE.feed.length ? `<div class="rv-feed">${LIVE.feed.slice(0, 4).map(f => `<div><b style="color:${esc(f.accent || "#ff8200")}">${esc(f.name)}</b> ${esc(f.msg)}${f.pts ? ` <b>+${f.pts}</b>` : ""}<span class="ago" data-at="${f.at}">${agoTxt(f.at)}</span></div>`).join("")}</div>` : ""}<button class="btn primary block" style="margin-top:12px" data-act="sheet" data-k="rules">How the score works</button>${SB.prize && SB.prize !== DEFAULT_PRIZE ? `<div class="banner info" style="margin-top:12px"><b>The prize</b>${esc(SB.prize)}. Most points on ${fmtD(sz.end)} wins.</div>` : ""}${R().adminPin && !PERSON ? `<button class="btn sm block" style="margin-top:10px" data-act="prizeEdit">Set a prize</button>` : ""}</div>`
+    + (test ? "" : monthCard100HTML(list, sz)) + cards + (test ? "" : weekCard100HTML()) + season1CardHTML();
+}
+/* ---- the rules, in one page. Also Nick's tour. ---- */
+const row100 = (a, b, c) => `<div class="row between small" style="padding:8px 0;border-bottom:1px solid var(--line);gap:10px"><span><b>${a}</b>${c ? `<div class="muted" style="font-size:12px">${c}</div>` : ""}</span><b class="brand">${b}</b></div>`;
+function pts100HTML() {
+  const team = !(PERSON && PERSON.noTeam);
+  return row100("Workout", 60, "The 15-min version is 30. On an easy day, the walk or stretch counts.")
+    + row100("Cardio", 50, "Run or bike, 10 points a mile, up to 5 miles." + (team ? " Or practice or a game you played: 50. One or the other, they don't stack. Went but didn't play: 30." : " For the guys on the team, practice or a game is their 50 for the day. It doesn't stack with miles.")) + row100("Water", 50, "50 oz: 15. 70 oz: 30. 100 oz: 50.") + row100("All In", 50, "All five in one day: 6 to 9 hours of sleep, 50 oz of water, a workout, 50 g of protein, 10 minutes of reading.")
+    + row100("Reading", 35, "1 point a minute, up to 35.") + row100("Sleep", 25, "7 hours: 25. 6 or 8: 20. 9 and up: 15. 5: 5.") + row100("Protein", 15, "50 g: 5. 100 g: 10. 125 g: 15.") + row100("Affirmations", 15, "Read them, check them off.") + `<div class="row between" style="padding:10px 0 0"><b>A perfect day</b><b class="brand" style="font-size:20px">${PERFECT}</b></div>`;
+}
+function month100TxtHTML() { return `<ul class="list small"><li>Points add up all month.</li><li><b>The mulligan:</b> when the month closes, your worst 7 days in a row come off. Everybody gets one every month.</li><li>So one bad week can't sink you. A whole bad month can.</li><li>Most points in the month takes the Golden Game Shape Badge. If it's tied, they all get it. Trophies and weekly medals don't decide it.</li></ul>`; }
+function rules100HTML() {
+  const sz = seasonOf(todayStr(), "bro");
+  return `${sheetTitle("How the score works")}${todayStr() < S2_START ? `<div class="banner info" style="margin-bottom:12px"><b>${testRun() ? "Test run" : "New points start tomorrow"}</b>${testRun() ? "Nothing counts until Monday, January 4." : "Today still counts the old way. This weekend is a test run. It counts for real from Monday, January 4."}</div>` : ""}<div class="rb"><details open><summary>1. Every day: up to ${PERFECT} points</summary>${pts100HTML()}</details>
+  <details open><summary>2. Every month: one mulligan</summary>${month100TxtHTML()}</details>
+  <details open><summary>3. The season</summary><div class="small">${fmtD(sz.start)} to ${fmtD(sz.end)}. All three months added together. Most points wins.</div></details>
+  <details open><summary>4. Medals, the gold badge and trophies</summary><div class="small" style="margin-bottom:10px">Worth 0 points. They're for bragging, and you keep them in your trophy room. Every Mon to Sun week ends in a medal:</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${["gold", "silver", "bronze"].map(k => `<div class="tile" style="text-align:center;padding:12px 6px">${medalSVG(k, 50)}<div style="font-weight:900">${TIERS[k].name}</div><div class="small muted">${MED100[k].toLocaleString()}+</div></div>`).join("")}</div><button class="btn block" style="margin-top:10px" data-act="sheet" data-k="trophies">🏆 Open the trophy room</button></details>
+  <details><summary>5. Fair play</summary><ul class="list small"><li>Log it the day it happens.</li><li>Every line has a top, so nobody wins by piling on one thing.</li><li>Buying or finishing a book doesn't earn points. Reading minutes do.</li></ul></details></div>`;
+}
+function tour100Pages() {
+  const sz = seasonOf(todayStr(), "bro"), p = (e, h, sub, b) => `<div class="show-hd"><div class="eyebrow">${e}</div><h2>${h}</h2><div class="muted">${sub}</div></div>${b}`;
+  return [p("Season " + sz.n, "One league", fmtD(sz.start) + " to " + fmtD(sz.end) + ". Brett, Mark, Will, and Nick.", `<div style="text-align:center;margin:10px 0"><img src="${MONTH_BADGE}" alt="Golden Game Shape Badge" style="width:120px;height:120px"></div><div class="small" style="text-align:center">Open the app, check your boxes, stack your points.</div>`),
+    p("Every day", "Up to " + PERFECT + " points", "Same points for everybody.", pts100HTML()), p("Every month", "One mulligan", "Your worst 7 days in a row come off.", month100TxtHTML()),
+    p("Bragging rights", "The trophy room", "Medals, a gold badge every month and 12 trophies. Worth 0 points.", `<div class="rm" style="margin:0;border-radius:18px"><div class="rm-shelf"><div class="rm-items">${TROPHIES.slice(0, 3).map(([id]) => `<div class="rm-it on">${trophySVG(id, 92, true)}</div>`).join("")}</div><i class="rm-plank"></i></div><div class="rm-tags">${TROPHIES.slice(0, 3).map(([, n]) => `<div class="on"><b>${n}</b></div>`).join("")}</div></div>`)];
+}
+/* ---- one league: who's in it, and the new season notice ---- */
+const ROSTER = [["brett", "Brett", "#ff8200"], ["mark", "Mark", "#4cc9f0"], ["will", "Will", "#3ecf7a"], ["nick", "Nick", "#a06bff"]];
+const rosterName = id => (ROSTER.find(r => r[0] === id) || [0, id])[1];
+/* Everybody is on the board from day one, even before their app updates. Mark and Nick picked the same blue, so Nick shows purple here. */
+function withRoster(list) {
+  const out = list.concat(ROSTER.filter(r => !list.some(p => p.id === r[0])).map(([id, name, accent]) => ({ id, name, accent, points: 0, tot: {}, days: {}, weeks: {}, weekPts: 0, today: null, ghost: true })));
+  const mk = out.find(p => p.id === "mark"); return out.map(p => p.id === "nick" && mk && String(p.accent).toLowerCase() === String(mk.accent).toLowerCase() ? Object.assign({}, p, { accent: "#a06bff" }) : p);
+}
+function season1CardHTML() {
+  if (isNick || todayStr() < NEW_FROM || seasonOf(todayStr(), "bro").id !== "S2") return ""; if (!ROOM.s1) { loadRoom(); return ""; }
+  const l = (ROOM.s1.standings || []).slice().sort((a, b) => b.points - a.points); if (!l.length) return "";
+  return `<div class="card"><h2 class="brand" style="margin:0">Season 1 final</h2><div class="small muted" style="margin:2px 0 6px">Nov 30 to Jan 1, old points</div><button class="btn block" style="margin:0 0 8px" data-act="champReplay">🏆 ${CHAMP_NAME} wins Season 1</button>${l.map((p, i) => `<div class="row between" style="padding:8px 0;border-top:1px solid var(--line)"><span><b style="display:inline-block;width:22px">${i + 1}</b><i class="dot100" style="background:${esc(p.accent || "#ff8200")}"></i>${esc(p.name)}</span><b class="brand">${(p.points || 0).toLocaleString()}</b></div>`).join("")}</div>`;
+}
+function newSeasonLine() {
+  const t = todayStr(); if (t >= S2_START) return ""; const n = between(t, S2_START);
+  return `<button class="card line-card s2-line" data-act="sheet" data-k="s2walk"><img src="${MONTH_BADGE}" alt=""><span style="flex:1;min-width:0"><b>${testRun() ? "Test run. Nothing counts yet" : "New season Monday, Jan 4"}</b><small>${testRun() ? "Season 2 starts " + (n === 1 ? "tomorrow" : "Monday") + " at 0." : "New points start tomorrow as a test run."} Tap for what's new.</small></span><span class="scr-go">›</span></button>`;
+}
+function season2HTML() {
+  const pre = todayStr() < S2_START, li = (a, b) => `<li><b>${a}</b> ${b}</li>`;
+  return `<div class="rm s2"><div class="rm-beams"><i></i><i></i><i></i></div><div class="rm-sign">SEASON 2</div><div class="rm-sub">${pre ? "Starts" : "Started"} Monday, January 4</div><div class="rm-stage on"><div class="rm-badge"><img src="${MONTH_BADGE}" alt="Golden Game Shape Badge"></div><div class="rm-ped"><b>One league</b><small>Brett, Mark, Will, and Nick</small></div></div></div>
+  <div class="card" style="margin-top:12px"><ul class="list">${li("Everybody starts at 0.", "Season 2 is January, February and March.")}${!pre ? "" : testRun() ? li("This weekend is a test run.", "Log like normal and try it out. Everything goes back to 0 Monday.") : (isNick ? "" : li("Mark Lasitter wins Season 1.", "It closes tonight. The old points count through today.")) + li("Saturday and Sunday are a test run.", "Try the new points. Nothing counts until Monday.")}${li("A perfect day is 300.", "Same boxes, new points. They're listed below.")}${li("Bad week? It's forgiven.", "When a month closes, your worst 7 days in a row come off. Everybody gets that every month.")}${li("One Golden Game Shape Badge a month.", "Most points that month wins it. Your trophies and weekly medals are kept, but they don't decide it.")}${li("There's a trophy room.", "12 trophies to chase. Tap More, then Trophy room.")}</ul></div>
+  <div class="card"><h2 class="brand" style="margin:0 0 4px">Every day${!pre ? "" : testRun() ? ", starting now" : ", starting tomorrow"}</h2>${pts100HTML()}</div>`;
+}
+
+/* ============ Season 2 kickoff (Brett, Jan 1, 2027): the Season 1 winner first, then a from-zero walkthrough. Once each. ============ */
+const CHAMP_ID = "mark";
+/* The winner show is for the crew only: a first-time visitor on the main link never gets it (Brett, Jan 1). */
+const S2_CREW = ["brett", "mark", "will", "nick"];
+const s2Due = () => S2_CREW.includes(PID) && (!!PERSON || !window.__GS_ASK) && !S.meta.s2intro && todayStr() <= "2027-01-31";
+/* Music for the show and the walkthrough: Brett's song "New Year New Me", cut so the hook hits as the name lands.
+   It plays on the first open only (S.meta.s2music). Replays are silent (Brett, Jan 1). */
+const SND = { a: null, on: false, muted: false, t: 0 };
+function sndEl() { if (!SND.a) { SND.a = new Audio("/season2-song.m4a"); SND.a.loop = true; SND.a.preload = "auto"; } return SND.a; }
+function sndPlay() { const p = sndEl().play(); if (p) p.catch(() => {}); }
+function sndUnlock() { sndEl().muted = true; sndPlay(); }   // called inside a tap, so the song may start a moment later
+function sndStart() { const a = sndEl(); clearTimeout(SND.t); SND.on = true; try { a.currentTime = 0; } catch (e) {} a.volume = 1; a.muted = SND.muted; sndPlay(); sndPaint(); }
+function sndStop() { const a = SND.a; if (!a) return; SND.on = false; clearTimeout(SND.t); let v = 1; const down = () => { if (SND.on) return; v -= .12; if (v <= 0) { a.pause(); return; } a.volume = v; SND.t = setTimeout(down, 45); }; down(); }
+const sndIco = () => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>${SND.muted ? '<path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/>' : '<path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/>'}</svg>`;
+const sndLabel = () => SND.muted ? "Turn the music on" : "Turn the music off";
+function sndPaint() { document.querySelectorAll("[data-snd]").forEach(b => { b.innerHTML = sndIco(); b.setAttribute("aria-label", sndLabel()); }); }
+function sndToggle() { SND.muted = !SND.muted; const a = sndEl(); a.muted = SND.muted; if (!SND.muted && a.paused) { SND.on = true; a.volume = 1; sndPlay(); } sndPaint(); }
+document.addEventListener("visibilitychange", () => { if (!SND.a) return; if (document.hidden) SND.a.pause(); else if (SND.on) sndPlay(); });
+/* iPhones will not play sound until somebody taps, so on open the show waits for one tap. */
+function champGate(done) {
+  document.querySelectorAll(".champ").forEach(e => e.remove());
+  UI.s2busy = true; sndEl();
+  const w = document.createElement("div"); w.className = "champ ch-gate"; w.setAttribute("role", "dialog"); w.setAttribute("aria-label", "Season 1 results");
+  w.innerHTML = `<div class="ch-rays"></div><div class="ch-in"><div class="ch-s1">SEASON 1</div><div class="ch-ey">The results are in</div><button class="ch-go ch-open">Tap to see who won</button><button class="ch-mute">Watch with no sound</button></div>`;
+  let gone = false;
+  w.onclick = e => { e.stopPropagation(); if (gone) return; gone = true; SND.muted = !!e.target.closest(".ch-mute"); window.__tapGuard = Date.now() + 350; champShow(done, true); };
+  document.body.appendChild(w);
+}
+function champIntro(done) { if (S.meta.s2music) champShow(done); else if (navigator.userActivation && navigator.userActivation.isActive) champShow(done, true); else champGate(done); }
+function s2Walk(replay) { UI.tourMode = "s2"; UI.tourReplay = !!replay; UI.tourPage = 0; openSheet("tour"); }
+function maybeS2Intro() { if (!s2Due() || S.meta.tourSeen !== TOUR_V) return false; champIntro(() => s2Walk()); return true; }
+function champCupSVG() {
+  return `<svg class="ch-svg" viewBox="0 0 200 216" aria-hidden="true"><defs><linearGradient id="chG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset=".35" stop-color="#ffd75e"/><stop offset=".72" stop-color="#d89613"/><stop offset="1" stop-color="#ffe9a0"/></linearGradient></defs><path d="M54 28H22c-1 36 14 59 44 63l5-15c-21-3-33-16-34-33h17zM146 28h32c1 36-14 59-44 63l-5-15c21-3 33-16 34-33h-17z" fill="url(#chG)"/><path d="M50 16h100v44c0 36-20 60-50 67-30-7-50-31-50-67z" fill="url(#chG)"/><rect x="43" y="8" width="114" height="15" rx="7" fill="url(#chG)"/><path d="M87 124h26l5 33H82zM68 155h64l7 18H61z" fill="url(#chG)"/><rect x="50" y="172" width="100" height="38" rx="7" fill="#0b4423" stroke="#d89613" stroke-width="3"/><text x="100" y="197" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="16" letter-spacing="1.5" fill="#ffd75e">SEASON 1</text><path d="M100 39l9.6 19.4 21.4 3.1-15.5 15.1 3.7 21.4L100 87.9 80.8 98l3.7-21.4L69 61.5l21.4-3.1z" fill="#fff8dc" stroke="#a86f06" stroke-width="2.5"/><path d="M63 28c1 33 9 58 24 76" stroke="#fff" stroke-opacity=".55" stroke-width="7" fill="none" stroke-linecap="round"/></svg>`;
+}
+function champCrownSVG() { return `<svg viewBox="0 0 100 70" aria-hidden="true"><path d="M8 56L3 14l25 20L50 4l22 30 25-20-5 42z" fill="#ffd75e" stroke="#a86f06" stroke-width="4" stroke-linejoin="round"/><rect x="9" y="57" width="82" height="10" rx="4" fill="#ffe9a0" stroke="#a86f06" stroke-width="3"/><circle cx="3" cy="14" r="5" fill="#fff4c2"/><circle cx="50" cy="5" r="5" fill="#fff4c2"/><circle cx="97" cy="14" r="5" fill="#fff4c2"/><circle cx="50" cy="44" r="6" fill="#ff8200" stroke="#a86f06" stroke-width="2"/></svg>`; }
+/* Fireworks and confetti, worked out from the time alone, so any moment can be drawn again. */
+function champFx(cv) {
+  const ctx = cv.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1), W = cv.clientWidth || innerWidth, H = cv.clientHeight || innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const rnd = i => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
+  const COLS = ["#ffd75e", "#ff8200", "#fff6cf", "#3ecf7a", "#4cc9f0"], FIRST = [2.3, 2.8, 3.35, 3.9, 4.55, 5.2, 5.9];
+  const when = k => k < FIRST.length ? FIRST[k] : 5.9 + (k - FIRST.length + 1) * 1.05;
+  return t => {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineCap = "round";
+    for (let k = 0; k < 600; k++) {
+      const t0 = when(k), dt = t - t0; if (dt < -.55) break; if (dt > 1.7) continue;
+      const x = W * (.14 + .72 * rnd(k * 7 + 1)), y = H * (.08 + .3 * rnd(k * 7 + 2)), col = COLS[k % COLS.length];
+      if (dt < 0) { const f = 1 + dt / .55, yy = H + 10 - (H + 10 - y) * (1 - (1 - f) * (1 - f)); ctx.globalAlpha = .9; ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x, yy + 20); ctx.stroke(); continue; }
+      const al = 1 - dt / 1.5; if (al <= 0) continue;
+      for (let i = 0; i < 56; i++) {
+        const a = i / 56 * 6.2832 + rnd(k * 101 + i) * .3, v = (150 + 230 * rnd(k * 211 + i)) * Math.min(1.2, W / 390);
+        const pos = d => { const e = (1 - Math.exp(-2.4 * d)) / 2.4; return [x + Math.cos(a) * v * e, y + Math.sin(a) * v * e + 60 * d * d]; };
+        const [px, py] = pos(dt), [qx, qy] = pos(Math.max(0, dt - .07));
+        ctx.globalAlpha = al; ctx.strokeStyle = i % 6 ? col : "#fff"; ctx.lineWidth = 2.6 * al + .6; ctx.beginPath(); ctx.moveTo(qx, qy); ctx.lineTo(px, py); ctx.stroke();
+      }
+    }
+    const tc = t - 2.4;
+    if (tc > 0) for (let i = 0; i < 120; i++) {
+      const d = tc - rnd(i + 900) * 1.6; if (d < 0) continue;
+      const y = ((95 + 120 * rnd(i + 1200)) * d) % (H + 60) - 30, x = rnd(i + 1500) * W + Math.sin(d * (1.4 + 2 * rnd(i + 1800)) + i) * 22, cw = 5 + 5 * rnd(i + 2400);
+      ctx.save(); ctx.translate(x, y); ctx.rotate(d * (1.5 + 4 * rnd(i + 2100)) + i); ctx.globalAlpha = .92; ctx.fillStyle = COLS[i % COLS.length]; ctx.fillRect(-cw / 2, -3, cw, 1.5 + 5 * Math.abs(Math.cos(d * 5 + i))); ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+  };
+}
+function champShow(done, music) {
+  document.querySelectorAll(".champ").forEach(e => e.remove());
+  UI.s2busy = true;
+  const me = PID === CHAMP_ID, letters = (txt, at, head) => txt.split("").map((c, i) => `<i style="animation-delay:${(at + i * .07).toFixed(2)}s">${c}${i === 0 && head ? head : ""}</i>`).join("");
+  const w = document.createElement("div"); w.className = "champ"; w.setAttribute("role", "dialog"); w.setAttribute("aria-label", "Season 1 winner: Mark Lasitter");
+  w.innerHTML = `<div class="ch-beams"><i></i><i></i><i></i></div><div class="ch-rays"></div><canvas class="ch-fx" aria-hidden="true"></canvas><div class="ch-flash"></div>
+    <div class="ch-in">
+      <div class="ch-s1">SEASON 1</div><div class="ch-ey">${me ? "You won it" : "We have a winner"}</div>
+      <div class="ch-cup">${champCupSVG()}<s style="left:4%;top:12%;animation-delay:2.3s"></s><s style="right:2%;top:30%;animation-delay:2.9s"></s><s style="left:16%;top:62%;animation-delay:3.5s"></s><s style="right:14%;top:-4%;animation-delay:4.1s"></s></div>
+      <div class="ch-ribbon">CHAMPION</div>
+      <div class="ch-name"><div class="ch-first">${letters("MARK", 2.45, `<span class="ch-crown">${champCrownSVG()}</span>`)}</div><div class="ch-last">${letters("LASITTER", 2.75)}</div></div>
+      <div class="ch-pts off"><b class="ch-num">0</b> <small>points${todayStr() < NEW_FROM ? " and counting" : ""}</small></div>
+      <div class="ch-line">${me ? "You're the first-ever Game Shape champion.<br>The first-ever Game Shape merch&nbsp;is&nbsp;yours." : "The first-ever Game Shape champion.<br>The first-ever Game Shape merch&nbsp;is&nbsp;his."}</div>
+      <button class="ch-go">${done ? "Next: Season 2" : "Done"}</button>
+    </div>${music ? `<button class="snd" data-snd aria-label="${sndLabel()}">${sndIco()}</button>` : ""}`;
+  document.body.appendChild(w);
+  if (music) { S.meta.s2music = 1; save(); sndStart(); w.querySelector(".snd").onclick = e => { e.stopPropagation(); sndToggle(); }; }
+  let total = 0; const pts = w.querySelector(".ch-pts"), num = w.querySelector(".ch-num");
+  const setTotal = d => { const m = ((d && d.standings) || []).find(p => p.id === CHAMP_ID); if (m && m.points) { total = m.points; pts.classList.remove("off"); } };
+  setTotal(ROOM.s1);
+  if (/^https?:$/.test(location.protocol)) fetch("/.netlify/functions/scoreboard?season=S1", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(d => { if (d && d.standings) { ROOM.s1 = d; setTotal(d); } }).catch(() => {});
+  const draw = champFx(w.querySelector("canvas"));
+  w.__frame = t => { draw(t); const k = Math.max(0, Math.min(1, (t - 3.6) / 1.6)); const v = Math.round(total * (1 - Math.pow(1 - k, 3))).toLocaleString(); if (num.textContent !== v) num.textContent = v; };
+  const t0 = performance.now(); let raf = 0;
+  const loop = now => { if (!w.isConnected) return; w.__frame(Math.max(0, (now - t0) / 1000)); raf = requestAnimationFrame(loop); };
+  raf = requestAnimationFrame(loop);
+  try { navigator.vibrate && navigator.vibrate([60, 90, 60, 90, 200]); } catch (e) {}
+  let gone = false;
+  w.querySelector(".ch-go").onclick = e => { e.stopPropagation(); if (gone) return; gone = true; cancelAnimationFrame(raf); if (!done) sndStop(); window.__tapGuard = Date.now() + 350; w.classList.add("out"); setTimeout(() => { w.remove(); if (done) done(); else UI.s2busy = false; }, 350); };
+}
+/* The walkthrough: written for somebody who has never opened the app. Nick gets the same one, then his 3 questions. */
+function s2Pages() {
+  const t = todayStr(), team = !(PERSON && PERSON.noTeam);
+  const hd = (h, sub) => `<div class="show-hd"><div class="eyebrow">Season 2</div><h2>${h}</h2><div class="muted">${sub}</div></div>`;
+  const ico = k => { if (k === "more") return `<b style="font-size:18px">⠿</b>`; const e = document.querySelector('#tabbar [data-tab="' + k + '"] svg'); return e ? e.outerHTML : tabIco(k); };
+  const tab = (k, n, rows) => `<div class="at-tab"><div class="at-hd"><span class="at-ico">${ico(k)}</span><b>${n}</b></div>${rows.map(([a, b]) => `<div class="at-row"><span>${a}</span>${b ? `<em>${b}</em>` : ""}</div>`).join("")}</div>`;
+  const step = (b, s) => `<div class="climb-step"><b>${b}</b><span>${s}</span></div>`, down = `<div class="climb-arrow">▼</div>`;
+  const when = (t < NEW_FROM ? [isNick ? ["Today", "Get set up and look around."] : ["Today, Friday", "Last day of Season 1. Old points, log like always."], ["Saturday and Sunday", "Test run on the new points. Nothing counts."], ["Monday, January 4", "It counts. Everybody starts at 0."]]
+    : t < S2_START ? [["This weekend", "Test run on the new points. Nothing counts."], ["Monday, January 4", "It counts. Everybody starts at 0."]] : [["Season 2 is on", "Log it the day it happens."]]);
+  const path = `<div class="climb">${when.map(([a, b]) => step(a, b)).join(down)}</div>`;
+  const medals = `<div style="display:flex;gap:14px;justify-content:center;margin-top:8px">${["gold", "silver", "bronze"].map(k => `<div style="text-align:center">${medalSVG(k, 40)}<div class="small"><b>${MED100[k].toLocaleString()}+</b></div></div>`).join("")}</div>`;
+  const cups = `<div class="rm" style="margin:0;border-radius:18px"><div class="rm-shelf"><div class="rm-items">${TROPHIES.slice(0, 3).map(([id]) => `<div class="rm-it on">${trophySVG(id, 92, true)}</div>`).join("")}</div><i class="rm-plank"></i></div><div class="rm-tags">${TROPHIES.slice(0, 3).map(([, n]) => `<div class="on"><b>${n}</b></div>`).join("")}</div><div class="rm-champ"><small>Season 1 winner</small><b>Mark Lasitter</b></div></div>`;
+  return [
+    hd("One league now", "Brett, Mark, Will, and Nick.") + `<div style="text-align:center;margin:0 0 12px"><img src="${MONTH_BADGE}" alt="Golden Game Shape Badge" style="width:96px;height:96px"></div>` + path + `<div class="small" style="text-align:center;margin-top:10px">Season 2 is January, February and March. Most points wins it.</div>`,
+    hd("A perfect day is 300", "Same points for all four of you.") + pts100HTML(),
+    hd("Log it on Today", "Open the app and scroll to Today's scorecard.") + tab("today", "Today's scorecard", [["Sleep", "Tap your hours"], ["Water", "+8, +16, +20, 100"], ["Workout", "Full or 15-min"], ["Run or bike", "Miles, then Add"]].concat(team ? [["Practice or a game", "Tap it that day"]] : []).concat([["Protein", "+10, +20, +35 g"], ["Reading", "+10, +20, +35 min"], ["Affirmations", "Read, then check"]])) + `<div class="small muted">Your points add up at the top and reach the crew board on their own.</div>`,
+    hd("Train and Fuel", "Your workout and your food.") + tab("train", "Train", [["Pick where you're training today", ""], ["Tap Start workout, then tap each set", ""], ["Short on time? Tap 15 min", ""], ["Something hurts? Swap the move", ""]]) + tab("fuel", "Fuel", [["Buttons for water and protein", ""], ["Meal ideas from breakfast to dinner", ""], ["+ Add puts a meal in your Walmart cart", ""]]),
+    hd("Reads and Recover", "Your head and your body.") + tab("reads", "Reads", [["Pick a book and tap Start reading", ""], ["Log your minutes", "1 point each"]]) + tab("recover", "Recover", [["Log sleep by hours, or bed and wake times", ""], ["Wind-down and affirmations", ""], ["Care for calves, back and more", ""]]),
+    hd("Score is the race", "Live. Everybody sees it.") + tab("progress", "Score", [["Head to head: Day, Week, Month, Season", ""], ["See anybody's day, box by box", ""], ["How the score works", ""]]) + tab("more", "More, top right", [["Trophy room", ""], ["Settings and your schedule", ""], ["Suggestions and feedback", ""]]),
+    hd("How you win", "Week, month, season.") + `<div class="climb">` + step("Every week, Monday to Sunday", "Your total earns a medal. Bragging only." + medals) + down + `<div class="climb-step gold"><b>Every month</b><span>Most points takes the Golden Game Shape Badge. Your worst 7 days in a row come off first. Ties share it.</span></div>` + down + step("The season", "Your three months added up. Most points wins.") + `</div>`,
+    hd("The trophy room", "12 trophies to chase. Worth 0 points.") + cups + `<div class="small muted" style="margin-top:10px">Two rules: log it the day it happens, and books you buy or finish don't score. Reading minutes do.</div>`
+  ];
+}
+
 /* ---------------------------- SEASON STANDINGS UI ---------------------------- */
 const CAT_LABEL = [["workout", "Workouts"], ["water", "Water"], ["run", "Cardio"], ["read", "Reading"], ["sleep", "Sleep"], ["court", "Basketball"], ["protein", "Protein"], ["bonus", "All In bonus"], ["books", "Books"], ["badges", "Badges"]];
 function rulebookHTML() {
+  return rules100HTML();   // the new rules, for everybody. Before Monday they say so at the top
   const sz = seasonOf(todayStr()), st = todayStr() >= sz.start ? seasonStats(sz) : seasonStats({ id: "PRE", n: 0, start: todayStr(), end: todayStr() });
   const row = (a, b, c) => `<div class="row between small" style="padding:7px 0;border-bottom:1px solid var(--line)"><span>${a}${c ? `<div class="muted" style="font-size:12px">${c}</div>` : ""}</span><b class="brand">${b}</b></div>`;
   const perfect = PTS.workout + PTS.practice + WATER_TOP + PTS.readCap + PTS.sleepBest + PTS.proteinTop + PTS.allIn;
   const q = UI.rq || {}, qs = [["What's worth the most on a normal day?", ["Reading", "Hitting your water goal", "Affirmations"], 1], ["What wins the monthly Golden Tropics Badge (+300)?", ["Most points that month", "Best weekly medal record that month", "Most miles run"], 1], ["You run 3 miles today. Points?", ["10", "30", "50"], 1]];
   return `${sheetTitle("How to win Season " + sz.n)}<div class="rb">
-  <div class="card" style="text-align:center;background:var(--card2)"><div class="eyebrow">The prize</div><h2 style="margin:6px 0">The first-ever Game Shape merch</h2><div>Matching Game Shape T-shirt and beanie. One winner.</div><div class="small muted" style="margin-top:6px">Season ${sz.n}: ${fmtD(sz.start)} to ${fmtD(sz.end)}. Most points wins.</div></div>
+  <div class="card" style="text-align:center;background:var(--card2)"><div class="eyebrow">The prize</div><h2 style="margin:6px 0">The first-ever Game Shape merch</h2><div>One winner.</div><div class="small muted" style="margin-top:6px">Season ${sz.n}: ${fmtD(sz.start)} to ${fmtD(sz.end)}. Most points wins.</div></div>
   <details open><summary>1. How the game works</summary><ul class="list small"><li>Every day you log your plan, you stack points.</li><li>Points are measured against YOUR plan and YOUR targets. Mark's beginner day, Will's light day, and Brett's leg day all score the same.</li><li>Points + badges = your season total on the Score tab. Everyone can see everyone.</li><li>Log it the day it happens. The app counts the day you log it.</li></ul></details>
   <details><summary>2. Daily points, line by line</summary>
     ${(PERSON && PERSON.noTeam) ? "" : row("Basketball practice", PTS.practice, "Show up to Tuesday 7 PM practice. Check in on Today.")}${row("Full workout", PTS.workout, "Finish today's session. The 15-min version is " + PTS.quick + ".")}${row("Game, played", PTS.gamePlay, "At the game but couldn't play: " + PTS.gameWatch + ".")}
@@ -2304,6 +2744,7 @@ function rulebookHTML() {
 }
 /* ===== Today's scorecard: every point on the table, one tap each ===== */
 function scorecardHTML(s) {
+  if (isNew(s)) return scorecard100HTML(s);
   const l = getL(s), p = dayPoints(s), tot = Object.values(p).reduce((a, v) => a + v, 0), c = dayChecks(s), wg = waterGoal(s), pct = Math.min(100, Math.round((l.water || 0) / wg * 100));
   const h = sleepOf(l), court = courtOn(s), mode = UI.cardio || "run", cdt = cardioCredit(s), ycd = s < CARDIO_DAILY_FROM && cardioCredit(addDays(s, -1));
   const keyOf = t => /^Water/.test(t) ? ["water", "fuel"] : /^Workout/.test(t) ? ["workout", "train"] : /^Basketball/.test(t) ? ["court", "train"] : /^Run/.test(t) ? ["cardio", "train"] : /^Read/.test(t) ? ["read", "reads"] : /^Sleep/.test(t) ? ["sleep", "recover"] : /^Protein/.test(t) ? ["protein", "fuel"] : /^Affirm/.test(t) ? ["affirm", "recover"] : [null, null];
@@ -2329,19 +2770,16 @@ function scorecardHTML(s) {
 }
 function medalLineHTML() {
   const t = todayStr(), sz = seasonOf(t);
+  if (isBro()) return t >= sz.start ? medalLine100HTML() : "";
   if (t < sz.start) { const n = between(t, sz.start); return `<button class="card line-card" data-act="sheet" data-k="rules"><img src="epc-tropics.jpg?v=282" alt=""><span><b>Opening Day ${fmtShort(sz.start)}</b><small>${n} ${n === 1 ? "day" : "days"} until Season ${sz.n}. Tap for the rules.</small></span><span class="scr-go">›</span></button>`; }
   const w = weekHits(weekStart(t)), nextK = ["bronze", "silver", "gold"].find(k => w.hits < TIERS[k].min), dleft = 6 - ((dow(t) + 6) % 7), pct = Math.min(100, Math.round(w.hits / WK_MAX * 100));
   return `<button class="card line-card" data-tab="progress">${medalSVG(nextK || "gold", 30)}<span style="flex:1;min-width:0"><b>Medal chase: ${w.hits}/${WK_MAX}</b><small>${nextK ? `${TIERS[nextK].min - w.hits} more for ${TIERS[nextK].name}${dleft ? ", " + dleft + " day" + (dleft === 1 ? "" : "s") + " left" : ", last day"}` : "Gold locked. Keep stacking."}</small><i class="line-bar"><i style="width:${pct}%"></i></i></span><span class="scr-go">›</span></button>`;
-}
-function leagueSeg() {
-  if (PERSON) return "";
-  return `<div class="seg lg-seg">${[["crew", "🏀 Crew"], ["bro", "⚔️ vs Nick"]].map(([k, n]) => `<button class="${LEAGUE === k ? "on" : ""}" data-act="setLeague" data-v="${k}">${n}</button>`).join("")}</div>`;
 }
 function rivalsMiniHTML() {
   const { pre, list } = standingsList(), t = todayStr();
   const rows = list.map(p => { const td = p.today && p.today.date === t ? p.today : null, c = esc(p.accent || "#ff8200");
     return `<span class="rm-row" data-act="sheet" data-k="player" data-a="${esc(p.id)}"><i class="dot" style="background:${c}"></i><b>${esc(p.id === PID ? myName() : p.name)}</b><span class="rm-dots">${RV_KEYS.map(([k]) => `<i class="${td && td.checks && td.checks[k] ? "on" : ""}" style="--c:${c}"></i>`).join("")}</span><em>${td ? td.pts : 0}</em></span>`; }).join("");
-  return leagueSeg() + `<button class="card rivals-mini" data-tab="progress"><span class="row between" style="align-items:center"><b class="brand">${isBro() ? (PERSON ? "You vs Brett" : "You vs Nick") : "Live scoreboard"}</b>${livePill()}</span>${rows}<span class="small muted">${pre ? "Everyone shows 0 until Opening Day. " : ""}Tap a name to see his day • Tap here for standings ›</span></button>`;
+  return `<button class="card rivals-mini" data-tab="progress"><span class="row between" style="align-items:center"><b class="brand">Live scoreboard</b>${livePill()}</span>${rows}<span class="small muted">${testRun() ? "Test run. Back to 0 Monday. " : pre ? "Starts Monday. " : ""}Tap a name to see his day • Tap here for standings ›</span></button>`;
 }
 function weekCardHTML() {
   const t = todayStr(), sz = seasonOf(t);
@@ -2359,11 +2797,9 @@ function weekCardHTML() {
 function medalsCardHTML(list) {
   const t = todayStr(), sz = seasonOf(t), me = list.find(p => p.id === PID) || {}, mc = medalCounts(me.weeks), m = (sz.start > t ? sz.start : t).slice(0, 7);
   const race = list.map(p => { let v = 0, h = 0; Object.entries(p.weeks || {}).forEach(([ws, w]) => { if (monthOfWeek(ws) === m) { if (w.tier) v += TIERS[w.tier].v; h += +w.pts || 0; } }); return { p, v, h }; }).sort((a, b) => b.v - a.v || b.h - a.h);
-  return `<div class="card"><h2 class="brand" style="margin:0">Medals</h2><div class="small muted" style="margin:4px 0 10px">Every Mon to Sun week ends in Gold, Silver, Bronze, or Poop. Streaks win weeks.</div>
-    <div style="display:flex;justify-content:space-around;text-align:center">${["gold", "silver", "bronze", "poop"].map(k => `<div>${medalSVG(k, 46)}<div style="font-weight:900;font-size:20px">${mc[k]}</div><div class="small muted">${TIERS[k].name}</div></div>`).join("")}</div>
-    <div class="card" style="margin:14px 0 0;background:linear-gradient(135deg,#2f1b50,#4a2d76);color:#fff;border:0"><div class="row" style="gap:12px;align-items:center">${medalSVG("golden", 64)}<div><b style="font-size:17px">Golden Tropics Badge</b><div class="small" style="opacity:.85">${MONTH_NAME(m)}'s best medal record wins +${PTS.golden} points. Up for grabs in December, January, and February.</div></div></div>
-    <div style="margin-top:10px">${race.map((r, i) => `<div class="row between small" style="padding:5px 0;border-top:1px solid rgba(255,255,255,.15)"><span>${i + 1}. ${esc(r.p.name)}</span><span>${r.v} medal pts • ${r.h} pts</span></div>`).join("")}</div>
-    <div class="small" style="opacity:.75;margin-top:6px">Gold 3, Silver 2, Bronze 1, Poop 0. Ties go to the most points that month.</div></div></div>`;
+  return `<div class="card"><h2 class="brand" style="margin:0">Medals</h2><div class="small muted" style="margin:4px 0 10px">Season 1 medals. They stay with you in your trophy room.</div>
+    <div style="display:flex;justify-content:space-around;text-align:center">${["gold", "silver", "bronze"].map(k => `<div>${medalSVG(k, 46)}<div style="font-weight:900;font-size:20px">${mc[k]}</div><div class="small muted">${TIERS[k].name}</div></div>`).join("")}</div>
+    </div>`;
 }
 function allInCardHTML(onScore) {
   const t = todayStr(), c = dayChecks(t), AL = allinFor(t), n = AL.filter(([k]) => c[k]).length;
@@ -2372,8 +2808,8 @@ function allInCardHTML(onScore) {
   ${AL.map(([k, nm]) => `<div class="row between small" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>${c[k] ? "✓" : "○"} ${nm}</span>${c[k] ? `<b class="brand">done</b>` : k === "affirm" ? `<button class="btn sm" data-act="affCheck">Check off</button>` : `<span class="muted">${k === "workout" ? "Start on Today" : k === "water" ? waterGoal(t) + " oz goal" : k === "sleep" ? "Log it on Recover" : "Log on Reads"}</span>`}</div>`).join("")}</div>`;
 }
 function medalCounts(weeks) { const c = { gold: 0, silver: 0, bronze: 0, poop: 0 }; Object.values(weeks || {}).forEach(w => { if (w.tier && c[w.tier] != null) c[w.tier]++; }); return c; }
-function medalsInline(c, size) { return `<span class="medal-row">${["gold", "silver", "bronze", "poop"].map(t => `<span class="mc" title="${TIERS[t].name}">${medalSVG(t, size || 22)}${c[t] || 0}</span>`).join("")}</span>`; }
-function myDays() { const sz = seasonOf(todayStr()), t = todayStr(), out = {}; if (t < sz.start) return out; for (let d = sz.start; d <= t && d <= sz.end; d = addDays(d, 1)) { const v = Object.values(dayPoints(d)).reduce((a, x) => a + x, 0); if (v) out[d] = v; } return out; }
+function medalsInline(c, size) { return `<span class="medal-row">${["gold", "silver", "bronze"].map(t => `<span class="mc" title="${TIERS[t].name}">${medalSVG(t, size || 22)}${c[t] || 0}</span>`).join("")}</span>`; }
+function myDays() { const sz = seasonOf(todayStr()), t = todayStr(), out = {}, from = sz.trialFrom || sz.start; if (t < from) return out; for (let d = from; d <= t && d <= sz.end; d = addDays(d, 1)) { const v = Object.values(dayPoints(d)).reduce((a, x) => a + x, 0); if (v) out[d] = v; } return out; }
 function myExtras() {
   const t = todayStr(), sz = seasonOf(t);
   if (t < sz.start && sz.trialFrom && t >= sz.trialFrom) { const p = dayPoints(t), c = dayChecks(t); return { days: myDays(), today: { date: t, pts: Object.values(p).reduce((a, v) => a + v, 0), cats: p, checks: c }, weekPts: myWeekScore(weekStart(t)).score, weekHits: weekHits(weekStart(t)).hits, weeks: seasonWeeks(sz), badgesToday: [], lifetime: 0, allInEver: 0, trial: true }; }   // trial days: live daily points + medals, season points start Jan 1
@@ -2384,7 +2820,7 @@ function myExtras() {
 function standingsList() {
   const sz = seasonOf(todayStr()), pre = todayStr() < sz.start, st = pre ? null : seasonStats(sz);
   const mine = Object.assign({ id: PID, name: myName(), accent: ACCENT, points: st ? st.points : 0, tot: st ? st.tot : {}, badges: st ? st.badges : [], miles: st ? st.miles : 0, books: st ? st.booksPassed : 0, allInDays: st ? st.allInDays : 0 }, myExtras());
-  let list = (SB.standings && SB.season === sz.id ? SB.standings.slice() : []).filter(p => p.id !== PID); list.push(mine);
+  let list = (SB.standings && SB.season === sz.id ? SB.standings.slice() : []).filter(p => p.id !== PID); if (isBro()) list = list.map(p => Object.assign({}, p, { points: season100(p.days, sz) })); list.push(mine); if (isBro()) list = withRoster(list); if (isBro() && testRun()) list = list.map(p => Object.assign({}, p, { points: testPts(p) }));
   return { sz, pre, st, list: list.sort((a, b) => b.points - a.points || (b.weekPts || 0) - (a.weekPts || 0) || ((b.today && b.today.pts) || 0) - ((a.today && a.today.pts) || 0)) };
 }
 
@@ -2408,9 +2844,10 @@ function scoreChartHTML() {
   const tabs = [["day", "Day"], ["week", "Week"], ["month", "Month"], ["season", "Season"]];
   const seg = `<div class="seg sb-seg">${tabs.map(([k, n]) => `<button class="${view === k ? "on" : ""}" data-act="sbView" data-v="${k}">${n}</button>`).join("")}</div>`;
   const per = { day: "today", week: "this week", month: "this month", season: "this season" }[view];
+  if (isBro() && testRun()) return "";
   if (pre) return `<div class="card sb-card"><div class="row between" style="align-items:center"><h2 class="brand" style="margin:0">Head to head</h2>${livePill()}</div>${seg}<div class="sb-empty"><b>Everyone starts at 0</b><span>Scoring starts ${fmtD(sz.start)}. Graphs fill in after the first day.</span></div>${ppl.map(p => `<div class="sb-rank"><span class="dot" style="background:${esc(p.c)}"></span><b>${esc(p.name)}</b><span class="sb-pts">0</span></div>`).join("")}</div>`;
   const ranked = ppl.map((p, i) => ({ p, tot: sbTotal(view, p, vals[i]) })).sort((a, b) => b.tot - a.tot), meT = (ranked.find(r => r.p.id === PID) || { tot: 0 }).tot, top = ranked[0].tot;
-  const rows = ranked.map((r, i) => { const gap = r.p.id === PID ? (i === 0 ? (ranked[1] ? `Leading by ${r.tot - ranked[1].tot}` : "Leading") : `${top - r.tot} behind 1st`) : (r.tot > meT ? `${r.tot - meT} ahead of ${esc(myName())}` : r.tot < meT ? `${meT - r.tot} behind ${esc(myName())}` : `Tied with ${esc(myName())}`);
+  const rows = ranked.map((r, i) => { const gap = r.p.id === PID ? (!ranked[1] ? "Leading" : r.tot === top && (i > 0 || ranked[1].tot === top) ? "Tied for 1st" : i === 0 ? `Leading by ${r.tot - ranked[1].tot}` : `${top - r.tot} behind 1st`) : (r.tot > meT ? `${r.tot - meT} ahead of ${esc(myName())}` : r.tot < meT ? `${meT - r.tot} behind ${esc(myName())}` : `Tied with ${esc(myName())}`);
     return `<div class="sb-rank ${r.p.id === PID ? "me" : ""}"><span class="sb-pos">${i + 1}</span><span class="dot" style="background:${esc(r.p.c)}"></span><div style="min-width:0;flex:1"><b>${esc(r.p.name)}</b><div class="small muted">${gap}</div></div><span class="sb-pts">${r.tot.toLocaleString()}</span></div>`; }).join("");
   const W = 340, H = 190, L = 34, B = 24, T = 10, cw = W - L - 6, chh = H - B - T;
   const mx = Math.max(10, ...vals.flat()), nice = (() => { const st = Math.pow(10, Math.floor(Math.log10(mx))), m = Math.ceil(mx / st * 2) / 2 * st; return m; })();
@@ -2426,9 +2863,10 @@ function scoreChartHTML() {
     g += labels.map((lb, i) => { const x0 = L + i * gw + (gw - bw * ppl.length) / 2; return ppl.map((p, pi) => { const v = vals[pi][i] || 0, h = Math.max(v ? 2 : 0, chh - (y(v) - T)); return `<rect x="${x0 + pi * bw}" y="${T + chh - h}" width="${bw - 2}" height="${h}" rx="3" fill="${esc(p.c)}"><title>${esc(p.name)}: ${v}</title></rect>`; }).join("") + `<text x="${L + i * gw + gw / 2}" y="${H - 6}" text-anchor="middle" font-size="10" fill="var(--dim)">${lb}</text>`; }).join("");
   }
   const legend = `<div class="sb-legend">${ppl.map(p => `<span><i style="background:${esc(p.c)}"></i>${esc(p.name.split(" ")[0])}</span>`).join("")}</div>`;
-  return `<div class="card sb-card"><div class="row between" style="align-items:center"><h2 class="brand" style="margin:0">Head to head</h2>${livePill()}</div>${seg}<div class="small muted" style="margin:2px 0 6px">Points ${per}${view === "season" ? " (graph shows daily points added up; totals include books and Golden bonuses)" : ""}</div>${rows}<svg class="sb-svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Points ${per} by player">${g}</svg>${legend}</div>`;
+  return `<div class="card sb-card"><div class="row between" style="align-items:center"><h2 class="brand" style="margin:0">Head to head</h2>${livePill()}</div>${seg}<div class="small muted" style="margin:2px 0 6px">Points ${per}${view === "season" ? (isBro() ? " (mulligans come off when a month closes)" : " (graph shows daily points added up; totals include books and Golden bonuses)") : ""}</div>${rows}<svg class="sb-svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Points ${per} by player">${g}</svg>${legend}</div>`;
 }
 function seasonHTML(compact) {
+  if (isBro()) return season100HTML();
   const { sz, pre, st, list } = standingsList(), t = todayStr();
   const daysLeft = between(t, sz.end), daysTo = between(t, sz.start);
   const head = pre ? `Season ${sz.n} starts ${fmtD(sz.start)} (${daysTo} day${daysTo === 1 ? "" : "s"})` : `Season ${sz.n} ends ${fmtD(sz.end)} • ${daysLeft} day${daysLeft === 1 ? "" : "s"} left`;
@@ -2439,11 +2877,11 @@ function seasonHTML(compact) {
   const cards = list.map((p, i) => {
     const td = todayOf(p), open = UI.sbOpen === p.id, tot = p.tot || {}, max = Math.max(1, ...CAT_LABEL.map(([k]) => tot[k] || 0));
     const checks = `<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:10px">${allinFor(todayStr()).map(([k, n]) => { const ok = td && td.checks && td.checks[k]; return `<span class="tg ${ok ? "shelf" : ""}" style="${ok ? "" : "opacity:.55"}">${ok ? "✓" : "○"} ${n.split(" ")[0]}</span>`; }).join("")}${td && td.checks.allIn ? `<span class="tg" style="background:var(--green);color:#fff">ALL IN +${PTS.allIn}</span>` : ""}</div>`;
-    const mc = medalCounts(p.weeks), gc = p.id === PID ? myGoldens(seasonOf(t)).length : (p.goldenCount || 0), pace = tierOf(Math.round((p.weekHits || 0) / Math.max(1, (dow(t) + 6) % 7 + 1) * 7));
-    const btHTML = `<div class="row between" style="margin-top:10px;align-items:center">${medalsInline(mc, 22)}${gc ? `<span class="mc" style="font-weight:900">${medalSVG("golden", 24)} x${gc}</span>` : ""}</div><div class="small muted" style="margin-top:4px">${(p.weekHits || 0) >= TIERS.gold.min ? "Gold locked this week" : "Chasing " + TIERS[["bronze", "silver", "gold"].find(k => (p.weekHits || 0) < TIERS[k].min)].name + " this week"}</div>`;
+    const mc = medalCounts(p.weeks), pace = tierOf(Math.round((p.weekHits || 0) / Math.max(1, (dow(t) + 6) % 7 + 1) * 7));
+    const btHTML = `<div class="row between" style="margin-top:10px;align-items:center">${medalsInline(mc, 22)}</div><div class="small muted" style="margin-top:4px">${(p.weekHits || 0) >= TIERS.gold.min ? "Gold locked this week" : "Chasing " + TIERS[["bronze", "silver", "gold"].find(k => (p.weekHits || 0) < TIERS[k].min)].name + " this week"}</div>`;
     const detail = open ? `<div style="margin-top:12px">${CAT_LABEL.map(([k, n]) => `<div class="small" style="display:flex;align-items:center;gap:8px;margin:5px 0"><span style="width:92px">${n}</span><span style="flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden"><span style="display:block;height:100%;width:${Math.round((tot[k] || 0) / max * 100)}%;background:${esc(p.accent || "#ff8200")}"></span></span><b style="width:42px;text-align:right">${tot[k] || 0}</b></div>`).join("")}
       <div class="small muted" style="margin-top:8px">${p.miles || 0} cardio miles • ${p.books || 0} books verified • ${p.allInDays || 0} All In days</div>
-      <div class="small" style="margin-top:8px"><b>Weeks:</b> ${Object.keys(p.weeks || {}).sort().map(ws => { const w = p.weeks[ws]; return w.tier ? `<span title="${fmtD(ws)}">${medalSVG(w.tier, 20)}</span>` : ""; }).join(" ") || "No finished weeks yet."}</div></div>` : "";
+      <div class="small" style="margin-top:8px"><b>Weeks:</b> ${Object.keys(p.weeks || {}).sort().map(ws => { const w = p.weeks[ws]; return w.tier && w.tier !== "poop" ? `<span title="${fmtD(ws)}">${medalSVG(w.tier, 20)}</span>` : ""; }).join(" ") || "No finished weeks yet."}</div></div>` : "";
     return `<div class="card" style="border-left:5px solid ${esc(p.accent || "#ff8200")}">
       <button data-act="sbOpen" data-id="${esc(p.id)}" style="display:block;width:100%;text-align:left">
       <div class="row between"><span style="font-size:18px"><b>${medal(i)}</b> ${dot(p.accent)}<b>${esc(p.name)}</b></span><span style="text-align:right"><b class="brand" style="font-size:26px">${p.points}</b><div class="small muted" style="margin-top:-4px">season pts</div></span></div>
@@ -2451,14 +2889,14 @@ function seasonHTML(compact) {
       ${checks}${btHTML}
       <div class="small muted" style="margin-top:8px">${open ? "Tap to close" : "Tap for the full breakdown"}${td ? "" : " • not synced today yet"}</div></button><button class="btn sm block" style="margin-top:10px" data-act="sheet" data-k="player" data-a="${esc(p.id)}">👀 See ${p.id === PID ? "my" : esc(p.name) + "'s"} day</button>${detail}</div>`;
   }).join("");
-  const prize = `<div class="banner info" style="margin-top:12px"><b>Season ${sz.n} prize</b>${esc(SB.prize || DEFAULT_PRIZE)}. Most points on ${fmtD(sz.end)} wins.${R().adminPin && !PERSON ? `<div style="margin-top:8px"><button class="btn sm" data-act="prizeEdit">Edit prize</button></div>` : ""}</div>`;
+  const prize = `<div class="banner info" style="margin-top:12px"><b>Season ${sz.n} prize</b>${esc(SB.prize || DEFAULT_PRIZE)}.${R().adminPin && !PERSON ? `<div style="margin-top:8px"><button class="btn sm" data-act="prizeEdit">Edit prize</button></div>` : ""}</div>`;
   const me = list.find(p => p.id === PID) || {}, have = st ? st.badges : [];
   const mine = medalsCardHTML(list);
   const guide = `<details style="margin-top:12px"><summary class="small"><b>How points work</b></summary><ul class="list small">
     <li>Full workout ${PTS.workout} (the biggest daily points), quick 15-min ${PTS.quick}. On a run day, a 1+ mile run is the workout and the miles still pay</li><li>Water (same for everyone): 64 oz checks the box for 15, 80 oz 30, 100 oz ${WATER_TOP}</li><li>Run or bike (optional): ${PTS.cardioMi} per mile, even when your workout is a run, up to 5 miles = ${PTS.cardioCap}, every day</li>
     <li>Reading 1 per minute (${PTS.readCap} max a day)</li><li>Practice ${PTS.practice}, game played ${PTS.gamePlay}, at the game but couldn't play ${PTS.gameWatch}</li><li>Protein: ${protTiersTxt()}</li><li>Sleep: 7 hrs ${PTS.sleepBest}, 6 or 8 hrs ${PTS.sleepMid}, 9+ hrs ${PTS.sleepLong}, 5 hrs ${PTS.sleepLow}, under 5 hrs 0</li><li>Affirmations ${PTS.affirm} a day</li><li><b>All In:</b> sleep 6 to 9 hrs + water goal + workout + 50 g protein + 10 min reading in one day = All In badge and +${PTS.allIn}</li>
-    <li>Buy a book: 2 points for every $1 you paid, the day you buy it. Season-end Book Test: +${PTS.quiz} per book read and passed</li><li>Weekly medals: Gold ${TIERS.gold.min}+ hits, Silver ${TIERS.silver.min}+, Bronze ${TIERS.bronze.min}+, Poop under ${TIERS.bronze.min} (5 goals a day, ${WK_MAX} a week)</li><li>Golden Tropics Badge: best medal record each month (then most points) wins +${PTS.golden}</li><li>Every goal is YOUR target, so a beginner day and a hard day count the same</li></ul></details>`;
-  return leagueSeg() + `<div class="card"><h2 class="brand" style="margin:0">Season ${sz.n} Standings</h2><div class="row between" style="margin:6px 0 0;gap:8px;align-items:center"><div class="small muted">${head}</div>${livePill()}</div>${LIVE.feed.length ? `<div class="rv-feed">${LIVE.feed.slice(0, 4).map(f => `<div><b style="color:${esc(f.accent || "#ff8200")}">${esc(f.name)}</b> ${esc(f.msg)}${f.pts ? ` <b>+${f.pts}</b>` : ""}<span class="ago" data-at="${f.at}">${agoTxt(f.at)}</span></div>`).join("")}</div>` : ""}<button class="btn primary block" style="margin-top:12px" data-act="sheet" data-k="rules">How to win: points, medals, and streaks</button>${pre ? `<div class="small muted" style="margin-top:6px">Points start counting ${fmtD(sz.start)}. Everyone shows 0 until then. Practice taps before then do not count.</div>` : ""}${prize}</div>`
+    <li>Buy a book: 2 points for every $1 you paid, the day you buy it. Season-end Book Test: +${PTS.quiz} per book read and passed</li><li>Weekly medals: Gold ${TIERS.gold.min}+ hits, Silver ${TIERS.silver.min}+, Bronze ${TIERS.bronze.min}+ (5 goals a day, ${WK_MAX} a week)</li><li>Every goal is YOUR target, so a beginner day and a hard day count the same</li></ul></details>`;
+  return newSeasonLine() + `<div class="card"><h2 class="brand" style="margin:0">Season ${sz.n} Standings</h2><div class="row between" style="margin:6px 0 0;gap:8px;align-items:center"><div class="small muted">${head}</div>${livePill()}</div>${LIVE.feed.length ? `<div class="rv-feed">${LIVE.feed.slice(0, 4).map(f => `<div><b style="color:${esc(f.accent || "#ff8200")}">${esc(f.name)}</b> ${esc(f.msg)}${f.pts ? ` <b>+${f.pts}</b>` : ""}<span class="ago" data-at="${f.at}">${agoTxt(f.at)}</span></div>`).join("")}</div>` : ""}<button class="btn primary block" style="margin-top:12px" data-act="sheet" data-k="rules">How to win: points, medals, and streaks</button>${pre ? `<div class="small muted" style="margin-top:6px">Points start counting ${fmtD(sz.start)}. Everyone shows 0 until then. Practice taps before then do not count.</div>` : ""}${prize}</div>`
     + cards + allInCardHTML(true) + mine + `<div class="card">${guide.replace(/^<details[^>]*>/, "<details open>")}</div>`;
 }
 
@@ -2495,13 +2933,13 @@ function syncScore(force) {
   const ws = weekStart(todayStr());
   if (!force && Date.now() - SB.last < 20000 && SB.week === ws) return;
   SB.last = Date.now();
-  // Brett plays in both leagues: one score, posted to the crew season and to the Nick season. Only the league on screen updates the board.
-  const leagues = PERSON ? [LEAGUE] : ["crew", "bro"];
+  // One score. Only the season on screen updates the board.
+  const d0 = todayStr(), leagues = isNick || d0 > "2027-01-10" ? ["bro"] : ["crew", "bro"];
   leagues.forEach(lg => {
     const pl = withLeague(lg, scorePayload);
     fetch("/.netlify/functions/scoreboard", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(pl.body) })
-      .then(r => r.ok ? r.json() : Promise.reject()).then(d => { if (lg === LEAGUE) applyBoard(d, pl.ws, pl.sz.id); })
-      .catch(() => { if (lg === LEAGUE) { SB.err = true; liveAge(); } });
+      .then(r => r.ok ? r.json() : Promise.reject()).then(d => { if (lg === curLeague()) applyBoard(d, pl.ws, pl.sz.id); })
+      .catch(() => { if (lg === curLeague()) { SB.err = true; liveAge(); } });
   });
 }
 function queueScore() { clearTimeout(sbTimer); sbTimer = setTimeout(() => syncScore(true), 1200); }
@@ -2523,7 +2961,7 @@ function applyBoard(d, ws, szId) {
   LIVE.prev = {}; (d.standings || []).forEach(p => { LIVE.prev[p.id] = p; });
   if (fresh.length) { LIVE.feed = fresh.concat(LIVE.feed).slice(0, 8); const f = fresh[0]; toast(`${f.name} just ${f.msg}${f.pts ? ", +" + f.pts : ""}${fresh.length > 1 ? " (+" + (fresh.length - 1) + " more)" : ""}`); }
   if (d.players) { SB.week = ws; SB.players = d.players; }
-  SB.season = szId; SB.standings = d.standings || null; SB.prize = d.prize || DEFAULT_PRIZE;
+  SB.season = szId; SB.standings = d.standings || null; SB.prize = d.prize && !/beanie/i.test(d.prize) ? d.prize : DEFAULT_PRIZE;
   const hadG = JSON.stringify(SB.goldens || {}); SB.goldens = d.goldens || {}; if (JSON.stringify(SB.goldens) !== hadG) setTimeout(checkWeekly, 300);
   SB.err = false; LIVE.at = Date.now();
   const sig = JSON.stringify((d.standings || []).map(p => [p.id, p.points, p.weekPts, p.weekHits, p.today && p.today.pts, p.today && p.today.checks]));
@@ -2642,7 +3080,7 @@ function tourPages() {
     <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">${["gold", "silver", "bronze", "poop"].map(k => `<div class="tile" style="text-align:center">${medalSVG(k, 50)}<div style="font-weight:900">${TIERS[k].name}</div><div class="small muted">${k === "poop" ? "under " + TIERS.bronze.min + " hits" : TIERS[k].min + "+ hits"}</div></div>`).join("")}</div>
     <div class="card" style="margin:12px 0 0;background:linear-gradient(135deg,#2f1b50,#4a2d76);color:#fff;border:0"><div class="row" style="gap:12px;align-items:center">${medalSVG("golden", 60)}<div><b>Golden Tropics Badge</b><div class="small" style="opacity:.85">Each month (December, January, February) the best medal record wins <b>+${PTS.golden} points</b>. Gold 3, Silver 2, Bronze 1, Poop 0. Ties go to the most points that month, then share it.</div></div></div></div>
     <div class="small muted" style="margin-top:8px">Medals don't add points by themselves. They decide who takes the Golden Tropics Badge +${PTS.golden} each month, and that can swing the season.</div>`),
-    p("Season " + sz.n + ": " + fmtD(sz.start) + " to " + fmtD(sz.end), "Most points at the end of the season wins.", `<div class="card" style="text-align:center;background:var(--card2)"><div class="eyebrow">The prize</div><h2 style="margin:6px 0">The first-ever Game Shape T-shirt and matching beanie</h2><div class="small muted">One winner. One set. First ever made.</div></div>
+    p("Season " + sz.n + ": " + fmtD(sz.start) + " to " + fmtD(sz.end), "Most points at the end of the season wins.", `<div class="card" style="text-align:center;background:var(--card2)"><div class="eyebrow">The prize</div><h2 style="margin:6px 0">The first-ever Game Shape merch</h2><div class="small muted">One winner. First ever made.</div></div>
       <p style="text-align:center;font-size:18px;font-weight:800;color:var(--green);margin:14px 0 4px">It's going to be a grind, but it's all for the mind.</p>
       <p style="text-align:center;margin:0 0 6px">Log every day. Stack the small wins. Check the Score tab and watch the race.</p>
       <div style="text-align:center;font-weight:800;color:var(--orange-ink);margin:8px 0">May the best man win.</div>`)
@@ -2651,38 +3089,25 @@ function tourPages() {
 const TOUR_V = "launch-298";
 /* v2.9.9 launch: app tour after the score rundown, then the 3-question intake. */
 function tabIco(k) { const e = document.querySelector(`#tabbar [data-tab="${k}"] svg, nav [data-tab="${k}"] svg, [data-tab="${k}"] svg`); return e ? e.outerHTML : ""; }
-function broRulesPage() {
-  const sz = seasonOf(todayStr());
-  return `<div class="show-hd"><div class="eyebrow">Your 1-on-1</div><h2>Nick vs Brett: the rules</h2><div class="muted">Same app, same points, just you two.</div></div>
-  <div class="climb">
-    <div class="climb-step"><b>Dec 21 to Dec 31: Trial days</b><span>Learn the app, log everything, talk trash. Daily points show live. Season points start at 0 on Jan 1.</span></div><div class="climb-arrow">▼</div>
-    <div class="climb-step"><b>Every week</b><span>5 goals a day. ${TIERS.gold.min}+ hits = Gold, ${TIERS.silver.min}+ = Silver, ${TIERS.bronze.min}+ = Bronze. Trial week medals count toward January.</span></div><div class="climb-arrow">▼</div>
-    <div class="climb-step gold"><b>Every month</b><span>Best medal record wins the Golden Spartan Badge.</span><div style="margin:14px 0 6px">${medalSVG("golden", 72)}</div><b style="font-size:22px">+${PTS.golden} points</b></div><div class="climb-arrow">▼</div>
-    <div class="climb-step"><b>${fmtD(sz.start)} to ${fmtD(sz.end)}</b><span>Most points on ${fmtShort(sz.end)} wins. It's just you two: nobody else sees this scoreboard.</span></div>
-  </div>`;
-}
-function appTourPages() {
-  if (isBro() && PERSON) return appTourPagesBase().concat([broRulesPage()]);
-  return appTourPagesBase();
-}
+function appTourPages() { return appTourPagesBase(); }
 function appTourPagesBase() {
   const p = (title, sub, body) => `<div class="show-hd"><div class="eyebrow">App tour</div><h2>${title}</h2><div class="muted">${sub}</div></div>${body}`;
   const tab = (k, n, items) => `<div class="at-tab"><div class="at-hd"><span class="at-ico">${tabIco(k)}</span><b>${n}</b></div>${items.map(([a, b]) => `<div class="at-row"><span>${a}</span>${b ? `<em>${b}</em>` : ""}</div>`).join("")}</div>`;
   return [
     p("Today: your scorecard", "Open the app, check the boxes. This is where most points come from.", tab("today", "Today", [["Tap your water as you drink (64, 80, 100 oz)", "+15 / +30 / +" + WATER_TOP], ["Mark your workout done (full or 15-min)", "+" + PTS.workout + " / +" + PTS.quick], ["Tap your sleep hours", "up to +" + PTS.sleepBest], ["Tap reading minutes", "up to +" + PTS.readCap], ["Log protein: 50, 100, or 125 g", "+5 / +10 / +15"], (PERSON && PERSON.noTeam ? ["Run or bike miles", "+" + PTS.cardioMi + " per mile, up to +" + PTS.cardioCap] : ["Practice, game, run, or bike", "+" + PTS.gamePlay + " to +" + PTS.practice]), ["All 5 goals = All In", "+" + PTS.allIn]]) + `<div class="small muted" style="margin-top:8px">Below the scorecard: your weekly medal chase and the live scoreboard.</div>`),
-    p("Train + Fuel", "Your workout and your food, built around your schedule.", tab("train", "Train", [["Start workout, tap each set as you finish it", ""], ["Short on time? Switch to 15 min", "+" + PTS.quick], ["Finish workout for the big splash", "+" + PTS.workout], ["Something hurts? Tell the app and it swaps the move", ""]]) + tab("fuel", "Fuel", [["+8 / +16 oz buttons for water", "goal = +" + PTS.water], ["Protein buttons and 'Ate this' on every meal", "50 g = +" + PTS.protein], ["+ Add puts any meal or item in your Walmart cart", ""], ["Fuel playbook: what to eat and when", ""]])),
-    p("Reads + Recover", "Feed the mind, protect the body.", tab("reads", "Reads", [["Pick a book, tap Start reading, log minutes", "1 pt per min"], ["Bought it? Enter the price", "2 pts per $1"], ["Finish it, pass the Book Test in the last week", "+" + PTS.quiz], ["Suggest a book for everyone", ""]]) + tab("recover", "Recover", [["Log bedtime and wake time", "sleep points"], ["Nightly wind-down and affirmations", ""], ["Calf, back, and full-body care routines", ""], ["Red flags: when to see a doctor", ""]])),
+    p("Train + Fuel", "Your workout and your food, built around your schedule.", tab("train", "Train", [["Start workout, tap each set as you finish it", ""], ["Short on time? Switch to 15 min", "+" + PTS.quick], ["Finish workout for the big splash", "+" + PTS.workout], ["Something hurts? Tell the app and it swaps the move", ""]]) + tab("fuel", "Fuel", [["+8 / +16 oz buttons for water", "goal = +" + PTS.water], ["Protein buttons and 'Ate this' on every meal", isBro() ? "up to +15" : "50 g = +" + PTS.protein], ["+ Add puts any meal or item in your Walmart cart", ""], ["Fuel playbook: what to eat and when", ""]])),
+    p("Reads + Recover", "Feed the mind, protect the body.", tab("reads", "Reads", [["Pick a book, tap Start reading, log minutes", "1 pt per min"], ...(isBro() ? [] : [["Bought it? Enter the price", "2 pts per $1"], ["Finish it, pass the Book Test in the last week", "+" + PTS.quiz]]), ["Suggest a book for everyone", ""]]) + tab("recover", "Recover", [["Log bedtime and wake time", "sleep points"], ["Nightly wind-down and affirmations", ""], ["Calf, back, and full-body care routines", ""], ["Red flags: when to see a doctor", ""]])),
     p("Score + More", "See the race and make the app yours.", tab("progress", "Score", [["Head to head: Day, Week, Month, Season graphs", ""], ["Season standings with everyone's checks today", ""], ["How to win: the full rulebook", ""]]) + `<div class="at-tab"><div class="at-hd"><span class="at-ico" style="font-weight:900">•••</span><b>More (top right)</b></div><div class="at-row"><span>Settings: name, nickname, color, click sound</span></div><div class="at-row"><span>Your plan, schedule, and backups</span></div></div>`),
     p("How it all adds up", "Every small box feeds the big prize.", `<div class="climb">
       <div class="climb-step"><b>Every day</b><span>Check your boxes. Points stack up.</span></div><div class="climb-arrow">▼</div>
       <div class="climb-step"><b>Every week</b><span>5 goals a day, ${WK_MAX} hits a week. ${TIERS.gold.min}+ = Gold, ${TIERS.silver.min}+ = Silver, ${TIERS.bronze.min}+ = Bronze.</span><div style="display:flex;gap:6px;justify-content:center;margin-top:6px">${["gold", "silver", "bronze"].map(k => medalSVG(k, 34)).join("")}</div></div><div class="climb-arrow">▼</div>
       <div class="climb-step gold"><b>Every month</b><span>Best medal record wins the Golden Tropics Badge.</span><div style="margin:18px 0 6px">${medalSVG("golden", 56)}</div><b style="font-size:22px">+${PTS.golden} points</b></div><div class="climb-arrow">▼</div>
-      <div class="climb-step"><b>Sun, Feb 28</b><span>Most points wins the first-ever Game Shape T-shirt and beanie.</span></div></div>`)
+      <div class="climb-step"><b>Sun, Feb 28</b><span>Most points wins the first-ever Game Shape merch.</span></div></div>`)
   ];
 }
 function startLaunch() {
   UI.tourPage = 0; UI.demo = null; UI.wnPending = null; S.meta.seenVersion = APP_VERSION; save();
-  const go = () => openSheet("tour");
+  const go = () => s2Due() ? champIntro(() => openSheet("tour")) : openSheet("tour");
   if (ME && ME.badgeImg && !S.meta.welcomed) showWelcome(true, go); else go();
 }
 /* ===== Opening Day: interactive "how the score works" show (daily > weekly > monthly > season), then a 2-question intake ===== */
@@ -2748,25 +3173,26 @@ function hcRerender() { if (UI.sheet && UI.sheet.kind === "health") { const pn =
 function miniIntakeHTML() {
   const mi = D().mi;
   return `<div class="show-hd"><div class="eyebrow">Last step</div><h2>3 quick questions</h2><div class="muted">Brett will set your plan to match. You can change spots and times any day in the app.</div></div>
-  <h3 class="sh3">1. Where will you work out the most?</h3><div class="row" style="gap:8px">${[["home", "Home"], ["brett", "Brett's Gym"], ["ymca", "YMCA"]].map(([k, n]) => `<button class="chip ${mi.place === k ? "on" : ""}" style="flex:1" data-act="miPlace" data-v="${k}">${mi.place === k ? "✓ " : ""}${n}</button>`).join("")}</div>
+  <h3 class="sh3">1. Where will you work out the most?</h3><div class="row" style="gap:8px">${(PID === "nick" ? [["work", "Work gym"], ["home", "Home"], ["ymca", "YMCA"]] : [["home", "Home"], ["brett", "Brett's Gym"], ["ymca", "YMCA"]]).map(([k, n]) => `<button class="chip ${mi.place === k ? "on" : ""}" style="flex:1" data-act="miPlace" data-v="${k}">${mi.place === k ? "✓ " : ""}${n}</button>`).join("")}</div>
   <h3 class="sh3" style="margin-top:16px">2. Best times in your day? (pick up to 3)</h3><div class="row wrap" style="gap:8px">${SLOT_OPTS.map(o => `<button class="chip ${mi.slots.includes(o) ? "on" : ""}" data-act="miSlot" data-v="${o}">${mi.slots.includes(o) ? "✓ " : ""}${o}</button>`).join("")}</div>
   ${healthBlock(3)}
   ${mi.place && mi.slots.length && hcReady() ? `<div class="card" style="background:var(--card2);margin-top:14px;white-space:pre-line;font-size:14px">${esc(miSummary())}</div><div class="row" style="gap:8px"><button class="btn" style="flex:1" data-act="miCopy">Copy</button><a class="btn" style="flex:1" href="sms:?&body=${encodeURIComponent(miSummary())}" data-act="miSent">Text to Brett</a></div>` : ""}`;
 }
-function miSummary() { const mi = D().mi; return "Game Shape Opening Day intake from " + ((ME && ME.fullName) || myName()) + ":\nMost workouts at: " + ({ home: "Home", brett: "Brett's Gym", ymca: "YMCA" }[mi.place] || "") + "\nBest times: " + mi.slots.join(", ") + "\nInjuries / soreness: " + hcLines().join("; "); }
+function miSummary() { const mi = D().mi; return "Game Shape Opening Day intake from " + ((ME && ME.fullName) || myName()) + ":\nMost workouts at: " + ({ work: "Work gym", home: "Home", brett: "Brett's Gym", ymca: "YMCA" }[mi.place] || "") + "\nBest times: " + mi.slots.join(", ") + "\nInjuries / soreness: " + hcLines().join("; "); }
 function saveMini() {
   const mi = D().mi, su = C().setup = Object.assign({ windows: [], locs: [], gym: false, gymDays: [] }, C().setup || {});
-  su.windows = mi.slots.slice(0, 3); su.home = mi.place; su.locs = Array.from(new Set([mi.place, ...(su.locs || [])])); su.opening = todayStr();
+  su.windows = mi.slots.slice(0, 3); if (mi.place === "work") { su.home = null; su.locs = []; su.notes = su.notes || "Trains at a gym at work"; } else { su.home = mi.place; su.locs = Array.from(new Set([mi.place, ...(su.locs || [])])); } su.opening = todayStr();
   saveHealth(); sendSetup(su);
 }
 function tourHTML() {
-  const tp = tourPages(), sp = showPages(), ap = appTourPages(), pages = [tp[0], tp[1], tp[2]].concat(sp, [tp[3]], ap, [miniIntakeHTML()]), i = Math.max(0, Math.min(pages.length - 1, UI.tourPage || 0)), last = i === pages.length - 1;
-  const secs = [["What's new", 1], ["Score rundown", 2 + sp.length + 1], ["App tour", ap.length], ["Last step", 1]]; let acc = 0, sec = secs[0][0]; for (const [n, c] of secs) { if (i < acc + c) { sec = n; break; } acc += c; }
-  const stepHd = `<div class="tour-step"><span>${sec}</span><span>${i + 1} of ${pages.length}</span></div>`;
+  const walk = UI.tourMode === "s2", ap = s2Pages(), pages = walk ? ap : ap.concat([miniIntakeHTML()]), i = Math.max(0, Math.min(pages.length - 1, UI.tourPage || 0)), last = i === pages.length - 1;
+  if (SND.on) { if (i >= ap.length) SND.a.pause(); else if (SND.a.paused && !document.hidden) sndPlay(); }
+  const spk = SND.on && i < ap.length ? `<button class="snd" data-snd data-act="sndToggle" aria-label="${sndLabel()}">${sndIco()}</button>` : "";
+  const stepHd = `<div class="tour-step"><span>${i < ap.length ? "Season 2" : "Last step"}</span><span>${spk}${i + 1} of ${pages.length}</span></div>`;
   const dots = `<div style="text-align:center;margin:10px 0">${pages.map((_, k) => `<span style="display:inline-block;width:${k === i ? 18 : 7}px;height:7px;border-radius:4px;margin:0 3px;background:${k === i ? "var(--orange)" : "var(--line)"}"></span>`).join("")}</div>`;
   const mi = D().mi, ready = mi.place && mi.slots.length && hcReady();
-  const next = last ? `<button class="btn primary" style="flex:2;${ready ? "" : "opacity:.5"}" data-act="miDone">${ready ? "Save + send to Brett" : "Answer all 3 to finish"}</button>` : `<button class="btn primary" style="flex:2" data-act="tourNext">Next</button>`;
-  return stepHd + pages[i] + dots + `<div class="row" style="gap:8px">${i ? `<button class="btn" style="flex:1" data-act="tourBack">Back</button>` : ""}${next}</div>`;
+  const next = !last ? `<button class="btn primary" style="flex:2" data-act="tourNext">Next</button>` : walk ? `<button class="btn primary" style="flex:2" data-act="s2Done">${UI.tourReplay ? "Done" : "Let's go"}</button>` : `<button class="btn primary" style="flex:2;${ready ? "" : "opacity:.5"}" data-act="miDone">${ready ? "Save + send to Brett" : "Answer all 3 to finish"}</button>`;
+  return stepHd + pages[i] + dots + `<div class="row" style="gap:8px">${i ? `<button class="btn" style="flex:1" data-act="tourBack">Back</button>` : ""}${next}</div>` + (walk && !last ? `<button class="small muted" style="display:block;margin:12px auto 0;text-decoration:underline" data-act="s2Done">${UI.tourReplay ? "Close" : "Skip for now"}</button>` : "");
 }
 function scSave() { save(); buzz(); checkSeasonBadges(); const y = window.scrollY; render(); window.scrollTo(0, y); }
 function tourAfter() { const f = $("finalTotal"); if (f && !f.dataset.done) { f.dataset.done = 1; setTimeout(() => countUp(f, 0, +f.dataset.to), 200 + 4 * 350); } }
@@ -2781,7 +3207,7 @@ function seasonPitch(isNew) {
     <li>Earn points for everything you log: workouts, runs, water, sleep, affirmations, reading, and books you buy and finish.</li>
     <li>Every week ends in a Gold, Silver, Bronze, or Poop medal. The best medal record each month wins the Golden Tropics Badge and +${PTS.golden} points.</li>
     <li>Points are based on YOUR plan and YOUR targets, so everyone has a fair shot.</li>
-    <li>Season ${sz.n} runs ${fmtD(sz.start)} to ${fmtD(sz.end)}. Most points wins the first Game Shape shirt and beanie.</li>
+    <li>Season ${sz.n} runs ${fmtD(sz.start)} to ${fmtD(sz.end)}. Most points wins the first-ever Game Shape merch.</li>
     <li>See where you stand any time on the new <b>Score</b> tab.</li></ul>
     <div style="text-align:center;font-weight:800;color:var(--green);margin:10px 0 4px">May the best man win.</div>`;
 }
@@ -2887,13 +3313,13 @@ function intakesHTML() {
 function fbAdmin(body) {
   return fetch("/.netlify/functions/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ pin: R().adminPin }, body)) }).then(r => r.ok ? r.json() : Promise.reject(r.status));
 }
-/* Nick's launch finale: once the tour and health check are done, the Golden Spartan badge drops in with the full burst. */
-(function spartanIntro() {
-  if (!isBro() || !PERSON) return;
-  const K = "gs_spartan_intro_" + PID; try { if (localStorage.getItem(K)) return; } catch (e) { return; }
+/* Season 2 kickoff: the first open on or after Monday, January 4, once per person. */
+(function season2Kick() {
+  if (todayStr() < S2_START || todayStr() > "2027-01-17") return;
+  const K = "gs_s2_kick_" + PID; try { if (localStorage.getItem(K)) return; } catch (e) { return; }
   let tries = 0;
-  const busy = () => UI.sheet || UI.wnPending || UI.wo || S.meta.tourSeen !== TOUR_V || document.querySelector(".welcome,.mburst,.bburst,.fla,.eco,.brf,.nwi") || !document.getElementById("workout").classList.contains("hidden");
-  const tick = () => { if (++tries > 1800) return; if (busy()) return setTimeout(tick, 1000); setTimeout(() => { if (busy()) return tick(); try { localStorage.setItem(K, "1"); } catch (e) {} medalBurst("golden", 0, "intro"); }, 700); };
+  const busy = () => UI.s2busy || UI.sheet || UI.wnPending || UI.wo || S.meta.tourSeen !== TOUR_V || document.querySelector(".welcome,.mburst,.bburst,.fla,.eco,.brf,.nwi") || !document.getElementById("workout").classList.contains("hidden");
+  const tick = () => { if (++tries > 1800) return; if (busy()) return setTimeout(tick, 1000); setTimeout(() => { if (busy()) return tick(); try { if (localStorage.getItem(K)) return; localStorage.setItem(K, "1"); } catch (e) {} medalBurst("golden", 0, "intro"); }, 700); };
   setTimeout(tick, 2000);
 })();
 /* One-time pop-up flyer: next open after this update, once per person, through Dec 30. Waits until nothing else is open. */
@@ -2902,7 +3328,7 @@ function fbAdmin(body) {
   const K = "gs_fbintro2_" + PID;   // v3.12.1: re-shown once so everyone sees the anonymous version
   try { if (localStorage.getItem(K)) return; } catch (e) { return; }
   let tries = 0;
-  const busy = () => UI.sheet || UI.wnPending || UI.wo || document.querySelector(".welcome,.mburst,.bburst,.fla,.eco,.brf,.nwi") || !document.getElementById("workout").classList.contains("hidden") || (isBro() && PERSON && !localStorage.getItem("gs_spartan_intro_" + PID));
+  const busy = () => UI.s2busy || UI.sheet || UI.wnPending || UI.wo || document.querySelector(".welcome,.mburst,.bburst,.fla,.eco,.brf,.nwi") || !document.getElementById("workout").classList.contains("hidden");
   const tick = () => { if (++tries > 900) return; if (busy()) return setTimeout(tick, 1000); setTimeout(() => { if (busy()) return tick(); try { localStorage.setItem(K, "1"); } catch (e) {} openSheet("appfb", "intro"); }, 800); };
   setTimeout(tick, 2500);
 })();
@@ -3038,6 +3464,7 @@ function withPop(el, fn) {
   fn();
   if (a === "set" || a === "toggle" || a === "kit" || a === "wmTog") { if (!on0) popFx(r, "small"); return; }
   if (a === "groc" || a === "mealCart" || a === "wmAdd") { if (+el.dataset.v > 0) popFx(r, "small", "+1"); return; }
+  if (isBro()) checkSeasonBadges();
   const c1 = dayChecks(t), p1 = Object.values(dayPoints(t)).reduce((x, v) => x + v, 0), newly = Object.keys(c1).filter(k => c1[k] && !c0[k]), gain = p1 - p0;
   if (newly.includes("allIn")) { popFx(r, "big", gain > 0 ? "+" + gain : ""); setTimeout(() => toast("ALL IN today. +" + PTS.allIn + " bonus"), 300); }
   else if (newly.includes("workout")) popFx(r, "big", gain > 0 ? "+" + gain : "");
@@ -3056,11 +3483,11 @@ function maybeWelcome() {
 }
 function showWelcome(launch, then) {
   const w = document.createElement("div"); w.className = "welcome";
-  w.innerHTML = brand(`${badgeHTML(true)}<h2>Welcome to the Game Shape Community, ${esc(ME.fullName || myName())}</h2><p>${launch ? (isBro() ? "Trial days start " + fmtD(seasonOf(todayStr()).trialFrom) + ". Your 1-on-1 with Brett counts from " + fmtD(seasonOf(todayStr()).start) + ". Let's show you how to play and how to win." : "Season 1 starts " + fmtD(seasonOf(todayStr()).start) + ". Let's show you how to play and how to win.") : "You're all set up. Your plan, your badge, your season."}</p><p style="font-weight:800;color:var(--orange)">It's a grind, but it's all for the mind.</p><button class="btn primary" id="wGo">Let's go</button>${launch ? `<button class="btn block" id="wRestore" style="margin-top:12px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)">Already playing? Restore your backup</button>` : ""}<div style="margin-top:10px;font-size:12px;opacity:.7">Your badge lives on your profile in More.</div>`);
+  w.innerHTML = brand(`${badgeHTML(true)}<h2>Welcome to the Game Shape Community, ${esc(ME.fullName || myName())}</h2><p>${launch ? (isBro() ? "Season " + seasonOf(todayStr()).n + " starts " + fmtD(seasonOf(todayStr()).start) + ". Let's show you how to play and how to win." : "Season 1 starts " + fmtD(seasonOf(todayStr()).start) + ". Let's show you how to play and how to win.") : "You're all set up. Your plan, your badge, your season."}</p><p style="font-weight:800;color:var(--orange)">It's a grind, but it's all for the mind.</p><button class="btn primary" id="wGo">Let's go</button>${launch ? `<button class="btn block" id="wRestore" style="margin-top:12px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)">Already playing? Restore your backup</button>` : ""}<div style="margin-top:10px;font-size:12px;opacity:.7">Your badge lives on your profile in More.</div>`);
   document.body.appendChild(w);
   for (let i = 0; i < 70; i++) { const c = document.createElement("i"); c.className = "confetti"; c.style.cssText = `left:${Math.random() * 100}vw;background:${[ACCENT, "#ff8200", "#ffffff", "#0e5a2e"][i % 4]};animation-duration:${2.2 + Math.random() * 2.2}s;animation-delay:${Math.random() * .8}s`; document.body.appendChild(c); setTimeout(() => c.remove(), 5500); }
   const wr = w.querySelector("#wRestore"); if (wr) wr.onclick = () => { window.__tapGuard = Date.now(); w.remove(); document.querySelectorAll("i.confetti").forEach(c => c.remove()); $("importFile").click(); };   // v3.6.1: new phone or new home screen icon, skip the check-in
-  w.querySelector("#wGo").onclick = () => { window.__tapGuard = Date.now(); S.meta.welcomed = new Date().toISOString(); save(); w.style.transition = "opacity .35s"; w.style.opacity = "0"; setTimeout(() => { w.remove(); if (then) then(); }, 360); };
+  w.querySelector("#wGo").onclick = () => { if (s2Due() && !S.meta.s2music) sndUnlock(); window.__tapGuard = Date.now(); S.meta.welcomed = new Date().toISOString(); save(); w.style.transition = "opacity .35s"; w.style.opacity = "0"; setTimeout(() => { w.remove(); if (then) then(); }, 360); };
   return true;
 }
 
@@ -3160,6 +3587,7 @@ function renderToday() {
   out += `<div class="card wo-mini"><div class="row between" style="align-items:flex-start;gap:10px"><button class="wo-mini-t" data-tab="train"><span class="eyebrow">${esc(sess.time)} • ${sess.min} min${tl ? " • " + esc(LOCS[tl] || "") : ""}</span><b>${esc(sess.focus)} <span class="scr-go">›</span></b></button><button class="chip sm" style="flex:none" data-act="sheet" data-k="pickwo" data-a="${s}">${l.pick || (l.custom && l.custom.length) ? "✓ Picked" : "🔁 Change"}</button></div>
   <div class="row" style="margin-top:10px;gap:8px">${done ? `<button class="btn block" data-act="openWO" data-date="${s}">✓ Done. View session</button>` : `<button class="btn primary" style="flex:2" data-act="openWO" data-date="${s}">Start workout</button><button class="btn" style="flex:1" data-act="openWO" data-date="${s}" data-mvd="1">15 min</button>`}</div>${done ? "" : `<button class="wo-own" data-act="sheet" data-k="pickwo" data-a="${s}">Not feeling it? Change it, build your own, or swap any move</button>`}</div>`;
   out += practiceLineHTML(s);
+  out += newSeasonLine();
   out += scorecardHTML(s);
   out += medalLineHTML();
   if (testOpen() && booksReady().length) out += `<div class="card" style="border:2px solid var(--orange)"><h2 class="brand" style="margin:0">Book Test Week</h2><div class="small muted" style="margin:4px 0 8px">Pass a 3-question test on each book you read for +${PTS.quiz} each. Ends ${fmtD(testWindow().close)}.</div>${booksReady().map(id => { const b = bookById(id); return b ? `<button class="chip" style="display:block;width:100%;text-align:left;margin:5px 0" data-act="quizOpen" data-id="${esc(id)}">${esc(b.title)} <b style="float:right">Take test ›</b></button>` : ""; }).join("")}</div>`;
@@ -3172,7 +3600,7 @@ function renderToday() {
   if (!S.meta.lastBackup || between(S.meta.lastBackup, s) >= 7) more += `<div class="banner info"><b>Back up your data</b>iPhone can clear app storage. Takes 5 seconds. <div style="margin-top:10px"><button class="btn sm" data-act="export">Export backup</button></div></div>`;
   if (!PERSON && R().adminPin) { if (!FB.items && !FB.err) loadFb(() => { if (UI.tab === "today" && fbNew().length) render(); }); const fn = fbNew(); if (fn.length) more += `<div class="banner info"><b>${fn.length} new feedback</b>Suggestions from the crew are waiting.<div style="margin-top:8px"><button class="btn sm" data-act="sheet" data-k="fbadmin">Open inbox</button></div></div>`; }
   if (!PERSON && R().adminPin) { if (!CREW.people && !CREW.err) loadCrew(() => { if (UI.tab === "today" && crewNew().length) render(); }); const nw = crewNew(); if (nw.length) more += `<div class="banner info"><b>New crew check-in</b>${esc(nw.map(p => p.name).join(" and "))} sent their workout setup.<div style="margin-top:8px"><button class="btn sm" data-act="sheet" data-k="crew">View</button></div></div>`; }
-  more += `<div class="grid3">${PERSON && PERSON.noTeam ? (() => { const sz = seasonOf(s), pre = s < sz.start; return `<div class="tile"><div class="k">${pre ? "Season starts" : "Season left"}</div><div class="v">${pre ? between(s, sz.start) : between(s, sz.end)}</div><div class="small muted">days</div></div>`; })() : `<div class="tile"><div class="k">Next court</div><div class="v">${nc ? countdown(nc.at) : "None"}</div><div class="small muted">${nc ? (nc.type === "game" ? "Game " : "Practice ") + fmtShort(nc.date) : ""}</div></div>`}<div class="tile"><div class="k">Streak</div><div class="v">${st} ${I.flame}</div><div class="small muted">days</div></div><div class="tile"><div class="k">This week</div><div class="v">${weekHits(weekStart(s)).hits}<span class="small muted">/${WK_MAX}</span></div><div class="small muted">medal hits</div></div></div>`;
+  more += `<div class="grid3">${PERSON && PERSON.noTeam ? (() => { const sz = seasonOf(s), pre = s < sz.start; return `<div class="tile"><div class="k">${pre ? "Season starts" : "Season left"}</div><div class="v">${pre ? between(s, sz.start) : between(s, sz.end)}</div><div class="small muted">days</div></div>`; })() : `<div class="tile"><div class="k">Next court</div><div class="v">${nc ? countdown(nc.at) : "None"}</div><div class="small muted">${nc ? (nc.type === "game" ? "Game " : "Practice ") + fmtShort(nc.date) : ""}</div></div>`}<div class="tile"><div class="k">Streak</div><div class="v">${st} ${I.flame}</div><div class="small muted">days</div></div>${isBro() ? `<div class="tile"><div class="k">This week</div><div class="v">${weekPts100(weekStart(s)).n}</div><div class="small muted">points</div></div>` : `<div class="tile"><div class="k">This week</div><div class="v">${weekHits(weekStart(s)).hits}<span class="small muted">/${WK_MAX}</span></div><div class="small muted">medal hits</div></div>`}</div>`;
   if (dow(s) === 0) more += weeklyReview(s);
   // v3.5.2: Today's checklist removed to keep Today simple
   out += `<details class="card more-today" id="moreToday"><summary>More for today</summary>${more}</details>`;
@@ -3756,7 +4184,7 @@ function sleepCardHTML() {
   ${h != null || sl.bed || sl.wake || sl.q ? `<button class="btn sm block" style="margin-top:10px" data-act="slClear" data-date="${d}">${UI.slClearArm === d ? "Tap again to clear this night" : "Clear this night"}</button>` : ""}
   <div class="sl-strip">${nights.map(bar).join("")}</div>
   <div class="grid3" style="margin-top:8px"><div class="tile"><div class="k">7-day avg</div><div class="v" style="font-size:20px">${avg == null ? "--" : avg.toFixed(1) + "h"}</div></div><div class="tile"><div class="k">Goal nights</div><div class="v" style="font-size:20px">${goal}<span class="small muted">/7</span></div></div><div class="tile"><div class="k">Streak</div><div class="v" style="font-size:20px">${sleepStreak()}</div></div></div>
-  <div class="small muted" style="margin-top:6px">Tap a bar to fix that night. Goal night = 6 to 9 hrs (medal hit).</div></div>`;
+  <div class="small muted" style="margin-top:6px">Tap a bar to fix that night. Goal night = 6 to 9 hrs${isBro() ? "" : " (medal hit)"}.</div></div>`;
 }
 
 const WIND_IDS = ["wd_tv", "wd_stretch", "wd_read", "wd_breathe", "bed"];
@@ -3770,7 +4198,7 @@ function windHTML() {
   <div class="small muted" style="margin:4px 0 4px">Screens off at ${fmtT(T.windDown)}. Lights out by ${fmtT(T.bed)}.${court ? " Court night: shower, protein, a short stretch, and late is OK." : ""}</div>
   ${UI.windEdit ? `<div class="grid2" style="margin:8px 0"><div><label class="f">Wind-down starts</label><input type="time" value="${T.windDown}" data-in="ctime" data-k="windDown"></div><div><label class="f">Lights out</label><input type="time" value="${T.bed}" data-in="ctime" data-k="bed"></div></div><div class="small muted" style="margin:4px 0">Add your own steps. They're habits, no points.</div>${timedEditor("wind", cw.wind.filter(w => !WIND_IDS.includes(w.id)), "Add a step, like journal 5 min")}` :
   windRow(!!le.checks.wd_stretch, "wdStretch", "Stretch 5 to 15 min", "No points. Helps you fall asleep. Tap to check, or start the bedtime routine below.") +
-  windRow(read >= 10, "wdRead", readLabel(), read ? read + " min logged today. " + Math.min(read, PTS.readCap) + " pts + medal hit at 10." : "Checks off 10 min: +10 pts and a medal hit. Fine-tune on Reads.") +
+  windRow(read >= 10, "wdRead", readLabel(), read ? read + " min logged today. " + Math.min(read, PTS.readCap) + (isBro() ? " pts." : " pts + medal hit at 10.") : isBro() ? "Checks off 10 min: +10 pts." : "Checks off 10 min: +10 pts and a medal hit. Fine-tune on Reads.") +
   windRow(aff, "affCheck", "Read your affirmations", "+" + PTS.affirm + " points a day.") +
   windRow(lo, "lightsOut", "Lights out", lo && nb && nb.bed ? "Bedtime saved: " + fmtT(nb.bed) + ". Tap \"I'm up\" in the morning." : "Saves your bedtime. In the morning, one tap logs your sleep.") +
   extras.map(w => checkRow(t, w.id, fmtT(w.time), esc(w.label), "Your habit")).join("")}
@@ -3845,7 +4273,7 @@ function chart(field, unit, color) {
 function renderProgress() {
   checkBadges();
   const r = weekReport(weekStart(todayStr())), st = streak(), x = xp();
-  let o = `<div class="grid3"><div class="tile"><div class="k">Streak</div><div class="v">${st} ${I.flame}</div></div><div class="tile"><div class="k">This week</div><div class="v">${r.pct}%</div></div><div class="tile"><div class="k">Medal hits</div><div class="v">${weekHits(weekStart(todayStr())).hits}<span class="small muted">/${WK_MAX}</span></div></div></div>`;
+  let o = `<div class="grid3"><div class="tile"><div class="k">Streak</div><div class="v">${st} ${I.flame}</div></div><div class="tile"><div class="k">This week</div><div class="v">${r.pct}%</div></div>${isBro() ? `<div class="tile"><div class="k">Week points</div><div class="v">${weekPts100(weekStart(todayStr())).n}</div></div>` : `<div class="tile"><div class="k">Medal hits</div><div class="v">${weekHits(weekStart(todayStr())).hits}<span class="small muted">/${WK_MAX}</span></div></div>`}</div>`;
   checkSeasonBadges();
   o = scoreChartHTML() + seasonHTML(false) + o;
   o += `<div class="small muted" style="text-align:center;margin:4px 0 12px">Never miss twice: 1 grace day per week keeps your streak alive.</div>`;
@@ -3861,13 +4289,15 @@ function renderProgress() {
 
 /* ---------------------------- SHEETS (More menu) ---------------------------- */
 function openSheet(kind, arg) { UI.sheet = { kind, arg }; renderSheet(); $("sheet").classList.remove("hidden"); }
-function closeSheet() { window.__tapGuard = Date.now(); if (UI.sheet && UI.sheet.kind === "tour" && S.meta.tourSeen !== TOUR_V) { S.meta.tourSeen = TOUR_V; S.meta.seasonHello = 1; S.meta.seenVersion = APP_VERSION; UI.wnPending = null; save(); if (typeof markReady === "function") markReady(); } if (typeof rtStop === "function") rtStop(); if (UI.wnPending) { S.meta.seenVersion = UI.wnPending; UI.wnPending = null; save(); } UI.sheet = null; UI.setup = null; $("sheet").classList.add("hidden"); if (S.meta.tourSeen && !S.meta.health && S.meta.healthAsk !== todayStr()) setTimeout(() => { if (!UI.sheet && !UI.wo && !document.querySelector(".welcome,.mburst,.bburst")) { S.meta.healthAsk = todayStr(); save(); openSheet("health"); } }, 300); if (ME && ME.badgeImg && !S.meta.welcomed) setTimeout(maybeWelcome, 350); }
+function closeSheet() { window.__tapGuard = Date.now(); if (UI.sheet && UI.sheet.kind === "tour") { if (todayStr() >= S2_START) try { localStorage.setItem("gs_s2_kick_" + PID, "1"); } catch (e) {} S.meta.s2intro = 1; UI.tourMode = null; UI.s2busy = false; save(); sndStop(); } if (UI.sheet && UI.sheet.kind === "tour" && S.meta.tourSeen !== TOUR_V) { S.meta.tourSeen = TOUR_V; S.meta.seasonHello = 1; S.meta.seenVersion = APP_VERSION; UI.wnPending = null; save(); if (typeof markReady === "function") markReady(); } if (typeof rtStop === "function") rtStop(); if (UI.wnPending) { S.meta.seenVersion = UI.wnPending; UI.wnPending = null; save(); } UI.sheet = null; UI.setup = null; $("sheet").classList.add("hidden"); if (S.meta.tourSeen && !S.meta.health && S.meta.healthAsk !== todayStr()) setTimeout(() => { if (!UI.sheet && !UI.wo && !document.querySelector(".welcome,.mburst,.bburst")) { S.meta.healthAsk = todayStr(); save(); openSheet("health"); } }, 300); if (ME && ME.badgeImg && !S.meta.welcomed) setTimeout(maybeWelcome, 350); }
 const back = `<button class="btn sm" data-act="sheet" data-k="menu" style="margin-bottom:10px">‹ Back</button>`;
 function renderSheet() {
   if (!UI.sheet) return; const { kind, arg } = UI.sheet; let o = "";
-  if (kind === "menu") o = sheetTitle("More") + (ME && ME.badgeImg ? `<div style="text-align:center;margin:2px 0 12px">${badgeHTML(false)}<b>${esc(ME.fullName || myName())}</b><div class="small muted">Game Shape Community</div></div>` : "") + `<div class="menu"><button data-act="openFL"><span class="mi"><img src="finish-line-icon.png" alt=""></span>Finish Line<span class="small muted" style="font-weight:600;margin-left:6px">to-do list</span><span class="chev">\u203A</span></button><button data-act="openBR"><span class="mi"><img src="bankroll-icon.png" alt=""></span>Bankroll<span class="small muted" style="font-weight:600;margin-left:6px">money brief</span><span class="chev">\u203A</span></button>${[...(!PERSON ? [["fbadmin", "flag", "📥 Feedback inbox (admin)"], ["intakes", "flag", "📝 Intakes (admin)"]] : []), ["hoops", "ball", "Schedule"], ["supps", "pill", "Supplements"], ["appts", "cross", "Health appointments"], ["custom", "gear", "Customize"], ["settings", "gear", "Settings"], ["backup", "save", "Backup + restore"], ["whatsnew", "flag", "What's new"], ["tour", "flag", "How Season 1 works"], ...(ME && ME.onboard ? [["setup", "gear", "Workout setup"]] : []), ["appfb", "flag", "Suggestions & feedback"], ...(!PERSON ? [["crew", "flag", "Crew check-ins"]] : [])].map(m => `<button data-act="sheet" data-k="${m[0]}"><span class="mi">${I[m[1]]}</span>${m[2]}<span class="chev">\u203A</span></button>`).join("")}</div><div class="ver"><img src="wordmark-on-light.png" alt="">v${APP_VERSION}</div>`;
+  if (kind === "menu") o = sheetTitle("More") + (ME && ME.badgeImg ? `<div style="text-align:center;margin:2px 0 12px">${badgeHTML(false)}<b>${esc(ME.fullName || myName())}</b><div class="small muted">Game Shape Community</div></div>` : "") + `<div class="menu"><button data-act="openFL"><span class="mi"><img src="finish-line-icon.png" alt=""></span>Finish Line<span class="small muted" style="font-weight:600;margin-left:6px">to-do list</span><span class="chev">\u203A</span></button><button data-act="openBR"><span class="mi"><img src="bankroll-icon.png" alt=""></span>Bankroll<span class="small muted" style="font-weight:600;margin-left:6px">money brief</span><span class="chev">\u203A</span></button>${[...(!PERSON ? [["fbadmin", "flag", "📥 Feedback inbox (admin)"], ["intakes", "flag", "📝 Intakes (admin)"]] : []), ["trophies", "flag", "Trophy room"], ["hoops", "ball", "Schedule"], ["supps", "pill", "Supplements"], ["appts", "cross", "Health appointments"], ["custom", "gear", "Customize"], ["settings", "gear", "Settings"], ["backup", "save", "Backup + restore"], ["whatsnew", "flag", "What's new"], ["s2walk", "flag", "How Season 2 works"], ["rules", "flag", "How the score works"], ...(ME && ME.onboard ? [["setup", "gear", "Workout setup"]] : []), ["appfb", "flag", "Suggestions & feedback"], ...(!PERSON ? [["crew", "flag", "Crew check-ins"]] : [])].map(m => `<button data-act="sheet" data-k="${m[0]}"><span class="mi">${I[m[1]]}</span>${m[2]}<span class="chev">\u203A</span></button>`).join("")}</div><div class="ver"><img src="wordmark-on-light.png" alt="">v${APP_VERSION}</div>`;
   else if (kind === "whatsnew") o = back + whatsNewHTML();
-  else if (kind === "hoops") { o = scheduleHTML();
+  else if (kind === "trophies") { o = back + trophyRoomHTML(); if (arg !== 1) { UI.sheet.arg = 1; loadRoom(); }
+  } else if (kind === "season2") { o = `<button class="btn sm" data-act="closeSheet" style="margin-bottom:10px">‹ Close</button>` + season2HTML() + `<button class="btn primary block" style="margin-top:4px" data-act="closeSheet">Got it</button>`;
+  } else if (kind === "hoops") { o = scheduleHTML();
   } else if (kind === "game") { o = eventFormHTML(arg);
   } else if (kind === "import") { o = back + importSheetHTML();
   } else if (kind === "review") { o = reviewHTML();
@@ -3899,7 +4329,7 @@ function renderSheet() {
     o = back + `${sheetTitle("Health appointments")}` + S.appointments.map((a, i) => `<div class="card" style="background:var(--card2)"><input value="${esc(a.title)}" data-in="appt" data-i="${i}" data-k="title" style="font-weight:700"><div class="grid2"><div><label class="f">Date</label><input type="date" value="${a.date}" data-in="appt" data-i="${i}" data-k="date"></div><div><label class="f">Status</label><select data-in="appt" data-i="${i}" data-k="status">${["To schedule", "Scheduled", "Done"].map(x => `<option ${a.status === x ? "selected" : ""}>${x}</option>`).join("")}</select></div></div><label class="f">Notes</label><textarea data-in="appt" data-i="${i}" data-k="notes">${esc(a.notes)}</textarea><button class="btn sm danger" style="margin-top:8px" data-act="apptDel" data-i="${i}">Delete</button></div>`).join("") + `<button class="btn primary block" data-act="apptAdd">+ Add appointment</button>`;
   } else if (kind === "settings") {
     const p = S.profile;
-    o = back + `${sheetTitle("Settings")}${!PERSON ? `<button class="btn block" style="margin-bottom:12px" data-act="sheet" data-k="fbadmin">📥 Feedback inbox${FB.items && fbNew().length ? " (" + fbNew().length + " new)" : ""}</button>` : ""}${badgeHTML(false)}<label class="f">Name</label><input value="${esc(p.name)}" data-in="prof" data-k="name"><label class="f">Nickname (optional)</label><input value="${esc(p.nickname || "")}" maxlength="20" placeholder="Shows instead of your first name" data-in="prof" data-k="nickname"><div class="small muted">Your nickname shows on Today, the Score tab, and the scoreboard.</div><div class="grid2"><div><label class="f">Weight (lb)</label><input type="number" value="${p.weight}" data-in="prof" data-k="weight"></div><div><label class="f">Protein goal (g)</label><input type="number" value="${p.protein}" data-in="prof" data-k="protein"></div><div><label class="f">Water goal</label><div class="small" style="padding:10px 0"><b>64 oz</b> checks the box, <b>100 oz</b> for max points. Same for everyone</div></div><div><label class="f">Program start</label><input type="date" value="${S.programStart}" data-in="start"></div></div><div class="banner info" style="margin-top:14px"><b>More to customize</b>Daily times, checklist items, habits, wind-down, affirmations, and quotes live in Customize.<div style="margin-top:8px"><button class="btn sm" data-act="sheet" data-k="custom">Open Customize</button></div></div><label class="f">Sleep-in day override</label><div class="small muted">Make a date a midday session (or cancel an automatic one).</div><div class="row" style="margin-top:6px"><input type="date" id="mdD"><button class="btn sm" data-act="midday" data-v="1">Sleep in</button><button class="btn sm" data-act="midday" data-v="0">Normal</button></div><h3 class="sh3" style="margin-top:22px">Feel</h3><button class="toggle ${S.meta.sound === false ? "" : "on"}" data-act="sndTog">Click sound on check-offs<span class="sw"></span></button><h3 class="sh3" style="margin-top:22px">Good Reads</h3><button class="toggle ${R().spicy ? "on" : ""}" data-act="spicy">Show spicy reads (18+)<span class="sw"></span></button><button class="btn sm block" style="margin-top:10px" data-act="unhideAll">Show books I hid (${(R().hidden || []).length})</button>${R().adminPin ? `<div class="banner info" style="margin-top:10px"><b>Admin mode on</b>You can hide or promote community picks.<div style="margin-top:8px"><button class="btn sm" data-act="adminLock">Turn off</button></div></div>` : `<label class="f">Admin PIN (Brett only)</label><div class="row"><input id="adPin" type="password" inputmode="numeric" placeholder="PIN"><button class="btn sm" data-act="adminUnlock">Unlock</button></div>`}${wmAdminHTML()}<button class="btn block danger" style="margin-top:24px" data-act="reset">Reset all data</button>`;
+    o = back + `${sheetTitle("Settings")}${!PERSON ? `<button class="btn block" style="margin-bottom:12px" data-act="sheet" data-k="fbadmin">📥 Feedback inbox${FB.items && fbNew().length ? " (" + fbNew().length + " new)" : ""}</button>` : ""}${badgeHTML(false)}<button class="btn block" style="margin:12px 0" data-act="sheet" data-k="trophies">🏆 Trophy room</button><label class="f">Name</label><input value="${esc(p.name)}" data-in="prof" data-k="name"><label class="f">Nickname (optional)</label><input value="${esc(p.nickname || "")}" maxlength="20" placeholder="Shows instead of your first name" data-in="prof" data-k="nickname"><div class="small muted">Your nickname shows on Today, the Score tab, and the scoreboard.</div><div class="grid2"><div><label class="f">Weight (lb)</label><input type="number" value="${p.weight}" data-in="prof" data-k="weight"></div><div><label class="f">Protein goal (g)</label><input type="number" value="${p.protein}" data-in="prof" data-k="protein"></div><div><label class="f">Water goal</label><div class="small" style="padding:10px 0"><b>${isBro() ? 50 : 64} oz</b> checks the box, <b>100 oz</b> for max points. Same for everyone</div></div><div><label class="f">Program start</label><input type="date" value="${S.programStart}" data-in="start"></div></div><div class="banner info" style="margin-top:14px"><b>More to customize</b>Daily times, checklist items, habits, wind-down, affirmations, and quotes live in Customize.<div style="margin-top:8px"><button class="btn sm" data-act="sheet" data-k="custom">Open Customize</button></div></div><label class="f">Sleep-in day override</label><div class="small muted">Make a date a midday session (or cancel an automatic one).</div><div class="row" style="margin-top:6px"><input type="date" id="mdD"><button class="btn sm" data-act="midday" data-v="1">Sleep in</button><button class="btn sm" data-act="midday" data-v="0">Normal</button></div><h3 class="sh3" style="margin-top:22px">Feel</h3><button class="toggle ${S.meta.sound === false ? "" : "on"}" data-act="sndTog">Click sound on check-offs<span class="sw"></span></button><h3 class="sh3" style="margin-top:22px">Good Reads</h3><button class="toggle ${R().spicy ? "on" : ""}" data-act="spicy">Show spicy reads (18+)<span class="sw"></span></button><button class="btn sm block" style="margin-top:10px" data-act="unhideAll">Show books I hid (${(R().hidden || []).length})</button>${R().adminPin ? `<div class="banner info" style="margin-top:10px"><b>Admin mode on</b>You can hide or promote community picks.<div style="margin-top:8px"><button class="btn sm" data-act="adminLock">Turn off</button></div></div>` : `<label class="f">Admin PIN (Brett only)</label><div class="row"><input id="adPin" type="password" inputmode="numeric" placeholder="PIN"><button class="btn sm" data-act="adminUnlock">Unlock</button></div>`}${wmAdminHTML()}<button class="btn block danger" style="margin-top:24px" data-act="reset">Reset all data</button>`;
   } else if (kind === "backup") {
     o = back + `${sheetTitle("Backup + restore")}<div class="small muted">Last backup: ${S.meta.lastBackup ? fmtD(S.meta.lastBackup) : "never"}. Do it weekly. iPhone can clear web app storage.</div><button class="btn primary block" style="margin-top:14px" data-act="export">Export backup file</button><button class="btn block" style="margin-top:10px" data-act="copyBk">Copy backup to clipboard</button><button class="btn block" style="margin-top:10px" data-act="importF">Import backup file</button><label class="f">Or paste backup text</label><textarea id="pasteBk" placeholder='{"schemaVersion":1,...}'></textarea><button class="btn block" style="margin-top:10px" data-act="importP">Restore from pasted text</button>`;
   } else if (kind === "book") o = bookSheet(arg);
@@ -3985,8 +4415,11 @@ function rerenderAll() { render(); if (UI.wo) renderWO(); if (UI.sheet) renderSh
 function download(name, text) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
 function restore(text) { try { const d = JSON.parse(text); if (!d || !d.logs || !d.profile) throw 0; S = migrate(d); invalidate(); save(); toast("Restored"); closeSheet(); render(); } catch (e) { toast("That backup did not work"); } }
 const ACT = {
+  s2Done: () => { S.meta.seenVersion = APP_VERSION; UI.wnPending = null; save(); closeSheet(); window.scrollTo(0, 0); render(); },
+  champReplay: () => champShow(null),
+  sndToggle: () => sndToggle(),
   rq: el => { UI.rq = UI.rq || {}; UI.rq[+el.dataset.i] = +el.dataset.v; const pn = $("sheet").querySelector(".sheet-panel"), y = pn.scrollTop, open = [...pn.querySelectorAll(".rb details")].map(d => d.open); renderSheet(); pn.querySelectorAll(".rb details").forEach((d, i) => { d.open = !!open[i]; }); pn.scrollTop = y; },
-  burstDemo: () => { medalBurst("gold", 25); medalBurst("silver", 19); medalBurst("bronze", 12); medalBurst("poop", 7); medalBurst("golden", 0, "2026-12"); },
+  burstDemo: () => { medalBurst("gold", 25); medalBurst("silver", 19); medalBurst("bronze", 12); medalBurst("golden", 0, isBro() ? "2027-01" : "2026-12"); },
   demoTask: el => { const d = D(), k = el.dataset.v, before = demoDayPts().p; d.day[k] = !d.day[k]; rerenderTour(); countUp($("dayPts"), before, demoDayPts().p); if (demoDayPts().all && !d.allToast) { d.allToast = 1; burstAt(el); } },
   demoDay: el => { const d = D(), i = +el.dataset.i, before = tierOf(d.week.reduce((a, b) => a + b, 0)); d.week[i] = (d.week[i] + 1) % (DAY_GOALS + 1); rerenderTour(); const after = tierOf(d.week.reduce((a, b) => a + b, 0)); if (TIERS[after].v > TIERS[before].v) { const lit = document.querySelectorAll(".ladder-step.lit"); const lastLit = lit[lit.length - 1]; if (lastLit) { lastLit.classList.add("pop"); burstAt(lastLit); } } },
   demoAuto: () => { const d = D(), plan = [5, 5, 4, 5, 4, 4, 5]; let i = 0; const step = () => { if (i >= 7 || !UI.sheet || UI.sheet.kind !== "tour") return; d.week[i] = plan[i]; i++; rerenderTour(); setTimeout(step, 260); }; d.week = [0, 0, 0, 0, 0, 0, 0]; step(); },
@@ -4017,7 +4450,7 @@ const ACT = {
   affCheck: () => { const l = L(todayStr()); l.checks.affirm = !l.checks.affirm; save(); if (l.checks.affirm) toast("Nice. Mind right."); rerenderAll(); },
   buyNo: () => { SSN().pendingBuy = null; save(); closeSheet(); },
   buyBook: el => { const id = el.dataset.id; if (SSN().bought[id]) return closeSheet(); SSN().pendingBuy = null; save(); openSheet("result", buyPriceHTML(id)); setTimeout(() => { const i = $("buyPrice"); if (i) i.focus(); }, 300); },
-  buyConfirm: el => { const id = el.dataset.id, p = Math.round((+($("buyPrice") || {}).value || 0) * 100) / 100; if (!(p > 0) || p > 150) return toast("Enter what you paid, like 18.99"); const pts = Math.floor(p * PTS.perDollar); SSN().bought[id] = { date: todayStr(), price: p, pts }; save(); toast("+" + pts + " points. Enjoy the read."); queueScore(); openSheet("book", id); },
+  buyConfirm: el => { const id = el.dataset.id, p = Math.round((+($("buyPrice") || {}).value || 0) * 100) / 100; if (!(p > 0) || p > 150) return toast("Enter what you paid, like 18.99"); const pts = Math.floor(p * PTS_BASE.perDollar); SSN().bought[id] = { date: todayStr(), price: p, pts }; save(); toast(isBro() ? "Saved. Enjoy the read." : "+" + pts + " points. Enjoy the read."); queueScore(); openSheet("book", id); },
   quizOpen: el => openQuiz(el.dataset.id),
   quizPick: el => { QZ.picks[+el.dataset.i] = +el.dataset.v; renderSheet(); },
   quizSubmit: () => { if (QZ.picks.some(p => p < 0)) return toast("Answer all 3"); const ss = SSN(), id = QZ.id; QZ.loading = true; renderSheet();
@@ -4056,7 +4489,6 @@ const ACT = {
   bwTog: el => { const B = UI.bw, id = el.dataset.id, i = B.ids.indexOf(id); if (i >= 0) B.ids.splice(i, 1); else B.ids.push(id); const y = document.querySelector(".sheet-panel") ? document.querySelector(".sheet-panel").scrollTop : 0; renderSheet(); const p = document.querySelector(".sheet-panel"); if (p) p.scrollTop = y; },
   bwClear: () => { UI.bw.ids = []; renderSheet(); },
   bwSave: () => { const B = UI.bw, l = L(B.date); l.custom = B.ids.slice(); delete l.pick; delete l.customName; UI.bw = null; invalidate(); save(); buzz(); render(); queueScore(); openSheet("pickwo", B.date); toast("Your workout is set"); },
-  setLeague: el => { const v = el.dataset.v === "bro" ? "bro" : "crew"; if (v === LEAGUE) return; LEAGUE = v; try { localStorage.setItem("gs_league", v); } catch (e) {} SB.standings = null; SB.season = null; SB.players = null; SB.goldens = {}; LIVE.prev = null; LIVE.feed = []; LIVE.sig = ""; LIVE.at = 0; render(); pollBoard(); toast(v === "bro" ? "Showing your 1-on-1 vs Nick" : "Showing the crew"); },
   ikReload: () => { IK.items = null; IK.err = ""; renderSheet(); },
   ikView: el => { const i = +el.dataset.i; IK.open = IK.open === i ? null : i; renderSheet(); },
   ikCopy: el => { const x = (IK.items || [])[+el.dataset.i]; if (!x) return; const t = JSON.stringify(x.profile); try { navigator.clipboard.writeText(t).then(() => toast("Copied. Paste it to Claude."), () => toast("Tap View all, then select and copy")); } catch (e) { toast("Tap View all, then select and copy"); } },
@@ -4100,7 +4532,7 @@ const ACT = {
     $("runMi").value = ""; UI.runMi = ""; $("runMi").blur();
     l[k] = Math.round(((+l[k] || 0) + v) * 10) / 10;
     if (!bike && buildSession(s).run && l.miles >= 1 && !l.done) { l.done = true; l.runDone = true; l.checks.workout = true; }
-    save(); toast(v + " mi " + (bike ? "biked" : "run") + (cardioCredit(s) ? ". +" + cardioPts(s) : runIsWorkout(s) ? ". Workout done" : "") + ". Nice work."); render(); },
+    save(); toast(v + " mi " + (bike ? "biked" : "run") + (isBro() && !cardioPts(s) ? "" : cardioCredit(s) ? ". +" + cardioPts(s) : runIsWorkout(s) ? ". Workout done" : "") + ". Nice work."); render(); },
   runClear: () => { const s = todayStr(), l = L(s); l.miles = 0; l.bike = 0; if (l.runDone) { l.done = false; l.runDone = false; l.checks.workout = false; } save(); render(); },
   suWin: el => { const su = UI.setup, v = el.dataset.v, i = su.windows.indexOf(v); if (i >= 0) su.windows.splice(i, 1); else { su.windows.push(v); if (su.windows.length > ((ME && ME.maxWindows) || 2)) su.windows.shift(); } const o = (ME && ME.windowOpts) || WIN_OPTS; su.windows.sort((a, b) => o.indexOf(a) - o.indexOf(b)); rerenderSetup(); },
   suGym: el => { UI.setup.gym = el.dataset.v === "1"; rerenderSetup(); },
@@ -4117,7 +4549,7 @@ const ACT = {
   more: () => openSheet("menu"),
   openBR: () => { closeSheet(); brFlash("money.html?p=" + PID); },
   openFL: () => { try { localStorage.setItem("gs_fl_announced_" + PID, "1"); } catch (e) {} closeSheet(); showEco("Open Finish Line &rarr;", "finish-line.html?p=" + PID); },
-  sheet: el => { if (el.dataset.k === "tour") UI.tourPage = 0; openSheet(el.dataset.k, el.dataset.a); },
+  sheet: el => { if (el.dataset.k === "s2walk") return s2Walk(true); if (el.dataset.k === "tour") UI.tourPage = 0; openSheet(el.dataset.k, el.dataset.a); },
   closeSheet: el => { if (el && el.classList && el.classList.contains("sheet-bg") && UI.sheet && (UI.wnPending || UI.sheet.kind === "tour" || (UI.sheet.kind === "setup" && UI.sheet.arg === "first"))) return; closeSheet(); },
   toggle: el => { if (el.dataset.id === "bed" && el.dataset.date === todayStr()) return lightsOut(); if (el.dataset.id === "wd_read") return readToggle(el.dataset.date); const l = L(el.dataset.date), id = el.dataset.id; l.checks[id] = !l.checks[id]; if (l.checks[id]) { buzz(); el.querySelector(".box").classList.add("pop"); } if (id === "hottub" || id === "wd_tub") l.hottub = l.checks[id] ? Math.max(l.hottub, 12) : l.hottub; checkBadges(); save(); setTimeout(rerenderAll, 120); },
   addP: el => { const l = L(todayStr()), v = +el.dataset.v; if (l.protein50 || l.proteinFull) { l.protein = protG(l); l.protein50 = false; l.proteinFull = false; } delete l.proteinPrev; l.protein = Math.max(0, (l.protein || 0) + v); if (v > 0) { l.pLog = (l.pLog || []).concat(v).slice(-20); } if (l.protein >= S.profile.protein) l.checks.protein_goal = true; save(); buzz(); rerenderAll(); fuelBump(0); },
@@ -4459,9 +4891,10 @@ const QZ = { id: null, qid: null, questions: null, picks: [], loading: false, er
 function deviceId() { let d = ""; try { d = localStorage.getItem("gs_device") || ""; if (!d) { d = Math.random().toString(36).slice(2, 12); localStorage.setItem("gs_device", d); } } catch (e) {} return d || "anon"; }
 /* Book tests happen at the END of the season (its last 7 days). Buy points land the day you buy. Pass the test = +67 per book read. */
 function testWindow() { const sz = seasonOf(todayStr()); return { sz, open: addDays(sz.end, -6), close: sz.end }; }
-function testOpen() { const w = testWindow(), t = todayStr(); return t >= w.open && t <= w.close; }
+function testOpen() { if (isBro()) return false; const w = testWindow(), t = todayStr(); return t >= w.open && t <= w.close; }
 function booksReady() { const rd = R(), ss = SSN(); return Object.keys(rd.shelf || {}).filter(id => rd.shelf[id] === "done" && !(ss.quiz[id] && ss.quiz[id].pass)); }
 function openQuiz(id) {
+  if (isBro()) return openSheet("result", `<div class="done-hero"><img src="icon-512.png" alt=""><h2>Finished! Nice read.</h2><div class="muted">It's on your shelf.</div></div><button class="btn primary block" data-act="closeSheet">Got it</button>`);
   if (!testOpen()) { const w = testWindow(); return openSheet("result", `<div class="done-hero"><img src="icon-512.png" alt=""><h2>Finished! Nice read.</h2><div class="muted">This book is now ready for the season-end Book Test.</div></div><div class="card" style="background:var(--card2);text-align:center"><b>Book Test Week: ${fmtD(w.open)} to ${fmtD(w.close)}</b><div class="small muted" style="margin-top:4px">Pass a quick 3-question test on each book you read this season for +${PTS.quiz} points per book. Final reading points to help win the season.</div></div><button class="btn primary block" data-act="closeSheet">Got it</button>`); }
   const ss = SSN(), q = ss.quiz[id];
   if (q && q.pass) return openSheet("book", id);
@@ -4486,12 +4919,12 @@ function quizHTML() {
 }
 function buyPriceHTML(id) {
   const b = bookById(id) || { title: "" };
-  return `<div class="done-hero"><img src="icon-512.png" alt=""><h2>Nice pickup</h2><div class="muted">${esc(b.title)}</div></div><div class="small muted" style="text-align:center;margin-bottom:10px">2 points for every $1 you paid. A $20 book = 40 points.</div><label class="f">What did you pay? ($)</label><input id="buyPrice" type="number" inputmode="decimal" step="0.01" min="0" max="150" placeholder="18.99"><button class="btn primary block" style="margin-top:12px" data-act="buyConfirm" data-id="${esc(id)}">Save and get my points</button><button class="btn block" style="margin-top:8px" data-act="buyNo">Cancel</button>`;
+  return `<div class="done-hero"><img src="icon-512.png" alt=""><h2>Nice pickup</h2><div class="muted">${esc(b.title)}</div></div>${isBro() ? "" : `<div class="small muted" style="text-align:center;margin-bottom:10px">2 points for every $1 you paid. A $20 book = 40 points.</div>`}<label class="f">What did you pay? ($)</label><input id="buyPrice" type="number" inputmode="decimal" step="0.01" min="0" max="150" placeholder="18.99"><button class="btn primary block" style="margin-top:12px" data-act="buyConfirm" data-id="${esc(id)}">${isBro() ? "Save" : "Save and get my points"}</button><button class="btn block" style="margin-top:8px" data-act="buyNo">Cancel</button>`;
 }
 function bookSeasonHTML(id, sh) {
   const ss = SSN(), bo = ss.bought[id], q = ss.quiz[id];
-  const buy = bo ? `<span class="tg shelf">☑ Bought ${fmtD(bo.date)}${bo.price ? " for $" + bo.price : ""}${bo.price ? " (+" + Math.floor(bo.price * PTS.perDollar) + ")" : bo.pts ? " (+" + bo.pts + ")" : ""}</span>` : `<button class="btn sm" data-act="buyBook" data-id="${id}">☐ I bought it (2 pts per $1)</button>`;
-  const quiz = q && q.pass ? `<span class="tg shelf">✓ Book Verified (+${PTS.quiz})</span>` : sh === "done" && !testOpen() ? `<span class="tg">Ready for Book Test Week (${fmtD(testWindow().open)}): +${PTS.quiz}</span>` : sh === "done" ? `<button class="btn primary sm" data-act="quizOpen" data-id="${id}">${q && q.failDate ? "Retake the quiz" : "Take the quiz"} (+${PTS.quiz})</button>` : `<span class="small muted">Read it this season, then pass its test in the last week for +${PTS.quiz}.</span>`;
+  const buy = bo ? `<span class="tg shelf">☑ Bought ${fmtD(bo.date)}${bo.price ? " for $" + bo.price : ""}${isBro() ? "" : bo.price ? " (+" + Math.floor(bo.price * PTS.perDollar) + ")" : bo.pts ? " (+" + bo.pts + ")" : ""}</span>` : `<button class="btn sm" data-act="buyBook" data-id="${id}">☐ I bought it${isBro() ? "" : " (2 pts per $1)"}</button>`;
+  const quiz = isBro() ? (sh === "done" ? `<span class="tg shelf">✓ Finished</span>` : "") : q && q.pass ? `<span class="tg shelf">✓ Book Verified (+${PTS.quiz})</span>` : sh === "done" && !testOpen() ? `<span class="tg">Ready for Book Test Week (${fmtD(testWindow().open)}): +${PTS.quiz}</span>` : sh === "done" ? `<button class="btn primary sm" data-act="quizOpen" data-id="${id}">${q && q.failDate ? "Retake the quiz" : "Take the quiz"} (+${PTS.quiz})</button>` : `<span class="small muted">Read it this season, then pass its test in the last week for +${PTS.quiz}.</span>`;
   const how = (R().how || {})[id] === "audio" ? "audio" : "read";   // v3.9.3: you pick how you took it in. Both count the same
   const howRow = sh ? `<div style="margin-top:12px"><div class="small muted" style="margin-bottom:6px">How did you take it in? Both count the same.</div><div class="row" style="gap:8px"><button class="chip ${how === "read" ? "on" : ""}" style="flex:1;white-space:nowrap" data-act="bookHow" data-id="${id}" data-v="read">📖 Read</button><button class="chip ${how === "audio" ? "on" : ""}" style="flex:1;white-space:nowrap" data-act="bookHow" data-id="${id}" data-v="audio">🎧 Audio</button></div></div>` : "";
   return `${howRow}<div class="row wrap" style="gap:8px;margin-top:12px;align-items:center">${buy}${quiz}</div>`;
@@ -4835,7 +5268,7 @@ document.addEventListener("change", e => {
    Data lives in localStorage under the same key, so updates never touch anyone's logs. */
 const cmpVer = (a, b) => { const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
 function whatsNewHTML() {
-  return sheetTitle("What's new") + Object.keys(CHANGELOG).sort((a, b) => cmpVer(b, a)).map(v => `<div class="card"><div class="eyebrow">Version ${v}</div><ul class="list">${CHANGELOG[v].map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("") + `<div class="small muted">Updates install on their own. Your workouts, logs, and settings stay saved on your phone.</div>`;
+  return sheetTitle("What's new") + Object.keys(CHANGELOG).filter(v => !isNick || cmpVer(v, "3.18.0") >= 0).sort((a, b) => cmpVer(b, a)).map(v => `<div class="card"><div class="eyebrow">Version ${v}</div><ul class="list">${CHANGELOG[v].map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("") + `<div class="small muted">Updates install on their own. Your workouts, logs, and settings stay saved on your phone.</div>`;
 }
 /* v3.1.5: show every update since the version this phone last saw, newest first (not just the latest). */
 /* v3.9.0: some releases show only their own notes, no matter how far back the phone was. */
@@ -4853,10 +5286,11 @@ function showWhatsNew() {
   const seen = S.meta.seenVersion; if (seen === APP_VERSION) return;
   if (Object.keys(CHANGELOG).filter(v => !seen || cmpVer(v, seen) > 0).every(v => QUIET_VERSIONS.includes(v))) { S.meta.seenVersion = APP_VERSION; UI.wnPending = null; save(); return false; }
   UI.wnPending = APP_VERSION;   // saved as seen only when they close it, so a reload can't eat it
-  const needSetup = needsSetup();
+  const needSetup = needsSetup(), news = S.meta.tourSeen === TOUR_V && APP_VERSION === "3.18.0" && seasonOf(todayStr(), "bro").id === "S2";
   if (!seen && !Object.keys(S.logs).length) { S.meta.seenVersion = APP_VERSION; UI.wnPending = null; save(); return false; }   // brand new user: nothing to announce
   if (S.meta.tourSeen !== TOUR_V) { UI.tourPage = 0; UI.demo = null; openSheet("tour"); return true; }
-  const pitch = !S.meta.seasonHello; S.meta.seasonHello = 1; save();
+  if (news) { S.meta.seasonHello = 1; save(); openSheet("result", season2HTML() + (needSetup ? `<button class="btn primary block" style="margin-top:14px" data-act="setupNow">Answer 3 quick questions</button>` : `<button class="btn primary block" style="margin-top:14px" data-act="closeSheet">Let's go</button>`)); return true; }
+  const pitch = !S.meta.seasonHello && !isBro(); S.meta.seasonHello = 1; save();
   openSheet("result", `<div class="done-hero"><img src="icon-512.png" alt=""><h2>${pitch ? "Game Shape Season 1 is here" : "New update: v" + APP_VERSION}</h2><div class="muted">v${APP_VERSION}. All your data is still here. Same link, same home screen icon.</div></div>${pitch ? seasonPitch(false) : ""}${wnSinceHTML(seen)}${!S.profile.nickname ? `<button class="btn block" style="margin-top:6px" data-act="nickGo">Add my nickname</button>` : ""}${needSetup ? `<button class="btn primary block" style="margin-top:14px" data-act="setupNow">Answer 3 quick questions</button>` : `<button class="btn primary block" style="margin-top:14px" data-act="closeSheet">Let's go</button>`}`);
   return true;
 }
@@ -4910,7 +5344,7 @@ function askBought() {
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(askBought, 600); });
 paintSportsArt();
-if (S.meta.tourSeen !== TOUR_V) startLaunch(); else if (!maybeWelcome() && !showWhatsNew()) maybeSetup();
+if (S.meta.tourSeen !== TOUR_V) startLaunch(); else if (!maybeS2Intro() && !maybeWelcome() && !showWhatsNew()) maybeSetup();
 /* v3.7.1: Copy Paste Empire splash between Game Shape and Finish Line (every time). */
 /* Bankroll flash: quick logo + falling cash, then go. Used both ways between Game Shape and Bankroll. */
 function brFlash(href) {
@@ -4943,7 +5377,7 @@ function showEco(label, href, cls) {
   const K = "gs_intro390_" + PID;
   try { if (localStorage.getItem(K)) return; localStorage.setItem("gs_fl_announced_" + PID, "1"); } catch (e) { return; }
   let tries = 0;
-  const busy = () => UI.sheet || UI.wnPending || UI.wo || document.querySelector(".welcome,.mburst,.bburst,.fla,.eco,.brf") || !document.getElementById("workout").classList.contains("hidden");
+  const busy = () => UI.s2busy || UI.sheet || UI.wnPending || UI.wo || document.querySelector(".welcome,.mburst,.bburst,.fla,.eco,.brf") || !document.getElementById("workout").classList.contains("hidden");
   const tick = () => { if (++tries > 900) return; if (busy()) return setTimeout(tick, 1000); setTimeout(() => { if (!busy()) show(); else tick(); }, 600); };
   setTimeout(tick, 1500);
   const SL = [
@@ -5013,7 +5447,7 @@ function showEco(label, href, cls) {
   const FLK = "gs_fl_announced_" + PID;
   try { if (localStorage.getItem(FLK)) return; } catch (e) { return; }
   let tries = 0;
-  const busy = () => UI.sheet || UI.wnPending || UI.wo || document.querySelector(".welcome,.mburst,.bburst,.fla") || !document.getElementById("workout").classList.contains("hidden");
+  const busy = () => UI.s2busy || UI.sheet || UI.wnPending || UI.wo || document.querySelector(".welcome,.mburst,.bburst,.fla") || !document.getElementById("workout").classList.contains("hidden");
   const tick = () => { if (++tries > 900) return; if (busy()) return setTimeout(tick, 1000); show(); };
   setTimeout(tick, 1800);
   function done(go) { try { localStorage.setItem(FLK, "1"); } catch (e) {} if (go) { const f = document.querySelector(".fla"); if (f) f.remove(); showEco("Open Finish Line &rarr;", "finish-line.html?p=" + PID); return; } const o = document.querySelector(".fla"); if (o) { o.classList.remove("on"); setTimeout(() => o.remove(), 320); } }
