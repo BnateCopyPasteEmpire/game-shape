@@ -2671,7 +2671,7 @@ function champShow(done, music) {
       <div class="ch-cup">${champCupSVG()}<s style="left:4%;top:12%;animation-delay:2.3s"></s><s style="right:2%;top:30%;animation-delay:2.9s"></s><s style="left:16%;top:62%;animation-delay:3.5s"></s><s style="right:14%;top:-4%;animation-delay:4.1s"></s></div>
       <div class="ch-ribbon">CHAMPION</div>
       <div class="ch-name"><div class="ch-first">${letters("MARK", 2.45, `<span class="ch-crown">${champCrownSVG()}</span>`)}</div><div class="ch-last">${letters("LASITTER", 2.75)}</div></div>
-      <div class="ch-pts off"><b class="ch-num">0</b> <small>points${todayStr() < NEW_FROM ? " and counting" : ""}</small></div>
+      <div class="ch-pts off"><b class="ch-num">0</b></div>
       <div class="ch-line">${me ? "You're the first-ever Game Shape champion.<br>The first-ever Game Shape merch&nbsp;is&nbsp;yours." : "The first-ever Game Shape champion.<br>The first-ever Game Shape merch&nbsp;is&nbsp;his."}</div>
       <button class="ch-go">${done ? "Next: Season 2" : "Done"}</button>
     </div>${music ? `<button class="snd" data-snd aria-label="${sndLabel()}">${sndIco()}</button>` : ""}`;
