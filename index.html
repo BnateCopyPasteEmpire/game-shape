@@ -1060,7 +1060,7 @@ const IDENTITY = [
 /* ---------------------------- BRAND ART + ICONS (shared across every person's app) ---------------------------- */
 const APP_VERSION = "3.18.0";
 const CHANGELOG = {
-  "3.18.0": ["One league: Brett, Mark, Will, and Nick. Season 2 starts Monday, January 4 and runs through March 31. Everybody starts at 0.", "Season 1 closes at the end of Friday, January 1. Saturday and Sunday are a test run on the new points. Nothing counts until Monday.", "A perfect day is 300 now. A full workout is 60 and the 15-min is 30. Water is 50 oz = 15, 70 oz = 30, 100 oz = 50. Practice, a game, a run and a bike all share one 50-point cardio spot. Everything else stays the same.", "Most points in the month takes the Golden Game Shape Badge. Medals and badges are worth 0 points now. So are books you buy or finish.", "New trophy room with 12 trophies to chase. Tap More, then Trophy room.", "Weekly medals are Gold, Silver and Bronze. The poop is gone.", "Your cart is now a Game Shape cart. Copy the list or save it as a PDF and shop anywhere.", "Care and stretch routines cover any sore spot or old injury."],
+  "3.18.0": ["One league: Brett, Mark, Will, Nick, and more to come. Season 2 starts Monday, January 4 and runs through March 31. Everybody starts at 0.", "Season 1 closes at the end of Friday, January 1. Saturday and Sunday are a test run on the new points. Nothing counts until Monday.", "A perfect day is 300 now. A full workout is 60 and the 15-min is 30. Water is 50 oz = 15, 70 oz = 30, 100 oz = 50. Practice, a game, a run and a bike all share one 50-point cardio spot. Everything else stays the same.", "Most points in the month takes the Golden Game Shape Badge. Medals and badges are worth 0 points now. So are books you buy or finish.", "New trophy room with 12 trophies to chase. Tap More, then Trophy room.", "Weekly medals are Gold, Silver and Bronze. The poop is gone.", "Your cart is now a Game Shape cart. Copy the list or save it as a PDF and shop anywhere.", "Care and stretch routines cover any sore spot or old injury."],
   "3.17.1": ["Practice moved to Wed Dec 30. Anyone on the crew can now move a week's practice: tap Move on Today."],
   "3.17.0": ["Suggested by our very own EPC Tropics: simpler workouts. Warm-ups are now 4 moves and cool-downs 3, with one tap to check off the whole block. Want the long version? Tap Full.", "Suggested by our very own EPC Tropics: Swap any move. Tap ⇄ Swap on an exercise for moves that hit the same muscles with your equipment, or remove it for today.", "Suggested by our very own EPC Tropics: make it your own. + Add exercise to any workout, then 💾 Save as mine. Your saved workouts show up under Change, and you can set one for the same day every week.", "Training at home? Check your equipment once and every move fits what you have."],
   "3.16.2": ["Tap Affirmations on Today to read them right there, then check them off. Thanks, Mark."],
@@ -1646,7 +1646,7 @@ function migrate(d) {
   return d;
 }
 function load() { try { const r = localStorage.getItem(KEY); if (r) return migrate(JSON.parse(r)); } catch (e) {} return applyPerson(fresh()); }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); if (typeof queueScore === "function") queueScore(); } catch (e) { toast("Could not save. Export a backup."); } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); if (typeof queueScore === "function") queueScore(); if (typeof trophySoon === "function") trophySoon(); } catch (e) { toast("Could not save. Export a backup."); } }
 
 /* ---------------------------- DATES (local, no UTC drift) ---------------------------- */
 const pad = n => String(n).padStart(2, "0");
@@ -2422,14 +2422,14 @@ function trophies100() {
       streakOf("three", c.allIn, 3, d); streakOf("line", tot >= 150, 7, d); streakOf("deep", (l.water || 0) >= 100, 7, d);
       streakOf("lights", c.sleep, 7, d); streakOf("titan", protG(S.logs[d]) >= 125, 7, d);
       if (l.done) { wk[w] = (wk[w] || 0) + 1; if (wk[w] === 6) hit("iron", d); }
-      const was = mi[m] || 0; mi[m] = was + (+l.miles || 0) + (+l.bike || 0); if (was < 26.2 && mi[m] >= 26.2) hit("marathon", d);
+      const was = mi[m] || 0; mi[m] = Math.round((was + (+l.miles || 0) + (+l.bike || 0)) * 10) / 10; if (was < 26.2 && mi[m] >= 26.2) hit("marathon", d);
       const rw = rd[m] || 0; rd[m] = rw + (+l.reading || 0); if (rw < 300 && rd[m] >= 300) hit("scholar", d);
       if (p.affirm) { aff++; if (aff === 30) hit("mind", d); }
     }
     const M = end.slice(0, 7), set = (id, have, need) => { r[id].need = need; r[id].have = r[id].n ? need : Math.min(need, have); };
     set("perfect", 0, 1); set("allin", 0, 1); set("iron", wk[weekStart(end)] || 0, 6); set("marathon", Math.round((mi[M] || 0) * 10) / 10, 26.2); set("scholar", rd[M] || 0, 300); set("mind", aff, 30);
     const ws = seasonWeeks({ start: S2_START, end: t }), ks = Object.keys(ws).filter(k => !ws[k].live).sort();
-    ks.forEach((k, i) => { if (!i || ws[k].tier !== "gold") return; const pv = ws[ks[i - 1]].tier; if (!pv || pv === "bronze") hit("back", addDays(k, 6)); });
+    ks.forEach((k, i) => { if (!i || ws[k].tier !== "gold") return; const pv = ws[ks[i - 1]].tier; if ((!pv || pv === "bronze") && ks.slice(0, i).some(j => ws[j].pts > 0)) hit("back", addDays(k, 6)); });
     set("back", 0, 1);
     return r;
   });
@@ -2456,6 +2456,8 @@ function trophyOverlay(id) {
   let gone = false; const close = () => { if (gone) return; gone = true; window.__tapGuard = Date.now() + 320; w.classList.add("out"); setTimeout(() => { w.remove(); nextBurst(); }, 320); };
   w.onclick = close; setTimeout(close, 3600);
 }
+/* A trophy can be earned from any screen, so look after every save and when the app opens. */
+function trophySoon() { if (window.__trT) return; window.__trT = setTimeout(() => { window.__trT = 0; try { checkTrophies(); } catch (e) {} }, 700); }
 function checkTrophies() {
   const ss = SSN(), seen = ss.trSeen = ss.trSeen || {}, r = trophies100(); let any = false;
   TROPHIES.forEach(([id]) => { if (r[id].n && !seen[id]) { seen[id] = r[id].first; any = true; BURST.q.push({ trophy: id }); } });
@@ -2491,7 +2493,7 @@ function trophyRoomHTML() {
   <div class="rm-stage ${sp[now] && sp[now].includes(PID) ? "on" : ""}"><div class="rm-badge"><img src="${MONTH_BADGE}" alt="Golden Game Shape Badge"></div><div class="rm-ped"><b>${MONTH_NAME(now)}</b><small>${stateOf(now)}</small></div></div>
   ${plank(months100(sz).map(m => badgeSlot(MONTH_BADGE, "Golden Game Shape Badge", MONTH_NAME(m), stateOf(m), sp[m] && sp[m].includes(PID))).join(""))}
   <button class="rm-past" data-act="sheet" data-k="past">Past season winners ›</button>
-  <div class="rm-h">The case</div>${cups.join("")}
+  <div class="rm-h">The case</div>${t < S2_START ? `<div class="rm-note">Trophies start counting Monday, Jan 4. The test days don't count.</div>` : ""}${cups.join("")}
   <div class="rm-h">Weekly medals</div>${hang}<div class="rm-floor"></div></div>`;
 }
 /* ---- Today ---- */
@@ -2568,7 +2570,7 @@ function rules100HTML() {
 }
 function tour100Pages() {
   const sz = seasonOf(todayStr(), "bro"), p = (e, h, sub, b) => `<div class="show-hd"><div class="eyebrow">${e}</div><h2>${h}</h2><div class="muted">${sub}</div></div>${b}`;
-  return [p("Season " + sz.n, "One league", fmtD(sz.start) + " to " + fmtD(sz.end) + ". Brett, Mark, Will, and Nick.", `<div style="text-align:center;margin:10px 0"><img src="${MONTH_BADGE}" alt="Golden Game Shape Badge" style="width:120px;height:120px"></div><div class="small" style="text-align:center">Open the app, check your boxes, stack your points.</div>`),
+  return [p("Season " + sz.n, "One league", fmtD(sz.start) + " to " + fmtD(sz.end) + ". Brett, Mark, Will, Nick, and more to come.", `<div style="text-align:center;margin:10px 0"><img src="${MONTH_BADGE}" alt="Golden Game Shape Badge" style="width:120px;height:120px"></div><div class="small" style="text-align:center">Open the app, check your boxes, stack your points.</div>`),
     p("Every day", "Up to " + PERFECT + " points", "Same points for everybody.", pts100HTML()), p("Every month", "One gold badge", "Most points that month takes it.", month100TxtHTML()),
     p("Bragging rights", "The trophy room", "Medals, a gold badge every month and 12 trophies. Worth 0 points.", `<div class="rm" style="margin:0;border-radius:18px"><div class="rm-shelf"><div class="rm-items">${TROPHIES.slice(0, 3).map(([id]) => `<div class="rm-it on">${trophySVG(id, 92, true)}</div>`).join("")}</div><i class="rm-plank"></i></div><div class="rm-tags">${TROPHIES.slice(0, 3).map(([, n]) => `<div class="on"><b>${n}</b></div>`).join("")}</div></div>`)];
 }
@@ -2591,7 +2593,7 @@ function newSeasonLine() {
 }
 function season2HTML() {
   const pre = todayStr() < S2_START, li = (a, b) => `<li><b>${a}</b> ${b}</li>`;
-  return `<div class="rm s2"><div class="rm-beams"><i></i><i></i><i></i></div><div class="rm-sign">SEASON 2</div><div class="rm-sub">${pre ? "Starts" : "Started"} Monday, January 4</div><div class="rm-stage on"><div class="rm-badge"><img src="${MONTH_BADGE}" alt="Golden Game Shape Badge"></div><div class="rm-ped"><b>One league</b><small>Brett, Mark, Will, and Nick</small></div></div></div>
+  return `<div class="rm s2"><div class="rm-beams"><i></i><i></i><i></i></div><div class="rm-sign">SEASON 2</div><div class="rm-sub">${pre ? "Starts" : "Started"} Monday, January 4</div><div class="rm-stage on"><div class="rm-badge"><img src="${MONTH_BADGE}" alt="Golden Game Shape Badge"></div><div class="rm-ped"><b>One league</b><small>Brett, Mark, Will, Nick, and more to come</small></div></div></div>
   <div class="card" style="margin-top:12px"><ul class="list">${li("Everybody starts at 0.", "Season 2 is January, February and March.")}${!pre ? "" : testRun() ? li("This weekend is a test run.", "Log like normal and try it out. Everything goes back to 0 Monday.") : (isNick ? "" : li("Mark Lasitter wins Season 1.", "It closes tonight. The old points count through today.")) + li("Saturday and Sunday are a test run.", "Try the new points. Nothing counts until Monday.")}${li("A perfect day is 300.", "Same boxes, new points. They're listed below.")}${li("One Golden Game Shape Badge a month.", "Most points that month wins it. Your trophies and weekly medals are kept, but they don't decide it.")}${li("There's a trophy room.", "12 trophies to chase. Tap More, then Trophy room.")}</ul></div>
   <div class="card"><h2 class="brand" style="margin:0 0 4px">Every day${!pre ? "" : testRun() ? ", starting now" : ", starting tomorrow"}</h2>${pts100HTML()}</div>`;
 }
@@ -2704,8 +2706,8 @@ function s2Pages() {
   const medals = `<div style="display:flex;gap:14px;justify-content:center;margin-top:8px">${["gold", "silver", "bronze"].map(k => `<div style="text-align:center">${medalSVG(k, 40)}<div class="small"><b>${MED100[k].toLocaleString()}+</b></div></div>`).join("")}</div>`;
   const cups = `<div class="rm" style="margin:0;border-radius:18px"><div class="rm-shelf"><div class="rm-items">${TROPHIES.slice(0, 3).map(([id]) => `<div class="rm-it on">${trophySVG(id, 92, true)}</div>`).join("")}</div><i class="rm-plank"></i></div><div class="rm-tags">${TROPHIES.slice(0, 3).map(([, n]) => `<div class="on"><b>${n}</b></div>`).join("")}</div><div class="rm-past">Past season winners</div></div>`;
   return [
-    hd("One league now", "Brett, Mark, Will, and Nick.") + `<div style="text-align:center;margin:0 0 12px"><img src="${MONTH_BADGE}" alt="Golden Game Shape Badge" style="width:96px;height:96px"></div>` + path + `<div class="small" style="text-align:center;margin-top:10px">Season 2 is January, February and March. Most points wins it.</div>`,
-    hd("A perfect day is 300", "Same points for all four of you.") + pts100HTML(),
+    hd("One league now", "Brett, Mark, Will, Nick, and more to come.") + `<div style="text-align:center;margin:0 0 12px"><img src="${MONTH_BADGE}" alt="Golden Game Shape Badge" style="width:96px;height:96px"></div>` + path + `<div class="small" style="text-align:center;margin-top:10px">Season 2 is January, February and March. Most points wins it.</div>`,
+    hd("A perfect day is 300", "Same points for everybody.") + pts100HTML(),
     hd("Log it on Today", "Open the app and scroll to Today's scorecard.") + tab("today", "Today's scorecard", [["Sleep", "Tap your hours"], ["Water", "+8, +16, +20, 100"], ["Workout", "Full or 15-min"], ["Run or bike", "Miles, then Add"]].concat(team ? [["Practice or a game", "Tap it that day"]] : []).concat([["Protein", "+10, +20, +35 g"], ["Reading", "+10, +20, +35 min"], ["Affirmations", "Read, then check"]])) + `<div class="small muted">Your points add up at the top and reach the crew board on their own.</div>`,
     hd("Train and Fuel", "Your workout and your food.") + tab("train", "Train", [["Pick where you're training today", ""], ["Tap Start workout, then tap each set", ""], ["Short on time? Tap 15 min", ""], ["Something hurts? Swap the move", ""]]) + tab("fuel", "Fuel", [["Buttons for water and protein", ""], ["Meal ideas from breakfast to dinner", ""], ["+ Add puts a meal in your Game Shape cart", ""], ["Copy the list or save a PDF to shop", ""]]),
     hd("Reads and Recover", "Your head and your body.") + tab("reads", "Reads", [["Pick a book and tap Start reading", ""], ["Log your minutes", "1 point each"]]) + tab("recover", "Recover", [["Log sleep by hours, or bed and wake times", ""], ["Wind-down and affirmations", ""], ["Care for any sore spot or old injury", ""]]),
@@ -5275,6 +5277,8 @@ setTimeout(pullMoves, 800);
   setTimeout(() => { sp.style.opacity = "0"; setTimeout(() => sp.classList.add("hidden"), 450); }, 950);
 })();
 render();
+setTimeout(trophySoon, 1800);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) trophySoon(); });
 ownerAsk(); if (window.__gsMoved) setTimeout(() => toast("Moved " + window.__gsMoved + " check-offs to your app"), 1200);
 setTimeout(() => syncScore(true), 1500);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) syncScore(false); });
