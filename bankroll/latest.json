@@ -1,170 +1,166 @@
 {
- "date": "2027-01-01",
- "edition": "weekday",
- "asOf": "2027-01-01T06:30:00-05:00",
+ "date": "2027-01-02",
+ "edition": "weekend",
+ "asOf": "2027-01-02T06:30:00-05:00",
  "snapshot": [
   {
    "name": "S&P 500",
    "value": "7,265.61",
    "changePct": -0.9,
-   "asOf": "Thu Dec 31 close; 2026 full year +6.1%",
-   "source": "AP via ABC News",
-   "url": "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-thursday-12312026-139288967"
+   "asOf": "Thu Dec 31 close; week -2.2%, 2026 full year +6.1%",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-220624000.html"
   },
   {
    "name": "Nasdaq",
    "value": "24,493.17",
    "changePct": -1.0,
-   "asOf": "Thu Dec 31 close; 2026 full year +5.4%",
-   "source": "AP via ABC News",
-   "url": "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-thursday-12312026-139288967"
+   "asOf": "Thu Dec 31 close; week -2.8%, 2026 full year +5.4%",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-220624000.html"
   },
   {
    "name": "Dow",
    "value": "49,520.78",
    "changePct": -0.9,
-   "asOf": "Thu Dec 31 close; 2026 full year +3%",
-   "source": "AP via ABC News",
-   "url": "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-thursday-12312026-139288967"
+   "asOf": "Thu Dec 31 close; week -2%, 2026 full year +3%",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-220624000.html"
   },
   {
    "name": "Russell 2000",
    "value": "2,621.44",
    "changePct": -0.9,
-   "asOf": "Thu Dec 31 close; 2026 full year +5.6%",
-   "source": "AP via ABC News",
-   "url": "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-thursday-12312026-139288967"
+   "asOf": "Thu Dec 31 close; week -3%, 2026 full year +5.6%",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-220624000.html"
   },
   {
    "name": "10-yr Treasury",
    "value": "5.21%",
    "changePct": null,
-   "asOf": "Thu Dec 31 late trading (up from 5.06%)",
-   "source": "AP via NewsBreak",
-   "url": "https://www.newsbreak.com/the-daily-sun-1591630/5101713966583-markets-slide-oil-prices-soar-and-treasury-yields-tick-higher-to-close-out-a-turbulent-2026"
+   "asOf": "Thu Dec 31 late trading (up from 5.06%); bond market closed Jan 1",
+   "source": "AP via Coeur d'Alene Press",
+   "url": "https://cdapress.com/news/2026/dec/31/markets-slides-oil-prices-soar-and-treasury-yields-tick-higher-to-close-out-a-turbulent-2026/"
   },
   {
    "name": "Oil (Brent crude)",
-   "value": "$90.33",
-   "changePct": 7.1,
-   "asOf": "Thu Dec 31 settle (per barrel)",
-   "source": "AP via NewsBreak",
-   "url": "https://www.newsbreak.com/the-daily-sun-1591630/5101713966583-markets-slide-oil-prices-soar-and-treasury-yields-tick-higher-to-close-out-a-turbulent-2026"
+   "value": "about $90",
+   "changePct": 7.0,
+   "asOf": "Thu Dec 31 close (per barrel); futures trading resumes Sunday evening",
+   "source": "Bloomberg via Swissinfo",
+   "url": "https://www.swissinfo.ch/eng/oil-surge-weighs-on-stocks-and-bonds-into-year-end%3a-markets-wrap/92616744"
   },
   {
    "name": "Gold",
-   "value": "$3,579.29",
-   "changePct": 1.5,
-   "asOf": "Thu Dec 31 afternoon (spot, per ounce); down about 17% in 2026",
-   "source": "Invezz",
-   "url": "https://invezz.com/news/2026/12/31/evening-digest-gold-faces-worst-annual-loss-since-2013-bitcoin-pares-early-gains/"
+   "value": "$3,567.70",
+   "changePct": 1.2,
+   "asOf": "Thu Dec 31, 4:16 AM ET (spot, per ounce); down about 17% in 2026",
+   "source": "Reuters via Zawya",
+   "url": "https://www.zawya.com/en/business/fed-tightening-sets-gold-for-worst-year-since-2013-3387044"
   },
   {
    "name": "Bitcoin",
-   "value": "about $49,114",
-   "changePct": 0.8,
-   "asOf": "Thu Dec 31 afternoon",
-   "source": "Invezz",
-   "url": "https://invezz.com/news/2026/12/31/evening-digest-gold-faces-worst-annual-loss-since-2013-bitcoin-pares-early-gains/"
+   "value": "about $46,890",
+   "changePct": -4.6,
+   "asOf": "Sat Jan 2, 1:00 AM ET (24-hour change)",
+   "source": "CoinCodex",
+   "url": "https://coincodex.com/article/97797/daily-market-update-for-january-02-2027/"
   }
  ],
  "brief": [
-  "Stocks fell a fourth straight day to end 2026. On Thursday the S&P 500 and Dow each lost 0.9% and the Nasdaq 1%. Markets are closed today for New Year's Day.",
-  "For the full year, the S&P 500 rose 6.1%, the Russell 2000 (smaller companies) 5.6%, the Nasdaq 5.4% and the Dow about 3%.",
-  "Oil jumped 7% Thursday after a report that the U.S. is weighing new strikes on Iran. Brent crude ended near $90 a barrel and rose nearly half in 2026.",
-  "The 10-year Treasury yield (the interest rate the government pays to borrow for 10 years) jumped to 5.21%. Mortgage rates tend to follow it.",
-  "New year, new limits: you can put up to $25,500 in a 401(k) in 2027, up $1,000. The IRA limit stays $7,500. Minimum wage rises today in 16 states."
+  "Weekend read. Stocks ended 2026 with a rough holiday week: the S&P 500 fell 2.2%, the Dow 2%, the Nasdaq 2.8% and the small-company Russell 2000 3%. The S&P 500 still gained 6.1% for the year.",
+  "Iranian state media reported explosions in several cities on New Year's Day, the AP reports. Oil had already jumped 7% Thursday to about $90 a barrel. Watch gas prices, which tend to follow oil.",
+  "Week ahead: the December jobs report lands Friday, Jan. 8. Economists polled by Reuters expect about 67,000 new jobs and a 4.1% unemployment rate. Factory and service-sector surveys come Tuesday and Thursday.",
+  "The Fed raised rates twice in 2026, and futures traders expect another hike at its January meeting. The 10-year Treasury yield ended the year at 5.21%, which keeps mortgage and loan costs high.",
+  "New for 2027: Social Security checks rise 3.6% (about $75 a month on average), the child tax credit goes up to $2,300 per child, and the standard deduction is $16,600 single or $33,200 married filing jointly."
  ],
  "topStories": [
   {
-   "headline": "Stocks close 2026 with modest gains",
-   "line": "A four-day slide at year end trimmed the S&P 500's 2026 gain to 6.1%. All four major indexes still finished the year higher.",
-   "source": "AP via ABC News",
-   "url": "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-thursday-12312026-139288967"
+   "headline": "Explosions reported across Iran on New Year's Day",
+   "line": "Iranian state media reported blasts in Tehran, Mashhad and other cities. The U.S. and Israel did not immediately claim responsibility. Shipping through the Strait of Hormuz, a key oil route, is a central concern.",
+   "source": "AP via ClickOnDetroit",
+   "url": "https://www.clickondetroit.com/news/politics/2027/01/01/iranian-state-media-reports-explosions-in-tehran-and-mashhad-as-us-iran-tensions-ratchet-up/"
   },
   {
-   "headline": "Oil surges on Iran strike report",
-   "line": "Brent crude rose 7.1% to $90.33 after a report that U.S. officials discussed military options against Iran, amid attacks on ships near the Strait of Hormuz.",
-   "source": "AP via NewsBreak",
-   "url": "https://www.newsbreak.com/the-daily-sun-1591630/5101713966583-markets-slide-oil-prices-soar-and-treasury-yields-tick-higher-to-close-out-a-turbulent-2026"
+   "headline": "Stocks stumble through the final week of 2026",
+   "line": "A four-day slide cut the S&P 500 2.2% for the week, with smaller companies hit hardest. All four major indexes still finished 2026 higher.",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-220624000.html"
   },
   {
-   "headline": "New copper tariff starts today",
-   "line": "A 15% tariff on refined copper imports takes effect Jan. 1 and rises to 30% in 2028. Copper prices jumped sharply on the news.",
-   "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html"
+   "headline": "Jobs report is the first big test of 2027",
+   "line": "Investors will use Friday's hiring numbers to judge how many more rate hikes the Fed may need this year.",
+   "source": "Reuters via Business Recorder",
+   "url": "https://www.brecorder.com/news/40456397/wall-street-week-ahead-jobs-data-could-provide-early-2027-jolt-for-us-stocks"
   }
  ],
  "trends": [
   {
-   "title": "Borrowing costs keep climbing",
-   "what": "The 10-year Treasury yield ended 2026 above 5%, and Fed officials have projected two to three more rate hikes in 2027.",
-   "why": "Mortgages, car loans and business credit lines get pricier. Savers can still earn more in high-yield savings, CDs and Treasury bills.",
-   "risk": "Rate outlooks change fast. Early January jobs and inflation reports could shift them either way.",
+   "title": "Energy shock risk is back",
+   "what": "Oil rose about 7% on the last trading day of 2026, and new reports of strikes on Iran came a day later. Futures trading, an early read on Monday, resumes Sunday evening.",
+   "why": "Higher oil feeds into gas, shipping, airfares and heating bills. Businesses with delivery routes or fleets feel it fast.",
+   "risk": "Oil can spike and fall back within days as news changes. A fund that holds one commodity swings far more than a broad index fund (a fund that owns many stocks at once).",
    "links": [
     {
-     "source": "AP via NewsBreak",
-     "url": "https://www.newsbreak.com/the-daily-sun-1591630/5101713966583-markets-slide-oil-prices-soar-and-treasury-yields-tick-higher-to-close-out-a-turbulent-2026"
+     "source": "Bloomberg via Swissinfo",
+     "url": "https://www.swissinfo.ch/eng/oil-surge-weighs-on-stocks-and-bonds-into-year-end%3a-markets-wrap/92616744"
     },
     {
-     "source": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html"
+     "source": "AP via ClickOnDetroit",
+     "url": "https://www.clickondetroit.com/news/politics/2027/01/01/iranian-state-media-reports-explosions-in-tehran-and-mashhad-as-us-iran-tensions-ratchet-up/"
     }
    ]
   },
   {
-   "title": "Tariffs hit raw materials",
-   "what": "The new copper tariff starts today. Copper is used in wiring, plumbing, HVAC units and cars.",
-   "why": "Contractors, remodelers and anyone planning a home project may see higher quotes for copper-heavy work in 2027.",
-   "risk": "Commodity prices can reverse quickly. A fund that holds just one commodity swings far more than a broad index fund.",
+   "title": "Rates heading higher, not lower",
+   "what": "After two hikes in 2026, futures markets price in another in January and possibly more by spring. The 10-year yield sits above 5%.",
+   "why": "Variable-rate debt like credit cards and business lines of credit can get pricier. Savers can earn more: top high-yield savings accounts pay around 4% to 5% versus a 0.43% national average.",
+   "risk": "One weak jobs report could change the outlook quickly. Rate predictions are often wrong.",
    "links": [
     {
-     "source": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html"
+     "source": "Reuters via Business Recorder",
+     "url": "https://www.brecorder.com/news/40456397/wall-street-week-ahead-jobs-data-could-provide-early-2027-jolt-for-us-stocks"
     },
     {
-     "source": "AP via NewsBreak",
-     "url": "https://www.newsbreak.com/the-daily-sun-1591630/5101713966583-markets-slide-oil-prices-soar-and-treasury-yields-tick-higher-to-close-out-a-turbulent-2026"
+     "source": "NerdWallet",
+     "url": "https://www.nerdwallet.com/banking/best/high-yield-online-savings-accounts"
     }
    ]
   },
   {
-   "title": "Crypto's rough year",
-   "what": "Bitcoin ended 2026 near $49,000, down roughly 43% for the year, while the broader crypto market had its worst year since 2022.",
-   "why": "It is a real-life reminder of volatility (how much a price swings). Money you need soon belongs somewhere steadier.",
-   "risk": "Crypto can rise or fall by large amounts in days. Only put in money you could afford to lose.",
+   "title": "Crypto starts 2027 where it left off",
+   "what": "Bitcoin slipped under $47,000 early Saturday, down about 4.6% in a day, after a roughly 43% drop in 2026.",
+   "why": "It shows what volatility (how much a price swings) looks like in real life. Money you will need within a few years belongs somewhere steadier.",
+   "risk": "Crypto can move sharply in either direction over a weekend, when stock markets are closed.",
    "links": [
     {
-     "source": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html"
-    },
-    {
-     "source": "Invezz",
-     "url": "https://invezz.com/news/2026/12/31/evening-digest-gold-faces-worst-annual-loss-since-2013-bitcoin-pares-early-gains/"
+     "source": "CoinCodex",
+     "url": "https://coincodex.com/article/97797/daily-market-update-for-january-02-2027/"
     }
    ]
   }
  ],
- "lessonId": "index",
+ "lessonId": "sp-vs-total",
  "kidsTip": {
-  "title": "Start 2027's college savings on autopilot",
-  "line": "A 529 plan lets college savings grow tax-free when used for school. Today is a good day to set a small automatic deposit on payday. You can pick any state's plan, but most states give a state tax break only for their own plan, and some states offer none, so check your own state first.",
+  "title": "Give your emergency fund a raise",
+  "line": "The national average savings rate is just 0.43%, while many high-yield savings accounts pay 4% or more. Moving a family emergency fund to an FDIC-insured high-yield account (insured up to $250,000 per depositor) can earn real interest while keeping the money easy to reach. Rates can change at any time, so compare before you switch.",
   "links": [
    {
-    "source": "NerdWallet: 529 plans by state",
-    "url": "https://www.nerdwallet.com/investing/learn/529-plans-by-state"
+    "source": "NerdWallet: best high-yield savings",
+    "url": "https://www.nerdwallet.com/banking/best/high-yield-online-savings-accounts"
    },
    {
-    "source": "Morningstar: 529 state tax benefits",
-    "url": "https://www.morningstar.com/personal-finance/how-do-your-states-529-tax-benefits-stack-up"
+    "source": "NerdWallet: why an emergency fund matters",
+    "url": "https://www.nerdwallet.com/article/banking/emergency-fund-why-it-matters"
    }
   ]
  },
  "business": {
-  "headline": "Fewer 1099s to file this year, due Feb. 1",
-  "line": "For 2026 payments, you generally need a 1099-NEC only for contractors you paid $2,000 or more, up from $600. Forms go to workers and the IRS by Feb. 1, 2027. A few states kept the $600 level, so check yours.",
-  "source": "Stacker (Intuit QuickBooks)",
-  "url": "https://stacker.com/stories/small-business/1099-deadline-coming-due-dates-requirements-and-penalties-filing"
+  "headline": "Self-employed? Your last 2026 estimated tax payment is due Jan. 15",
+  "line": "Sole proprietors, side-business owners and partners who pay quarterly owe the fourth 2026 payment by Jan. 15, 2027. You can skip it if you file your full return and pay by Feb. 1. Payroll forms 940 and 941 are due Feb. 1. Many states have their own deadlines, so check yours.",
+  "source": "NerdWallet",
+  "url": "https://www.nerdwallet.com/article/small-business/business-tax-deadlines"
  },
  "trumpAccounts": {
   "lastChecked": "2027-01-01",

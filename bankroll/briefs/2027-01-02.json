@@ -1,0 +1,193 @@
+{
+ "date": "2027-01-02",
+ "edition": "weekend",
+ "asOf": "2027-01-02T06:30:00-05:00",
+ "snapshot": [
+  {
+   "name": "S&P 500",
+   "value": "7,265.61",
+   "changePct": -0.9,
+   "asOf": "Thu Dec 31 close; week -2.2%, 2026 full year +6.1%",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-220624000.html"
+  },
+  {
+   "name": "Nasdaq",
+   "value": "24,493.17",
+   "changePct": -1.0,
+   "asOf": "Thu Dec 31 close; week -2.8%, 2026 full year +5.4%",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-220624000.html"
+  },
+  {
+   "name": "Dow",
+   "value": "49,520.78",
+   "changePct": -0.9,
+   "asOf": "Thu Dec 31 close; week -2%, 2026 full year +3%",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-220624000.html"
+  },
+  {
+   "name": "Russell 2000",
+   "value": "2,621.44",
+   "changePct": -0.9,
+   "asOf": "Thu Dec 31 close; week -3%, 2026 full year +5.6%",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-220624000.html"
+  },
+  {
+   "name": "10-yr Treasury",
+   "value": "5.21%",
+   "changePct": null,
+   "asOf": "Thu Dec 31 late trading (up from 5.06%); bond market closed Jan 1",
+   "source": "AP via Coeur d'Alene Press",
+   "url": "https://cdapress.com/news/2026/dec/31/markets-slides-oil-prices-soar-and-treasury-yields-tick-higher-to-close-out-a-turbulent-2026/"
+  },
+  {
+   "name": "Oil (Brent crude)",
+   "value": "about $90",
+   "changePct": 7.0,
+   "asOf": "Thu Dec 31 close (per barrel); futures trading resumes Sunday evening",
+   "source": "Bloomberg via Swissinfo",
+   "url": "https://www.swissinfo.ch/eng/oil-surge-weighs-on-stocks-and-bonds-into-year-end%3a-markets-wrap/92616744"
+  },
+  {
+   "name": "Gold",
+   "value": "$3,567.70",
+   "changePct": 1.2,
+   "asOf": "Thu Dec 31, 4:16 AM ET (spot, per ounce); down about 17% in 2026",
+   "source": "Reuters via Zawya",
+   "url": "https://www.zawya.com/en/business/fed-tightening-sets-gold-for-worst-year-since-2013-3387044"
+  },
+  {
+   "name": "Bitcoin",
+   "value": "about $46,890",
+   "changePct": -4.6,
+   "asOf": "Sat Jan 2, 1:00 AM ET (24-hour change)",
+   "source": "CoinCodex",
+   "url": "https://coincodex.com/article/97797/daily-market-update-for-january-02-2027/"
+  }
+ ],
+ "brief": [
+  "Weekend read. Stocks ended 2026 with a rough holiday week: the S&P 500 fell 2.2%, the Dow 2%, the Nasdaq 2.8% and the small-company Russell 2000 3%. The S&P 500 still gained 6.1% for the year.",
+  "Iranian state media reported explosions in several cities on New Year's Day, the AP reports. Oil had already jumped 7% Thursday to about $90 a barrel. Watch gas prices, which tend to follow oil.",
+  "Week ahead: the December jobs report lands Friday, Jan. 8. Economists polled by Reuters expect about 67,000 new jobs and a 4.1% unemployment rate. Factory and service-sector surveys come Tuesday and Thursday.",
+  "The Fed raised rates twice in 2026, and futures traders expect another hike at its January meeting. The 10-year Treasury yield ended the year at 5.21%, which keeps mortgage and loan costs high.",
+  "New for 2027: Social Security checks rise 3.6% (about $75 a month on average), the child tax credit goes up to $2,300 per child, and the standard deduction is $16,600 single or $33,200 married filing jointly."
+ ],
+ "topStories": [
+  {
+   "headline": "Explosions reported across Iran on New Year's Day",
+   "line": "Iranian state media reported blasts in Tehran, Mashhad and other cities. The U.S. and Israel did not immediately claim responsibility. Shipping through the Strait of Hormuz, a key oil route, is a central concern.",
+   "source": "AP via ClickOnDetroit",
+   "url": "https://www.clickondetroit.com/news/politics/2027/01/01/iranian-state-media-reports-explosions-in-tehran-and-mashhad-as-us-iran-tensions-ratchet-up/"
+  },
+  {
+   "headline": "Stocks stumble through the final week of 2026",
+   "line": "A four-day slide cut the S&P 500 2.2% for the week, with smaller companies hit hardest. All four major indexes still finished 2026 higher.",
+   "source": "AP via Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-220624000.html"
+  },
+  {
+   "headline": "Jobs report is the first big test of 2027",
+   "line": "Investors will use Friday's hiring numbers to judge how many more rate hikes the Fed may need this year.",
+   "source": "Reuters via Business Recorder",
+   "url": "https://www.brecorder.com/news/40456397/wall-street-week-ahead-jobs-data-could-provide-early-2027-jolt-for-us-stocks"
+  }
+ ],
+ "trends": [
+  {
+   "title": "Energy shock risk is back",
+   "what": "Oil rose about 7% on the last trading day of 2026, and new reports of strikes on Iran came a day later. Futures trading, an early read on Monday, resumes Sunday evening.",
+   "why": "Higher oil feeds into gas, shipping, airfares and heating bills. Businesses with delivery routes or fleets feel it fast.",
+   "risk": "Oil can spike and fall back within days as news changes. A fund that holds one commodity swings far more than a broad index fund (a fund that owns many stocks at once).",
+   "links": [
+    {
+     "source": "Bloomberg via Swissinfo",
+     "url": "https://www.swissinfo.ch/eng/oil-surge-weighs-on-stocks-and-bonds-into-year-end%3a-markets-wrap/92616744"
+    },
+    {
+     "source": "AP via ClickOnDetroit",
+     "url": "https://www.clickondetroit.com/news/politics/2027/01/01/iranian-state-media-reports-explosions-in-tehran-and-mashhad-as-us-iran-tensions-ratchet-up/"
+    }
+   ]
+  },
+  {
+   "title": "Rates heading higher, not lower",
+   "what": "After two hikes in 2026, futures markets price in another in January and possibly more by spring. The 10-year yield sits above 5%.",
+   "why": "Variable-rate debt like credit cards and business lines of credit can get pricier. Savers can earn more: top high-yield savings accounts pay around 4% to 5% versus a 0.43% national average.",
+   "risk": "One weak jobs report could change the outlook quickly. Rate predictions are often wrong.",
+   "links": [
+    {
+     "source": "Reuters via Business Recorder",
+     "url": "https://www.brecorder.com/news/40456397/wall-street-week-ahead-jobs-data-could-provide-early-2027-jolt-for-us-stocks"
+    },
+    {
+     "source": "NerdWallet",
+     "url": "https://www.nerdwallet.com/banking/best/high-yield-online-savings-accounts"
+    }
+   ]
+  },
+  {
+   "title": "Crypto starts 2027 where it left off",
+   "what": "Bitcoin slipped under $47,000 early Saturday, down about 4.6% in a day, after a roughly 43% drop in 2026.",
+   "why": "It shows what volatility (how much a price swings) looks like in real life. Money you will need within a few years belongs somewhere steadier.",
+   "risk": "Crypto can move sharply in either direction over a weekend, when stock markets are closed.",
+   "links": [
+    {
+     "source": "CoinCodex",
+     "url": "https://coincodex.com/article/97797/daily-market-update-for-january-02-2027/"
+    }
+   ]
+  }
+ ],
+ "lessonId": "sp-vs-total",
+ "kidsTip": {
+  "title": "Give your emergency fund a raise",
+  "line": "The national average savings rate is just 0.43%, while many high-yield savings accounts pay 4% or more. Moving a family emergency fund to an FDIC-insured high-yield account (insured up to $250,000 per depositor) can earn real interest while keeping the money easy to reach. Rates can change at any time, so compare before you switch.",
+  "links": [
+   {
+    "source": "NerdWallet: best high-yield savings",
+    "url": "https://www.nerdwallet.com/banking/best/high-yield-online-savings-accounts"
+   },
+   {
+    "source": "NerdWallet: why an emergency fund matters",
+    "url": "https://www.nerdwallet.com/article/banking/emergency-fund-why-it-matters"
+   }
+  ]
+ },
+ "business": {
+  "headline": "Self-employed? Your last 2026 estimated tax payment is due Jan. 15",
+  "line": "Sole proprietors, side-business owners and partners who pay quarterly owe the fourth 2026 payment by Jan. 15, 2027. You can skip it if you file your full return and pay by Feb. 1. Payroll forms 940 and 941 are due Feb. 1. Many states have their own deadlines, so check yours.",
+  "source": "NerdWallet",
+  "url": "https://www.nerdwallet.com/article/small-business/business-tax-deadlines"
+ },
+ "trumpAccounts": {
+  "lastChecked": "2027-01-01",
+  "facts": [
+   "Trump Accounts are a new type of IRA for kids under 18, created by the 2025 tax law. Contributions began July 4, 2026.",
+   "Treasury automatically opened accounts for eligible children starting Oct. 1, 2026. A parent or guardian must still claim the account, using the official Trump Accounts app.",
+   "U.S. citizen kids born Jan 1, 2025 through Dec 31, 2028 with a valid Social Security number can get a one-time $1,000 deposit from the Treasury.",
+   "The $1,000 is not automatic. You must elect it with IRS Form 4547, through the app, trumpaccounts.gov, your IRS online account or your tax return.",
+   "Kids born before 2025 can still have an account. They just don't get the $1,000.",
+   "Family and others can put in up to $5,000 a year per child. An employer can add up to $2,500 of that. The $1,000 Treasury deposit doesn't count toward the limit. The 2027 limit starts fresh today.",
+   "Money is invested in low-cost funds that track U.S. stock indexes.",
+   "Scam warning: type irs.gov or trumpaccounts.gov yourself instead of clicking links in messages. Never pay anyone to open one."
+  ],
+  "links": [
+   {
+    "source": "IRS: Trump Accounts",
+    "url": "https://irs.gov/TrumpAccounts"
+   },
+   {
+    "source": "IRS: Form 4547 instructions",
+    "url": "https://www.irs.gov/instructions/i4547"
+   },
+   {
+    "source": "Investor.gov: Trump Accounts",
+    "url": "https://www.investor.gov/TrumpAccounts"
+   }
+  ]
+ },
+ "disclaimer": "Education, not financial advice."
+}
